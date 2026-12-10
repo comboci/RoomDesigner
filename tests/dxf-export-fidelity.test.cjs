@@ -20,7 +20,7 @@ function device(kind,extra={}){
 function boot(devices=[],walls=[]){
  const doc={name:'fixture',devices,walls,cables:[],layers:[{id:'cad',name:'DXF | Furnishings',visible:true}],activeLayer:'cad'};
  const context=vm.createContext({
-  doc,SvgEngine:{transform},deviceOutlinePoints:outline,layerVisible:x=>x.visible!==false,
+  doc,RoomDrawingGeometry:require('../drawing-geometry.js'),SvgEngine:{transform},deviceOutlinePoints:outline,layerVisible:x=>x.visible!==false,
   deviceVisibleOnCanvas:x=>x.visible!==false,effectiveArtwork:()=>null,deviceArtwork:()=>null
  });
  vm.runInContext(extractFunction('buildDXF'),context);
@@ -82,4 +82,20 @@ test('DXF build errors prevent opening a save destination or downloading a parti
  const h=saveHarness({visible:false});h.context.buildDXF=()=>{throw Error('bad CAD geometry')};
  assert.equal(await h.context.downloadDXF(),false);
  assert.equal(h.state.saves.length,0);assert.match(h.state.messages.at(-1),/bad CAD geometry/);
+});
+
+test('each device has a distinct BLOCK and INSERT at the correct world position',()=>{
+ const a=device('custom',{id:'a',x:10,y:20}),b=device('custom',{id:'b',x:150,y:90,rotation:90});
+ const raw=boot([a,b]).export(),parsed=DXF.parse(raw);
+ assert.equal([...raw.matchAll(/\n0\nBLOCK\n/g)].length,2);
+ assert.equal([...raw.matchAll(/\n0\nINSERT\n/g)].length,2);
+ assert.equal(parsed.segments.length,8);
+ for(const d of [a,b]){const pts=outline(d);for(let i=0;i<4;i++)assert(parsed.segments.some(s=>sameLine(s.a,s.b,pts[i],pts[(i+1)%4])))}
+});
+test('native door exports shared displayed arc rather than the old synthetic jambs',()=>{
+ const d=device('door',{rotation:90,flipX:true}),geometry=require('../drawing-geometry.js').doorGeometry(d);
+ const raw=boot([d]).export(),parsed=DXF.parse(raw);
+ const a=transform(geometry.arc[0],d),b=transform(geometry.arc[1],d);
+ assert(parsed.segments.some(s=>sameLine(s.a,s.b,a,b)));
+ assert.equal(parsed.segments.length,80);
 });

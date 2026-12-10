@@ -3929,6 +3929,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-handoff-v412-2026-12-10.md",
+      "blob_sha": "7fe6945ae9c00c3a685bb95abe3479d885553729",
+      "mode": "100644",
+      "bytes": 5667,
+      "lines": 76,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-milestone-v410-2026-11-27.md",
       "blob_sha": "70dee8a1782ad272cb98bbbb421a3e0587ab7c4f",
       "mode": "100644",
@@ -3975,10 +3984,10 @@
     },
     {
       "path": "connection-model.js",
-      "blob_sha": "3cb251c52c4764f8130cb66ca413ee017cb0e47b",
+      "blob_sha": "326b27efd6a853636e7eccba5603c60305ae13b6",
       "mode": "100644",
-      "bytes": 9689,
-      "lines": 103,
+      "bytes": 10522,
+      "lines": 104,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4046,6 +4055,15 @@
       "binary": false
     },
     {
+      "path": "drawing-geometry.js",
+      "blob_sha": "c5a2370fc66aea1f3785fc010f73000b1da77e40",
+      "mode": "100644",
+      "bytes": 4188,
+      "lines": 60,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
       "path": "dxf-engine.js",
       "blob_sha": "5f9636fcf59b9b9c3585659aaf11d802a76bf479",
       "mode": "100644",
@@ -4065,9 +4083,9 @@
     },
     {
       "path": "equipment-release.js",
-      "blob_sha": "f07439c9085858c41d02b954dc197a4daefe872f",
+      "blob_sha": "08b9213df6baac63df8a6e168a1e4f3373b7d584",
       "mode": "100644",
-      "bytes": 20271,
+      "bytes": 20325,
       "lines": 95,
       "category": "source_or_configuration",
       "binary": false
@@ -4083,10 +4101,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "ef0fb47506226f133b7f07d5ca9147d7fc08b678",
+      "blob_sha": "4501c454d920d90cab94bdd97a118ded9e1b0f9d",
       "mode": "100644",
-      "bytes": 660024,
-      "lines": 4133,
+      "bytes": 663034,
+      "lines": 4149,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4101,16 +4119,16 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "e092c8b6ee595ab28de586c2b6fe6f293a1f506d",
+      "blob_sha": "c5f37ca3b88bd8e5e41a59eb5d3b0c07538c5034",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
-      "category": "source_or_configuration",
+      "category": "generated_dependency_lock",
       "binary": false
     },
     {
       "path": "package.json",
-      "blob_sha": "321df4594af91aa92e8f990c4eb93048b0144a8b",
+      "blob_sha": "ce6afa96d65d49f330ca54549363024c775b313b",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4128,10 +4146,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "b08279c473ebc3e43b19334a3ef8ca826c5e4dea",
+      "blob_sha": "d2cd056a1d702f9fe962521a4388f6d1a50c8f79",
       "mode": "100644",
-      "bytes": 870104,
-      "lines": 12605,
+      "bytes": 882329,
+      "lines": 12780,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4560,10 +4578,10 @@
     },
     {
       "path": "tests/dxf-export-fidelity.test.cjs",
-      "blob_sha": "cd7fc22531a484a451f9acbef26ddb52a73815df",
+      "blob_sha": "5466db57e84cab1399178747342330aef67c0114",
       "mode": "100644",
-      "bytes": 4918,
-      "lines": 85,
+      "bytes": 5939,
+      "lines": 101,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -4632,7 +4650,7 @@
     },
     {
       "path": "tests/electrical-panel.browser.test.cjs",
-      "blob_sha": "9afbc85027baa6a958d813646e7550b2d154e602",
+      "blob_sha": "76e4b534834c0822e46e5c91b092fd09e21027ce",
       "mode": "100644",
       "bytes": 10419,
       "lines": 41,
@@ -4717,6 +4735,15 @@
       "mode": "100644",
       "bytes": 9240,
       "lines": 33,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/handoff-v412-geometry.test.cjs",
+      "blob_sha": "97323e28a2102bdff0f0855f407f61c762ac8182",
+      "mode": "100644",
+      "bytes": 2359,
+      "lines": 34,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -4911,10 +4938,10 @@
     },
     {
       "path": "tests/nrd-portable-assets.test.cjs",
-      "blob_sha": "2465b7e3db0cea8032ed1c139c096bc9e8a3b2a3",
+      "blob_sha": "c38b463ae88cdcaa123a2d47657c1925b4a4d3e1",
       "mode": "100644",
-      "bytes": 9947,
-      "lines": 149,
+      "bytes": 11583,
+      "lines": 172,
       "category": "test_source_static_only",
       "binary": false
     },

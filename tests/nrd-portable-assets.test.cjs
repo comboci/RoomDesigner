@@ -147,3 +147,26 @@ test('startup rollback refreshes the in-memory SVG resolver after restoring rd_s
  assert.match(section,/pendingImport\.previous\.some\(\(\[key\]\)=>key==='rd_svg_drafts'\)/);
  assert.match(section,/svgDrafts=restored;svgReferenceCache\.clear\(\)/);
 });
+
+test('opening legacy project does not invoke destructive equipment or connection migration',()=>{
+ const h=harness({local:{'stock-svg':svgA},current:drawing('old','stock-svg')});
+ h.ctx.RoomEquipment.cleanDocument=()=>{throw Error('must not clean drawing')};
+ h.ctx.RoomConnections.resetDocument=()=>{throw Error('must not reset connections')};
+ const doc=drawing('legacy','stock-svg');doc.equipmentRelease='old-equipment';doc.connectionModel='old-connections';
+ doc.devices.push({id:'another',kind:'custom',name:'Another',ports:[{id:'p',type:'do'}]});doc.devices[0].ports=[{id:'q',type:'do'}];
+ doc.cables=[{id:'wire',a:{dev:'device',port:'q'},b:{dev:'another',port:'p'},points:[{x:1,y:2},{x:3,y:4}]}];
+ const before=JSON.stringify(doc),candidate=h.ctx.prepareRoomImport({doc,catalog:[]});
+ assert.equal(JSON.stringify(doc),before);
+ assert.equal(JSON.stringify(candidate.doc.devices),JSON.stringify(doc.devices));
+ assert.equal(JSON.stringify(candidate.doc.cables),JSON.stringify(doc.cables));
+ assert.equal(candidate.doc.connectionModel,h.ctx.RoomConnections.version);
+});
+test('fresh stock assets are not required in the old portable package',()=>{
+ const source=harness({local:{'my-svg':svgA},current:drawing('source','my-svg')});
+ const bundle=source.ctx.buildPortableRoomEnvelope();
+ const dest=harness({published:{'fresh-stock':svgB}});
+ dest.ctx.RoomConnections.resetCatalog=items=>[...items,{kind:'custom',name:'New stock',ports:[],svgAssetId:'fresh-stock'}];
+ const candidate=dest.ctx.prepareRoomImport(bundle);
+ assert.equal(candidate.doc.id,'source');
+ assert(candidate.catalog.some(t=>t.svgAssetId==='fresh-stock'));
+});

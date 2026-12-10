@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_V411_GENERATED_ARTWORK_BLOCKED_STARTUP_DAMAGED_RECOVERY_FOCUSED_STATIC",
-  "execution_timestamp": "2026-11-27",
-  "source_head": "5d7f5734f90c48faecbe1dfe188d7257d561f8cb",
+  "execution_source": "USER_DESIGNER_HANDOFF_V411_SOURCE_ONLY",
+  "execution_timestamp": "2026-12-10",
+  "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V411-R",
+  "product_release": "V412-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "8c1ab21fdda13bf175df364254b30e9a2b79a480",
+  "inventory_blob_sha": "75a0967c3bbbf3d93787e3078ca930cad66a1e82",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Focused RD-A01/A03/A05 source remediation: historical effective generated/catalog SVG manifest and preview/export; independent blocked-startup raw single-record read; damaged critical record guard, exact backup evidence and primary-success gate for explicit invalid-last recovery. Eight new scenarios authored, two existing source contracts/harnesses updated; NOT_RUN. No full/sequential coverage credit; OPEN-CROSS-STORE remains open.",
+  "coverage_note": "Focused handoff changes only; no new full/sequential review credit. Changed blobs are unread for sequential audit.",
   "segments": [
     {
       "path": "index.html",
@@ -1593,6 +1593,46 @@
       "root_cause": "Damaged managed key fallback could overwrite raw data; invalid-last backup consent could become stale and failed primary replacement could enqueue mirror write.",
       "correction": "Block writes to detected invalid critical keys and block startup; exact durable local/editor/mirror evidence and fresh confirmation; require primary success for explicit invalid-last recovery before mirror scheduling.",
       "verification": "NOT_RUN; nested schema coverage and ordinary Autosave atomicity remain open."
+    },
+    {
+      "id": "RD412-HANDOFF-NRD",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "index.html",
+      "root_cause": "Opening an existing project invoked legacy equipment and connection migrations that could remove saved objects/ports/cables. Portable asset checking also included fresh stock catalog entries.",
+      "correction": "Clone incoming data, validate/stage file-owned SVG resources before refreshing stock, preserve saved devices and connection graph instead of destructive legacy migration; update model markers, use NRD binary download MIME, explicit Open NRD menu and BOM-compatible JSON parsing.",
+      "verification": "NOT_RUN; Actual parsia qom.nrd not supplied; browser direct-open association is outside the static app. Older incompatible schemas may still be rejected; catalog normalization and existing render-time migrations remain. Full save/revision and cross-browser round trip requires owner acceptance."
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-GEOMETRY",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "index.html",
+      "root_cause": "Native door exporter generated a different origin, radius and extra lines; SVG conversion did not clip line segments to the artwork viewport; port markers were not transformed as the displayed markers.",
+      "correction": "Share native door arc geometry with canvas, subtract attached visible door mask from wall centerline, use SVG layout and common transform, clip vector segments to viewBox, skip definition containers, transform visible ports and warn about raster artwork.",
+      "verification": "NOT_RUN; R12 vector output approximates curves and cannot reproduce embedded raster photos, arbitrary SVG masks/fills/fonts or all presentation details. Visual CorelDRAW comparison and exact geometry for every asset are not confirmed."
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-BLOCKS",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "index.html",
+      "root_cause": "All device components were emitted as separate top-level LINE/TEXT entities.",
+      "correction": "One uniquely named R12 BLOCK/INSERT per device, local coordinates and world insertion point, original entity layers, distinct BLOCKS section and validation.",
+      "verification": "NOT_RUN; CorelDRAW may explode blocks depending on importer settings/version; actual editable grouping must be verified. Walls and cables retain separate geometry rather than whole drawing grouping."
+    },
+    {
+      "id": "RD412-HANDOFF-WIRE-JUMP",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "index.html",
+      "root_cause": "Every cable was rendered/exported as its stored polyline without crossing decoration.",
+      "correction": "Shared bounded sweep of visible segments, deterministic over-cable choice, sampled semicircular jump points, recomputation per render/export, no mutation of stored routes or electrical graph. Existing PDF path reuses rendered SVG.",
+      "verification": "NOT_RUN; Only proper interior non-collinear segment crossings receive jumps; endpoint/bend/touch/overlap and very tight crossings are not fully represented. Dense crossing computation is bounded; display warns and DXF refuses partial jump export. PDF and actual crossing editing need user runtime test."
+    },
+    {
+      "id": "RD412-HANDOFF-ELEMENTS",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "connection-model.js",
+      "root_cause": "Single bed was excluded from desktop toolbox; bedside table and electric strike lacked stock entries.",
+      "correction": "Expose single bed and new bedside vector symbol in Furniture; keep mobile plan library access. Add generic electric strike in Actuators & Sensors with editable geometry and DO port; preserve through stock catalog refresh.",
+      "verification": "NOT_RUN; Bedside and strike graphics and nominal 45x45/25x45 plan sizes are design defaults, not manufacturer specifications. Placement/resize/rotate/connection and both export formats need user acceptance."
     }
   ],
   "last_completed_segment": {
@@ -1604,11 +1644,11 @@
   },
   "next_segment": {
     "path": "connection-model.js",
-    "blob_sha": "3cb251c52c4764f8130cb66ca413ee017cb0e47b",
+    "blob_sha": "326b27efd6a853636e7eccba5603c60305ae13b6",
     "start_line": 1,
-    "end_line": 103,
+    "end_line": 104,
     "status": "UNREAD",
-    "reason": "V409-R changed connection-model.js; prior sequential cursor remains at this file, focused work not credited as sequential coverage."
+    "reason": "V412-R changed the next sequential source blob; focused work does not earn sequential coverage."
   },
   "validation": {
     "automated_tests": "NOT_RUN",
@@ -1617,7 +1657,7 @@
     "browser_runtime": "NOT_RUN",
     "runtime_acceptance": "PENDING_USER",
     "testing_owner": "USER",
-    "static_diff": "V411-R focused generated/catalog historical artwork, independent raw access and damaged-data recovery; eight scenarios authored and two existing test sources updated; NOT_RUN. Full sequential audit OPEN, no Autosave cutover.",
+    "static_diff": "Focused V412-R source changes only; full review pending",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER"
   },
@@ -1635,10 +1675,10 @@
   },
   "inventory_refresh": {
     "method": "Pinned Git base inventory plus exact newly created Git blobs; no product execution",
-    "baseline_head": "5d7f5734f90c48faecbe1dfe188d7257d561f8cb",
-    "entries": 614,
+    "baseline_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+    "entries": 617,
     "no_product_execution": true,
-    "notes": "V411-R source, new regression contracts, audit report, ledger, inventory and checkpoint in one tree."
+    "notes": "Changed and added V412-R source, tests, report, and ledger."
   },
   "branch_review": {
     "branches": [
@@ -1777,6 +1817,15 @@
       "release": "V411-R",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "findings": 3,
+      "validation": "NOT_RUN",
+      "scope": "FOCUSED_STATIC_ONLY"
+    },
+    {
+      "path": "audit/professional-audit/rd-handoff-v412-2026-12-10.md",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "release": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 5,
       "validation": "NOT_RUN",
       "scope": "FOCUSED_STATIC_ONLY"
     }

@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V411",
-    "project_evolution_version": "V411",
+    "software_version": "V412",
+    "project_evolution_version": "V412",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -71,7 +71,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V411-R",
+  "current_source_release": "V412-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -1980,6 +1980,12 @@
       "version": "V411-R",
       "date": "2026-11-27",
       "change": "حفاظت نمای SVG تولیدشده و کاتالوگ در Revision جدید با manifest مستقل و نمایش/خروجی فقط‌خواندنی؛ دسترسی خام تک‌رکوردی به مخازن در Startup مسدود بدون نوشتن؛ اتصال تأیید بازیابی rd_last به داده و آینه دقیق، جلوگیری از بازنویسی آینه هنگام شکست ذخیره اصلی و حفاظت رکوردهای اصلی نامعتبر. هشت سناریوی جدید و دو قرارداد قبلی به‌روز شد؛ تست اجرایی انجام نشد.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V412-R",
+      "date": "2026-12-10",
+      "change": "اصلاح پنج محور هندآف طراح: حفاظت داده NRD در بازگشایی، هماهنگی هندسه DXF با بوم، بلوک مستقل برای هر تجهیز، پرش نمایشی سیم و افزودن تخت تک‌نفره، پاتختی و قفل مقابل برقی. سناریوهای رگرسیون نوشته شدند؛ اجرا، Review و Test با مالک پروژه است.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
@@ -9052,6 +9058,106 @@
       ],
       "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-a03-a05-v411-2026-11-27.md"
+    },
+    {
+      "id": "RD412-HANDOFF-NRD",
+      "record_type": "source_remediation",
+      "module": "portable_nrd_open",
+      "source": "RoomDesigner_Handoff_V411.md; user requested stepwise implementation and commit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "target_version": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Save/Open NRD, revision portability and preservation of devices, cables, geometry, layers and custom SVG.",
+      "assistant_interpretation": "Opening an existing project invoked legacy equipment and connection migrations that could remove saved objects/ports/cables. Portable asset checking also included fresh stock catalog entries.",
+      "implementation_status": "Clone incoming data, validate/stage file-owned SVG resources before refreshing stock, preserve saved devices and connection graph instead of destructive legacy migration; update model markers, use NRD binary download MIME, explicit Open NRD menu and BOM-compatible JSON parsing.",
+      "related_audit_findings": [
+        "RD412-HANDOFF-NRD"
+      ],
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-GEOMETRY",
+      "record_type": "source_remediation",
+      "module": "dxf_vector_geometry",
+      "source": "RoomDesigner_Handoff_V411.md; user requested stepwise implementation and commit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "target_version": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Match the canvas/PDF geometry of all elements, including walls, door swing and electrical panel.",
+      "assistant_interpretation": "Native door exporter generated a different origin, radius and extra lines; SVG conversion did not clip line segments to the artwork viewport; port markers were not transformed as the displayed markers.",
+      "implementation_status": "Share native door arc geometry with canvas, subtract attached visible door mask from wall centerline, use SVG layout and common transform, clip vector segments to viewBox, skip definition containers, transform visible ports and warn about raster artwork.",
+      "related_audit_findings": [
+        "RD412-HANDOFF-DXF-GEOMETRY"
+      ],
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-BLOCKS",
+      "record_type": "source_remediation",
+      "module": "dxf_object_grouping",
+      "source": "RoomDesigner_Handoff_V411.md; user requested stepwise implementation and commit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "target_version": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Export each multi-component object as an independent editable DXF group.",
+      "assistant_interpretation": "All device components were emitted as separate top-level LINE/TEXT entities.",
+      "implementation_status": "One uniquely named R12 BLOCK/INSERT per device, local coordinates and world insertion point, original entity layers, distinct BLOCKS section and validation.",
+      "related_audit_findings": [
+        "RD412-HANDOFF-DXF-BLOCKS"
+      ],
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    },
+    {
+      "id": "RD412-HANDOFF-WIRE-JUMP",
+      "record_type": "source_remediation",
+      "module": "wire_crossing_display",
+      "source": "RoomDesigner_Handoff_V411.md; user requested stepwise implementation and commit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "target_version": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Show visual jump arcs at independent cable crossings on the canvas, PDF and DXF without electrical connectivity changes.",
+      "assistant_interpretation": "Every cable was rendered/exported as its stored polyline without crossing decoration.",
+      "implementation_status": "Shared bounded sweep of visible segments, deterministic over-cable choice, sampled semicircular jump points, recomputation per render/export, no mutation of stored routes or electrical graph. Existing PDF path reuses rendered SVG.",
+      "related_audit_findings": [
+        "RD412-HANDOFF-WIRE-JUMP"
+      ],
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    },
+    {
+      "id": "RD412-HANDOFF-ELEMENTS",
+      "record_type": "source_remediation",
+      "module": "furniture_and_actuator_catalog",
+      "source": "RoomDesigner_Handoff_V411.md; user requested stepwise implementation and commit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+      "target_version": "V412-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Single Bed, Bedside Table and Electric Strike Lock with placement, rotation, resize, persistence and export; lock connectable.",
+      "assistant_interpretation": "Single bed was excluded from desktop toolbox; bedside table and electric strike lacked stock entries.",
+      "implementation_status": "Expose single bed and new bedside vector symbol in Furniture; keep mobile plan library access. Add generic electric strike in Actuators & Sensors with editable geometry and DO port; preserve through stock catalog refresh.",
+      "related_audit_findings": [
+        "RD412-HANDOFF-ELEMENTS"
+      ],
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -11006,6 +11112,68 @@
         "Full-origin recovery and ordinary Autosave atomic authority not implemented. Full sequential audit remains open.",
         "Eight new source scenarios, two existing contracts/harnesses updated; all NOT_RUN."
       ]
+    },
+    {
+      "id": "RD412-HANDOFF-NRD-ANALYSIS",
+      "record_id": "RD412-HANDOFF-NRD",
+      "created_at": "2026-12-10",
+      "module": "portable_nrd_open",
+      "problem": "Opening an existing project invoked legacy equipment and connection migrations that could remove saved objects/ports/cables. Portable asset checking also included fresh stock catalog entries.",
+      "decision": "Clone incoming data, validate/stage file-owned SVG resources before refreshing stock, preserve saved devices and connection graph instead of destructive legacy migration; update model markers, use NRD binary download MIME, explicit Open NRD menu and BOM-compatible JSON parsing.",
+      "remaining_risks": [
+        "Actual parsia qom.nrd not supplied; browser direct-open association is outside the static app.",
+        "Older incompatible schemas may still be rejected; catalog normalization and existing render-time migrations remain.",
+        "Full save/revision and cross-browser round trip requires owner acceptance."
+      ]
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-GEOMETRY-ANALYSIS",
+      "record_id": "RD412-HANDOFF-DXF-GEOMETRY",
+      "created_at": "2026-12-10",
+      "module": "dxf_vector_geometry",
+      "problem": "Native door exporter generated a different origin, radius and extra lines; SVG conversion did not clip line segments to the artwork viewport; port markers were not transformed as the displayed markers.",
+      "decision": "Share native door arc geometry with canvas, subtract attached visible door mask from wall centerline, use SVG layout and common transform, clip vector segments to viewBox, skip definition containers, transform visible ports and warn about raster artwork.",
+      "remaining_risks": [
+        "R12 vector output approximates curves and cannot reproduce embedded raster photos, arbitrary SVG masks/fills/fonts or all presentation details.",
+        "Visual CorelDRAW comparison and exact geometry for every asset are not confirmed."
+      ]
+    },
+    {
+      "id": "RD412-HANDOFF-DXF-BLOCKS-ANALYSIS",
+      "record_id": "RD412-HANDOFF-DXF-BLOCKS",
+      "created_at": "2026-12-10",
+      "module": "dxf_object_grouping",
+      "problem": "All device components were emitted as separate top-level LINE/TEXT entities.",
+      "decision": "One uniquely named R12 BLOCK/INSERT per device, local coordinates and world insertion point, original entity layers, distinct BLOCKS section and validation.",
+      "remaining_risks": [
+        "CorelDRAW may explode blocks depending on importer settings/version; actual editable grouping must be verified.",
+        "Walls and cables retain separate geometry rather than whole drawing grouping."
+      ]
+    },
+    {
+      "id": "RD412-HANDOFF-WIRE-JUMP-ANALYSIS",
+      "record_id": "RD412-HANDOFF-WIRE-JUMP",
+      "created_at": "2026-12-10",
+      "module": "wire_crossing_display",
+      "problem": "Every cable was rendered/exported as its stored polyline without crossing decoration.",
+      "decision": "Shared bounded sweep of visible segments, deterministic over-cable choice, sampled semicircular jump points, recomputation per render/export, no mutation of stored routes or electrical graph. Existing PDF path reuses rendered SVG.",
+      "remaining_risks": [
+        "Only proper interior non-collinear segment crossings receive jumps; endpoint/bend/touch/overlap and very tight crossings are not fully represented.",
+        "Dense crossing computation is bounded; display warns and DXF refuses partial jump export.",
+        "PDF and actual crossing editing need user runtime test."
+      ]
+    },
+    {
+      "id": "RD412-HANDOFF-ELEMENTS-ANALYSIS",
+      "record_id": "RD412-HANDOFF-ELEMENTS",
+      "created_at": "2026-12-10",
+      "module": "furniture_and_actuator_catalog",
+      "problem": "Single bed was excluded from desktop toolbox; bedside table and electric strike lacked stock entries.",
+      "decision": "Expose single bed and new bedside vector symbol in Furniture; keep mobile plan library access. Add generic electric strike in Actuators & Sensors with editable geometry and DO port; preserve through stock catalog refresh.",
+      "remaining_risks": [
+        "Bedside and strike graphics and nominal 45x45/25x45 plan sizes are design defaults, not manufacturer specifications.",
+        "Placement/resize/rotate/connection and both export formats need user acceptance."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12550,17 +12718,24 @@
       "date": "2026-11-27",
       "change": "حفاظت نمای SVG تولیدشده و کاتالوگ در Revision جدید با manifest مستقل و نمایش/خروجی فقط‌خواندنی؛ دسترسی خام تک‌رکوردی به مخازن در Startup مسدود بدون نوشتن؛ اتصال تأیید بازیابی rd_last به داده و آینه دقیق، جلوگیری از بازنویسی آینه هنگام شکست ذخیره اصلی و حفاظت رکوردهای اصلی نامعتبر. هشت سناریوی جدید و دو قرارداد قبلی به‌روز شد؛ تست اجرایی انجام نشد.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V412-R",
+      "date": "2026-12-10",
+      "change": "اصلاح پنج محور هندآف طراح: حفاظت داده NRD در بازگشایی، هماهنگی هندسه DXF با بوم، بلوک مستقل برای هر تجهیز، پرش نمایشی سیم و افزودن تخت تک‌نفره، پاتختی و قفل مقابل برقی. سناریوهای رگرسیون نوشته شدند؛ اجرا، Review و Test با مالک پروژه است.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V411-R",
+    "release": "V412-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "PENDING_USER",
-    "audit": "Focused RD-A01/A03/A05 generated artwork and blocked/damaged recovery; full sequential audit OPEN; Test/Build/Browser NOT_RUN."
+    "audit": "Focused five-part designer handoff implementation. Test/Build/Browser/CorelDRAW NOT_RUN; full sequential audit OPEN; audit/professional-audit/rd-handoff-v412-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V412-R owner acceptance: actual NRD round trip and custom SVG/revisions; CorelDRAW door/panel geometry and independent device blocks; wire jumps in canvas/PDF/DXF; furniture and strike placement/connectivity.",
       "V411-R acceptance: isolated Chromium/Safari with generated panels and product detail, changed catalog, NRD round-trip and archive preview, blocked writer/migration/divergence, malformed managed keys, stale backup evidence, denied primary recovery and read-only raw export; verify actual files and quota. Test/Build/Browser NOT_RUN. Remaining whole-store recovery and ordinary Autosave cutover require authorized runtime; full sequential audit open.",
       "V410-R acceptance: synthetic and real NRD revisions with explicit SVGs and originals, published-library change, missing/oversized asset, 20-Revision archive and concurrent edits, large/invalid migration archives with raw export, workspace restore/receipt protections and browser quota/heap. Test/Build/Browser NOT_RUN. Next: complete remaining generated/catalog artwork fidelity, bounded legacy archive access in blocked startup, and authorized cutover validation; full-source audit remains open.",
       "V409-R acceptance: disposable Chromium/Safari profile with retired equipment, legacy cable/ports, inline and referenced SVGs, override collisions and rejected draft writes; verify archived records, source-only legacy restore, local copy-on-write/assignment and NRD round-trip. V410-R milestone focused audit; full-source audit and runtime remain open under POLICY.",

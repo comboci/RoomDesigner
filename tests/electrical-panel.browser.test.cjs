@@ -17,7 +17,7 @@ await page.goto('https://roomdesigner.test/',{timeout:30000});await page.waitFor
 
 
 
-const root=page.locator('#deskProperties');await page.locator('[data-section="actuators"] summary').click();assert.equal(await page.locator('[data-section="actuators"] [data-symbol-code]').count(),3);await page.locator('[data-symbol-code="EP"]').click();const panelId=await page.evaluate(()=>audit.doc.devices.at(-1).id);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).ports.length),0);assert.equal(await root.locator('[data-desk-prop="installationDirection"]').count(),0);
+const root=page.locator('#deskProperties');await page.locator('[data-section="actuators"] summary').click();assert.equal(await page.locator('[data-section="actuators"] [data-symbol-code]').count(),4);await page.locator('[data-symbol-code="EP"]').click();const panelId=await page.evaluate(()=>audit.doc.devices.at(-1).id);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).ports.length),0);assert.equal(await root.locator('[data-desk-prop="installationDirection"]').count(),0);
 for(const mode of ['code','iconic','real']){await root.locator('[data-desk-prop="displayMode"]').selectOption(mode);assert.ok(await page.evaluate(()=>!!SvgEngine.sanitize(audit.effectiveArtwork(audit.doc.devices.at(-1)))))}
 const security=await page.evaluate(()=>['https://example.com/photo.png','data:image/svg+xml;base64,PHN2Zy8+','javascript:alert(1)'].map(href=>SvgEngine.sanitize('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><image href="'+href+'"/></svg>')));assert.deepEqual(security,[null,null,null]);
 await root.locator('[data-inspector-tab="ports"]').click();
