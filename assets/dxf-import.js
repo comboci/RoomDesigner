@@ -20,7 +20,7 @@ async function open(file,onImport){
  }
  const close=(force=false)=>{if(closed)return true;if(busy&&!force)return false;closed=true;cancelRecognition();dialog.close();dialog.remove();if(active?.dialog===dialog)active=null;return true};active={dialog,close};
  dialog.addEventListener('keydown',e=>e.stopPropagation());
- dialog.querySelectorAll('[data-dxf-close]').forEach(b=>b.onclick=close);dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.querySelectorAll('[data-dxf-close]').forEach(b=>b.onclick=()=>close());dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
  const applyViewport=()=>{if(viewport)svg.setAttribute('viewBox',[viewport.x,viewport.y,viewport.w,viewport.h].join(' '))};
  function fit(){if(!parsed)return;const b=global.RoomDXF.bounds(parsed.segments.filter(s=>selected.has(s.layer)));if(!b)return;const pad=Math.max(b.w,b.h,.001)*.05;viewport={x:b.x-pad,y:b.y-pad,w:Math.max(b.w+pad*2,.01),h:Math.max(b.h+pad*2,.01)};applyViewport()}
  function selectedSegments(){return parsed?global.RoomDXF.select(parsed,[...selected],crop):[]}

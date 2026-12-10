@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_BROWSER_FIXTURE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_LIFECYCLE",
   "execution_timestamp": "2026-12-10",
-  "source_head": "d7e2a34f842bb830f9cd371358d125fc97a22cc7",
+  "source_head": "44dd36c21e6818a0ddbadcac93c6bbf07950cfa7",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V421-R",
+  "product_release": "V422-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "76026bb282d224b0d5f9dc473d3d1bd76276a54b",
+  "inventory_blob_sha": "e3dd9e2bb9d300e64984e1e4b4ec765a0e8b42c5",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -847,7 +847,7 @@
       "actual_read_end_line": 124,
       "reviewed_start_line": 1,
       "reviewed_end_line": 124,
-      "status": "REVIEWED_WITH_FINDING",
+      "status": "STALE_HISTORICAL_AFTER_V422",
       "findings": [
         "RD398-N6-IMPORT-EXPORT-TRUST"
       ],
@@ -2072,5 +2072,15 @@
     "finding": "RD-BUG-TEST-0007",
     "baseline": "d7e2a34f842bb830f9cd371358d125fc97a22cc7",
     "report": "audit/professional-audit/rd-aud-14-18-v421-dxf-browser-fixture-2026-12-11.md"
+  },
+  "professional_audit_dxf_lifecycle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "findings": [
+      "RD-BUG-DXF-0002",
+      "RD-BUG-DXF-0003"
+    ],
+    "baseline": "44dd36c21e6818a0ddbadcac93c6bbf07950cfa7",
+    "report": "audit/professional-audit/rd-aud-14-18-v422-dxf-lifecycle-2026-12-11.md",
+    "validation": "Chromium scoped exact-script and instrumented PASS; Ctrl+O file chooser timed out once; Node 26 PASS. Native Corel and DWG NOT_RUN."
   }
 }

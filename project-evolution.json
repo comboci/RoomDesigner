@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V421",
-    "project_evolution_version": "V421",
+    "software_version": "V422",
+    "project_evolution_version": "V422",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V421-R",
+  "current_source_release": "V422-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13029,17 +13029,24 @@
       "date": "2026-12-10",
       "change": "حفاظت شناسه پورت در کپی نقشه و فعال‌شدن فوری Paste.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V422-R",
+      "date": "2026-12-10",
+      "change": "ثبت ذخیرهٔ معلق پیش از گشودن پیش‌نمایش CAD و حفاظت از پنجره تا پایان ورود؛ بدون حذف تشخیص تغییر واقعی نقشه.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V421-R",
+    "release": "V422-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
-    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md"
+    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS_WITH_SHORTCUT_FLAKE; NODE_26_PASS; FULL_ACCEPTANCE_PENDING",
+    "audit": "audit/professional-audit/rd-aud-14-18-v422-dxf-lifecycle-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V422-R: verify immediate DXF preview after New, rejection of real edits during preview, busy modal close guard, and exact geometry in CorelDRAW separately.",
       "V418-R: confirm line bend context click/right-drag in actual designer browsers; continue the full audit, not a release approval.",
       "V417-R: continue RD-FULL-PROFESSIONAL-AUDIT-01 from RD-AUD-01; validate real user environments separately.",
       "V416-R owner acceptance: preserve current custom equipment and SVG on reload and NRD transfer; exact CR3R-NE-L click/drag; keyboard crossings including stationary cable; DXF actual file and CorelDRAW; three commercial identities/specs pending. Tests/build NOT_RUN.",
