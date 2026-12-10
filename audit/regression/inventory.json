@@ -4496,6 +4496,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-03-14-18-v424-import-harness-2026-12-11.md",
+      "blob_sha": "fbf3ef9b115be55ed023cd3a05ed299c052f7cc1",
+      "mode": "100644",
+      "bytes": 1768,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-03-14-v424-nrd-autosave-2026-12-11.md",
       "blob_sha": "56aef5241c626775994e9b14843e450b3560c23a",
       "mode": "100644",
@@ -5514,10 +5523,10 @@
     },
     {
       "path": "tests/import-validation.test.cjs",
-      "blob_sha": "b9ec0a160995b4178b3add002afce69ebeb99f9d",
+      "blob_sha": "e1cd60c8e6fd65350e2da719c7e654665a890476",
       "mode": "100644",
-      "bytes": 7560,
-      "lines": 94,
+      "bytes": 8890,
+      "lines": 111,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -5532,9 +5541,9 @@
     },
     {
       "path": "tests/invalid-last-recovery.test.cjs",
-      "blob_sha": "dbd841c4732b2aa3e8129ec25e5fe9e9da82fd1e",
+      "blob_sha": "959b953d3b288b95cc73614134998c6c0e5b3e2c",
       "mode": "100644",
-      "bytes": 4431,
+      "bytes": 4527,
       "lines": 23,
       "category": "test_source_static_only",
       "binary": false

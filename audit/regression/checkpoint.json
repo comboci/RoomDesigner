@@ -8,7 +8,7 @@
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V424-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "fa7b7e44de7d2a8875cec740718720635f8352cb",
+  "inventory_blob_sha": "78f8629ee4d8975114bb866e57fcb8724996ec33",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2106,5 +2106,15 @@
     "baseline": "dcf077444c44870a8933e3b00693b6598bef837d",
     "report": "audit/professional-audit/rd-aud-14-18-v424-portable-nrd-fixture-2026-12-11.md",
     "validation": "Portable NRD: 10 Node pass. Combined scoped result: 15 pass, 18 existing failures still open. Product source and version unchanged; browser portability NOT_RUN."
+  },
+  "professional_audit_import_harness": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "findings": [
+      "RD-BUG-TEST-0009",
+      "RD-BUG-TEST-0010"
+    ],
+    "baseline": "8c568af63a05643d7eadf6bd40a2916eb1cdd615",
+    "report": "audit/professional-audit/rd-aud-03-14-18-v424-import-harness-2026-12-11.md",
+    "validation": "33 Node pass, zero failures across three scoped suites; product source and version unchanged; full browser acceptance remains open."
   }
 }
