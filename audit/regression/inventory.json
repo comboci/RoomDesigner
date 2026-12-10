@@ -4541,6 +4541,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md",
+      "blob_sha": "79319952a997ae36cdc2690c45c20607318d99ab",
+      "mode": "100644",
+      "bytes": 1718,
+      "lines": 10,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4749,10 +4758,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "3477c7229ddd55046c02f6ed9efc368a1d452d9d",
+      "blob_sha": "5cf444c9581248915e3fff5623c1f358f35211e4",
       "mode": "100644",
-      "bytes": 666468,
-      "lines": 4180,
+      "bytes": 666611,
+      "lines": 4182,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4767,7 +4776,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "751c246f3221377192c863018eac8b00ae2cdc9c",
+      "blob_sha": "7a0bdcb12f15e8fa0b39faa3ab59b7189f0e64a4",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4776,7 +4785,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "214811f7b73482ccbd50700b23bdfeb2b53cb974",
+      "blob_sha": "47170575b678fe2960c6ec9637eef1af9e63c1e9",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4794,10 +4803,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "67302025c485dbec24fa11f3c31c57789fc6caa8",
+      "blob_sha": "ed0ba4e8ac0e77bb2b25075ff80831caa0846dac",
       "mode": "100644",
-      "bytes": 901457,
-      "lines": 13051,
+      "bytes": 903542,
+      "lines": 13091,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5041,6 +5050,15 @@
       "mode": "100644",
       "bytes": 2170,
       "lines": 24,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/clipboard-endpoint-pairs.browser.test.cjs",
+      "blob_sha": "b254359aa0d1830863e7d1694f1bdd901be2d411",
+      "mode": "100644",
+      "bytes": 5320,
+      "lines": 64,
       "category": "test_source_static_only",
       "binary": false
     },

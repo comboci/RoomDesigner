@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_PORT_CONTRACT_TESTS",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CLIPBOARD_ENDPOINTS",
   "execution_timestamp": "2026-12-10",
-  "source_head": "620c022ea10abec4c949eb443d1425ae49bc4fe6",
+  "source_head": "c2c2cfaf2d89661a777641174973b4303dbc0e96",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V420-R",
+  "product_release": "V421-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "c65afa9f9d8e5a62cc6629798992dc0f007f235c",
+  "inventory_blob_sha": "eb573bb2d85362658dba9b02d2bf30b7a00a94f5",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Focused recovery-control fix; previous changed blob coverage retained as historical, no full acceptance.",
+  "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
   "segments": [
     {
       "path": "index.html",
@@ -20,7 +20,7 @@
       "actual_read_end_line": 282,
       "reviewed_start_line": 270,
       "reviewed_end_line": 282,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD331-01"
       ],
@@ -40,7 +40,7 @@
       "actual_read_end_line": 440,
       "reviewed_start_line": 350,
       "reviewed_end_line": 440,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [],
       "reviewed_at": "2026-11-05T14:44:01.133195+00:00",
       "source_head": "73b63743f51b53a242c4527dcdc2a805a543e31e",
@@ -58,7 +58,7 @@
       "actual_read_end_line": 1530,
       "reviewed_start_line": 1440,
       "reviewed_end_line": 1530,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD331-01",
         "RD331-02",
@@ -80,7 +80,7 @@
       "actual_read_end_line": 1835,
       "reviewed_start_line": 1783,
       "reviewed_end_line": 1835,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD331-02"
       ],
@@ -132,7 +132,7 @@
       "actual_read_end_line": 1970,
       "reviewed_start_line": 1904,
       "reviewed_end_line": 1970,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "OPEN-JOURNAL-SCHEMA"
       ],
@@ -169,7 +169,7 @@
       "actual_read_end_line": 286,
       "reviewed_start_line": 270,
       "reviewed_end_line": 286,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD332-06"
       ],
@@ -189,7 +189,7 @@
       "actual_read_end_line": 414,
       "reviewed_start_line": 380,
       "reviewed_end_line": 414,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD332-02",
         "RD332-06",
@@ -211,7 +211,7 @@
       "actual_read_end_line": 1560,
       "reviewed_start_line": 1444,
       "reviewed_end_line": 1560,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "OPEN-JOURNAL-SCHEMA",
         "RD332-02",
@@ -233,7 +233,7 @@
       "actual_read_end_line": 2057,
       "reviewed_start_line": 1933,
       "reviewed_end_line": 2057,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "OPEN-JOURNAL-SCHEMA",
         "RD332-03",
@@ -256,7 +256,7 @@
       "actual_read_end_line": 2426,
       "reviewed_start_line": 2408,
       "reviewed_end_line": 2426,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD332-06"
       ],
@@ -419,7 +419,7 @@
       "actual_read_end_line": 376,
       "reviewed_start_line": 350,
       "reviewed_end_line": 376,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD390-INVALID-LAST-ROLLBACK"
       ],
@@ -459,7 +459,7 @@
       "actual_read_end_line": 2476,
       "reviewed_start_line": 2402,
       "reviewed_end_line": 2476,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD391-DXF-IMPORT-ATOMIC-STAGING"
       ],
@@ -479,7 +479,7 @@
       "actual_read_end_line": 2481,
       "reviewed_start_line": 2402,
       "reviewed_end_line": 2481,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD392-DXF-COMMIT-BOUNDARY-HARDENING"
       ],
@@ -499,7 +499,7 @@
       "actual_read_end_line": 680,
       "reviewed_start_line": 591,
       "reviewed_end_line": 680,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -519,7 +519,7 @@
       "actual_read_end_line": 2010,
       "reviewed_start_line": 1992,
       "reviewed_end_line": 2010,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -539,7 +539,7 @@
       "actual_read_end_line": 2460,
       "reviewed_start_line": 2310,
       "reviewed_end_line": 2460,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -559,7 +559,7 @@
       "actual_read_end_line": 2667,
       "reviewed_start_line": 2628,
       "reviewed_end_line": 2667,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -579,7 +579,7 @@
       "actual_read_end_line": 2258,
       "reviewed_start_line": 2247,
       "reviewed_end_line": 2258,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD394-DXF-ROUNDTRIP-RASTER-DISCLOSURE"
       ],
@@ -599,7 +599,7 @@
       "actual_read_end_line": 2282,
       "reviewed_start_line": 2274,
       "reviewed_end_line": 2282,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD394-DXF-ROUNDTRIP-RASTER-DISCLOSURE"
       ],
@@ -639,7 +639,7 @@
       "actual_read_end_line": 755,
       "reviewed_start_line": 696,
       "reviewed_end_line": 755,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD395-PDF-RESOURCE-GUARDS"
       ],
@@ -659,7 +659,7 @@
       "actual_read_end_line": 2210,
       "reviewed_start_line": 2163,
       "reviewed_end_line": 2210,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD395-PDF-RESOURCE-GUARDS"
       ],
@@ -751,7 +751,7 @@
       "actual_read_end_line": 788,
       "reviewed_start_line": 717,
       "reviewed_end_line": 788,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -771,7 +771,7 @@
       "actual_read_end_line": 2636,
       "reviewed_start_line": 2610,
       "reviewed_end_line": 2636,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -791,7 +791,7 @@
       "actual_read_end_line": 2777,
       "reviewed_start_line": 2758,
       "reviewed_end_line": 2777,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -811,7 +811,7 @@
       "actual_read_end_line": 2110,
       "reviewed_start_line": 2095,
       "reviewed_end_line": 2110,
-      "status": "STALE_HISTORICAL_AFTER_V420",
+      "status": "STALE_HISTORICAL_AFTER_V421",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -1707,6 +1707,18 @@
       "status": "TEST_HARNESS_FIXED",
       "severity": "P3",
       "evidence": "audit/professional-audit/rd-aud-10-18-v420-catalog-port-contract-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-CLIP-0001",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-CLIP-0002",
+      "severity": "P3",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md"
     }
   ],
   "last_completed_segment": {
@@ -1728,7 +1740,7 @@
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
     "build": "NOT_RUN",
     "compilation": "NOT_RUN",
-    "browser_runtime": "V420_CHROMIUM_SCOPED_DESKTOP_AND_MOBILE_EMULATION_PASS",
+    "browser_runtime": "V421_ISOLATED_CHROMIUM_3_SCOPED_PASS",
     "runtime_acceptance": "FULL_ACCEPTANCE_PENDING",
     "testing_owner": "USER",
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
@@ -1947,6 +1959,15 @@
       "findings": 1,
       "validation": "CHROMIUM_SCOPED_PASS; NODE_8_PASS",
       "scope": "FOCUSED_PRODUCT_REPAIR"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md",
+      "source_head": "c2c2cfaf2d89661a777641174973b4303dbc0e96",
+      "release": "V421-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 2,
+      "validation": "CHROMIUM_3_SCOPED_PASS",
+      "scope": "FOCUSED_PRODUCT_REPAIR"
     }
   ],
   "rd_full_professional_audit": {
@@ -2020,6 +2041,18 @@
         "RD-AUD-18"
       ],
       "runtime": "Chromium equipment ports PASS, Node 10 PASS; release unchanged"
+    },
+    "clipboard_endpoint_pairing": {
+      "ids": [
+        "RD-BUG-CLIP-0001",
+        "RD-BUG-CLIP-0002"
+      ],
+      "stages": [
+        "RD-AUD-03",
+        "RD-AUD-11"
+      ],
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md"
     }
   }
 }
