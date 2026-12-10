@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V414",
-    "project_evolution_version": "V414",
+    "software_version": "V415",
+    "project_evolution_version": "V415",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -38,15 +38,16 @@
     "status": "adopted_for_future_releases",
     "multiple_of_five_release_gate": true,
     "rule": "At V10, V15, V20... record applicable source maintenance and audit evidence; no claim of successful runtime test without user confirmation.",
-    "next_due_boundary": "V415-R",
+    "next_due_boundary": "V420-R",
     "historical_reconciliation_status": "OPEN; stale V290 future-boundary label superseded in V332-R; no historical audit credited by this correction",
     "last_boundary": {
-      "release": "V410-R",
+      "release": "V415-R",
       "source_audit": "FOCUSED_STATIC_ONLY",
       "full_source_audit": "OPEN",
       "runtime": "PENDING_USER",
       "test_and_build": "NOT_RUN",
-      "evidence": "audit/professional-audit/rd-milestone-v410-2026-11-27.md",
+      "evidence": "audit/professional-audit/rd-milestone-v415-2026-12-10.md",
+      "prior_v410_full_audit": "OPEN",
       "prior_v405_full_audit": "OPEN"
     }
   },
@@ -71,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V414-R",
+  "current_source_release": "V415-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -1998,6 +1999,12 @@
       "version": "V414-R",
       "date": "2026-12-10",
       "change": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V415-R",
+      "date": "2026-12-10",
+      "change": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
@@ -9204,6 +9211,23 @@
       "implementation_status": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
       "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md"
+    },
+    {
+      "id": "RD415-REFERENCE-ICONS",
+      "record_type": "source_remediation",
+      "module": "equipment_catalog",
+      "source": "RoomDesigner_Products_Handoff_V3.zip actual photo references; user approved continuation and push",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "e7923010c47660942e95823421917c4fda39024e",
+      "target_version": "V415-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Continue the product handoff, perform the remaining source changes and push.",
+      "assistant_interpretation": "Compare supplied reference photos with V414 product definitions, correct evidenced icon and mount-search mismatches without guessing product codes/specs or modifying saved documents.",
+      "implementation_status": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-milestone-v415-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -11246,6 +11270,19 @@
         "CorelDRAW import grouping and visual match require owner runtime verification.",
         "Three commercial codes and physical/electrical specifications remain pending."
       ]
+    },
+    {
+      "id": "RD415-REFERENCE-ICONS-ANALYSIS",
+      "record_id": "RD415-REFERENCE-ICONS",
+      "created_at": "2026-12-10",
+      "module": "equipment_catalog",
+      "problem": "CR3R horizontal stock order and certain panel glyphs diverged from supplied reference photos; mounted CR3R-NE-L was not searchable by its commercial code.",
+      "decision": "Use independent versioned vector assets, stock-only explicit direction update and search all supported mounting codes. Keep prior assets and existing saved icon lists.",
+      "remaining_risks": [
+        "Approximate vector artwork; no pixel-exact or runtime acceptance.",
+        "Three commercial identities and physical/electrical specifications remain pending.",
+        "Full V415 milestone source audit and previous full audit debt OPEN."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12808,17 +12845,24 @@
       "date": "2026-12-10",
       "change": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V415-R",
+      "date": "2026-12-10",
+      "change": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V414-R",
+    "release": "V415-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "PENDING_USER",
-    "audit": "Focused DXF viewport correction; no tests/build/browser/CorelDRAW. audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md"
+    "audit": "Focused reference correction and V415 milestone; full audit OPEN. audit/professional-audit/rd-milestone-v415-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V415-R owner acceptance: search CR3R-NE-L, insert portrait family and set landscape, compare 12L/9R/8R Atlas/8R Almas/3R/4L/4R faces in iconic and real modes; verify existing custom icon arrays, NRD, PDF, DXF and CorelDRAW. No tests/build run.",
       "V414-R owner acceptance: DXF nested panel icon locations, scaling, clipping, rotated/resized device, text orientation and independent blocks; compare CorelDRAW against canvas/PDF. No tests/build run.",
       "V413-R owner acceptance: all 13 products, actual reference visual comparison, code confirmation, physical/electrical specifications, NRD/PDF/DXF and CorelDRAW.",
       "V412-R owner acceptance: actual NRD round trip and custom SVG/revisions; CorelDRAW door/panel geometry and independent device blocks; wire jumps in canvas/PDF/DXF; furniture and strike placement/connectivity.",

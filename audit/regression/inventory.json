@@ -2201,6 +2201,213 @@
       "binary": false
     },
     {
+      "path": "assets/svg/equipment/rd415-8r-almas-landscape.svg",
+      "blob_sha": "0c9cb6b9a6e573aa4012efe150681d4fe5081d32",
+      "mode": "100644",
+      "bytes": 2442,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-8r-at-socket-atlas.svg",
+      "blob_sha": "a284267d2f7dc57d3621f9e757337e0abd2f6858",
+      "mode": "100644",
+      "bytes": 2984,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-8r-at-socket-fixed.svg",
+      "blob_sha": "9b6f04a2acbfa5fcab5d254f2d98fea8d0e14586",
+      "mode": "100644",
+      "bytes": 355,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-al-four-socket-almas.svg",
+      "blob_sha": "a7301cbd33a62788fa472e2452695c20efed21f3",
+      "mode": "100644",
+      "bytes": 1484,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-broom-bucket.svg",
+      "blob_sha": "41bcfa1d1552c60a8dc16b206557041c5f5ebc65",
+      "mode": "100644",
+      "bytes": 451,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-bsp12tl-almas.svg",
+      "blob_sha": "f97b45f0a2189f1693728368c56f8dde5c06f265",
+      "mode": "100644",
+      "bytes": 2968,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-bsp9tl-almas.svg",
+      "blob_sha": "b1d849b2d044a207c4b89358ab7591d60821ea6f",
+      "mode": "100644",
+      "bytes": 2271,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-chandelier.svg",
+      "blob_sha": "6effb764119ee5458f31298e9c307991d7662833",
+      "mode": "100644",
+      "bytes": 267,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-cup.svg",
+      "blob_sha": "78d0efc2076b4d065392000dda9916d7a5211362",
+      "mode": "100644",
+      "bytes": 317,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-dnd-letter.svg",
+      "blob_sha": "1e5177c68bc64820e8b224daa72f918871aa7955",
+      "mode": "100644",
+      "bytes": 469,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-dnd-tag.svg",
+      "blob_sha": "0e7b641471be6ce742a37f8178b25558d93dcb35",
+      "mode": "100644",
+      "bytes": 471,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-dome.svg",
+      "blob_sha": "270b1a9dbe227e9f40c520d204593f6ee0d1ff9f",
+      "mode": "100644",
+      "bytes": 298,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-double-pendant.svg",
+      "blob_sha": "08523bee7046ad791e7e739f98aa90ed07fe72b4",
+      "mode": "100644",
+      "bytes": 252,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-laundry-basket.svg",
+      "blob_sha": "fdd40043354304332e6876d28c395ecf477b4b1b",
+      "mode": "100644",
+      "bytes": 304,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-laundry-hanger.svg",
+      "blob_sha": "918c75c6d4a627e192892fd6a6d314d6028bf97c",
+      "mode": "100644",
+      "bytes": 473,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-maid.svg",
+      "blob_sha": "9fb113628f4d0dd9d09761f7833f747e880bf076",
+      "mode": "100644",
+      "bytes": 384,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-reading.svg",
+      "blob_sha": "6d814e0d20c9c7fc9fe1bbbe9aa149e4c0498a31",
+      "mode": "100644",
+      "bytes": 233,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-spotlight.svg",
+      "blob_sha": "864b954259b99a8f277be8da44ac80270597f0a8",
+      "mode": "100644",
+      "bytes": 277,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-tmp7sec-3r-almas.svg",
+      "blob_sha": "f36ab52ee06720859a404e1b8d7ac31b1986c526",
+      "mode": "100644",
+      "bytes": 4207,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-tmp7sec-4l-almas.svg",
+      "blob_sha": "66edaaf5b6dcb03463c0392e89dc7c761a60fee2",
+      "mode": "100644",
+      "bytes": 3814,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-vacuum.svg",
+      "blob_sha": "634b11056e526823b4210c0b1eddb47425d274cc",
+      "mode": "100644",
+      "bytes": 389,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-wall-left.svg",
+      "blob_sha": "3bc9470a36b154fdb749f074667b6e1bc11e7793",
+      "mode": "100644",
+      "bytes": 229,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd415-wall-right.svg",
+      "blob_sha": "44796bd05b39e30a0ce62d0a93e32cfa99815090",
+      "mode": "100644",
+      "bytes": 230,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
       "path": "assets/svg/lighting/bulb.svg",
       "blob_sha": "81e8dcce7205b021f26272d64d550e82b14294b3",
       "mode": "100644",
@@ -4298,6 +4505,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-milestone-v415-2026-12-10.md",
+      "blob_sha": "52d05d8fefa5031b7544a00686a00c5cb19d3a8d",
+      "mode": "100644",
+      "bytes": 3072,
+      "lines": 21,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-products-handoff-v413-2026-12-10.md",
       "blob_sha": "acf040e444d28ee99e2600953d11f93013fe9d25",
       "mode": "100644",
@@ -4353,28 +4569,28 @@
     },
     {
       "path": "data/equipment-catalog-builtin.js",
-      "blob_sha": "856cab1f53b0e7944626dd6e62bbfb424df9649b",
+      "blob_sha": "8c282bf2d704a7bea567f859056ce58eb8a8e1d5",
       "mode": "100644",
-      "bytes": 75393,
+      "bytes": 77916,
       "lines": 1,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/equipment-catalog.json",
-      "blob_sha": "7515ac78e16a8d5d8cb2dfe5490e396874d78c07",
+      "blob_sha": "d7dc446a244fade29719878e5daa65d40a798ca9",
       "mode": "100644",
-      "bytes": 140171,
-      "lines": 5971,
+      "bytes": 143906,
+      "lines": 6124,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/equipment-svg-map.json",
-      "blob_sha": "954e7f0ca6a4d156d9ed5f3e46d2783d27a3b863",
+      "blob_sha": "1c0c234b14fcb44bd8b4b56a4d02ac1c10125cb9",
       "mode": "100644",
-      "bytes": 2364,
-      "lines": 72,
+      "bytes": 2744,
+      "lines": 79,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4389,19 +4605,19 @@
     },
     {
       "path": "data/svg-library-builtin.js",
-      "blob_sha": "e3a5498b977eff1af732d7f18015a0dc5eeb51c1",
+      "blob_sha": "00d51a86fbd7a3f6ac067a69291b76645dd88eee",
       "mode": "100644",
-      "bytes": 2126133,
+      "bytes": 2161426,
       "lines": 2,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/svg-library.json",
-      "blob_sha": "ac68237f7957025b8706419acd4317b572562748",
+      "blob_sha": "c47be27a1b9507dc0f2ab14875f2ad1631b641bf",
       "mode": "100644",
-      "bytes": 79504,
-      "lines": 2668,
+      "bytes": 88475,
+      "lines": 2958,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4443,10 +4659,10 @@
     },
     {
       "path": "equipment-release.js",
-      "blob_sha": "45d3bcdc8de9764154c531d4f61682805ed843dc",
+      "blob_sha": "599fdd15c994fc3cc372a1eb58596861e468104f",
       "mode": "100644",
-      "bytes": 21359,
-      "lines": 95,
+      "bytes": 22414,
+      "lines": 108,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4461,9 +4677,9 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "3f1ead77903468f91b841bf1323b009409eea302",
+      "blob_sha": "96ccff01ab0b74f4bf637ae1702fae17639fed51",
       "mode": "100644",
-      "bytes": 664295,
+      "bytes": 664515,
       "lines": 4161,
       "category": "source_or_configuration",
       "binary": false
@@ -4479,7 +4695,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "43ae9713a1db6ab4da55df77b3ff84f9494ed7fc",
+      "blob_sha": "9927aa17f5fcca58c01736d63b7b72a3e8cb9b2d",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4488,7 +4704,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "2bf7eed249e0cb6857ff5569436d5f16cd39b1e9",
+      "blob_sha": "49839612fc2670501ec0a05b148f107c1a03fad5",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4506,10 +4722,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "116dc19313872349a3f3c2886ced6c7bf80a9b2d",
+      "blob_sha": "a26d2ad3b331159a3ce76ed3093ec69ec90eaa46",
       "mode": "100644",
-      "bytes": 888731,
-      "lines": 12866,
+      "bytes": 892117,
+      "lines": 12910,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5544,6 +5760,15 @@
       "blob_sha": "8f0c90bf2bc51c13ed7d26d1c3953bab2bcc4ad1",
       "mode": "100644",
       "bytes": 3247,
+      "lines": 34,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/products-reference-v415.test.cjs",
+      "blob_sha": "a4f33e2587a58810bcf0d0655d47883d79d7cf9b",
+      "mode": "100644",
+      "bytes": 3283,
       "lines": 34,
       "category": "test_source_static_only",
       "binary": false

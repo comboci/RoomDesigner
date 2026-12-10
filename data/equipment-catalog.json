@@ -1049,7 +1049,7 @@
           ],
           "defaultInstallationDirection": "landscape",
           "installationAssets": {
-            "landscape": "rd413-8r-almas-landscape",
+            "landscape": "rd415-8r-almas-landscape",
             "portrait": "nsp-8r-almas-portrait"
           },
           "installationProperties": {
@@ -1121,8 +1121,8 @@
                   "rd413-close",
                   "rd413-shade",
                   "rd413-bulb",
-                  "rd413-dnd",
-                  "rd413-clean"
+                  "rd415-dnd-tag",
+                  "rd415-broom-bucket"
                 ]
               },
               "displaySizes": {
@@ -2842,7 +2842,14 @@
                   ]
                 ]
               },
-              "partNumber": "CR3R-NE-L"
+              "partNumber": "CR3R-NE-L",
+              "defaultValues": {
+                "gangIcons": [
+                  "rd415-maid",
+                  "rd415-dnd-tag",
+                  "rd415-laundry-basket"
+                ]
+              }
             }
           },
           "fields": {}
@@ -4220,15 +4227,15 @@
       "ports": [],
       "gangCount": 12,
       "gangIcons": [
-        "rd413-ceiling",
+        "rd415-spotlight",
         "rd413-sun",
         "rd413-bulb",
         "rd413-shade",
-        "rd413-strip",
-        "rd413-wall",
-        "rd413-chandelier",
-        "rd413-laundry",
-        "rd413-service",
+        "rd415-dome",
+        "rd415-reading",
+        "rd415-wall-left",
+        "rd415-double-pendant",
+        "rd415-chandelier",
         "rd413-down",
         "rd413-power",
         "rd413-up"
@@ -4330,7 +4337,7 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd413-bsp12tl-almas",
+          "realAssetId": "rd415-bsp12tl-almas",
           "orientationIds": [
             "landscape"
           ],
@@ -4357,12 +4364,12 @@
       "ports": [],
       "gangCount": 9,
       "gangIcons": [
-        "rd413-wall",
+        "rd415-reading",
         "rd413-sun",
         "rd413-bulb",
         "rd413-shade",
-        "rd413-chandelier",
-        "rd413-wall",
+        "rd415-chandelier",
+        "rd415-wall-right",
         "rd413-down",
         "rd413-power",
         "rd413-up"
@@ -4449,7 +4456,7 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd413-bsp9tl-almas",
+          "realAssetId": "rd415-bsp9tl-almas",
           "orientationIds": [
             "landscape"
           ],
@@ -4478,8 +4485,8 @@
       "gangIcons": [
         "rd413-ceiling",
         "rd413-strip",
-        "rd413-chandelier",
-        "rd413-wall"
+        "rd415-chandelier",
+        "rd415-wall-right"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4538,7 +4545,7 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd413-tmp7sec-4l-almas",
+          "realAssetId": "rd415-tmp7sec-4l-almas",
           "orientationIds": [
             "landscape"
           ],
@@ -4565,9 +4572,9 @@
       "ports": [],
       "gangCount": 3,
       "gangIcons": [
-        "rd413-laundry",
-        "rd413-dnd",
-        "rd413-clean"
+        "rd415-laundry-hanger",
+        "rd415-dnd-letter",
+        "rd415-vacuum"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4621,7 +4628,7 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd413-tmp7sec-3r-almas",
+          "realAssetId": "rd415-tmp7sec-3r-almas",
           "orientationIds": [
             "landscape"
           ],
@@ -4754,13 +4761,13 @@
       "gangCount": 8,
       "gangIcons": [
         "rd413-power",
-        "rd413-strip",
-        "rd413-service",
-        "rd413-dnd",
+        "rd415-dome",
+        "rd415-cup",
+        "rd415-dnd-tag",
         "rd413-sun",
         "rd413-bulb",
-        "rd413-laundry",
-        "rd413-clean"
+        "rd415-laundry-basket",
+        "rd415-broom-bucket"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4839,13 +4846,13 @@
       "variants": [
         {
           "modelId": "atlas",
-          "realAssetId": "rd413-8r-at-socket-atlas",
+          "realAssetId": "rd415-8r-at-socket-atlas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 3.3333333333333335,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-8r-at-socket-fixed"
+          "fixedArtworkAssetId": "rd415-8r-at-socket-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -4876,8 +4883,8 @@
       "gangIcons": [
         "rd413-power",
         "rd413-ceiling",
-        "rd413-chandelier",
-        "rd413-wall"
+        "rd415-chandelier",
+        "rd415-wall-right"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4936,7 +4943,7 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd413-al-four-socket-almas",
+          "realAssetId": "rd415-al-four-socket-almas",
           "orientationIds": [
             "landscape"
           ],
@@ -5907,6 +5914,152 @@
       "category": "equipment",
       "productIds": [
         "rd413-doorbell-fi-bp"
+      ]
+    },
+    {
+      "id": "rd415-spotlight",
+      "name": "هالوژن جهت‌دار",
+      "assetId": "rd415-spotlight",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl"
+      ]
+    },
+    {
+      "id": "rd415-dome",
+      "name": "چراغ سقفی گرد",
+      "assetId": "rd415-dome",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl",
+        "rd413-8r-at-socket"
+      ]
+    },
+    {
+      "id": "rd415-reading",
+      "name": "چراغ مطالعه ایستاده",
+      "assetId": "rd415-reading",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl",
+        "rd413-bsp9tl"
+      ]
+    },
+    {
+      "id": "rd415-wall-left",
+      "name": "آباژور دیواری چپ",
+      "assetId": "rd415-wall-left",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl"
+      ]
+    },
+    {
+      "id": "rd415-wall-right",
+      "name": "آباژور دیواری راست",
+      "assetId": "rd415-wall-right",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp9tl",
+        "rd413-tmp7sec-4l",
+        "rd413-al-four-socket"
+      ]
+    },
+    {
+      "id": "rd415-double-pendant",
+      "name": "چراغ آویز دوتایی",
+      "assetId": "rd415-double-pendant",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl"
+      ]
+    },
+    {
+      "id": "rd415-chandelier",
+      "name": "لوستر دوطرفه",
+      "assetId": "rd415-chandelier",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl",
+        "rd413-bsp9tl",
+        "rd413-tmp7sec-4l",
+        "rd413-al-four-socket"
+      ]
+    },
+    {
+      "id": "rd415-cup",
+      "name": "فنجان نوشیدنی",
+      "assetId": "rd415-cup",
+      "category": "equipment",
+      "productIds": [
+        "rd413-8r-at-socket"
+      ]
+    },
+    {
+      "id": "rd415-dnd-tag",
+      "name": "مزاحم نشوید",
+      "assetId": "rd415-dnd-tag",
+      "category": "equipment",
+      "productIds": [
+        "power-switch-3r",
+        "rd413-8r-at-socket",
+        "request-8r"
+      ]
+    },
+    {
+      "id": "rd415-laundry-basket",
+      "name": "لباس‌شویی سبدی",
+      "assetId": "rd415-laundry-basket",
+      "category": "equipment",
+      "productIds": [
+        "power-switch-3r",
+        "rd413-8r-at-socket"
+      ]
+    },
+    {
+      "id": "rd415-broom-bucket",
+      "name": "نظافت با جارو و سطل",
+      "assetId": "rd415-broom-bucket",
+      "category": "equipment",
+      "productIds": [
+        "rd413-8r-at-socket",
+        "request-8r"
+      ]
+    },
+    {
+      "id": "rd415-maid",
+      "name": "نظافت اتاق",
+      "assetId": "rd415-maid",
+      "category": "equipment",
+      "productIds": [
+        "power-switch-3r"
+      ]
+    },
+    {
+      "id": "rd415-laundry-hanger",
+      "name": "لباس‌شویی آویز",
+      "assetId": "rd415-laundry-hanger",
+      "category": "equipment",
+      "productIds": [
+        "rd413-tmp7sec-3r"
+      ]
+    },
+    {
+      "id": "rd415-dnd-letter",
+      "name": "نشان DND",
+      "assetId": "rd415-dnd-letter",
+      "category": "equipment",
+      "productIds": [
+        "rd413-tmp7sec-3r"
+      ]
+    },
+    {
+      "id": "rd415-vacuum",
+      "name": "جاروبرقی",
+      "assetId": "rd415-vacuum",
+      "category": "equipment",
+      "productIds": [
+        "rd413-tmp7sec-3r"
       ]
     }
   ],

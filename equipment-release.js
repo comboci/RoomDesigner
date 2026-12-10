@@ -91,5 +91,18 @@
  function normalizeInstallation(d){const resolved=variantFor(d);if(!resolved?.installationDirection)return false;let changed=false;for(const [key,value]of Object.entries({installationDirection:resolved.installationDirection,orientation:resolved.orientation,...(d.paletteVariantId?{paletteVariantId:d.catalogId+'/'+resolved.modelId+'/'+resolved.orientation}:{})})){if(d[key]!==value){d[key]=value;changed=true}}return changed}
 
  function orientationsFor(d,requestedModel){const entry=definitionFor(d),resolved=variantFor(d,requestedModel);if(!entry||!resolved)return [];return (entry.variants.find(v=>v.modelId===resolved.modelId).orientationIds||[]).map(id=>global.EquipmentCatalogBuiltin.orientations.find(o=>o.id===id))}
- global.RoomEquipment={release,validateCatalog,definitionFor,typeFor,familyFor,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
+ // A deliberate installation change may replace only an untouched stock icon list.
+ // Never silently migrate saved/customized icons on load.
+ function installationIconPatch(d,requestedDirection){
+  const entry=definitionFor(d),old=variantFor(d),next=variantFor({...d,installationDirection:requestedDirection});
+  if(!entry||!old||!next||old.installationDirection===next.installationDirection||!Array.isArray(d.gangIcons))return {};
+  const before=old.defaultValues.gangIcons||entry.gangIcons||[],after=next.defaultValues.gangIcons||entry.gangIcons||[];
+  if(before.length!==after.length||d.gangIcons.length!==before.length||!before.every((id,i)=>id===d.gangIcons[i])||before.every((id,i)=>id===after[i]))return {};
+  return {gangIcons:after.slice()};
+ }
+ function searchablePartNumbers(d){
+  const resolved=variantFor(d);if(!resolved)return [];
+  return [...new Set([resolved.code,...installationDirectionsFor(d).map(m=>variantFor({...d,installationDirection:m.id})?.code)].filter(Boolean))];
+ }
+ global.RoomEquipment={release,validateCatalog,definitionFor,typeFor,familyFor,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
 })(globalThis);

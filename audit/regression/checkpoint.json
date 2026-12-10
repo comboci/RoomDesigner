@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_NSP_PRODUCTS_HANDOFF_V3_FOLLOWUP_SOURCE_ONLY",
+  "execution_source": "USER_NSP_PRODUCTS_REFERENCE_CORRECTION_SOURCE_ONLY",
   "execution_timestamp": "2026-12-10",
-  "source_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
+  "source_head": "e7923010c47660942e95823421917c4fda39024e",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V414-R",
+  "product_release": "V415-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "be36d3e4c6b64020678dfddf87e91c956c5063b0",
+  "inventory_blob_sha": "e91b7248a3e4013701849becffa69578a3448516",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Focused nested SVG DXF audit only; no full/sequential review credit. Changed blobs unread for sequential audit.",
+  "coverage_note": "V415 focused reference/installation search correction; no new full/sequential review credit. Changed blobs unread.",
   "segments": [
     {
       "path": "index.html",
@@ -30,7 +30,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -48,7 +48,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -70,7 +70,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -90,7 +90,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -142,7 +142,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -179,7 +179,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -201,7 +201,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -223,7 +223,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -246,7 +246,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -266,7 +266,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
       "stale": true
     },
     {
@@ -430,7 +430,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "assets/dxf-import.js",
@@ -470,7 +470,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -490,7 +490,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -510,7 +510,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -530,7 +530,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -550,7 +550,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -570,7 +570,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -590,7 +590,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -610,7 +610,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "assets/pdf-import.js",
@@ -650,7 +650,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -670,7 +670,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "tests/pdf-resource-budget.test.cjs",
@@ -762,7 +762,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -782,7 +782,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -802,7 +802,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "index.html",
@@ -822,7 +822,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
     },
     {
       "path": "assets/dxf-encoding.js",
@@ -1649,6 +1649,14 @@
       "root_cause": "DXF recursion ignored child SVG viewport positioning/scaling/clipping; text ignored effective anchor, scale and orientation.",
       "correction": "Compose nested viewport mapping and transforms, clip line segments through nested viewports, use transformed single-line text alignment, scale and baseline direction; keep BLOCK/INSERT.",
       "verification": "Regression scenarios authored, NOT_RUN; actual CorelDRAW and SVG/PDF parity pending."
+    },
+    {
+      "id": "RD415-REFERENCE-ICONS",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "data/equipment-catalog.json; equipment-release.js; index.html; assets/svg/equipment/rd415-*.svg",
+      "root_cause": "Photo references differed from stock icon semantics and mount-specific command order; exact mounted code absent from toolbox search.",
+      "correction": "Versioned vector assets, synchronized library and catalog, stock-only explicit direction transition, mount code aliases in search.",
+      "verification": "NOT_RUN; visual and runtime acceptance pending."
     }
   ],
   "last_completed_segment": {
@@ -1673,7 +1681,7 @@
     "browser_runtime": "NOT_RUN",
     "runtime_acceptance": "PENDING_USER",
     "testing_owner": "USER",
-    "static_diff": "Focused V414-R DXF correction only; full review pending",
+    "static_diff": "Focused V415-R reference corrections and mounting search; full milestone review OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER"
   },
@@ -1690,11 +1698,11 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git base inventory plus exact new blob metadata; no product execution",
-    "baseline_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
-    "entries": 659,
+    "method": "Pinned Git base inventory plus verified exact candidate Git tree blob metadata; no product execution",
+    "baseline_head": "e7923010c47660942e95823421917c4fda39024e",
+    "entries": 684,
     "no_product_execution": true,
-    "notes": "V414-R nested SVG DXF fix; changed paths unread for sequential coverage."
+    "notes": "V415-R visual references; prior asset files retained; changed paths unread for sequential coverage."
   },
   "branch_review": {
     "branches": [
@@ -1860,6 +1868,15 @@
       "release": "V414-R",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "findings": 1,
+      "validation": "NOT_RUN",
+      "scope": "FOCUSED_STATIC_ONLY"
+    },
+    {
+      "path": "audit/professional-audit/rd-milestone-v415-2026-12-10.md",
+      "source_head": "e7923010c47660942e95823421917c4fda39024e",
+      "release": "V415-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 2,
       "validation": "NOT_RUN",
       "scope": "FOCUSED_STATIC_ONLY"
     }

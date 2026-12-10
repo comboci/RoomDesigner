@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 22,
+  "version": 23,
   "symbols": [
     {
       "id": "single_bed",
@@ -2662,6 +2662,296 @@
       "version": 1,
       "assignedEquipmentTypes": [
         "rd413-8r-almas-landscape"
+      ]
+    },
+    {
+      "id": "rd415-spotlight",
+      "name": "هالوژن جهت‌دار",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-spotlight.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-dome",
+      "name": "چراغ سقفی گرد",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-dome.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-reading",
+      "name": "چراغ مطالعه ایستاده",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-reading.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-wall-left",
+      "name": "آباژور دیواری چپ",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-wall-left.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-wall-right",
+      "name": "آباژور دیواری راست",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-wall-right.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-double-pendant",
+      "name": "چراغ آویز دوتایی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-double-pendant.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-chandelier",
+      "name": "لوستر دوطرفه",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-chandelier.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-cup",
+      "name": "فنجان نوشیدنی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-cup.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-dnd-tag",
+      "name": "مزاحم نشوید",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-dnd-tag.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-laundry-basket",
+      "name": "لباس‌شویی سبدی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-laundry-basket.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-broom-bucket",
+      "name": "نظافت با جارو و سطل",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-broom-bucket.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-maid",
+      "name": "نظافت اتاق",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-maid.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-laundry-hanger",
+      "name": "لباس‌شویی آویز",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-laundry-hanger.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-dnd-letter",
+      "name": "نشان DND",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-dnd-letter.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-vacuum",
+      "name": "جاروبرقی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-vacuum.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-bsp12tl-almas",
+      "name": "سرتخت 12L ترموستاتیک — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-bsp12tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-bsp12tl-almas"
+      ]
+    },
+    {
+      "id": "rd415-bsp9tl-almas",
+      "name": "سرتخت 9R ترموستاتیک — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-bsp9tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-bsp9tl-almas"
+      ]
+    },
+    {
+      "id": "rd415-8r-at-socket-fixed",
+      "name": "8R اطلس همراه پریز — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-8r-at-socket-fixed.svg",
+      "viewBox": "0 0 300 90",
+      "defaultWidth": 100,
+      "defaultHeight": 30,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd415-8r-at-socket-atlas",
+      "name": "8R همراه پریز — atlas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-8r-at-socket-atlas.svg",
+      "viewBox": "0 0 300 90",
+      "defaultWidth": 100,
+      "defaultHeight": 30,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-8r-at-socket-atlas"
+      ]
+    },
+    {
+      "id": "rd415-tmp7sec-3r-almas",
+      "name": "3R با ترموستات سون‌سگمنت — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-tmp7sec-3r-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-tmp7sec-3r-almas"
+      ]
+    },
+    {
+      "id": "rd415-tmp7sec-4l-almas",
+      "name": "4L با ترموستات سون‌سگمنت — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-tmp7sec-4l-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-tmp7sec-4l-almas"
+      ]
+    },
+    {
+      "id": "rd415-al-four-socket-almas",
+      "name": "پنل چهارکلید همراه پریز (4R / 4L) — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-al-four-socket-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-al-four-socket-almas"
+      ]
+    },
+    {
+      "id": "rd415-8r-almas-landscape",
+      "name": "8R الماس افقی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd415-8r-almas-landscape.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd415-8r-almas-landscape"
       ]
     }
   ]
