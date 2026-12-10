@@ -32,3 +32,20 @@ test('attached door removes only the masked interval of a wall',()=>{
  assert(Math.abs(segments[0][1].x-g.mask.x)<1e-8);assert(Math.abs(segments[1][0].x-g.mask.x-g.mask.w)<1e-8);
  assert.deepEqual(visibleWallSegments(w,[]),[[w.a,w.b]]);
 });
+test('a crossing at an interior bend produces a single jump on the later cable',()=>{
+ const a=route('a',[[0,0],[100,0]]),b=route('b',[[20,-60],[50,0],[80,40]]);
+ for(const [earlier,later] of [[a,b],[b,a]]){
+  const before=JSON.stringify([earlier,later]),{paths,limited}=wireJumpPaths([earlier,later]);
+  assert.equal(limited,false);assert.equal(paths.size,1);
+  const p=paths.get(later.c.id);assert.ok(p);assert.equal(p.length,19);
+  assert.deepEqual(p[0],later.points[0]);assert.deepEqual(p.at(-1),later.points.at(-1));
+  assert.equal(p.some(q=>q.x===50&&q.y===0),false);
+  assert.equal(JSON.stringify([earlier,later]),before);
+ }
+});
+test('two internal vertices cross only when their adjacent rays alternate',()=>{
+ const a=route('a',[[0,-10],[50,0],[100,-10]]),b=route('b',[[35,-50],[50,0],[64,60]]),
+  touch=route('t',[[30,-55],[50,0],[75,-50]]),ended=route('e',[[50,65],[50,0]]);
+ assert.equal(wireJumpPaths([a,b]).paths.get('b')?.length,19);
+ for(const other of [touch,ended])assert.equal(wireJumpPaths([a,other]).paths.size,0);
+});

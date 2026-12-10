@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CANVAS_CONTEXT_FIX",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_WIRE_VERTEX",
   "execution_timestamp": "2026-12-10",
-  "source_head": "0eeab17c88aa1ba69760f76bdf456adcd8b32e84",
+  "source_head": "a3104446d32a1bf9b60420fae8810618060bd6a8",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V418-R",
+  "product_release": "V419-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "7a21daeae0c80715f477aeb05d12de647148d02d",
+  "inventory_blob_sha": "79dc6e3a4708bae5c4d8a599b62cbe560ad008f2",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
@@ -1929,6 +1929,13 @@
     }
   ],
   "rd_full_professional_audit": {
+    "latest_wire_vertex_fix": {
+      "id": "RD-BUG-WIRE-0001",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
+      "stage": "RD-AUD-09",
+      "tested_baseline": "a3104446d32a1bf9b60420fae8810618060bd6a8"
+    },
     "v418_selection_and_rotation_tests": {
       "status": "TEST_HARNESS_FIXED",
       "stages": [

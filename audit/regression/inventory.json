@@ -4514,6 +4514,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
+      "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
+      "mode": "100644",
+      "bytes": 2213,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4677,10 +4686,10 @@
     },
     {
       "path": "drawing-geometry.js",
-      "blob_sha": "c5a2370fc66aea1f3785fc010f73000b1da77e40",
+      "blob_sha": "27b193dfb49da755dbe3a17efe9d360cca723b45",
       "mode": "100644",
-      "bytes": 4188,
-      "lines": 60,
+      "bytes": 5961,
+      "lines": 100,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4722,7 +4731,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "9114f6f662cb6f80d462f0a36e38fc6f82b1bab0",
+      "blob_sha": "605ab2f7cce861863e775849d0d32019f7e3e046",
       "mode": "100644",
       "bytes": 665814,
       "lines": 4173,
@@ -4740,7 +4749,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "55795e2a345bf83765611a5e1e482e582ed3e67f",
+      "blob_sha": "f2018c6ee208cdd8dc9a586a31ce18e1d823a436",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4749,7 +4758,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "8088020713ca863ea73f587b43b09e0e119ae9df",
+      "blob_sha": "127eaf279d1aac849c3a27f5579fd4517cbd7a31",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4767,10 +4776,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "929d3d6886b59e0c24d3d3f59395d2f4fb4c5c7b",
+      "blob_sha": "8b513a9a9675e440d9a0e873f52968d4aebe12f0",
       "mode": "100644",
-      "bytes": 899026,
-      "lines": 13007,
+      "bytes": 900210,
+      "lines": 13029,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4969,6 +4978,15 @@
       "mode": "100644",
       "bytes": 8329,
       "lines": 35,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/cable-vertex-crossing.browser.test.cjs",
+      "blob_sha": "02245e1b3efaea9bbc27a29e312a566a174171df",
+      "mode": "100644",
+      "bytes": 4712,
+      "lines": 52,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -5379,10 +5397,10 @@
     },
     {
       "path": "tests/handoff-v412-geometry.test.cjs",
-      "blob_sha": "97323e28a2102bdff0f0855f407f61c762ac8182",
+      "blob_sha": "fc5bcaa516eace8c804ad8b66de77a474dd8492d",
       "mode": "100644",
-      "bytes": 2359,
-      "lines": 34,
+      "bytes": 3399,
+      "lines": 51,
       "category": "test_source_static_only",
       "binary": false
     },
