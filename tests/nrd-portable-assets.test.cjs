@@ -71,8 +71,8 @@ test('portable NRD embeds exact referenced custom, published, original and revis
  }
 });
 test('fresh browser stages portable SVGs, imports and saves without changing existing assets',()=>{
- const a=harness({local:{'my-svg':svgA}}),bundle=copy(a.ctx.buildPortableRoomEnvelope());
- const b=harness({local:{},current:drawing('before','stock-svg')});
+ const a=harness({local:{'my-svg':svgA},current:drawing('exported','my-svg')}),bundle=copy(a.ctx.buildPortableRoomEnvelope());
+ const b=harness({published:{'stock-svg':svgB},current:drawing('before','stock-svg')});
  const before=b.storage.get('rd_svg_drafts');
  const candidate=b.ctx.prepareRoomImport(copy(bundle));
  assert.equal(b.storage.get('rd_svg_drafts'),before,'preflight never writes to storage');
@@ -82,6 +82,7 @@ test('fresh browser stages portable SVGs, imports and saves without changing exi
  assert.equal(b.ctx.doc.devices[0].svgAssetId,'my-svg');
  assert.equal(b.ctx.svgDrafts.assets['my-svg'],svgA);
  assert.equal(JSON.parse(b.storage.get('rd_svg_drafts')).assets['my-svg'],svgA);
+ assert.equal(b.ctx.svgLibrary.assets['stock-svg'],svgB,'destination published SVG stays unchanged');
  assert.equal(b.ctx.history.length,0);
 });
 test('existing different SVG ID is preserved and imported references including revisions are remapped',()=>{
@@ -100,7 +101,7 @@ test('existing different SVG ID is preserved and imported references including r
  assert.equal(dest.ctx.svgDrafts.assets[id],svgA);
 });
 test('tampered checksum, missing assets, unsafe svg and duplicate identifiers reject without writes',()=>{
- const h=harness({local:{'my-svg':svgA}}),bundle=copy(h.ctx.buildPortableRoomEnvelope());
+ const h=harness({local:{'my-svg':svgA},current:drawing('exported','my-svg')}),bundle=copy(h.ctx.buildPortableRoomEnvelope());
  const variants=[];
  const checksum=copy(bundle);checksum.assets.svg[0].checksum='ffffffff';variants.push(checksum);
  const absent=copy(bundle);absent.assets.svg=[];variants.push(absent);
@@ -115,7 +116,7 @@ test('tampered checksum, missing assets, unsafe svg and duplicate identifiers re
  }
 });
 test('failure writing imported document rolls back staged SVG and leaves current drawing intact',()=>{
- const src=harness({local:{'my-svg':svgA}}),bundle=copy(src.ctx.buildPortableRoomEnvelope());
+ const src=harness({local:{'my-svg':svgA},current:drawing('exported','my-svg')}),bundle=copy(src.ctx.buildPortableRoomEnvelope());
  const h=harness({local:{'stock-svg':svgB},current:drawing('old','stock-svg'),failWrite:'rd_last'});
  const beforeDoc=JSON.stringify(h.ctx.doc),beforeDrafts=h.storage.get('rd_svg_drafts');
  const candidate=h.ctx.prepareRoomImport(copy(bundle));

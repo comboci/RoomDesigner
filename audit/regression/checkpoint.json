@@ -2099,5 +2099,12 @@
     "baseline": "d7a11d42046f4eb1a1c7bb1bd2e9c2c4015b2c2e",
     "report": "audit/professional-audit/rd-aud-03-14-v424-nrd-autosave-2026-12-11.md",
     "validation": "Chromium paired idle/immediate slow-read positive control, real edit rejection and reload PASS; identical Node results baseline/candidate: 12 PASS, 21 FAIL."
+  },
+  "professional_audit_portable_nrd_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0008",
+    "baseline": "dcf077444c44870a8933e3b00693b6598bef837d",
+    "report": "audit/professional-audit/rd-aud-14-18-v424-portable-nrd-fixture-2026-12-11.md",
+    "validation": "Portable NRD: 10 Node pass. Combined scoped result: 15 pass, 18 existing failures still open. Product source and version unchanged; browser portability NOT_RUN."
   }
 }

@@ -4604,6 +4604,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-14-18-v424-portable-nrd-fixture-2026-12-11.md",
+      "blob_sha": "09666ae78306a3a0949d97e64eb3ada52a8cd2a7",
+      "mode": "100644",
+      "bytes": 1687,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5694,10 +5703,10 @@
     },
     {
       "path": "tests/nrd-portable-assets.test.cjs",
-      "blob_sha": "c38b463ae88cdcaa123a2d47657c1925b4a4d3e1",
+      "blob_sha": "daa9d5ca8a82da06b72d1b8820f726dd27064dd9",
       "mode": "100644",
-      "bytes": 11583,
-      "lines": 172,
+      "bytes": 11816,
+      "lines": 173,
       "category": "test_source_static_only",
       "binary": false
     },
