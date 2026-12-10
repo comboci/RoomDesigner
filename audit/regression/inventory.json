@@ -4568,6 +4568,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-14-18-v421-dxf-browser-fixture-2026-12-11.md",
+      "blob_sha": "bc0947576e506cb71c5a6963a757bd83d95dd0d5",
+      "mode": "100644",
+      "bytes": 2060,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5307,9 +5316,9 @@
     },
     {
       "path": "tests/dxf-import.browser.test.cjs",
-      "blob_sha": "0777741f6a0e74bdbdefc889167eb4af1e799795",
+      "blob_sha": "ebdeb95e5d30aaa263922245ad6436b00ca2e77e",
       "mode": "100644",
-      "bytes": 12949,
+      "bytes": 13347,
       "lines": 56,
       "category": "test_source_static_only",
       "binary": false
