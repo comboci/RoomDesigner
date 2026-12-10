@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V413",
-    "project_evolution_version": "V413",
+    "software_version": "V414",
+    "project_evolution_version": "V414",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -71,7 +71,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V413-R",
+  "current_source_release": "V414-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -1992,6 +1992,12 @@
       "version": "V413-R",
       "date": "2026-12-10",
       "change": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V414-R",
+      "date": "2026-12-10",
+      "change": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
@@ -9181,6 +9187,23 @@
       "implementation_status": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
       "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-products-handoff-v413-2026-12-10.md"
+    },
+    {
+      "id": "RD414-DXF-NESTED-VIEWPORT",
+      "record_type": "source_remediation",
+      "module": "dxf_export",
+      "source": "Continuation of approved NSP products handoff V3; static audit of V413",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
+      "target_version": "V414-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Continue the RoomDesigner handoff; Run, Review and Test with owner.",
+      "assistant_interpretation": "Focused static follow-up of DXF product fidelity, not a new product or storage change.",
+      "implementation_status": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -11210,6 +11233,19 @@
         "Phone port unsupported; socket center type and jack order pending.",
         "User acceptance of all 13 models, NRD, PDF, DXF and CorelDRAW remains pending."
       ]
+    },
+    {
+      "id": "RD414-DXF-NESTED-VIEWPORT-ANALYSIS",
+      "record_id": "RD414-DXF-NESTED-VIEWPORT",
+      "created_at": "2026-12-10",
+      "module": "dxf_export",
+      "problem": "Nested SVG viewport attributes ignored by DXF walker; embedded text used root scale and default alignment.",
+      "decision": "Compose numeric nested viewport and existing transforms, clip paths and use transformed text anchor/scale/direction; preserve independent device block.",
+      "remaining_risks": [
+        "R12 font, fill, gradient, raster and complex SVG fidelity limitations remain.",
+        "CorelDRAW import grouping and visual match require owner runtime verification.",
+        "Three commercial codes and physical/electrical specifications remain pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12766,17 +12802,24 @@
       "date": "2026-12-10",
       "change": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V414-R",
+      "date": "2026-12-10",
+      "change": "اصلاح مختصات، مقیاس، برش و جهت متن SVGهای تودرتو در خروجی DXF؛ حفظ BLOCK/INSERT مستقل هر دستگاه. بدون تغییر کاتالوگ یا ذخیره‌سازی. Run/Review/Test با مالک.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V413-R",
+    "release": "V414-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "PENDING_USER",
-    "audit": "Focused product handoff only; no tests/build/browser/CorelDRAW. audit/professional-audit/rd-products-handoff-v413-2026-12-10.md"
+    "audit": "Focused DXF viewport correction; no tests/build/browser/CorelDRAW. audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V414-R owner acceptance: DXF nested panel icon locations, scaling, clipping, rotated/resized device, text orientation and independent blocks; compare CorelDRAW against canvas/PDF. No tests/build run.",
       "V413-R owner acceptance: all 13 products, actual reference visual comparison, code confirmation, physical/electrical specifications, NRD/PDF/DXF and CorelDRAW.",
       "V412-R owner acceptance: actual NRD round trip and custom SVG/revisions; CorelDRAW door/panel geometry and independent device blocks; wire jumps in canvas/PDF/DXF; furniture and strike placement/connectivity.",
       "V411-R acceptance: isolated Chromium/Safari with generated panels and product detail, changed catalog, NRD round-trip and archive preview, blocked writer/migration/divergence, malformed managed keys, stale backup evidence, denied primary recovery and read-only raw export; verify actual files and quota. Test/Build/Browser NOT_RUN. Remaining whole-store recovery and ordinary Autosave cutover require authorized runtime; full sequential audit open.",

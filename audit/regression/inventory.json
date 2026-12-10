@@ -4271,6 +4271,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md",
+      "blob_sha": "c87b15b47cf6cb3f7287fd865a45f6c572c7560b",
+      "mode": "100644",
+      "bytes": 2083,
+      "lines": 12,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-handoff-v412-2026-12-10.md",
       "blob_sha": "7fe6945ae9c00c3a685bb95abe3479d885553729",
       "mode": "100644",
@@ -4452,10 +4461,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "87344322b731a50ddb4ccb048bdc7d4fba8d4c70",
+      "blob_sha": "3f1ead77903468f91b841bf1323b009409eea302",
       "mode": "100644",
-      "bytes": 663164,
-      "lines": 4149,
+      "bytes": 664295,
+      "lines": 4161,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4470,7 +4479,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "55964c310e838086fcfd6ef4a717a680da9870fb",
+      "blob_sha": "43ae9713a1db6ab4da55df77b3ff84f9494ed7fc",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4479,7 +4488,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "c650cf776cd74c4e44c2f2e3e2b76bc4cb1b7208",
+      "blob_sha": "2bf7eed249e0cb6857ff5569436d5f16cd39b1e9",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4497,10 +4506,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "84cc37e7c4e500e9cc3b0a655bca7001f5ea75ae",
+      "blob_sha": "116dc19313872349a3f3c2886ced6c7bf80a9b2d",
       "mode": "100644",
-      "bytes": 885797,
-      "lines": 12823,
+      "bytes": 888731,
+      "lines": 12866,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4524,10 +4533,10 @@
     },
     {
       "path": "svg-engine.js",
-      "blob_sha": "604c5c9abe385b1733cff98f66e1ebb5a7c21923",
+      "blob_sha": "51a9efeb0e7d57eaac2346dcfce56707b357f95e",
       "mode": "100644",
-      "bytes": 7607,
-      "lines": 76,
+      "bytes": 9334,
+      "lines": 98,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4969,6 +4978,15 @@
       "mode": "100644",
       "bytes": 5423,
       "lines": 15,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/dxf-nested-viewport-v414.test.cjs",
+      "blob_sha": "286aa77d32f87c8d5ea67384dab921490702c31d",
+      "mode": "100644",
+      "bytes": 3690,
+      "lines": 45,
       "category": "test_source_static_only",
       "binary": false
     },

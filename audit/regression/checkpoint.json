@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_NSP_PRODUCTS_HANDOFF_V3_SOURCE_ONLY",
+  "execution_source": "USER_NSP_PRODUCTS_HANDOFF_V3_FOLLOWUP_SOURCE_ONLY",
   "execution_timestamp": "2026-12-10",
-  "source_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
+  "source_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V413-R",
+  "product_release": "V414-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "3bef04f20e8965b3e862fe5c46f5e6f293c06fe6",
+  "inventory_blob_sha": "be36d3e4c6b64020678dfddf87e91c956c5063b0",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Focused NSP products handoff only; no new full/sequential review credit. Changed blobs are unread for sequential audit.",
+  "coverage_note": "Focused nested SVG DXF audit only; no full/sequential review credit. Changed blobs unread for sequential audit.",
   "segments": [
     {
       "path": "index.html",
@@ -1641,6 +1641,14 @@
       "root_cause": "Eleven requested product variants absent; two existing models needed direction-specific identity/catalog handling.",
       "correction": "Data-driven library expansion, vector artwork, synchronized online/offline catalog and manifest; pending code/specification markers; direction-specific part numbers and Firoozeh room number.",
       "verification": "NOT_RUN; user visual/NRD/PDF/DXF/CorelDRAW acceptance pending."
+    },
+    {
+      "id": "RD414-DXF-NESTED-VIEWPORT",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "index.html; svg-engine.js",
+      "root_cause": "DXF recursion ignored child SVG viewport positioning/scaling/clipping; text ignored effective anchor, scale and orientation.",
+      "correction": "Compose nested viewport mapping and transforms, clip line segments through nested viewports, use transformed single-line text alignment, scale and baseline direction; keep BLOCK/INSERT.",
+      "verification": "Regression scenarios authored, NOT_RUN; actual CorelDRAW and SVG/PDF parity pending."
     }
   ],
   "last_completed_segment": {
@@ -1665,7 +1673,7 @@
     "browser_runtime": "NOT_RUN",
     "runtime_acceptance": "PENDING_USER",
     "testing_owner": "USER",
-    "static_diff": "Focused V413-R source changes only; full review pending",
+    "static_diff": "Focused V414-R DXF correction only; full review pending",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER"
   },
@@ -1682,11 +1690,11 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git base inventory plus exact newly created Git tree blob metadata; no product execution",
-    "baseline_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
-    "entries": 657,
+    "method": "Pinned Git base inventory plus exact new blob metadata; no product execution",
+    "baseline_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
+    "entries": 659,
     "no_product_execution": true,
-    "notes": "V413-R product handoff. New paths unread; existing review segments preserved and exact-blob coverage only."
+    "notes": "V414-R nested SVG DXF fix; changed paths unread for sequential coverage."
   },
   "branch_review": {
     "branches": [
@@ -1841,6 +1849,15 @@
       "path": "audit/professional-audit/rd-products-handoff-v413-2026-12-10.md",
       "source_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
       "release": "V413-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 1,
+      "validation": "NOT_RUN",
+      "scope": "FOCUSED_STATIC_ONLY"
+    },
+    {
+      "path": "audit/professional-audit/rd-dxf-nested-viewport-v414-2026-12-10.md",
+      "source_head": "8a28cdcc1ecbc1285ea6edc352ba9af30bc51f85",
+      "release": "V414-R",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "findings": 1,
       "validation": "NOT_RUN",

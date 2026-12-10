@@ -49,6 +49,28 @@
   const sx=mode==='stretch'?width/b[2]:k,sy=mode==='stretch'?height/b[3]:k;
   return {box:b,sx,sy,x:(width-b[2]*sx)/2,y:(height-b[3]*sy)/2,width:b[2]*sx,height:b[3]*sy};
  }
+ // Numeric/px/percentage viewport lengths for nested SVGs used by panel artwork.
+ // Return child user-space coordinates mapped into the parent viewport.
+ function nestedViewport(node,parentWidth,parentHeight){
+  const length=(name,base,fallback)=>{const raw=node.getAttribute(name);if(raw==null||raw.trim()==='')return fallback;const m=raw.trim().match(/^([-+]?(?:\d*\.\d+|\d+\.?\d*)(?:[eE][-+]?\d+)?)(%|px)?$/);if(!m)return NaN;const n=Number(m[1]);return m[2]==='%'?base*n/100:n};
+  const x=length('x',parentWidth,0),y=length('y',parentHeight,0),w=length('width',parentWidth,parentWidth),h=length('height',parentHeight,parentHeight);
+  if(![x,y,w,h].every(Number.isFinite)||w<=0||h<=0)return null;
+  let sx=1,sy=1,tx=x,ty=y,userWidth=w,userHeight=h;
+  if(node.hasAttribute('viewBox')){
+   let b;try{b=viewBox(node.getAttribute('viewBox'))}catch{return null}
+   const [bx,by,bw,bh]=b;userWidth=bw;userHeight=bh;
+   const tokens=(node.getAttribute('preserveAspectRatio')||'xMidYMid meet').trim().split(/\s+/).filter(t=>t!=='defer'),align=tokens[0],slice=tokens[1]==='slice';
+   sx=w/bw;sy=h/bh;
+   if(align!=='none'){
+    const a=/^x(Min|Mid|Max)Y(Min|Mid|Max)$/.exec(align)||['','Mid','Mid'],factor=v=>v==='Min'?0:v==='Max'?1:.5,k=slice?Math.max(sx,sy):Math.min(sx,sy);
+    sx=sy=k;tx+=(w-bw*k)*factor(a[1]);ty+=(h-bh*k)*factor(a[2]);
+   }
+   tx-=bx*sx;ty-=by*sy;
+  }
+  if(![sx,sy,tx,ty].every(Number.isFinite)||sx<=0||sy<=0)return null;
+  const overflow=(node.getAttribute('style')||'').match(/(?:^|;)\s*overflow\s*:\s*([^;]+)/i)?.[1]?.trim()||node.getAttribute('overflow');
+  return {sx,sy,tx,ty,userWidth,userHeight,clip:overflow==='visible'?null:[(x-tx)/sx,(y-ty)/sy,w/sx,h/sy]};
+ }
  function image(raw,width,height,mode){const r=parse(raw).documentElement;r.setAttribute('width',width);r.setAttribute('height',height);r.setAttribute('preserveAspectRatio',mode==='stretch'?'none':'xMidYMid meet');r.removeAttribute('x');r.removeAttribute('y');return serialize(r)}
  function transform(point,d){let x=point.x-d.x,y=point.y-d.y;if(d.flipX)x=-x;if(d.flipY)y=-y;const a=(Number(d.rotation)||0)*Math.PI/180,c=Math.cos(a),s=Math.sin(a);return {x:d.x+x*c-y*s,y:d.y+x*s+y*c}}
  function bounds(raw){
@@ -72,5 +94,5 @@
  }
  function clipSegment(a,b,box){const [x,y,w,h]=viewBox(box),dx=b.x-a.x,dy=b.y-a.y,p=[-dx,dx,-dy,dy],q=[a.x-x,x+w-a.x,a.y-y,y+h-a.y];let lo=0,hi=1;for(let i=0;i<4;i++){if(p[i]===0){if(q[i]<0)return null}else{const t=q[i]/p[i];if(p[i]<0)lo=Math.max(lo,t);else hi=Math.min(hi,t);if(lo>hi)return null}}return [{x:a.x+lo*dx,y:a.y+lo*dy},{x:a.x+hi*dx,y:a.y+hi*dy}]}
  function removeElement(raw,index){const r=parse(raw).documentElement,n=[...r.querySelectorAll('rect,path,polygon,circle,ellipse')][index];if(!n)throw Error('عنصر پیدا نشد');n.remove();return serialize(r)}
- global.SvgEngine=Object.freeze({sanitize,parse,serialize,viewBox,crop,layout,image,transform,bounds,removeElement,clipSegment});
+ global.SvgEngine=Object.freeze({sanitize,parse,serialize,viewBox,crop,layout,nestedViewport,image,transform,bounds,removeElement,clipSegment});
 })(globalThis);
