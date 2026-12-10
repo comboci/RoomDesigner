@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 21,
+  "version": 22,
   "symbols": [
     {
       "id": "single_bed",
@@ -1537,7 +1537,7 @@
       "filePath": "assets/svg/equipment/nsp-db-ne-s-fixed.svg",
       "viewBox": "0 0 500 500",
       "defaultWidth": 50,
-      "defaultHeight": 50.0,
+      "defaultHeight": 50,
       "preserveAspectRatio": "xMidYMid meet",
       "version": 1,
       "assignedEquipmentTypes": [
@@ -1551,7 +1551,7 @@
       "filePath": "assets/svg/equipment/nsp-db-ne-s.svg",
       "viewBox": "0 0 500 500",
       "defaultWidth": 50,
-      "defaultHeight": 50.0,
+      "defaultHeight": 50,
       "preserveAspectRatio": "xMidYMid meet",
       "version": 1,
       "assignedEquipmentTypes": [
@@ -2182,6 +2182,486 @@
       "version": 1,
       "assignedEquipmentTypes": [
         "lamp"
+      ]
+    },
+    {
+      "id": "rd413-sos-fixed",
+      "name": "کلید کمک فوری SOS — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-sos-fixed.svg",
+      "viewBox": "0 0 100 100",
+      "defaultWidth": 100,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-sos-negin",
+      "name": "کلید کمک فوری SOS — negin",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-sos-negin.svg",
+      "viewBox": "0 0 100 100",
+      "defaultWidth": 100,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-sos-negin"
+      ]
+    },
+    {
+      "id": "rd413-sos-azin",
+      "name": "کلید کمک فوری SOS — azin",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-sos-azin.svg",
+      "viewBox": "0 0 100 100",
+      "defaultWidth": 100,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-sos-azin"
+      ]
+    },
+    {
+      "id": "rd413-open",
+      "name": "باز کردن پرده",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-open.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-close",
+      "name": "بستن پرده",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-close.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-curtain-negin",
+      "name": "کلید پرده برقی — negin",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-curtain-negin.svg",
+      "viewBox": "0 0 100 100",
+      "defaultWidth": 100,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-curtain-negin"
+      ]
+    },
+    {
+      "id": "rd413-ceiling",
+      "name": "چراغ سقفی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-ceiling.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-sun",
+      "name": "روشنایی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-sun.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-bulb",
+      "name": "لامپ",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bulb.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-shade",
+      "name": "آباژور",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-shade.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-strip",
+      "name": "چراغ خطی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-strip.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-wall",
+      "name": "چراغ دیواری",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-wall.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-chandelier",
+      "name": "لوستر",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-chandelier.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-laundry",
+      "name": "لباس‌شویی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-laundry.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-service",
+      "name": "سرویس اتاق",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-service.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-down",
+      "name": "کاهش",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-down.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-power",
+      "name": "پاور",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-power.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-up",
+      "name": "افزایش",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-up.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-bsp12tl-fixed",
+      "name": "سرتخت 12L ترموستاتیک — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bsp12tl-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-bsp12tl-almas",
+      "name": "سرتخت 12L ترموستاتیک — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bsp12tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-bsp12tl-almas"
+      ]
+    },
+    {
+      "id": "rd413-bsp9tl-fixed",
+      "name": "سرتخت 9R ترموستاتیک — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bsp9tl-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-bsp9tl-almas",
+      "name": "سرتخت 9R ترموستاتیک — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bsp9tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-bsp9tl-almas"
+      ]
+    },
+    {
+      "id": "rd413-tmp7sec-4l-fixed",
+      "name": "4L با ترموستات سون‌سگمنت — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-tmp7sec-4l-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-tmp7sec-4l-almas",
+      "name": "4L با ترموستات سون‌سگمنت — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-tmp7sec-4l-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-tmp7sec-4l-almas"
+      ]
+    },
+    {
+      "id": "rd413-dnd",
+      "name": "مزاحم نشوید",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-dnd.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-clean",
+      "name": "نظافت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-clean.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-tmp7sec-3r-fixed",
+      "name": "3R با ترموستات سون‌سگمنت — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-tmp7sec-3r-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-tmp7sec-3r-almas",
+      "name": "3R با ترموستات سون‌سگمنت — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-tmp7sec-3r-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-tmp7sec-3r-almas"
+      ]
+    },
+    {
+      "id": "rd413-bell",
+      "name": "زنگ",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-bell.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-doorbell-fi-bp-fixed",
+      "name": "دوربل پلاک — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-doorbell-fi-bp-fixed.svg",
+      "viewBox": "0 0 65 100",
+      "defaultWidth": 65,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-doorbell-fi-bp-firoozeh",
+      "name": "دوربل پلاک — firoozeh",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-doorbell-fi-bp-firoozeh.svg",
+      "viewBox": "0 0 65 100",
+      "defaultWidth": 65,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-doorbell-fi-bp-firoozeh"
+      ]
+    },
+    {
+      "id": "rd413-8r-at-socket-fixed",
+      "name": "8R همراه پریز — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-8r-at-socket-fixed.svg",
+      "viewBox": "0 0 300 90",
+      "defaultWidth": 100,
+      "defaultHeight": 30,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-8r-at-socket-atlas",
+      "name": "8R همراه پریز — atlas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-8r-at-socket-atlas.svg",
+      "viewBox": "0 0 300 90",
+      "defaultWidth": 100,
+      "defaultHeight": 30,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-8r-at-socket-atlas"
+      ]
+    },
+    {
+      "id": "rd413-al-four-socket-fixed",
+      "name": "پنل چهارکلید همراه پریز (4R / 4L) — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-al-four-socket-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-al-four-socket-almas",
+      "name": "پنل چهارکلید همراه پریز (4R / 4L) — almas",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-al-four-socket-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-al-four-socket-almas"
+      ]
+    },
+    {
+      "id": "rd413-socket-combination-fixed",
+      "name": "پنل ترکیبی سوکت و پریز — اجزای ثابت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-socket-combination-fixed.svg",
+      "viewBox": "0 0 300 100",
+      "defaultWidth": 100,
+      "defaultHeight": 33.333333333333336,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd413-socket-combination-standard",
+      "name": "پنل ترکیبی سوکت و پریز — standard",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-socket-combination-standard.svg",
+      "viewBox": "0 0 300 100",
+      "defaultWidth": 100,
+      "defaultHeight": 33.333333333333336,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-socket-combination-standard"
+      ]
+    },
+    {
+      "id": "rd413-8r-almas-landscape",
+      "name": "8R الماس — افقی",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd413-8r-almas-landscape.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd413-8r-almas-landscape"
       ]
     }
   ]

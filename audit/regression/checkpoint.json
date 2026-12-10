@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_DESIGNER_HANDOFF_V411_SOURCE_ONLY",
+  "execution_source": "USER_NSP_PRODUCTS_HANDOFF_V3_SOURCE_ONLY",
   "execution_timestamp": "2026-12-10",
-  "source_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
+  "source_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V412-R",
+  "product_release": "V413-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "75a0967c3bbbf3d93787e3078ca930cad66a1e82",
+  "inventory_blob_sha": "3bef04f20e8965b3e862fe5c46f5e6f293c06fe6",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Focused handoff changes only; no new full/sequential review credit. Changed blobs are unread for sequential audit.",
+  "coverage_note": "Focused NSP products handoff only; no new full/sequential review credit. Changed blobs are unread for sequential audit.",
   "segments": [
     {
       "path": "index.html",
@@ -1633,6 +1633,14 @@
       "root_cause": "Single bed was excluded from desktop toolbox; bedside table and electric strike lacked stock entries.",
       "correction": "Expose single bed and new bedside vector symbol in Furniture; keep mobile plan library access. Add generic electric strike in Actuators & Sensors with editable geometry and DO port; preserve through stock catalog refresh.",
       "verification": "NOT_RUN; Bedside and strike graphics and nominal 45x45/25x45 plan sizes are design defaults, not manufacturer specifications. Placement/resize/rotate/connection and both export formats need user acceptance."
+    },
+    {
+      "id": "RD413-NSP-PRODUCTS-V3",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "path": "data/equipment-catalog.json",
+      "root_cause": "Eleven requested product variants absent; two existing models needed direction-specific identity/catalog handling.",
+      "correction": "Data-driven library expansion, vector artwork, synchronized online/offline catalog and manifest; pending code/specification markers; direction-specific part numbers and Firoozeh room number.",
+      "verification": "NOT_RUN; user visual/NRD/PDF/DXF/CorelDRAW acceptance pending."
     }
   ],
   "last_completed_segment": {
@@ -1657,7 +1665,7 @@
     "browser_runtime": "NOT_RUN",
     "runtime_acceptance": "PENDING_USER",
     "testing_owner": "USER",
-    "static_diff": "Focused V412-R source changes only; full review pending",
+    "static_diff": "Focused V413-R source changes only; full review pending",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER"
   },
@@ -1674,11 +1682,11 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git base inventory plus exact newly created Git blobs; no product execution",
-    "baseline_head": "231a55b061593e71c3ac8bfce856786f5d2c2964",
-    "entries": 617,
+    "method": "Pinned Git base inventory plus exact newly created Git tree blob metadata; no product execution",
+    "baseline_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
+    "entries": 657,
     "no_product_execution": true,
-    "notes": "Changed and added V412-R source, tests, report, and ledger."
+    "notes": "V413-R product handoff. New paths unread; existing review segments preserved and exact-blob coverage only."
   },
   "branch_review": {
     "branches": [
@@ -1826,6 +1834,15 @@
       "release": "V412-R",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "findings": 5,
+      "validation": "NOT_RUN",
+      "scope": "FOCUSED_STATIC_ONLY"
+    },
+    {
+      "path": "audit/professional-audit/rd-products-handoff-v413-2026-12-10.md",
+      "source_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
+      "release": "V413-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 1,
       "validation": "NOT_RUN",
       "scope": "FOCUSED_STATIC_ONLY"
     }

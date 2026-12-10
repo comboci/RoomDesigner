@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V412",
-    "project_evolution_version": "V412",
+    "software_version": "V413",
+    "project_evolution_version": "V413",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -71,7 +71,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V412-R",
+  "current_source_release": "V413-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -1986,6 +1986,12 @@
       "version": "V412-R",
       "date": "2026-12-10",
       "change": "اصلاح پنج محور هندآف طراح: حفاظت داده NRD در بازگشایی، هماهنگی هندسه DXF با بوم، بلوک مستقل برای هر تجهیز، پرش نمایشی سیم و افزودن تخت تک‌نفره، پاتختی و قفل مقابل برقی. سناریوهای رگرسیون نوشته شدند؛ اجرا، Review و Test با مالک پروژه است.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V413-R",
+      "date": "2026-12-10",
+      "change": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
@@ -9158,6 +9164,23 @@
       ],
       "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    },
+    {
+      "id": "RD413-NSP-PRODUCTS-V3",
+      "record_type": "source_remediation",
+      "module": "equipment_catalog",
+      "source": "RoomDesigner_Products_Handoff_V3.md and 11 reference photos; user approved direct main",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "8c806ba655320e0b9f6b90392084c03db90c8b83",
+      "target_version": "V413-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "Add all 13 products to the built-in library, independent SVGs and suitable categories, preserve prior projects and portable/export workflows; direct main, Run/Review/Test with owner.",
+      "assistant_interpretation": "Reuse two existing product identities; add eleven variants across ten families. Preserve unconfirmed codes and electrical/physical specs as pending.",
+      "implementation_status": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-products-handoff-v413-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -11174,6 +11197,19 @@
         "Bedside and strike graphics and nominal 45x45/25x45 plan sizes are design defaults, not manufacturer specifications.",
         "Placement/resize/rotate/connection and both export formats need user acceptance."
       ]
+    },
+    {
+      "id": "RD413-NSP-PRODUCTS-V3-ANALYSIS",
+      "record_id": "RD413-NSP-PRODUCTS-V3",
+      "created_at": "2026-12-10",
+      "module": "equipment_catalog",
+      "problem": "Handoff products absent or incompletely described in V412-R catalog.",
+      "decision": "Data-driven catalog, scoped icon SVGs, synchronized assets/manifest/offline fallback; mount-specific exact codes, preserve previous IDs, pending commercial identity and physical/electrical specs.",
+      "remaining_risks": [
+        "Approximate vector redraws from photos, not manufacturer originals.",
+        "Phone port unsupported; socket center type and jack order pending.",
+        "User acceptance of all 13 models, NRD, PDF, DXF and CorelDRAW remains pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12724,17 +12760,24 @@
       "date": "2026-12-10",
       "change": "اصلاح پنج محور هندآف طراح: حفاظت داده NRD در بازگشایی، هماهنگی هندسه DXF با بوم، بلوک مستقل برای هر تجهیز، پرش نمایشی سیم و افزودن تخت تک‌نفره، پاتختی و قفل مقابل برقی. سناریوهای رگرسیون نوشته شدند؛ اجرا، Review و Test با مالک پروژه است.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V413-R",
+      "date": "2026-12-10",
+      "change": "تکمیل هندآف دوم محصولات NSP: ۱۰ خانواده جدید و ۱۱ مدل، استفاده از دو خانواده موجود، SVG و کاتالوگ آنلاین/آفلاین همگام، اصلاح کد در جهت نصب، شماره اتاق دوربل فیروزه و عدم ثبت کدهای تجاری تأییدنشده. اجرا، Review و Test با مالک پروژه.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V412-R",
+    "release": "V413-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "PENDING_USER",
-    "audit": "Focused five-part designer handoff implementation. Test/Build/Browser/CorelDRAW NOT_RUN; full sequential audit OPEN; audit/professional-audit/rd-handoff-v412-2026-12-10.md"
+    "audit": "Focused product handoff only; no tests/build/browser/CorelDRAW. audit/professional-audit/rd-products-handoff-v413-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V413-R owner acceptance: all 13 products, actual reference visual comparison, code confirmation, physical/electrical specifications, NRD/PDF/DXF and CorelDRAW.",
       "V412-R owner acceptance: actual NRD round trip and custom SVG/revisions; CorelDRAW door/panel geometry and independent device blocks; wire jumps in canvas/PDF/DXF; furniture and strike placement/connectivity.",
       "V411-R acceptance: isolated Chromium/Safari with generated panels and product detail, changed catalog, NRD round-trip and archive preview, blocked writer/migration/divergence, malformed managed keys, stale backup evidence, denied primary recovery and read-only raw export; verify actual files and quota. Test/Build/Browser NOT_RUN. Remaining whole-store recovery and ordinary Autosave cutover require authorized runtime; full sequential audit open.",
       "V410-R acceptance: synthetic and real NRD revisions with explicit SVGs and originals, published-library change, missing/oversized asset, 20-Revision archive and concurrent edits, large/invalid migration archives with raw export, workspace restore/receipt protections and browser quota/heap. Test/Build/Browser NOT_RUN. Next: complete remaining generated/catalog artwork fidelity, bounded legacy archive access in blocked startup, and authorized cutover validation; full-source audit remains open.",

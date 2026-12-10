@@ -13,7 +13,7 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 await page.locator('[data-section="doorbells"] summary').click();const root=page.locator('#deskProperties');
 const cases=[['DB-P-AZ','301'],['DB-L-AZ','302'],['DB-P-AL','102'],['DB-L-AL','658'],['DB-S-NE','458'],['DB-MP-NE','301'],['DB-ML-NE','302']];
-assert.equal(await page.locator('[data-section="doorbells"] [data-symbol-code]').count(),9);
+assert.equal(await page.locator('[data-section="doorbells"] [data-symbol-code]').count(),10);
 for(const [code,number]of cases){
  await page.locator('[data-symbol-code="'+code+'"]').click();
  const initial=await page.evaluate(()=>({...audit.doc.devices.at(-1)}));assert.equal(initial.roomNumber,number);assert.equal(initial.gangIcons.length,3);assert.equal(initial.ports.length,0);assert.equal(await root.locator('[data-desk-prop="installationDirection"]').count(),0);assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);

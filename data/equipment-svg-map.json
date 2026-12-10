@@ -56,5 +56,17 @@
   "nsp-power-supply": "nsp-power-supply",
   "round_table": "round_table",
   "square_table": "square_table",
-  "lamp": "lamp"
+  "lamp": "lamp",
+  "rd413-sos-negin": "rd413-sos-negin",
+  "rd413-sos-azin": "rd413-sos-azin",
+  "rd413-curtain-negin": "rd413-curtain-negin",
+  "rd413-bsp12tl-almas": "rd413-bsp12tl-almas",
+  "rd413-bsp9tl-almas": "rd413-bsp9tl-almas",
+  "rd413-tmp7sec-4l-almas": "rd413-tmp7sec-4l-almas",
+  "rd413-tmp7sec-3r-almas": "rd413-tmp7sec-3r-almas",
+  "rd413-doorbell-fi-bp-firoozeh": "rd413-doorbell-fi-bp-firoozeh",
+  "rd413-8r-at-socket-atlas": "rd413-8r-at-socket-atlas",
+  "rd413-al-four-socket-almas": "rd413-al-four-socket-almas",
+  "rd413-socket-combination-standard": "rd413-socket-combination-standard",
+  "rd413-8r-almas-landscape": "rd413-8r-almas-landscape"
 }
