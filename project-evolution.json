@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V417-R",
+  "current_source_release": "V418-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -9274,6 +9274,22 @@
       "implementation_status": "هماهنگ‌سازی نسخهٔ کش ماژول تجهیزات و اتصالات هنگام ارتقا برای جلوگیری از اجرای HTML جدید با ماژول‌های قدیمی.",
       "runtime_status": "Isolated Chromium warm-cache regression PASS; full acceptance pending",
       "verification_evidence": "audit/professional-audit/rd-aud-01-v417-cache-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-CANVAS-0001",
+      "record_type": "source_remediation",
+      "module": "canvas/context-menu",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; RD-AUD-05",
+      "source_actor": "user",
+      "recorded_by": "Dot",
+      "created_at": "2026-12-10",
+      "source_head": "0eeab17c88aa1ba69760f76bdf456adcd8b32e84",
+      "target_version": "V418-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "اگر ایرادی دیدی روی مین اصلاح کن",
+      "implementation_status": "اصلاح کلیک راست روی نقطه شکست خط، با حفظ بزرگ‌نمایی هنگام درگ راست.",
+      "runtime_status": "Isolated Chromium regression PASS; owner and other browsers pending",
+      "verification_evidence": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -12923,17 +12939,24 @@
       "date": "2026-12-10",
       "change": "هماهنگ‌سازی نسخهٔ کش ماژول تجهیزات و اتصالات هنگام ارتقا برای جلوگیری از اجرای HTML جدید با ماژول‌های قدیمی.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V418-R",
+      "date": "2026-12-10",
+      "change": "اصلاح کلیک راست روی نقطه شکست خط، با حفظ بزرگ‌نمایی هنگام درگ راست.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V417-R",
+    "release": "V418-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
-    "runtime_status": "WARM_CACHE_CHROMIUM_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-01-v417-cache-2026-12-10.md"
+    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
+    "audit": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V418-R: confirm line bend context click/right-drag in actual designer browsers; continue the full audit, not a release approval.",
       "V417-R: continue RD-FULL-PROFESSIONAL-AUDIT-01 from RD-AUD-01; validate real user environments separately.",
       "V416-R owner acceptance: preserve current custom equipment and SVG on reload and NRD transfer; exact CR3R-NE-L click/drag; keyboard crossings including stationary cable; DXF actual file and CorelDRAW; three commercial identities/specs pending. Tests/build NOT_RUN.",
       "V415-R owner acceptance: search CR3R-NE-L, insert portrait family and set landscape, compare 12L/9R/8R Atlas/8R Almas/3R/4L/4R faces in iconic and real modes; verify existing custom icon arrays, NRD, PDF, DXF and CorelDRAW. No tests/build run.",

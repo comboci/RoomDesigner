@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_FOCUSED_CACHE_FIX",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CANVAS_CONTEXT_FIX",
   "execution_timestamp": "2026-12-10",
-  "source_head": "d98702b669a694d3e6134dd345e3c21a2ef95c8b",
+  "source_head": "0eeab17c88aa1ba69760f76bdf456adcd8b32e84",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V417-R",
+  "product_release": "V418-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "995b138ec743a4d901e53d3c44f3404786c86e61",
+  "inventory_blob_sha": "00e84ded4cce21ec7ce143dc52ee11a485e5e7ba",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
@@ -1689,6 +1689,12 @@
       "correction": "Throw descriptive errors and check terminal geometry budget before download.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "verification": "NOT_RUN; user runtime and visual acceptance pending."
+    },
+    {
+      "id": "RD-BUG-CANVAS-0001",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "severity": "P2",
+      "evidence": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md"
     }
   ],
   "last_completed_segment": {
@@ -1942,6 +1948,12 @@
       "evidence": "audit/professional-audit/rd-aud-03-17-v417-launch-origin-2026-12-10.md",
       "tested_at": "2026-12-10T14:45:10.333238+00:00",
       "verified_readme_blob": "a9918cd79e543ae371faccf1ab5be24bc11cc2ff"
+    },
+    "latest_canvas_context_fix": {
+      "id": "RD-BUG-CANVAS-0001",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "severity": "P2",
+      "evidence": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md"
     }
   }
 }
