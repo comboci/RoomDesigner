@@ -4622,6 +4622,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-15-v425-wheel-pan-2026-12-11.md",
+      "blob_sha": "9bf68d771a987844f924cf8f2a796f9a3730eeaf",
+      "mode": "100644",
+      "bytes": 2514,
+      "lines": 15,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4830,10 +4839,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "735051a01180e68e2315e89f34ec95b4e25cd9cb",
+      "blob_sha": "5db1d0b35893ef1cb988b54b6569d21a3fd333d0",
       "mode": "100644",
-      "bytes": 667097,
-      "lines": 4190,
+      "bytes": 668099,
+      "lines": 4211,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4848,7 +4857,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "d8191db0bc555edf4db25fed20e7c76ad1dc8bd1",
+      "blob_sha": "96e1a294d20d6dbadd4c9868dd1a819629cc1df4",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4857,7 +4866,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "4013bcfd80697a640088b1ae6b0bc5bd4a11884c",
+      "blob_sha": "1841327e4a1ebb3d9e505ba8166d44d4fedfd916",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4875,10 +4884,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "ff3c340636abdf663d424fb2b287a7aced0e884a",
+      "blob_sha": "eeb7b94f7d9c1938db1a2524431f8d8874075493",
       "mode": "100644",
-      "bytes": 905009,
-      "lines": 13112,
+      "bytes": 905290,
+      "lines": 13118,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5212,6 +5221,15 @@
       "mode": "100644",
       "bytes": 3089,
       "lines": 38,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/desktop-wheel-pan.browser.test.cjs",
+      "blob_sha": "c1902724083b780887780e0b243d9d7a3b68074b",
+      "mode": "100644",
+      "bytes": 5465,
+      "lines": 57,
       "category": "test_source_static_only",
       "binary": false
     },

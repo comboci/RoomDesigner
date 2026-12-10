@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_NRD_AUTOSAVE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_WHEEL_PAN",
   "execution_timestamp": "2026-12-10",
-  "source_head": "d7a11d42046f4eb1a1c7bb1bd2e9c2c4015b2c2e",
+  "source_head": "45d8c0880c6168845d07a0ec17ff5049237189eb",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V424-R",
+  "product_release": "V425-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "78f8629ee4d8975114bb866e57fcb8724996ec33",
+  "inventory_blob_sha": "ba83e04653cd2e2cde7d50ec6288319d1cc0c858",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2116,5 +2116,12 @@
     "baseline": "8c568af63a05643d7eadf6bd40a2916eb1cdd615",
     "report": "audit/professional-audit/rd-aud-03-14-18-v424-import-harness-2026-12-11.md",
     "validation": "33 Node pass, zero failures across three scoped suites; product source and version unchanged; full browser acceptance remains open."
+  },
+  "professional_audit_desktop_pan": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-PERF-0001",
+    "baseline": "45d8c0880c6168845d07a0ec17ff5049237189eb",
+    "report": "audit/professional-audit/rd-aud-15-v425-wheel-pan-2026-12-11.md",
+    "validation": "Chromium actual idle wheel regression and independent groups suite passed; 34 Node passed. 1500-device + 1500-wall fixture median wheel 413.2 to 50.7 ms, n=3 each."
   }
 }

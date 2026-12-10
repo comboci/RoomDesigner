@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V424",
-    "project_evolution_version": "V424",
+    "software_version": "V425",
+    "project_evolution_version": "V425",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V424-R",
+  "current_source_release": "V425-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13047,13 +13047,19 @@
       "date": "2026-12-10",
       "change": "رفع رد نادرست ورود NRD هم‌زمان با ذخیرهٔ معلق، با حفظ کنترل تغییر واقعی سند.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V425-R",
+      "date": "2026-12-11",
+      "change": "جابه‌جایی ساده نما با چرخ ماوس بدون بازسازی نقشه؛ مسیر کامل برای زوم و وضعیت‌های ویرایشی حفظ شد.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V424-R",
+    "release": "V425-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
-    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; INHERITED_NODE_21_FAIL; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-03-14-v424-nrd-autosave-2026-12-11.md"
+    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
+    "audit": "audit/professional-audit/rd-aud-15-v425-wheel-pan-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
