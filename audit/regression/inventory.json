@@ -4496,6 +4496,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
+      "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
+      "mode": "100644",
+      "bytes": 2241,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md",
       "blob_sha": "b0bf2494240eb3b910218c7c0840760ff95cdcb3",
       "mode": "100644",
@@ -4821,10 +4830,10 @@
     },
     {
       "path": "tests/additive-selection.browser.test.cjs",
-      "blob_sha": "b1cf9615d5d6bf7913cd9f921b7b9163dd261ec9",
+      "blob_sha": "2f9cf9ed41a1974aa724276d99d863c00919cc8f",
       "mode": "100644",
-      "bytes": 4292,
-      "lines": 24,
+      "bytes": 4690,
+      "lines": 25,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -5586,9 +5595,9 @@
     },
     {
       "path": "tests/origin-multiselection.browser.test.cjs",
-      "blob_sha": "e335fd724192a2dd28a0707a80f3e3a3dae1710b",
+      "blob_sha": "b02e3ba1c70c289ef1924ada0e770af1de88b04d",
       "mode": "100644",
-      "bytes": 5218,
+      "bytes": 5487,
       "lines": 24,
       "category": "test_source_static_only",
       "binary": false
@@ -5928,10 +5937,10 @@
     },
     {
       "path": "tests/rotation-submenu.browser.test.cjs",
-      "blob_sha": "f55011b33a71953e2a3f9e09bf3b5942f93f9b5b",
+      "blob_sha": "cd0d4dee25fb019d52e55e4c47a7babc1ea062ae",
       "mode": "100644",
-      "bytes": 5495,
-      "lines": 31,
+      "bytes": 6131,
+      "lines": 33,
       "category": "test_source_static_only",
       "binary": false
     },

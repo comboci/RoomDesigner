@@ -16,16 +16,18 @@ await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.code==='CR3
 async function openMenu(x=700,y=500){await page.evaluate(({id,x,y})=>{audit.select(id);document.querySelector('g[data-kind="device"][data-id="'+id+'"]').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:x,clientY:y}))},{id,x,y});}
 const trigger=page.locator('[data-context-action="rotation"]'),sub=page.locator('#rdRotationSubmenu');
 for(const [delta,expected]of [[-90,270],[90,0],[-180,180],[180,0]]){
- await openMenu();assert.equal(await page.locator('[data-context-action="rotateLeft"],[data-context-action="rotateRight"]').count(),0);await trigger.hover();assert.equal(await sub.isVisible(),true);assert.equal(await sub.locator('button').count(),4);
+ await openMenu();assert.equal(await page.locator('[data-context-action="rotateLeft"],[data-context-action="rotateRight"]').count(),0);await trigger.hover();assert.equal(await sub.isVisible(),true);assert.equal(await sub.locator('[data-context-rotation]').count(),4);assert.deepEqual(await sub.locator('[data-context-flip]').evaluateAll(nodes=>nodes.map(n=>n.dataset.contextFlip)),['x','y']);
  await page.locator('[data-context-rotation="'+delta+'"]').click();assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,id),expected);assert.equal(await page.locator('#rdObjectContextMenu').count(),0);
 }
 await page.locator('#undoBtn').click();assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,id),180);await page.locator('#redoBtn').click();assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,id),0);
 await openMenu(1430,990);await trigger.focus();await page.keyboard.press('ArrowLeft');assert.equal(await sub.isVisible(),true);assert.equal(await page.locator('[data-context-rotation="-90"]').evaluate(n=>n===document.activeElement),true);
 const bounds=await sub.boundingBox();assert.ok(bounds.x>=0&&bounds.y>=0&&bounds.x+bounds.width<=1440&&bounds.y+bounds.height<=1000);
-await page.keyboard.press('End');assert.equal(await page.locator('[data-context-rotation="180"]').evaluate(n=>n===document.activeElement),true);await page.keyboard.press('Enter');assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,id),180);
+await page.keyboard.press('End');assert.equal(await sub.locator('[data-context-flip="y"]').evaluate(n=>n===document.activeElement),true);await page.keyboard.press('Enter');assert.deepEqual(await page.evaluate(id=>{const d=audit.doc.devices.find(d=>d.id===id);return [d.rotation,!!d.flipX,!!d.flipY]},id),[0,false,true]);
+await openMenu();await trigger.hover();await sub.locator('[data-context-flip="x"]').click();assert.deepEqual(await page.evaluate(id=>{const d=audit.doc.devices.find(d=>d.id===id);return [d.rotation,!!d.flipX,!!d.flipY]},id),[0,true,true]);
+await page.locator('#undoBtn').click();assert.deepEqual(await page.evaluate(id=>{const d=audit.doc.devices.find(d=>d.id===id);return [d.rotation,!!d.flipX,!!d.flipY]},id),[0,false,true]);
 await openMenu();await trigger.hover();await page.screenshot({path:'../rotation-submenu.png'});await page.keyboard.press('Escape');assert.equal(await page.locator('#rdObjectContextMenu').count(),0);
 await page.evaluate(id=>{audit.doc.devices.find(d=>d.id===id).locked=true;audit.render()},id);await openMenu();assert.equal(await trigger.isDisabled(),true);
 await page.evaluate(id=>{audit.doc.devices.find(d=>d.id===id).locked=false;audit.doc.layers.find(l=>l.id===audit.doc.devices.find(d=>d.id===id).layerId||l.id==='main').locked=true;audit.render()},id);await openMenu();assert.equal(await trigger.isDisabled(),true);
-assert.deepEqual(errors,[]);console.log('PASS: rotation submenu hover, four signed angles, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.');
+assert.deepEqual(errors,[]);console.log('PASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.');
 
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

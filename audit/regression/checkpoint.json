@@ -8,7 +8,7 @@
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V418-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "00e84ded4cce21ec7ce143dc52ee11a485e5e7ba",
+  "inventory_blob_sha": "7a21daeae0c80715f477aeb05d12de647148d02d",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
@@ -1929,6 +1929,21 @@
     }
   ],
   "rd_full_professional_audit": {
+    "v418_selection_and_rotation_tests": {
+      "status": "TEST_HARNESS_FIXED",
+      "stages": [
+        "RD-AUD-05",
+        "RD-AUD-11",
+        "RD-AUD-18"
+      ],
+      "ids": [
+        "RD-BUG-TEST-0002",
+        "RD-BUG-TEST-0003"
+      ],
+      "source_head": "de5903b4e5f5a368a14665672f82ec4887172080",
+      "evidence": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
+      "runtime": "5 distinct scoped Chromium controls passed; full stages remain open"
+    },
     "RD-BUG-ARCH-0001": {
       "status": "SOURCE_FIXED",
       "stage": "RD-AUD-01",
