@@ -4974,10 +4974,10 @@
     },
     {
       "path": "tests/catalog-display.test.cjs",
-      "blob_sha": "6e1fbee761e7830a7864fdc855a6b96361d6ce2d",
+      "blob_sha": "406fb4664509d5b4df923835f4f8b69fea8fbff5",
       "mode": "100644",
-      "bytes": 1920,
-      "lines": 21,
+      "bytes": 2170,
+      "lines": 24,
       "category": "test_source_static_only",
       "binary": false
     },

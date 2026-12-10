@@ -4,11 +4,11 @@
   "branch": "main",
   "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_FOCUSED_CACHE_FIX",
   "execution_timestamp": "2026-12-10",
-  "source_head": "2f1c2cd61dce409eb74eb224cbd4a8854f5af7e3",
+  "source_head": "d98702b669a694d3e6134dd345e3c21a2ef95c8b",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V417-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "3b7f2168175e9721320510d7ef55f7d6a5be7534",
+  "inventory_blob_sha": "b8b801ae4d990066a80156dcb9c9705ff8887323",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
@@ -1707,7 +1707,7 @@
     "reason": "V416-R changed next sequential source blob; focused work does not earn sequential coverage."
   },
   "validation": {
-    "automated_tests": "BASELINE_V416_264_PASS_61_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE; V417_TARGETED_4_PASS",
+    "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
     "build": "NOT_RUN",
     "compilation": "NOT_RUN",
     "browser_runtime": "V417_CANDIDATE_WARM_CACHE_CHROMIUM_PASS",
@@ -1927,6 +1927,12 @@
       "status": "SOURCE_FIXED",
       "stage": "RD-AUD-01",
       "evidence": "audit/professional-audit/rd-aud-01-v417-cache-2026-12-10.md"
+    },
+    "RD-BUG-TEST-0001": {
+      "status": "TEST_HARNESS_FIXED",
+      "stage": "RD-AUD-18",
+      "cause": "Catalog-display VM mock did not expose newly required RoomEquipment methods. Test now loads shipped catalog and equipment scripts; all original assertions retained.",
+      "evidence": "Targeted 2 PASS, full suite 265 PASS / 60 FAIL / 1 SKIP. V415 had the same 60 remaining failing case names."
     }
   }
 }
