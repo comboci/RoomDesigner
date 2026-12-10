@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V415",
-    "project_evolution_version": "V415",
+    "software_version": "V416",
+    "project_evolution_version": "V416",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V415-R",
+  "current_source_release": "V416-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -2005,6 +2005,12 @@
       "version": "V415-R",
       "date": "2026-12-10",
       "change": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V416-R",
+      "date": "2026-12-10",
+      "change": "جمع‌بندی هندآف طراح: حفاظت تعریف تجهیزات سفارشی و SVG آن‌ها، درج مستقیم جهت نصب با پارت‌نامبر دقیق، به‌روزرسانی پرش کابل در جابه‌جایی صفحه‌کلید و جلوگیری از خروجی DXF ناقص در خطای تبدیل/سقف هندسه. موارد نیازمند پذیرش واقعی باز باقی ماند.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
@@ -9228,6 +9234,23 @@
       "implementation_status": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
       "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-milestone-v415-2026-12-10.md"
+    },
+    {
+      "id": "RD416-DESIGNER-HANDOFF-CLOSURE",
+      "record_type": "source_remediation",
+      "module": "designer_handoff",
+      "source": "User follow-up to consolidated V411/V3/Save-Open/DXF-Panels handoff audit",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-10",
+      "source_head": "3b1d0447b1cab795912a8881d7ab2aac0ec4800c",
+      "target_version": "V416-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "خب الان کاری هستش که بتونی انجام بدی و یه کامیت جدیدی بکنی که این مباحث کامل جمع بشه؟",
+      "assistant_interpretation": "Close remaining evidenced source issues in one commit without guessing specifications or claiming runtime acceptance.",
+      "implementation_status": "جمع‌بندی هندآف طراح: حفاظت تعریف تجهیزات سفارشی و SVG آن‌ها، درج مستقیم جهت نصب با پارت‌نامبر دقیق، به‌روزرسانی پرش کابل در جابه‌جایی صفحه‌کلید و جلوگیری از خروجی DXF ناقص در خطای تبدیل/سقف هندسه. موارد نیازمند پذیرش واقعی باز باقی ماند.",
+      "runtime_status": "PENDING_USER; TEST=NOT_RUN; BUILD=NOT_RUN; BROWSER=NOT_RUN; CORELDRAW=NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -11283,6 +11306,20 @@
         "Three commercial identities and physical/electrical specifications remain pending.",
         "Full V415 milestone source audit and previous full audit debt OPEN."
       ]
+    },
+    {
+      "id": "RD416-DESIGNER-HANDOFF-CLOSURE-ANALYSIS",
+      "record_id": "RD416-DESIGNER-HANDOFF-CLOSURE",
+      "created_at": "2026-12-10",
+      "module": "designer_handoff",
+      "problem": "Current custom catalog templates lost on refresh; exact mounting-code search inserts default orientation; keyboard preview loses crossing decoration; DXF skips over-budget or failed paths.",
+      "decision": "Preserve explicitly current custom templates; copy stock only for exact alternate mount; recalculate visible crossing paths; fail closed on DXF path errors.",
+      "remaining_risks": [
+        "Real designer NRD and DXF not supplied; cross-browser/Revision acceptance pending.",
+        "CorelDRAW grouping and SVG/PDF parity pending; R12 limitations.",
+        "Three part numbers and physical/electrical specs pending; tight/bend wire intersections remain.",
+        "Full sequential audit and previous milestone debt OPEN."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12851,17 +12888,24 @@
       "date": "2026-12-10",
       "change": "اصلاح تطابق بصری فرمان‌های محصولات NSP با عکس‌های هندآف، پیش‌فرض اختصاصی CR3R نگین افقی، جستجوی پارت‌نامبر جهت نصب و حفظ شناسه‌های قدیمی SVG. ممیزی متمرکز مرز V415؛ Run/Review/Test با مالک.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V416-R",
+      "date": "2026-12-10",
+      "change": "جمع‌بندی هندآف طراح: حفاظت تعریف تجهیزات سفارشی و SVG آن‌ها، درج مستقیم جهت نصب با پارت‌نامبر دقیق، به‌روزرسانی پرش کابل در جابه‌جایی صفحه‌کلید و جلوگیری از خروجی DXF ناقص در خطای تبدیل/سقف هندسه. موارد نیازمند پذیرش واقعی باز باقی ماند.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V415-R",
+    "release": "V416-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "PENDING_USER",
-    "audit": "Focused reference correction and V415 milestone; full audit OPEN. audit/professional-audit/rd-milestone-v415-2026-12-10.md"
+    "audit": "Focused designer handoff closeout, full audit OPEN. audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V416-R owner acceptance: preserve current custom equipment and SVG on reload and NRD transfer; exact CR3R-NE-L click/drag; keyboard crossings including stationary cable; DXF actual file and CorelDRAW; three commercial identities/specs pending. Tests/build NOT_RUN.",
       "V415-R owner acceptance: search CR3R-NE-L, insert portrait family and set landscape, compare 12L/9R/8R Atlas/8R Almas/3R/4L/4R faces in iconic and real modes; verify existing custom icon arrays, NRD, PDF, DXF and CorelDRAW. No tests/build run.",
       "V414-R owner acceptance: DXF nested panel icon locations, scaling, clipping, rotated/resized device, text orientation and independent blocks; compare CorelDRAW against canvas/PDF. No tests/build run.",
       "V413-R owner acceptance: all 13 products, actual reference visual comparison, code confirmation, physical/electrical specifications, NRD/PDF/DXF and CorelDRAW.",

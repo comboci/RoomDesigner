@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_NSP_PRODUCTS_REFERENCE_CORRECTION_SOURCE_ONLY",
+  "execution_source": "USER_DESIGNER_HANDOFF_CONSOLIDATION_SOURCE_ONLY",
   "execution_timestamp": "2026-12-10",
-  "source_head": "e7923010c47660942e95823421917c4fda39024e",
+  "source_head": "3b1d0447b1cab795912a8881d7ab2aac0ec4800c",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V415-R",
+  "product_release": "V416-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "e91b7248a3e4013701849becffa69578a3448516",
+  "inventory_blob_sha": "a0139e409df26859662c340149703a82e02e7434",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "V415 focused reference/installation search correction; no new full/sequential review credit. Changed blobs unread.",
+  "coverage_note": "V416 focused designer handoff closeout; no new full/sequential review credit. Changed blobs unread.",
   "segments": [
     {
       "path": "index.html",
@@ -1657,6 +1657,38 @@
       "root_cause": "Photo references differed from stock icon semantics and mount-specific command order; exact mounted code absent from toolbox search.",
       "correction": "Versioned vector assets, synchronized library and catalog, stock-only explicit direction transition, mount code aliases in search.",
       "verification": "NOT_RUN; visual and runtime acceptance pending."
+    },
+    {
+      "id": "RD416-CUSTOM-NRD",
+      "path": "equipment-release.js; connection-model.js; index.html",
+      "root_cause": "Current explicit custom equipment templates were removed by catalog refresh; inline SVG ignored when placing them.",
+      "correction": "Preserve current non-stock custom templates, their inline/reference SVG on placement and bedside_table classification; no retired-stock revival.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "verification": "NOT_RUN; user runtime and visual acceptance pending."
+    },
+    {
+      "id": "RD416-MOUNT-INSERT",
+      "path": "equipment-release.js; index.html",
+      "root_cause": "Exact alternate mount part-number search displayed default orientation and inserted default mount.",
+      "correction": "Resolve unique exact alternate part number on template copy for thumbnail, code, click/drag insertion, size and stock icon list.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "verification": "NOT_RUN; user runtime and visual acceptance pending."
+    },
+    {
+      "id": "RD416-WIRE-PREVIEW",
+      "path": "index.html",
+      "root_cause": "Keyboard preview replaced jump paths with original routes and ignored stationary crossing cables; strand marks used original path.",
+      "correction": "Compute all visible crossing paths during connected-device nudge, use drawn route for marks in canvas/preview/DXF.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "verification": "NOT_RUN; user runtime and visual acceptance pending."
+    },
+    {
+      "id": "RD416-DXF-FAIL-CLOSED",
+      "path": "index.html",
+      "root_cause": "SVG path errors and safety limits silently skipped geometry during DXF export.",
+      "correction": "Throw descriptive errors and check terminal geometry budget before download.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "verification": "NOT_RUN; user runtime and visual acceptance pending."
     }
   ],
   "last_completed_segment": {
@@ -1668,11 +1700,11 @@
   },
   "next_segment": {
     "path": "connection-model.js",
-    "blob_sha": "326b27efd6a853636e7eccba5603c60305ae13b6",
+    "blob_sha": "8416de783c2bbd58640e75ff8bb9232229908e99",
     "start_line": 1,
     "end_line": 104,
     "status": "UNREAD",
-    "reason": "V412-R changed the next sequential source blob; focused work does not earn sequential coverage."
+    "reason": "V416-R changed next sequential source blob; focused work does not earn sequential coverage."
   },
   "validation": {
     "automated_tests": "NOT_RUN",
@@ -1681,7 +1713,7 @@
     "browser_runtime": "NOT_RUN",
     "runtime_acceptance": "PENDING_USER",
     "testing_owner": "USER",
-    "static_diff": "Focused V415-R reference corrections and mounting search; full milestone review OPEN",
+    "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER"
   },
@@ -1698,11 +1730,11 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git base inventory plus verified exact candidate Git tree blob metadata; no product execution",
-    "baseline_head": "e7923010c47660942e95823421917c4fda39024e",
-    "entries": 684,
+    "method": "Pinned Git base inventory verified against recursive tree; exact candidate Git blob metadata; no product execution",
+    "baseline_head": "3b1d0447b1cab795912a8881d7ab2aac0ec4800c",
+    "entries": 686,
     "no_product_execution": true,
-    "notes": "V415-R visual references; prior asset files retained; changed paths unread for sequential coverage."
+    "notes": "V416-R changed paths unread for sequential coverage."
   },
   "branch_review": {
     "branches": [
@@ -1877,6 +1909,15 @@
       "release": "V415-R",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "findings": 2,
+      "validation": "NOT_RUN",
+      "scope": "FOCUSED_STATIC_ONLY"
+    },
+    {
+      "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
+      "source_head": "3b1d0447b1cab795912a8881d7ab2aac0ec4800c",
+      "release": "V416-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "findings": 4,
       "validation": "NOT_RUN",
       "scope": "FOCUSED_STATIC_ONLY"
     }

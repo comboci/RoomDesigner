@@ -2,12 +2,14 @@
 (function(global){
  'use strict';
  const release='lighting-equipment-1';
- const architecture=new Set(['door','window','custom-architecture','bed','single_bed','double_bed','sliding_door','circle','toilet','television','sofa','armchair','table','desk','wardrobe','washbasin','shower','bathtub','kitchen_sink','cooktop','refrigerator','dining_chair','dressing_table','round_table','square_table','lamp','column','stairs']);
+ const architecture=new Set(['door','window','custom-architecture','bed','single_bed','bedside_table','double_bed','sliding_door','circle','toilet','television','sofa','armchair','table','desk','wardrobe','washbasin','shower','bathtub','kitchen_sink','cooktop','refrigerator','dining_chair','dressing_table','round_table','square_table','lamp','column','stairs']);
  const isArchitecture=d=>d.kind==='image'||d.category==='general'||d.category==='architecture'||architecture.has(d.kind);
  function defaults(){return global.EquipmentCatalogBuiltin.entries.flatMap(entry=>entry.variants.flatMap(variant=>(variant.orientationIds||[entry.orientation]).map(orientation=>{const t={...entry,lightingModel:variant.modelId,orientation,installationDirection:variant.defaultInstallationDirection||variant.installationDirectionIds?.[0]||null,category:'equipment',equipmentRelease:release,connectionModel:global.RoomConnections.version,ports:[],gangIcons:[...(entry.gangIcons||[])],gangIconColors:[...(entry.gangIconColors||[])]},resolved=variantFor(t),model=global.EquipmentCatalogBuiltin.models.find(m=>m.id===variant.modelId),direction=global.EquipmentCatalogBuiltin.orientations.find(o=>o.id===orientation),size={...(resolved.displaySizes?.[t.displayMode||'iconic']||{w:entry.w||50,h:entry.h||50})};if(t.displayMode==='real'&&resolved.realAspectRatio)size.h=size.w/resolved.realAspectRatio;else if(resolved.iconLayout)size.h=size.w*resolved.iconLayout.height/resolved.iconLayout.width;return {...t,...resolved.defaultValues,gangIcons:[...(resolved.defaultValues.gangIcons||t.gangIcons)],...size,paletteOrder:resolved.paletteOrder,name:entry.name,nameVersion:2,code:resolved.code,realAssetId:resolved.assetId,paletteVariantId:entry.catalogId+'/'+variant.modelId+'/'+orientation,paletteName:entry.name+(typeFor(entry)?.titleIncludesModel===false?'':' - '+model.name)+((variant.orientationIds||[]).length>1?' - '+direction.name:'')}})))}
 
  function appendMissingDefaults(items){return global.RoomConnections.resetCatalog(cleanCatalog(items))}
- function cleanCatalog(items){return [...defaults(),...(items||[]).filter(t=>isArchitecture(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators')]}
+ // Preserve explicit user-defined current equipment, not retired stock.
+ function isCurrentCustom(t){return !!t&&t.kind==='custom'&&t.category==='equipment'&&!t.catalogId&&t.equipmentRelease===release}
+ function cleanCatalog(items){return [...defaults(),...(items||[]).filter(t=>isArchitecture(t)||isCurrentCustom(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators')]}
  function cleanDocument(input,oldCatalog=[]){
   const d=JSON.parse(JSON.stringify(input));
   const architectureNames=new Set(oldCatalog.filter(isArchitecture).map(x=>x.name));
@@ -104,5 +106,14 @@
   const resolved=variantFor(d);if(!resolved)return [];
   return [...new Set([resolved.code,...installationDirectionsFor(d).map(m=>variantFor({...d,installationDirection:m.id})?.code)].filter(Boolean))];
  }
- global.RoomEquipment={release,validateCatalog,definitionFor,typeFor,familyFor,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
+ // A unique full alternate mounting code selects a copy of the stock template.
+ function catalogForPartNumber(d,query){
+  if(!d)return d;const q=String(query||'').trim().toLowerCase();if(!q)return d;const current=variantFor(d);
+  if(!current||String(current.code).toLowerCase()===q)return d;
+  const matches=installationDirectionsFor(d).map(m=>variantFor({...d,installationDirection:m.id})).filter(v=>v&&String(v.code).toLowerCase()===q);
+  if(matches.length!==1)return d;const next=matches[0],mode=d.displayMode||'iconic',size={...(next.displaySizes?.[mode]||{w:d.w,h:d.h})};
+  if(mode==='real'&&next.realAspectRatio)size.h=size.w/next.realAspectRatio;else if(mode==='iconic'&&next.iconLayout)size.h=size.w*next.iconLayout.height/next.iconLayout.width;
+  return {...d,...installationIconPatch(d,next.installationDirection),...size,installationDirection:next.installationDirection,code:next.code,realAssetId:next.assetId};
+ }
+ global.RoomEquipment={release,validateCatalog,definitionFor,typeFor,familyFor,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,catalogForPartNumber,isCurrentCustom,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
 })(globalThis);

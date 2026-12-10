@@ -72,7 +72,7 @@
  }
  function electricStrike(){return {catalogId:'electric-strike',kind:'electric-strike',category:'actuators',equipmentRelease:global.RoomEquipment.release,connectionModel:version,name:'قفل مقابل برقی',nameEn:'Electric Strike Lock',w:25,h:45,svgMode:'fit',showLabel:true,ports:[{id:'strike',name:'DO',type:'do',side:'top'}],svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 45"><g stroke="#304e65" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="2" width="19" height="41" rx="2" fill="#f5fbff"/><rect x="7" y="12" width="12" height="21" rx="1" fill="#dcecf4"/><path d="M7 17h8v11H7M12.5 5v4M12.5 36v4" fill="none"/><circle cx="12.5" cy="7" r="1" fill="#304e65"/><circle cx="12.5" cy="38" r="1" fill="#304e65"/></g></svg>'}}
  function resetCatalog(items){
- const kept=items.filter(t=>global.RoomEquipment.isArchitecture(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators').map(t=>t.category==='loads'?{...t,equipmentRelease:global.RoomEquipment.release}:t);
+ const kept=items.filter(t=>global.RoomEquipment.isArchitecture(t)||global.RoomEquipment.isCurrentCustom(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators').map(t=>t.category==='loads'?{...t,equipmentRelease:global.RoomEquipment.release}:t);
  const result=[...global.RoomEquipment.defaults(),...kept];
  for(const t of [...consumers(),electricStrike()])if(!result.some(x=>x.kind===t.kind))result.push(t);
  return JSON.stringify(result)===JSON.stringify(items)?items:result;
