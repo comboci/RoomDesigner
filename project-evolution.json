@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V419",
-    "project_evolution_version": "V419",
+    "software_version": "V420",
+    "project_evolution_version": "V420",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V419-R",
+  "current_source_release": "V420-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -9306,6 +9306,22 @@
       "implementation_status": "تشخیص عبور روی رأس داخلی، بدون افزودن اتصال یا تغییر مسیر ذخیره‌شده.",
       "runtime_status": "Isolated Chromium Canvas/DXF/PDF scoped PASS; owner and CorelDRAW pending",
       "verification_evidence": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-UI-0001",
+      "record_type": "source_remediation",
+      "module": "workspace recovery / panel ports",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; RD-AUD-02/10/18",
+      "source_actor": "user",
+      "recorded_by": "Dot",
+      "created_at": "2026-12-10",
+      "source_head": "49d3b238fe76f0a417ac3f1e32311c85709b1aea",
+      "target_version": "V420-R",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "user_statement": "همه دکمه‌ها، پنل خصوصیات، بازیابی و پورت‌ها را بررسی کن و نقص را روی مین اصلاح کن",
+      "implementation_status": "انتقال سه کنترل بازیابی به منو، بدون تغییر منطق بازیابی یا داده",
+      "runtime_status": "Chromium desktop/mobile emulation validated; full acceptance pending",
+      "verification_evidence": "audit/professional-audit/rd-aud-02-10-v420-recovery-controls-2026-12-10.md"
     }
   ],
   "analyses": [
@@ -12967,13 +12983,19 @@
       "date": "2026-12-10",
       "change": "رسم پرش در تقاطع روی رأس داخلی کابل، با حفظ اتصالات و منطق تماس.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V420-R",
+      "date": "2026-12-10",
+      "change": "رفع تداخل کنترل‌های بازیابی با افزودن پورت و حفظ خروجی و بازیابی آرشیو.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V419-R",
+    "release": "V420-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md"
+    "audit": "audit/professional-audit/rd-aud-02-10-v420-recovery-controls-2026-12-10.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",

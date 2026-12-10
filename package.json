@@ -1,6 +1,6 @@
 {
   "name": "room-designer",
-  "version": "419.0.0",
+  "version": "420.0.0",
   "private": true,
   "engines": {
     "node": ">=22 <25"
