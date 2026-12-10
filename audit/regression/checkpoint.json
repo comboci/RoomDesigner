@@ -8,7 +8,7 @@
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V417-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "b8b801ae4d990066a80156dcb9c9705ff8887323",
+  "inventory_blob_sha": "995b138ec743a4d901e53d3c44f3404786c86e61",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
@@ -1933,6 +1933,15 @@
       "stage": "RD-AUD-18",
       "cause": "Catalog-display VM mock did not expose newly required RoomEquipment methods. Test now loads shipped catalog and equipment scripts; all original assertions retained.",
       "evidence": "Targeted 2 PASS, full suite 265 PASS / 60 FAIL / 1 SKIP. V415 had the same 60 remaining failing case names."
+    },
+    "RD-BUG-DOC-0001": {
+      "status": "DOC_FIXED_RUNTIME_CHECKS_SCOPED",
+      "stage": "RD-AUD-03 / RD-AUD-17",
+      "source_head": "963edef0bf83290cb8384deb40755cdf17a0ed6e",
+      "product_release": "V417-R",
+      "evidence": "audit/professional-audit/rd-aud-03-17-v417-launch-origin-2026-12-10.md",
+      "tested_at": "2026-12-10T14:45:10.333238+00:00",
+      "verified_readme_blob": "a9918cd79e543ae371faccf1ab5be24bc11cc2ff"
     }
   }
 }

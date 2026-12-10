@@ -62,7 +62,19 @@ Use sequential integer versions: v4, v5, v6, … (no semantic dotted versions). 
 
 ## Run
 
-Open `index.html` in a normal browser. For iPhone, host on HTTPS (for example GitHub Pages); opening a downloaded HTML file through iOS Files/preview may disable interactive JavaScript.
+Serve the complete RoomDesigner folder from a trusted HTTPS origin (for example,
+GitHub Pages), or from a loopback HTTP address such as `http://localhost:8000`
+on the same computer. Use a browser that supports Web Locks in that context.
+Opening `index.html` directly from disk or an iOS Files preview is not a
+supported editing setup. Plain HTTP at a LAN IP is not equivalent to loopback:
+when Web Locks are unavailable, normal editing is blocked to protect data.
+
+Autosave and recovery data are tied to the exact scheme, host, port, and browser
+profile. Even `localhost` and `127.0.0.1` use different stores. Before moving
+to another address, browser profile, or device, export the project as NRD from
+the original address and import it at the destination. A blank drawing at the
+new address does not mean the original was deleted. Keep the original site
+data intact; an NRD is not a full browser-workspace backup.
 
 ## Deployment (GitHub Pages)
 
