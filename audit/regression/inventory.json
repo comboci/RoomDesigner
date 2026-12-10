@@ -4478,6 +4478,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-01-v417-cache-2026-12-10.md",
+      "blob_sha": "5fb8abb1823119fd3708e0654e83bbd21d6cf3b8",
+      "mode": "100644",
+      "bytes": 2376,
+      "lines": 9,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4686,7 +4695,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "850975cf934d1b5e6c7c0a7f57dd0f69de39baae",
+      "blob_sha": "51a156f88ea4b9d2a20c6be640e9090dda69cd20",
       "mode": "100644",
       "bytes": 665736,
       "lines": 4172,
@@ -4704,7 +4713,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "34499012ea938c239bf22796006f771f1c536300",
+      "blob_sha": "c469a311dbc3079ba8a11e4f7190511c27a69f1b",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4713,7 +4722,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "d4409375bf51b5823ed89e334350320447ca6a11",
+      "blob_sha": "2f6ffc8405029ca8a00fbfba11aaa8f66ab5e501",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4731,10 +4740,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "6c7f652fa88e2e73957b21eee4d26710c790f0e2",
+      "blob_sha": "940a9ac0685160dd1c4a40d4ac73c5d5e13b5f2e",
       "mode": "100644",
-      "bytes": 895948,
-      "lines": 12954,
+      "bytes": 897755,
+      "lines": 12984,
       "category": "source_or_configuration",
       "binary": false
     },

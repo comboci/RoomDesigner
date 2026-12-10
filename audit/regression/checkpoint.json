@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "USER_DESIGNER_HANDOFF_CONSOLIDATION_SOURCE_ONLY",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_FOCUSED_CACHE_FIX",
   "execution_timestamp": "2026-12-10",
-  "source_head": "3b1d0447b1cab795912a8881d7ab2aac0ec4800c",
+  "source_head": "2f1c2cd61dce409eb74eb224cbd4a8854f5af7e3",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V416-R",
+  "product_release": "V417-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "a0139e409df26859662c340149703a82e02e7434",
+  "inventory_blob_sha": "3b7f2168175e9721320510d7ef55f7d6a5be7534",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "V416 focused designer handoff closeout; no new full/sequential review credit. Changed blobs unread.",
+  "coverage_note": "Focused warm-cache fix; prior exact-blob evidence preserved; changed index.html requires new exact-blob reads. Full audit is open.",
   "segments": [
     {
       "path": "index.html",
@@ -1707,11 +1707,11 @@
     "reason": "V416-R changed next sequential source blob; focused work does not earn sequential coverage."
   },
   "validation": {
-    "automated_tests": "NOT_RUN",
+    "automated_tests": "BASELINE_V416_264_PASS_61_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE; V417_TARGETED_4_PASS",
     "build": "NOT_RUN",
     "compilation": "NOT_RUN",
-    "browser_runtime": "NOT_RUN",
-    "runtime_acceptance": "PENDING_USER",
+    "browser_runtime": "V417_CANDIDATE_WARM_CACHE_CHROMIUM_PASS",
+    "runtime_acceptance": "FULL_ACCEPTANCE_PENDING",
     "testing_owner": "USER",
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
@@ -1921,5 +1921,12 @@
       "validation": "NOT_RUN",
       "scope": "FOCUSED_STATIC_ONLY"
     }
-  ]
+  ],
+  "rd_full_professional_audit": {
+    "RD-BUG-ARCH-0001": {
+      "status": "SOURCE_FIXED",
+      "stage": "RD-AUD-01",
+      "evidence": "audit/professional-audit/rd-aud-01-v417-cache-2026-12-10.md"
+    }
+  }
 }
