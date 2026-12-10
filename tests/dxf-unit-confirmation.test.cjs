@@ -3,16 +3,16 @@
 const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs'),path=require('node:path'),{JSDOM}=require('jsdom');
 const {extractFunction}=require('./source-harness.cjs');
 const importer=fs.readFileSync(path.join(__dirname,'..','assets','dxf-import.js'),'utf8');
-function harness(unitCode=6,unit={factor:100,name:'متر'}){
+function harness(unitCode=6){
  const dom=new JSDOM('<!doctype html><html><body></body></html>',{url:'https://roomdesigner.test',runScripts:'outside-only',pretendToBeVisual:true});
  const w=dom.window;w.HTMLDialogElement.prototype.showModal=function(){this.open=true};w.HTMLDialogElement.prototype.close=function(){this.open=false};
- const segments=[{a:{x:0,y:0},b:{x:400,y:200},layer:'walls'}];
- w.RoomDXF={
-  parse:()=>({segments,layers:[{name:'walls',off:false,frozen:false,color:7,count:1}],unit,unitCode,warnings:{}}),
-  bounds:()=>({x:0,y:0,w:400,h:200}),select:()=>segments,architectural:()=>true
- };
+ // Match the browser bootstrap: real byte decoder and DXF parser in the same realm.
+ w.TextDecoder=require('node:util').TextDecoder;
+ for(const asset of ['assets/dxf-encoding.js','dxf-engine.js'])w.eval(fs.readFileSync(path.join(__dirname,'..',asset),'utf8'));
  w.eval(importer);
- const file={name:'units.dxf',size:80,text:async()=>'DXF'};
+ const raw=['0','SECTION','2','HEADER','9','$INSUNITS','70',String(unitCode),'0','ENDSEC','0','SECTION','2','ENTITIES','0','LINE','8','walls','10','0','20','0','11','400','21','-200','0','ENDSEC','0','EOF',''].join('\n');
+ const bytes=new w.Uint8Array(Buffer.from(raw,'ascii'));
+ const file={name:'units.dxf',size:bytes.length,arrayBuffer:async()=>bytes.buffer};
  let imported=null;
  return {w,file,open:async()=>{await w.RoomDXFImport.open(file,async data=>{imported=data});return w.document.querySelector('#dxfImportDialog')},
   get imported(){return imported},close:()=>dom.window.close()};
@@ -30,7 +30,9 @@ test('DXF with meter INSUNITS is blocked while default centimeter factor is not 
 });
 test('explicit acceptance records both source and chosen DXF units in the import payload',async()=>{
  const h=harness();try{
-  const d=await h.open();d.querySelector('[data-dxf-confirm-unit]').click();
+  const d=await h.open(),button=d.querySelector('[data-dxf-import]');
+  button.click();await micro();assert.equal(h.imported,null,'disabled button must not apply the geometry');
+  d.querySelector('[data-dxf-confirm-unit]').click();
   assert.equal(d.querySelector('[data-dxf-import]').disabled,false);
   d.querySelector('[data-dxf-import]').click();await micro();
   assert.equal(h.imported.unitConfirmation.confirmed,true);
@@ -62,7 +64,7 @@ test('changing a custom scale revokes approval and requires explicit reapproval'
  }finally{h.close()}
 });
 test('unknown or unitless DXF also requires explicit confirmation',async()=>{
- const h=harness(0,null);try{
+ const h=harness(0);try{
   const d=await h.open();
   assert.match(d.querySelector('[data-dxf-source-units]').textContent,/بدون/);
   assert.equal(d.querySelector('[data-dxf-import]').disabled,true);

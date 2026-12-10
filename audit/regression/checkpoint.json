@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_PRINT_FONT_TEST_ORACLE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_UNIT_TEST_FIXTURE",
   "execution_timestamp": "2026-12-10",
-  "source_head": "f7e7aa5259256567d1478452162ce91f500bfce1",
+  "source_head": "3acfa6a0e8450a9cc0e007b73917dabadf6b927e",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V421-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "9012caff7c13b47ea16f52cfde2cf8313262ddc7",
+  "inventory_blob_sha": "3d476839ccb020df2ea71f23644d4531b5290395",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2060,5 +2060,11 @@
     "finding": "RD-BUG-TEST-0005",
     "baseline": "f7e7aa5259256567d1478452162ce91f500bfce1",
     "report": "audit/professional-audit/rd-aud-12-18-v421-print-font-oracle-2026-12-10.md"
+  },
+  "professional_audit_dxf_units": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0006",
+    "baseline": "3acfa6a0e8450a9cc0e007b73917dabadf6b927e",
+    "report": "audit/professional-audit/rd-aud-13-14-18-v421-dxf-confirmation-2026-12-11.md"
   }
 }

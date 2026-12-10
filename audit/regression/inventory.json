@@ -4559,6 +4559,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-14-18-v421-dxf-confirmation-2026-12-11.md",
+      "blob_sha": "e04bdb8cfbf30cc5d811f30990a0710c4707505d",
+      "mode": "100644",
+      "bytes": 1619,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5343,10 +5352,10 @@
     },
     {
       "path": "tests/dxf-unit-confirmation.test.cjs",
-      "blob_sha": "6fec7f244d1eb905b913335a86b23d9158dca766",
+      "blob_sha": "2c577f3d7798d1a6e7441bd63e043a1c45c89819",
       "mode": "100644",
-      "bytes": 4665,
-      "lines": 79,
+      "bytes": 5073,
+      "lines": 81,
       "category": "test_source_static_only",
       "binary": false
     },
