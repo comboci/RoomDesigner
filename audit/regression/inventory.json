@@ -4550,6 +4550,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-12-18-v421-print-font-oracle-2026-12-10.md",
+      "blob_sha": "6382ffeaf3557bca6cf6473af2e043929bfabe5a",
+      "mode": "100644",
+      "bytes": 2052,
+      "lines": 9,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5838,10 +5847,10 @@
     },
     {
       "path": "tests/print-font.browser.test.cjs",
-      "blob_sha": "042302a404e80aabea02b2122d35a60f9edeb014",
+      "blob_sha": "b6e8f5a1ee18d42db03da3fb776704e4c50754d6",
       "mode": "100644",
-      "bytes": 5613,
-      "lines": 24,
+      "bytes": 7356,
+      "lines": 57,
       "category": "test_source_static_only",
       "binary": false
     },
