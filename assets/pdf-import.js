@@ -20,7 +20,7 @@ async function open(file,onImport){
  const errorText=e=>e?.name==='PasswordException'?'این PDF رمز دارد؛ ابتدا نسخهٔ بدون رمز آن را انتخاب کنید.':e?.name==='InvalidPDFException'?'فایل PDF معتبر یا قابل خواندن نیست.':'خواندن PDF انجام نشد. فایل دیگری انتخاب کنید.';
  const close=(force=false)=>{if(closed)return true;if(busy&&!force)return false;closed=true;previewToken++;observer?.disconnect();resizeObserver?.disconnect();if(loading)loading.destroy().catch(()=>{});dialog.close();dialog.remove();if(active?.dialog===dialog)active=null;return true};
  active={dialog,close};
- dialog.querySelectorAll('[data-pdf-close]').forEach(b=>b.onclick=close);dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
+ dialog.querySelectorAll('[data-pdf-close]').forEach(b=>b.onclick=()=>close());dialog.addEventListener('cancel',e=>{e.preventDefault();close()});
  $('[data-pdf-name]').textContent=file.name;
  function fitPreview(){const canvas=stage.querySelector('canvas'),box=$('.pdf-preview');if(canvas)stage.style.width=Math.max(1,Math.min(box.clientWidth-20,(box.clientHeight-20)*canvas.width/canvas.height))+'px'}
  resizeObserver=new ResizeObserver(fitPreview);resizeObserver.observe($('.pdf-preview'));

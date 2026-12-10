@@ -231,9 +231,9 @@
     },
     {
       "path": "assets/pdf-import.js",
-      "blob_sha": "2f672370331976706ebfe8d3f1679f2213db12e0",
+      "blob_sha": "1257278faf3ffa4a35fc4efa00d61adbafe6d14d",
       "mode": "100644",
-      "bytes": 16975,
+      "bytes": 16981,
       "lines": 106,
       "category": "source_or_configuration",
       "binary": false
@@ -4586,6 +4586,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-14-18-v423-pdf-lifecycle-2026-12-11.md",
+      "blob_sha": "8b37afef5ce6afb9ebe1fbd9aac0db419e921f9b",
+      "mode": "100644",
+      "bytes": 1809,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4794,10 +4803,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "5865ea4f3e26cf702316333d9444a8dc8abea953",
+      "blob_sha": "2d7ed163c9c738e8a3ad0c9bdab3986eb78f4d49",
       "mode": "100644",
-      "bytes": 666839,
-      "lines": 4186,
+      "bytes": 666962,
+      "lines": 4188,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4812,7 +4821,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "f1c67d1073d8e6ddc079bb532417623c46e89cd4",
+      "blob_sha": "4aa91c1c9e761b388663b5293cd11dab514ee36d",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4821,7 +4830,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "e1324068f5b293e5706af7f038f55aac7114667c",
+      "blob_sha": "14f96ce06ce89f7cee2e5ee19e8ea669fac1c060",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4839,10 +4848,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "2b6fbf78f7c46b8bbbf894ac1e64fd461b64cb4e",
+      "blob_sha": "93c1e626ee5464624d959a3b46e6143c8bfc5048",
       "mode": "100644",
-      "bytes": 904064,
-      "lines": 13098,
+      "bytes": 904581,
+      "lines": 13105,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5734,6 +5743,15 @@
       "mode": "100644",
       "bytes": 1352,
       "lines": 24,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/pdf-import-autosave.browser.test.cjs",
+      "blob_sha": "42aa2e0cbc4146aa471a11a1c2ffc192d9fef96d",
+      "mode": "100644",
+      "bytes": 6187,
+      "lines": 74,
       "category": "test_source_static_only",
       "binary": false
     },

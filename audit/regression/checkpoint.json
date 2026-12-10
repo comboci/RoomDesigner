@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_LIFECYCLE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_PDF_LIFECYCLE",
   "execution_timestamp": "2026-12-10",
-  "source_head": "44dd36c21e6818a0ddbadcac93c6bbf07950cfa7",
+  "source_head": "bc70f9dcb130398dbe9862f125764304a1de5750",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V422-R",
+  "product_release": "V423-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "e3dd9e2bb9d300e64984e1e4b4ec765a0e8b42c5",
+  "inventory_blob_sha": "0e27ebcf044bf25681850be05a1d2937a2d24b8f",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -863,7 +863,7 @@
       "actual_read_end_line": 106,
       "reviewed_start_line": 1,
       "reviewed_end_line": 106,
-      "status": "REVIEWED_WITH_FINDING",
+      "status": "STALE_HISTORICAL_AFTER_V423",
       "findings": [
         "RD398-N6-IMPORT-EXPORT-TRUST"
       ],
@@ -2082,5 +2082,15 @@
     "baseline": "44dd36c21e6818a0ddbadcac93c6bbf07950cfa7",
     "report": "audit/professional-audit/rd-aud-14-18-v422-dxf-lifecycle-2026-12-11.md",
     "validation": "Chromium scoped exact-script and instrumented PASS; Ctrl+O file chooser timed out once; Node 26 PASS. Native Corel and DWG NOT_RUN."
+  },
+  "professional_audit_pdf_lifecycle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "findings": [
+      "RD-BUG-PDF-0001",
+      "RD-BUG-PDF-0002"
+    ],
+    "baseline": "bc70f9dcb130398dbe9862f125764304a1de5750",
+    "report": "audit/professional-audit/rd-aud-14-18-v423-pdf-lifecycle-2026-12-11.md",
+    "validation": "Chromium paired synthetic PDF and independent six-page import PASS; Node 24 PASS. Safari/iOS and full acceptance NOT_RUN."
   }
 }
