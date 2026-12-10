@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_RECOVERY_CONTROL_PLACEMENT",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_PORT_CONTRACT_TESTS",
   "execution_timestamp": "2026-12-10",
-  "source_head": "49d3b238fe76f0a417ac3f1e32311c85709b1aea",
+  "source_head": "620c022ea10abec4c949eb443d1425ae49bc4fe6",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V420-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "72178353d65a231743e518a11a5c4e0699f62596",
+  "inventory_blob_sha": "c65afa9f9d8e5a62cc6629798992dc0f007f235c",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused recovery-control fix; previous changed blob coverage retained as historical, no full acceptance.",
@@ -1701,6 +1701,12 @@
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "severity": "P2",
       "evidence": "audit/professional-audit/rd-aud-02-10-v420-recovery-controls-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-TEST-0004",
+      "status": "TEST_HARNESS_FIXED",
+      "severity": "P3",
+      "evidence": "audit/professional-audit/rd-aud-10-18-v420-catalog-port-contract-2026-12-10.md"
     }
   ],
   "last_completed_segment": {
@@ -2003,6 +2009,17 @@
         "RD-AUD-18"
       ],
       "tested_baseline": "49d3b238fe76f0a417ac3f1e32311c85709b1aea"
+    },
+    "catalog_port_contract_fixture": {
+      "id": "RD-BUG-TEST-0004",
+      "status": "TEST_HARNESS_FIXED",
+      "severity": "P3",
+      "evidence": "audit/professional-audit/rd-aud-10-18-v420-catalog-port-contract-2026-12-10.md",
+      "stages": [
+        "RD-AUD-10",
+        "RD-AUD-18"
+      ],
+      "runtime": "Chromium equipment ports PASS, Node 10 PASS; release unchanged"
     }
   }
 }

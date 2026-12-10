@@ -4532,6 +4532,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-10-18-v420-catalog-port-contract-2026-12-10.md",
+      "blob_sha": "d852efe39ae2e1cf3b6b681b9aecfaf88863fe0c",
+      "mode": "100644",
+      "bytes": 1709,
+      "lines": 5,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5082,9 +5091,9 @@
     },
     {
       "path": "tests/connection-model.test.cjs",
-      "blob_sha": "75ae1d4090a57a7171ffc7e6742c43ea41d62b5d",
+      "blob_sha": "c04484bddbeb9a1da1658f5d4ca15d10665715f5",
       "mode": "100644",
-      "bytes": 5443,
+      "bytes": 5633,
       "lines": 45,
       "category": "test_source_static_only",
       "binary": false
@@ -5334,10 +5343,10 @@
     },
     {
       "path": "tests/equipment-ports.browser.test.cjs",
-      "blob_sha": "fce32aec5300cb9df8eb1276661195089f83dfbc",
+      "blob_sha": "e000c6ceaa60dc6bf8d100f14a7fbb37d9ba9733",
       "mode": "100644",
-      "bytes": 8376,
-      "lines": 29,
+      "bytes": 8953,
+      "lines": 38,
       "category": "test_source_static_only",
       "binary": false
     },

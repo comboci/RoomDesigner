@@ -17,7 +17,7 @@ function legacy(){const device={id:'main',kind:'custom',equipmentRelease:context
 test('five separate physical connection types; published catalog equals offline data',()=>{
  assert.deepEqual(plain(model.colors),{power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB'});
  assert.equal(Object.keys(model.types()).length,5);
- const json=JSON.parse(fs.readFileSync(path.join(root,'data/equipment-catalog.json')));assert.deepEqual(plain(context.EquipmentCatalogBuiltin),json);assert.equal(json.entries.length,31);
+ const json=JSON.parse(fs.readFileSync(path.join(root,'data/equipment-catalog.json')));assert.deepEqual(plain(context.EquipmentCatalogBuiltin),json);assert.equal(json.entries.filter(e=>!e.catalogId.startsWith('rd413-')).length,31);assert.equal(json.entries.filter(e=>e.catalogId.startsWith('rd413-')).length,10);assert.equal(new Set(json.entries.map(e=>e.catalogId)).size,41);
  for(const e of json.entries)for(const p of e.ports)assert.ok(Object.hasOwn(model.types(),p.type));
  assert.equal(model.consumers().length,6);for(const t of model.consumers())assert.ok(t.svgAssetId);
 });
