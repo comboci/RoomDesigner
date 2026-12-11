@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V444",
-    "project_evolution_version": "V444",
+    "software_version": "V445",
+    "project_evolution_version": "V445",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V444-R",
+  "current_source_release": "V445-R",
+  "v445_dxf_unicode_export_audit": {
+    "release": "V445-R",
+    "finding": "RD-BUG-DXF-0008",
+    "baseline": "fadd377d2676ecbb45e85155fda82982c0de5a4b",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md",
+    "verification": "Exact V444 emitted incompatible R12/ANSI_1252 label with UTF-8 bytes. Unicode layer names and existing LINE/INSERT/TEXT entities pass actual Chromium download and ezdxf1.4.5 in AC1021, with exact geometry and units; ASCII hotel control byte-identical. 77 related Node assertions passed. Native CAD, CorelDRAW and Persian TEXT/font rendering remain untested or out of this fix."
+  },
   "v444_dxf_entity_aci_audit": {
     "release": "V444-R",
     "finding": "RD-BUG-DXF-0011",
@@ -2112,6 +2120,12 @@
       "date": "2026-12-11",
       "summary": "Preserve explicit LINE ACI in repeated DXF import/export.",
       "evidence": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
+    },
+    {
+      "version": "V445-R",
+      "date": "2026-12-11",
+      "summary": "Emit R2007 DXF when generated fields require UTF-8.",
+      "evidence": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
     }
   ],
   "records": [
@@ -9482,6 +9496,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
+    },
+    {
+      "id": "RD-BUG-DXF-0008-V445",
+      "record_type": "functional-audit-finding",
+      "module": "DXF",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; owner requested large hotel DXF roundtrip",
+      "source_actor": "owner",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V445",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "DXF ایمپورت و اکسپورت با نقشهٔ بزرگ نمونهٔ هتل و انتخاب اجزا جامع آزمون شود.",
+      "assistant_interpretation": "Preserve Unicode fields already present in generated DXF without changing the ASCII output or redesigning text import.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
     }
   ],
   "analyses": [
@@ -13253,6 +13283,13 @@
       "finding": "RD-BUG-DXF-0011",
       "description": "Retain validated entity ACI on editable LINE geometry.",
       "verification": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
+    },
+    {
+      "version": "V445",
+      "date": "2026-12-11",
+      "finding": "RD-BUG-DXF-0008",
+      "description": "Preserve Unicode DXF layer names with a real AC1021 document; ASCII R12 output remains unchanged.",
+      "verification": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
     }
   ],
   "current_release_gate": {
