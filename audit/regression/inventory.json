@@ -4568,6 +4568,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-07-18-v427-orientation-2026-12-11.md",
+      "blob_sha": "0f8abecb2ea351ee97b94daf038775c55ecae407",
+      "mode": "100644",
+      "bytes": 1314,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-07-18-v427-outline-fixture-2026-12-11.md",
       "blob_sha": "98c8322db8573c564438c78fe11b9a744d7f4304",
       "mode": "100644",
@@ -4956,10 +4965,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "ca8e1231c3d967a362d79c347bad23c4840b3bdc",
+      "blob_sha": "8d56ab8cc2dd4457067496db2718ea49386cf8a1",
       "mode": "100644",
-      "bytes": 907238,
-      "lines": 13153,
+      "bytes": 907680,
+      "lines": 13160,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5811,10 +5820,10 @@
     },
     {
       "path": "tests/orientation-fields.browser.test.cjs",
-      "blob_sha": "5a4e988349cd0aea847a72491df2c619aec1f8a0",
+      "blob_sha": "3064521161b3f890c6daed7bca56becf6bce12d6",
       "mode": "100644",
-      "bytes": 4987,
-      "lines": 23,
+      "bytes": 6266,
+      "lines": 52,
       "category": "test_source_static_only",
       "binary": false
     },
