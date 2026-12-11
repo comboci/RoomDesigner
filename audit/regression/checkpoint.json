@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_MOBILE_CATALOG_IDENTITY",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_LIGHTING_VARIANT_FIXTURE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "9573cce2c0b0d650b091a4af84c5aab31fa6988f",
+  "source_head": "6acecba4bd5e8b6e408c9b8e657ab2f55488d05f",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V435-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "09a8bdc29eb3cf1e28113cd150118b296b59ffed",
+  "inventory_blob_sha": "13872835e1fc162fe1dbbae0278cd86433d68107",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2228,5 +2228,12 @@
     "baseline": "9573cce2c0b0d650b091a4af84c5aab31fa6988f",
     "report": "audit/professional-audit/rd-aud-07-v435-mobile-catalog-labels-2026-12-11.md",
     "validation": "Paired Chromium touch: 13 indistinguishable label groups (27 choices) eliminated, 48 ordered indices unchanged. Exact SOS-AZ and CR3R-AZ, reload, unknown labels and desktop fixed variants pass. No sequential static coverage credit. Physical mobile NOT_RUN."
+  },
+  "professional_audit_lighting_variant_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0020",
+    "baseline": "6acecba4bd5e8b6e408c9b8e657ab2f55488d05f",
+    "report": "audit/professional-audit/rd-aud-07-18-v435-lighting-model-fixture-2026-12-11.md",
+    "validation": "V435 old test times out looking for removed model selector. Current fixed SKU cards, real SVG/crop, exact code, resize/mode Undo and persisted references pass. Two Chromium suites, 11 Node tests. Product untouched."
   }
 }

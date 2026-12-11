@@ -10,40 +10,49 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 const root=page.locator('#deskProperties');
-await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===1)));
-assert.equal(await root.locator('[data-desk-prop="lightingModel"]').inputValue(),'negin');
-assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'1L-NE');
-let label=await page.locator('g[data-kind="device"] text').last().textContent();assert.ok(label.endsWith(' - نگین'));
-const iconic=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
-await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');
-assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'1L-AZ');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-1l-azin');
-assert.equal(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1))),iconic);
-assert.ok((await page.locator('g[data-kind="device"] text').last().textContent()).endsWith(' - آذین'));
-await root.locator('[data-desk-prop="displayMode"]').selectOption('real');
-let art=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(art.includes('#e9ca16'));assert.ok(art.includes('#020207'));const crop=art.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);assert.ok(crop[0]>290&&crop[0]<310&&crop[1]>240&&crop[1]<255&&crop[2]>430&&crop[2]<460);
-await root.locator('[data-desk-prop="w"]').fill('90');await root.locator('[data-desk-prop="h"]').fill('75');
-await root.locator('[data-desk-prop="lightingModel"]').selectOption('negin');
-assert.ok(!(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('#e9ca16'));
-assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]}),[90,75]);
-await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');
-await page.screenshot({path:'work/lighting-azin-real.png'});
-await root.locator('[data-desk-prop="displayMode"]').selectOption('code');
-assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>1L-AZ</text>'));
-await root.locator('[data-desk-prop="lightingModel"]').selectOption('negin');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>1L-NE</text>'));
-await page.locator('#undoBtn').click();await page.evaluate(()=>audit.select(audit.doc.devices.at(-1).id));assert.equal(await root.locator('[data-desk-prop="lightingModel"]').inputValue(),'azin');
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
-assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).lightingModel),'azin');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'1L-AZ');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
-await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===8)));
-assert.deepEqual(await root.locator('[data-desk-prop="lightingModel"] option').evaluateAll(nodes=>nodes.map(n=>n.value)),['negin']);
-for(const n of [2,3,4,6]){
- await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n)),n);
- assert.deepEqual(await root.locator('[data-desk-prop="lightingModel"] option').evaluateAll(nodes=>nodes.map(n=>n.value)),['negin','azin']);
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');await root.locator('[data-desk-prop="displayMode"]').selectOption('real');
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'l-azin');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'L-AZ');
- const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(raw.includes('#e9ca16'));assert.ok(raw.includes('stroke="#fff"'));
- await page.screenshot({path:'work/lighting-azin-'+n+'l.png'});
+const section=page.locator('[data-section="equipment"]');
+await section.locator('summary').click();
+const modelInputs=root.locator('[data-desk-prop="lightingModel"],[data-desk-prop="orientation"]');
+const codeTile=code=>section.locator('[data-desk-add][data-symbol-code="'+code+'"]');
+const inspect=()=>page.evaluate(()=>{
+ const d=audit.doc.devices.at(-1),svg=audit.effectiveArtwork(d);
+ return {id:d.id,code:d.code,variant:d.paletteVariantId,model:d.lightingModel,asset:d.realAssetId,mode:d.displayMode,w:d.w,h:d.h,svg};
+});
+async function put(code){
+ const tile=codeTile(code);assert.equal(await tile.count(),1,code);
+ await tile.locator('img').evaluate(img=>img.decode());
+ await tile.click();const d=await inspect();assert.equal(d.code,code);assert.ok(d.variant);
+ assert.equal(await modelInputs.count(),0,'model and orientation belong to the stock choice');
+ return d;
 }
-const gallery=await page.evaluate(()=>[1,2,3,4,6].map(n=>({n,svg:audit.effectiveArtwork({kind:'lighting-switch',gangCount:n,lightingModel:'azin',displayMode:'real',equipmentRelease:audit.catalog[0].equipmentRelease})})));
-await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;flex-wrap:wrap;gap:12px">'+gallery.map(({n,svg})=>'<div><p>'+n+'L-AZ</p><img width="260" height="260" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/azin-vector-gallery.png'});
-assert.deepEqual(errors,[]);console.log('PASS: default Negin, 1L Azin asset/model/code/derived label, unchanged iconic art, real image changes without resizing, code suffixes, Undo, reload/reference-only persistence and unavailable other Azin models.');
+const mode=value=>root.locator('[data-desk-prop="displayMode"][value="'+value+'"]').check();
+const expected=[];
+for(const n of [1,2,3,4,6]){
+ const negin=await put(n+'L-NE');assert.equal(negin.model,'negin');
+ await mode('real');const neginReal=await inspect();assert.ok(!neginReal.svg.includes('#e9ca16'),'the Negin real face is not the Azin face');
+ const azin=await put(n+'L-AZ');assert.equal(azin.model,'azin');assert.notEqual(azin.variant,negin.variant);
+ assert.ok(azin.svg.startsWith('<svg'));assert.equal(await root.locator('[data-desk-prop="borderColor"]').inputValue(),'#e9ca16');
+ await mode('real');const real=await inspect();
+ assert.equal(real.asset,'nsp-'+n+'l-azin');assert.equal(real.id,azin.id);assert.equal(real.code,azin.code);assert.ok(real.svg.includes('#e9ca16'));
+ assert.ok(await page.evaluate(svg=>SvgEngine.sanitize(svg)!==null,real.svg));
+ if(n===1){
+  assert.ok(real.svg.includes('#020207'));const crop=real.svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+  assert.ok(crop[0]>290&&crop[0]<310&&crop[1]>240&&crop[1]<255&&crop[2]>430&&crop[2]<460,JSON.stringify(crop));
+ }else assert.ok(real.svg.includes('stroke="#fff"'));
+ await root.locator('[data-desk-prop="w"]').fill('90');
+ const resized=await inspect();assert.equal(resized.w,90);assert.ok(resized.h>0);
+ await mode('code');const coded=await inspect();
+ assert.ok(coded.svg.includes('>'+n+'L-AZ</text>'));assert.equal(coded.id,azin.id);assert.equal(coded.asset,real.asset);
+ await page.keyboard.press('Control+z');await page.evaluate(()=>audit.select(audit.doc.devices.at(-1).id));
+ const undone=await inspect();assert.deepEqual([undone.mode,undone.w,undone.h,undone.code,undone.variant],['real',resized.w,resized.h,azin.code,azin.variant]);
+ expected.push([undone.id,undone.code,undone.variant,undone.model,undone.asset,undone.mode,undone.w,undone.h]);
+}
+assert.equal(await codeTile('8L-AZ').count(),0,'8L has no stocked Azin variant');
+await put('8L-NE');await page.waitForTimeout(800);
+await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+const persisted=await page.evaluate(ids=>ids.map(id=>{const d=audit.doc.devices.find(d=>d.id===id);return [d.id,d.code,d.paletteVariantId,d.lightingModel,d.realAssetId,d.displayMode,d.w,d.h]}),expected.map(x=>x[0]));
+assert.deepEqual(persisted,expected);
+const raw=await page.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).devices.filter(d=>d.paletteVariantId));
+assert.ok(raw.length>=11);assert.ok(raw.every(d=>!d.svg&&!d.svgOriginal),'fixed stock artwork stays reference-only');
+assert.deepEqual(errors,[]);console.log('PASS: fixed Negin/Azin cards; five artwork assets, code modes, resize/Undo and persisted references.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

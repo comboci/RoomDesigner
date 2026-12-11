@@ -73,6 +73,13 @@
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
   "current_source_release": "V435-R",
+  "v435_lighting_variant_fixture_audit": {
+    "finding": "RD-BUG-TEST-0020",
+    "release": "V435-R",
+    "baseline": "6acecba4bd5e8b6e408c9b8e657ab2f55488d05f",
+    "report": "audit/professional-audit/rd-aud-07-18-v435-lighting-model-fixture-2026-12-11.md",
+    "result": "TEST_ONLY_SCOPED_PASS; PRODUCT_VERSION_UNCHANGED"
+  },
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
