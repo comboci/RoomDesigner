@@ -4532,6 +4532,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-05-18-v427-real-resize-2026-12-11.md",
+      "blob_sha": "98bf46efe1c4641e773f5643309d8df11dc464ed",
+      "mode": "100644",
+      "bytes": 1470,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-v418-right-click-2026-12-10.md",
       "blob_sha": "b0bf2494240eb3b910218c7c0840760ff95cdcb3",
       "mode": "100644",
@@ -6027,9 +6036,9 @@
     },
     {
       "path": "tests/real-image-proportional-resize.browser.test.cjs",
-      "blob_sha": "3543d506dfed3ee609f1678ddd8471d7d990bb68",
+      "blob_sha": "d9b583461d64dcc5839cc436a388d96e5a5782fe",
       "mode": "100644",
-      "bytes": 5415,
+      "bytes": 5493,
       "lines": 24,
       "category": "test_source_static_only",
       "binary": false

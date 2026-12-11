@@ -2137,5 +2137,12 @@
     "baseline": "97452dcdb044cfe9d6dc9315666d7fff000e6ea2",
     "report": "audit/professional-audit/rd-aud-15-v427-repeat-svg-2026-12-11.md",
     "validation": "Chromium paired parsed-document count 200 to 2 with byte-identical rendered image attributes and persisted rotation; 14 Node pass. Unread ranges and historical evidence retained. Five scoped Chromium suites passed; unchanged baseline/candidate strict-locator error stopped the legacy Real Image Resize test before product assertions."
+  },
+  "professional_audit_real_resize_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0011",
+    "baseline": "9a7434790d5ba0c5b6d5a02668ef942cd2d0237d",
+    "report": "audit/professional-audit/rd-aud-05-18-v427-real-resize-2026-12-11.md",
+    "validation": "Chromium 158 baseline strict locator failed at line 14; corrected radio interactions reached and passed all original rotated sizing, numeric orientation, non-real width and reload assertions. Product and version unchanged."
   }
 }
