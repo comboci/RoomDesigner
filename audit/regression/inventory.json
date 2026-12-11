@@ -4793,6 +4793,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-14-v441-dxf-layer-case-2026-12-11.md",
+      "blob_sha": "51b180e4e27b23c993d6292f331e461454016067",
+      "mode": "100644",
+      "bytes": 2207,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
       "blob_sha": "e3056e26cb5bf5d6d508425f45703f4f2a9fadc3",
       "mode": "100644",
@@ -5055,9 +5064,9 @@
     },
     {
       "path": "dxf-engine.js",
-      "blob_sha": "a80894fc9ef71a94a8e553ba2d6f181b414769f9",
+      "blob_sha": "00f7367281da86d84da7944325714e4f2e41892a",
       "mode": "100644",
-      "bytes": 12618,
+      "bytes": 12821,
       "lines": 73,
       "category": "source_or_configuration",
       "binary": false
@@ -5091,7 +5100,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "5b01767aa04d4f5a3695096855eaf3784f39bb00",
+      "blob_sha": "e35a8589d99d48f688a9391e05c8d4e8764c52c2",
       "mode": "100644",
       "bytes": 671730,
       "lines": 4259,
@@ -5109,7 +5118,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "7089810b92ef63301e3b89145f297e241bc5f378",
+      "blob_sha": "5c4cec4380e129eb1f38ab7d63ef8fc3639c29b9",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5118,7 +5127,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "7ee5d794213d906e5a5c3363a43fbc44227526b3",
+      "blob_sha": "3b22ad1287d720c54631ecf959b44d6af00e8e99",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5136,10 +5145,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "db2a618c514eb838bcc97855d26037e657810cb9",
+      "blob_sha": "461b650b23aadd26e904c11f891a0411204a2af6",
       "mode": "100644",
-      "bytes": 916979,
-      "lines": 13312,
+      "bytes": 917513,
+      "lines": 13320,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5680,6 +5689,15 @@
       "mode": "100644",
       "bytes": 5423,
       "lines": 15,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/dxf-layer-case.browser.test.cjs",
+      "blob_sha": "1803a2eba143a231e0d67c539fc8ff200c98f7d7",
+      "mode": "100644",
+      "bytes": 6143,
+      "lines": 67,
       "category": "test_source_static_only",
       "binary": false
     },

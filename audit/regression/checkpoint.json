@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_BLOCK_CASE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_LAYER_CASE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "fd39b5ce3c76c74f0dc12f34f8e3ca52cf2e49dc",
+  "source_head": "cbfb251fae2ebbf6ebac29017ca5b97fcc9fbcb8",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V440-R",
+  "product_release": "V441-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "0efd379956f6c70c09cb4b74aef2d7ca943fa935",
+  "inventory_blob_sha": "a21cac478841a7d2eac51c4ab6a3851925d0d48d",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2286,6 +2286,13 @@
     "finding": "RD-BUG-DXF-0006",
     "report": "audit/professional-audit/rd-aud-13-14-v440-dxf-block-case-2026-12-11.md",
     "verification": "Paired Chromium mixed-case import/export, independent ezdxf, 60-room control, 71 targeted Node pass. Wider scope: same 11 VM fixture failures on baseline and candidate. Native CAD remains NOT_RUN.",
+    "new_sequential_coverage_credited": false
+  },
+  "professional_audit_dxf_layer_case": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "finding": "RD-BUG-DXF-0007",
+    "report": "audit/professional-audit/rd-aud-13-14-v441-dxf-layer-case-2026-12-11.md",
+    "verification": "Paired Chromium mixed-case hidden layer default and explicit override, 60-room import/export, independent ezdxf layer oracle, 71 related Node pass. Encoding, export colors, native CAD and owner acceptance remain open.",
     "new_sequential_coverage_credited": false
   }
 }

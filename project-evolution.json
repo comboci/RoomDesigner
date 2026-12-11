@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V440",
-    "project_evolution_version": "V440",
+    "software_version": "V441",
+    "project_evolution_version": "V441",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V440-R",
+  "current_source_release": "V441-R",
+  "v441_dxf_layer_case_audit": {
+    "release": "V441-R",
+    "finding": "RD-BUG-DXF-0007",
+    "baseline": "cbfb251fae2ebbf6ebac29017ca5b97fcc9fbcb8",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-14-v441-dxf-layer-case-2026-12-11.md",
+    "verification": "Paired Chromium mixed-case hidden layer default and explicit override, 60-room import/export, independent ezdxf layer oracle, 71 related Node pass. Encoding, export colors, native CAD and owner acceptance remain open."
+  },
   "v440_dxf_block_case_audit": {
     "release": "V440-R",
     "finding": "RD-BUG-DXF-0006",
