@@ -144,7 +144,7 @@ function mirrorHarness(){
  function state(){return {mirrorPending,mirrorSaveOk,documentEpoch,mirrorGeneration}}
  function done(){return mirrorQueue}
  `,{
-  rdLastBlocked:false,normalizeSvgReferences:()=>{},manualSaveFailed:false,readLocalJSON:()=>null,safeStorage:{setItem:()=>true,getItem:()=>null},mirrorOperation:async (_mode,value)=>{writes.push(JSON.parse(value).id);if(writes.length===1){notifyStarted();await gate}return true},
+  rdLastBlocked:false,recoveryWritesBlocked:false,normalizeSvgReferences:()=>{},manualSaveFailed:false,readLocalJSON:()=>null,safeStorage:{setItem:()=>true,getItem:()=>null},mirrorOperation:async (_mode,value)=>{writes.push(JSON.parse(value).id);if(writes.length===1){notifyStarted();await gate}return true},
   persistenceStatus:()=>status.push('updated'),
   $:()=>({textContent:''}),notify:()=>{}
  });
@@ -200,7 +200,7 @@ test('rollback failure identifies damaged storage keys and prevents success noti
 
 test('undo rejects invalid history without mutating stacks',()=>{
  const c=context("let doc={id:'current',devices:[],cables:[]},history=['{invalid'],redoHistory=[],selection=null,multiSelection=null;"+
- extractFunction('applyHistoryStep')+extractFunction('performUndo')+
+ extractFunction('restoreHistoryDocument')+extractFunction('applyHistoryStep')+extractFunction('performUndo')+
  "function state(){return {id:doc.id,history:[...history],redoHistory:[...redoHistory]}}",
  {validateRoomDocument:x=>x,notify:()=>{},clearPointerState:()=>{},scheduleSave:()=>{},render:()=>{},updateHistoryControls:()=>{}});
  c.performUndo();
@@ -209,14 +209,14 @@ test('undo rejects invalid history without mutating stacks',()=>{
  assert.equal(c.state().redoHistory.length,0);
 });
 test('undo and redo round-trip a valid snapshot',()=>{
- const before={id:'before',devices:[],cables:[],walls:[]};
- const after={id:'after',devices:[],cables:[],walls:[]};
+ const before={id:'same-drawing',name:'before',revision:2,devices:[],cables:[],walls:[]};
+ const after={id:'same-drawing',name:'after',revision:7,devices:[],cables:[],walls:[]};
  const code="let doc="+JSON.stringify(after)+",history=["+JSON.stringify(JSON.stringify(before))+"],redoHistory=[],selection=null,multiSelection=null;"+
- extractFunction('applyHistoryStep')+extractFunction('performUndo')+extractFunction('performRedo')+
- "function state(){return {id:doc.id,history:[...history],redoHistory:[...redoHistory]}}";
- const c=context(code,{validateRoomDocument:x=>x,notify:()=>{},clearPointerState:()=>{},scheduleSave:()=>{},render:()=>{},updateHistoryControls:()=>{}});
- c.performUndo();assert.equal(c.state().id,'before');
- c.performRedo();assert.equal(c.state().id,'after');
+ extractFunction('restoreHistoryDocument')+extractFunction('applyHistoryStep')+extractFunction('performUndo')+extractFunction('performRedo')+
+ "function state(){return {name:doc.name,revision:doc.revision,history:[...history],redoHistory:[...redoHistory]}}";
+ const c=context(code,{structuredClone,validateRoomDocument:x=>x,notify:()=>{},clearPointerState:()=>{},scheduleSave:()=>{},render:()=>{},updateHistoryControls:()=>{}});
+ c.performUndo();assert.equal(c.state().name,'before');assert.equal(c.state().revision,7);assert.equal(c.state().redoHistory.length,1);
+ c.performRedo();assert.equal(c.state().name,'after');assert.equal(c.state().revision,7);assert.equal(c.state().history.length,1);
 });
 
 
@@ -226,11 +226,12 @@ test('backup status does not treat stale IndexedDB success as current while a ne
   'let mirrorSaveOk=true,mirrorPending=true,manualSaveFailed=false;'+
   extractFunction('persistenceStatus')+
   'function setState(saved,pending){mirrorSaveOk=saved;mirrorPending=pending}',
-  {$:()=>backup}
+  {$:()=>backup,safeStorage:{getItem:()=>null}}
  );
  c.persistenceStatus(false);
  assert.notEqual(backup.style.display,'none','stale mirror success must not hide backup warning');
- assert.match(backup.title,/ذخیره پایدار ناموفق/);
+ assert.match(backup.title,/فوراً فایل نقشه را صادر کنید/);
+ assert.equal(backup['aria-label'],backup.title);
  c.setState(true,false);
  c.persistenceStatus(false);
  assert.equal(backup.style.display,'none','completed successful backup can be marked durable');

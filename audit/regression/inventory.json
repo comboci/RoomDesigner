@@ -4586,6 +4586,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04-18-v446-save-undo-warning-fixtures-2026-12-11.md",
+      "blob_sha": "c594de920bb8b578491393f38ee98db94b9ac86a",
+      "mode": "100644",
+      "bytes": 1443,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -6522,10 +6531,10 @@
     },
     {
       "path": "tests/regression.test.mjs",
-      "blob_sha": "049032ce3f47885381b4d7506f23958d6098c460",
+      "blob_sha": "275636ea21963e1ba02905892e5d6da528075297",
       "mode": "100644",
-      "bytes": 15524,
-      "lines": 255,
+      "bytes": 15996,
+      "lines": 256,
       "category": "test_source_static_only",
       "binary": false
     },

@@ -8,7 +8,7 @@
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V446-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "52e41319d384cb928a8dbfe0840e404aa047b2b7",
+  "inventory_blob_sha": "9ea990a50fd69f3c6a92c697d8faca461fdfaaf7",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2354,5 +2354,11 @@
     "finding": "RD-BUG-TEST-0027",
     "report": "audit/professional-audit/rd-aud-03-18-v446-import-journal-fixtures-2026-12-11.md",
     "verification": "Three baseline fixture failures due to missing real journal helper; 3 targeted Node passes after fixture correction; official full Node 332/8/1. Product and sequential coverage unchanged."
+  },
+  "professional_audit_save_undo_warning_fixtures": {
+    "status": "PARTIAL_TEST_FIXTURES_CORRECTED",
+    "finding": "RD-BUG-TEST-0028",
+    "report": "audit/professional-audit/rd-aud-04-18-v446-save-undo-warning-fixtures-2026-12-11.md",
+    "verification": "Targeted Node 4 passed; official Node 335/5/1. Product and sequential coverage unchanged."
   }
 }
