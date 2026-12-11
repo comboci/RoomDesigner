@@ -4703,6 +4703,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-08-v436-svg-bounds-opacity-2026-12-11.md",
+      "blob_sha": "4ca5a6f0b82f5c872269935bd2c23144b4499a60",
+      "mode": "100644",
+      "bytes": 1536,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
       "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
       "mode": "100644",
@@ -5028,7 +5037,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "3d6df2a3f06fe833a2ebb4ed5a0c2da08fad7c99",
+      "blob_sha": "feebe76270da42fe4361b36dbecaf969ede0967b",
       "mode": "100644",
       "bytes": 670576,
       "lines": 4243,
@@ -5046,7 +5055,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "9a7f3de8f0f776cd9b357f50f1deead886953f0e",
+      "blob_sha": "c7547429f5b18b7286b207e764de609cf2392de1",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5055,7 +5064,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "b57e9e812af777a6db033dcad0889ad67802aa47",
+      "blob_sha": "b118af014bf01bd5323fa50b4b9a1b4416a890cc",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5073,10 +5082,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "0511c84c49df47f5649f6511f015f3397a7f9f91",
+      "blob_sha": "6d34dd103a7249224546fc47b6d706e6c041dffa",
       "mode": "100644",
-      "bytes": 914319,
-      "lines": 13269,
+      "bytes": 914782,
+      "lines": 13277,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5100,10 +5109,10 @@
     },
     {
       "path": "svg-engine.js",
-      "blob_sha": "51a9efeb0e7d57eaac2346dcfce56707b357f95e",
+      "blob_sha": "278497e0c3ae765e0f3de5ee1489e5dee35a8746",
       "mode": "100644",
-      "bytes": 9334,
-      "lines": 98,
+      "bytes": 9994,
+      "lines": 112,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -6517,6 +6526,15 @@
       "mode": "100644",
       "bytes": 5941,
       "lines": 26,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/svg-bounds-opacity.browser.test.cjs",
+      "blob_sha": "33df7315ca1e35a7fb06b6fbb3bc48306fba7c84",
+      "mode": "100644",
+      "bytes": 2622,
+      "lines": 25,
       "category": "test_source_static_only",
       "binary": false
     },

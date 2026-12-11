@@ -1,0 +1,7 @@
+# RD-AUD-08 · SVG Auto Trim and zero-opacity containers
+
+- Finding RD-BUG-SVG-0001, P2. V435-R main a5cd97623526a95457de3256e1267b78cbf0c25c.
+- Reproduced through File → SVG Library → import an ordinary local SVG → Edit → Auto Trim, on Chromium 158.0.8127.0. The white stroked artwork occupies 50 × 40 document units. An unrelated far-away rectangle inside an opacity=0 group is not drawn, yet V435 computed a 910.52 × 896.52 trim box, making the visible artwork unusually small.
+- CSS opacity is composited, not inherited. Looking only at the leaf's computed opacity misses transparent ancestors. V436 caches ancestor transparency, stops at the SVG root rather than the hidden measurement host, and preserves otherwise visible descendants with nonzero opacity or an explicit visibility override. No source artwork or original snapshot is removed or rewritten by calculating bounds.
+- Paired actual UI fixture: V435 box [2.74, 6.74, 910.52, 896.52], V436 box [15.13, 19.13, 59.74, 49.74], both no page errors. Permanent Chromium regression covers leaf/group/root/CSS opacity, white strokes, nonzero opacity, child visibility override, nested viewBox, fit/stretch, and clipping. Three nested DXF Node tests passed.
+- Separate pre-existing test debt: both jsdom cases in svg-display.test.cjs fail before application startup on baseline and candidate; no PASS or regression claim for these. CorelDRAW, physical print, SVG masks, text-layout fidelity and broad performance are still open. No runtime release acceptance asserted.

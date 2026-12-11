@@ -79,9 +79,23 @@
   const root=parse(safe).documentElement,graphic=document.importNode(root,true);graphic.setAttribute('width','1000');graphic.setAttribute('height','1000');host.append(graphic);document.body.append(host);
   try{
    const points=[],inv=graphic.getCTM()?.inverse();if(!inv)return null;
+   // Opacity is composited, not inherited: a child cannot make a zero-opacity
+   // ancestor visible. Stop at the SVG root; the measuring host is hidden by design.
+   const transparent=new WeakMap();
+   const isTransparent=(node,style)=>{
+    const chain=[];let current=node,hidden=false;
+    while(current!==host&&current){
+     if(transparent.has(current)){hidden=transparent.get(current);break}
+     chain.push(current);
+     if((current===node?style:getComputedStyle(current)).opacity==='0'){hidden=true;break}
+     current=current.parentElement;
+    }
+    for(const entry of chain)transparent.set(entry,hidden);
+    return hidden;
+   };
    for(const n of graphic.querySelectorAll('path,rect,circle,ellipse,polygon,polyline,line,text,use')){
     if(n.closest('defs,clipPath,mask,pattern,marker,symbol'))continue;
-    const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||cs.opacity==='0')continue;
+    const cs=getComputedStyle(n);if(cs.display==='none'||cs.visibility==='hidden'||isTransparent(n,cs))continue;
     const b=n.getBBox();if(!(b.width>0||b.height>0))continue;
     const t=inv.multiply(n.getCTM()),stroke=cs.stroke==='none'?0:(parseFloat(cs.strokeWidth)||0)/2;
     // Include conservative miter/stroke padding; never silently discard white artwork.

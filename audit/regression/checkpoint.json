@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_STOCK_EXPORT",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_SVG_OPACITY",
   "execution_timestamp": "2026-12-11",
-  "source_head": "9c870a72b8182b50d6be4b5c24665776072c9abb",
+  "source_head": "a5cd97623526a95457de3256e1267b78cbf0c25c",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V435-R",
+  "product_release": "V436-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "556ee5bd7ab39cc30cbbb04f76da8307f5460f61",
+  "inventory_blob_sha": "2acf7f2529426205602b0101bfc7b5cf0d268aba",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2241,5 +2241,11 @@
     "product_release": "V435-R",
     "report": "audit/professional-audit/rd-aud-07-v435-stock-export-2026-12-11.md",
     "validation": "16 exact stock SKUs, three downloaded PDFs and three parsed DXFs. CorelDRAW and physical print NOT_RUN. Supplemental release ledger identity correction only."
+  },
+  "professional_audit_svg_bounds_opacity": {
+    "status": "PARTIAL",
+    "finding": "RD-BUG-SVG-0001",
+    "report": "audit/professional-audit/rd-aud-08-v436-svg-bounds-opacity-2026-12-11.md",
+    "validation": "Paired UI and exact standalone browser pass. Three DXF Node tests pass; two pre-existing jsdom startup failures unchanged. No sequential line coverage credited."
   }
 }

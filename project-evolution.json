@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V435",
-    "project_evolution_version": "V435",
+    "software_version": "V436",
+    "project_evolution_version": "V436",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V435-R",
+  "current_source_release": "V436-R",
+  "v436_svg_bounds_opacity_audit": {
+    "release": "V436-R",
+    "finding": "RD-BUG-SVG-0001",
+    "baseline": "a5cd97623526a95457de3256e1267b78cbf0c25c",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-08-v436-svg-bounds-opacity-2026-12-11.md",
+    "verification": "Chromium standalone and paired actual Auto Trim UI passed; three nested DXF Node tests passed. Two existing jsdom startup failures unchanged."
+  },
   "v435_lighting_variant_fixture_audit": {
     "finding": "RD-BUG-TEST-0020",
     "release": "V435-R",
