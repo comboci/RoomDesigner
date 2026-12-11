@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V445",
-    "project_evolution_version": "V445",
+    "software_version": "V446",
+    "project_evolution_version": "V446",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,18 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V445-R",
+  "current_source_release": "V446-R",
+  "v446_local_preview_and_dxf_audit": {
+    "release": "V446-R",
+    "findings": [
+      "RD-BUG-PREVIEW-0001",
+      "RD-BUG-TEST-0023"
+    ],
+    "baseline": "571f62db281e83ed77450b7ce456b74e362ab899",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md",
+    "verification": "Exact V445 served drawing-geometry.js as HTTP 404 on official loopback preview. V446 adds only that explicit dependency. Real Chromium startup and HTTP allowlist regression passed. The unrevised application importer recovered 11 legacy VM cases after test fixture repair; full Node suite still has open failures. GDAL 3.10.3 renders Unicode names using explicit DXF_ENCODING=UTF-8 for app and independent R2007 source. No Unicode writer change or native CAD acceptance."
+  },
   "v445_dxf_unicode_export_audit": {
     "release": "V445-R",
     "finding": "RD-BUG-DXF-0008",
@@ -2126,6 +2137,12 @@
       "date": "2026-12-11",
       "summary": "Emit R2007 DXF when generated fields require UTF-8.",
       "evidence": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
+    },
+    {
+      "version": "V446-R",
+      "date": "2026-12-11",
+      "summary": "Include drawing geometry in local preview assets and recover DXF coverage.",
+      "evidence": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
     }
   ],
   "records": [
@@ -9512,6 +9529,38 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
+    },
+    {
+      "id": "RD-BUG-PREVIEW-0001",
+      "record_type": "functional-audit-finding",
+      "module": "Local Preview",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; owner requested large hotel DXF roundtrip",
+      "source_actor": "owner",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V446",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "همه قسمت‌ها و واردکردن و بیرون‌دادن DXF با دادهٔ آزمایشی بررسی شود.",
+      "assistant_interpretation": "Serve the one missing application geometry module without broadening the allowed root.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_VALIDATION; OWNER_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
+    },
+    {
+      "id": "RD-BUG-TEST-0023",
+      "record_type": "functional-audit-finding",
+      "module": "DXF Tests",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; owner requested large hotel DXF roundtrip",
+      "source_actor": "owner",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V446",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "همه قسمت‌ها و واردکردن و بیرون‌دادن DXF با دادهٔ آزمایشی بررسی شود.",
+      "assistant_interpretation": "Update VM fixtures for the real staged DXF contract without weakening actual checks.",
+      "implementation_status": "TEST_FIX_ONLY",
+      "runtime_status": "SCOPED_VALIDATION; OWNER_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
     }
   ],
   "analyses": [
@@ -13290,6 +13339,16 @@
       "finding": "RD-BUG-DXF-0008",
       "description": "Preserve Unicode DXF layer names with a real AC1021 document; ASCII R12 output remains unchanged.",
       "verification": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md"
+    },
+    {
+      "version": "V446",
+      "date": "2026-12-11",
+      "findings": [
+        "RD-BUG-PREVIEW-0001",
+        "RD-BUG-TEST-0023"
+      ],
+      "description": "Local preview explicitly serves drawing-geometry.js; update stale DXF test harness.",
+      "verification": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
     }
   ],
   "current_release_gate": {

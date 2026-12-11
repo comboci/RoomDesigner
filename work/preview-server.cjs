@@ -29,7 +29,8 @@ const rootFiles = new Set([
   "lighting-model.js",
   "selection-geometry.js",
   "polyline-editor.js",
-  "cable-routing.js"
+  "cable-routing.js",
+  "drawing-geometry.js"
 ]);
 
 function createPreviewServer() {

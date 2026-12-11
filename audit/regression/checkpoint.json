@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_UNICODE_EXPORT",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_LOCAL_PREVIEW_AND_DXF",
   "execution_timestamp": "2026-12-11",
-  "source_head": "fadd377d2676ecbb45e85155fda82982c0de5a4b",
+  "source_head": "571f62db281e83ed77450b7ce456b74e362ab899",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V445-R",
+  "product_release": "V446-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "1bb532d1fd6779253b3cb0c7feb6e042bbfaf54f",
+  "inventory_blob_sha": "451e70d7417769e2af1e8396949d787c55ec9a77",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2321,6 +2321,16 @@
     "finding": "RD-BUG-DXF-0008",
     "report": "audit/professional-audit/rd-aud-13-v445-dxf-unicode-export-2026-12-11.md",
     "verification": "Exact V444 emitted incompatible R12/ANSI_1252 label with UTF-8 bytes. Unicode layer names and existing LINE/INSERT/TEXT entities pass actual Chromium download and ezdxf1.4.5 in AC1021, with exact geometry and units; ASCII hotel control byte-identical. 77 related Node assertions passed. Native CAD, CorelDRAW and Persian TEXT/font rendering remain untested or out of this fix.",
+    "new_sequential_coverage_credited": false
+  },
+  "professional_audit_preview_and_dxf": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "findings": [
+      "RD-BUG-PREVIEW-0001",
+      "RD-BUG-TEST-0023"
+    ],
+    "report": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md",
+    "verification": "Exact V445 served drawing-geometry.js as HTTP 404 on official loopback preview. V446 adds only that explicit dependency. Real Chromium startup and HTTP allowlist regression passed. The unrevised application importer recovered 11 legacy VM cases after test fixture repair; full Node suite still has open failures. GDAL 3.10.3 renders Unicode names using explicit DXF_ENCODING=UTF-8 for app and independent R2007 source. No Unicode writer change or native CAD acceptance.",
     "new_sequential_coverage_credited": false
   }
 }
