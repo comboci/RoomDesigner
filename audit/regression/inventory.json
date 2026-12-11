@@ -4694,6 +4694,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-07-v435-stock-export-2026-12-11.md",
+      "blob_sha": "d525ea6c25aa4b857ec0ceffeda9e1b1b31ce338",
+      "mode": "100644",
+      "bytes": 2387,
+      "lines": 11,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
       "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
       "mode": "100644",
@@ -5064,7 +5073,7 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "4d5d101feefefa9a51c341298b1519c5c9e0a65e",
+      "blob_sha": "0511c84c49df47f5649f6511f015f3397a7f9f91",
       "mode": "100644",
       "bytes": 914319,
       "lines": 13269,

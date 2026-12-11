@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_LIGHTING_VARIANT_FIXTURE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_STOCK_EXPORT",
   "execution_timestamp": "2026-12-11",
-  "source_head": "6acecba4bd5e8b6e408c9b8e657ab2f55488d05f",
+  "source_head": "9c870a72b8182b50d6be4b5c24665776072c9abb",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V435-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "13872835e1fc162fe1dbbae0278cd86433d68107",
+  "inventory_blob_sha": "556ee5bd7ab39cc30cbbb04f76da8307f5460f61",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2235,5 +2235,11 @@
     "baseline": "6acecba4bd5e8b6e408c9b8e657ab2f55488d05f",
     "report": "audit/professional-audit/rd-aud-07-18-v435-lighting-model-fixture-2026-12-11.md",
     "validation": "V435 old test times out looking for removed model selector. Current fixed SKU cards, real SVG/crop, exact code, resize/mode Undo and persisted references pass. Two Chromium suites, 11 Node tests. Product untouched."
+  },
+  "professional_audit_stock_export": {
+    "status": "PARTIAL",
+    "product_release": "V435-R",
+    "report": "audit/professional-audit/rd-aud-07-v435-stock-export-2026-12-11.md",
+    "validation": "16 exact stock SKUs, three downloaded PDFs and three parsed DXFs. CorelDRAW and physical print NOT_RUN. Supplemental release ledger identity correction only."
   }
 }
