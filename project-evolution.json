@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V434-R",
+  "current_source_release": "V435-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13107,13 +13107,19 @@
       "date": "2026-12-11",
       "change": "جداکردن درج شورتکات ذخیره‌شده از کلیپ‌بورد نقشه و شمارندهٔ Paste.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V435-R",
+      "date": "2026-12-11",
+      "change": "نمایش مدل و پارت‌نامبر مستقل در کارت‌های دسته‌بندی موبایل.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V434-R",
+    "release": "V435-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04-11-v434-shortcut-clipboard-2026-12-11.md"
+    "audit": "audit/professional-audit/rd-aud-07-v435-mobile-catalog-labels-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",

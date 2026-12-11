@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_COMPACT_TOOLBOX_FIXTURE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_MOBILE_CATALOG_IDENTITY",
   "execution_timestamp": "2026-12-11",
-  "source_head": "18aa52de9a612f87111056f9944c1bdb302b0f20",
+  "source_head": "9573cce2c0b0d650b091a4af84c5aab31fa6988f",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V434-R",
+  "product_release": "V435-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "5c920bdae472fb29c6c867bb43205006ce0ebd73",
+  "inventory_blob_sha": "09a8bdc29eb3cf1e28113cd150118b296b59ffed",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2221,5 +2221,12 @@
     "baseline": "18aa52de9a612f87111056f9944c1bdb302b0f20",
     "report": "audit/professional-audit/rd-aud-18-v434-compact-toolbox-2026-12-11.md",
     "validation": "Original compact Toolbox suite fails on V432/V433/V434 while expecting deleted shortcuts. The V326 retention contract is now verified across startup, reload and responsive menu. Compact four-column UI, hover/focus, decoded artwork, partial 8L search and exact 1L-NE/8L-NE insertion passed. Product untouched."
+  },
+  "professional_audit_mobile_catalog_labels": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CATALOG-0001",
+    "baseline": "9573cce2c0b0d650b091a4af84c5aab31fa6988f",
+    "report": "audit/professional-audit/rd-aud-07-v435-mobile-catalog-labels-2026-12-11.md",
+    "validation": "Paired Chromium touch: 13 indistinguishable label groups (27 choices) eliminated, 48 ordered indices unchanged. Exact SOS-AZ and CR3R-AZ, reload, unknown labels and desktop fixed variants pass. No sequential static coverage credit. Physical mobile NOT_RUN."
   }
 }
