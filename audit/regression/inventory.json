@@ -4550,6 +4550,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
+      "blob_sha": "27b2ed1567e09a7506a197ba9cba738867c29e23",
+      "mode": "100644",
+      "bytes": 1466,
+      "lines": 10,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
       "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
       "mode": "100644",
@@ -5010,9 +5019,9 @@
     },
     {
       "path": "tests/bedside.browser.test.cjs",
-      "blob_sha": "cf868de2408501ae6f0d2bc6fc695c1dcda0fb90",
+      "blob_sha": "a388e4409eafd8ca866cb6dd2de8b1d349a15f0b",
       "mode": "100644",
-      "bytes": 6487,
+      "bytes": 6539,
       "lines": 28,
       "category": "test_source_static_only",
       "binary": false
@@ -5316,9 +5325,9 @@
     },
     {
       "path": "tests/doorbell.browser.test.cjs",
-      "blob_sha": "c69044e6f70cf279d1c8fa8c1679458291bd1bcd",
+      "blob_sha": "66d2f8355b84a1f03993048b5cff2e046ce75431",
       "mode": "100644",
-      "bytes": 6512,
+      "bytes": 6590,
       "lines": 32,
       "category": "test_source_static_only",
       "binary": false
@@ -5604,9 +5613,9 @@
     },
     {
       "path": "tests/item-top-left.browser.test.cjs",
-      "blob_sha": "b6071c82d67392c8825021bf6f6dd9b0078916f4",
+      "blob_sha": "12bdc100cfc7d0bd248e8992eaa7b97003473faf",
       "mode": "100644",
-      "bytes": 4579,
+      "bytes": 4605,
       "lines": 21,
       "category": "test_source_static_only",
       "binary": false

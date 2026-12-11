@@ -2144,5 +2144,12 @@
     "baseline": "9a7434790d5ba0c5b6d5a02668ef942cd2d0237d",
     "report": "audit/professional-audit/rd-aud-05-18-v427-real-resize-2026-12-11.md",
     "validation": "Chromium 158 baseline strict locator failed at line 14; corrected radio interactions reached and passed all original rotated sizing, numeric orientation, non-real width and reload assertions. Product and version unchanged."
+  },
+  "professional_audit_display_radio_fixtures": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0012",
+    "baseline": "799c9b2a4c51a16303553931bedaf2658382ab9a",
+    "report": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
+    "validation": "Chromium 158: bedside, doorbell and item-top-left old selectors failed; three pass with actual radio interactions. Automatic iconic frame color assertion remains open, unchanged in Git."
   }
 }
