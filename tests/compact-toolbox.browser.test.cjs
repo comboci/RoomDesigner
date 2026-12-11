@@ -9,12 +9,18 @@ await page.addInitScript(seed=>{if(!localStorage.getItem('seeded')){for(const[k,
 await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
 
 
-const tools=page.locator('#deskLeft');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_shortcuts')),'[]');
+const storedShortcut=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('rd_shortcuts')));
+const before=await storedShortcut();assert.equal(before.length,1);assert.equal(before[0].id,'prior');assert.equal(before[0].name,'Prior shortcut');assert.deepEqual(before[0].data.devices.map(d=>[d.id,d.kind,d.x,d.y,d.w,d.h,d.svg]),[[arch.id,arch.kind,arch.x,arch.y,arch.w,arch.h,arch.svg]]);
+await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.deepEqual(await storedShortcut(),before);
+await page.setViewportSize({width:450,height:850});await page.locator('#menuBtn').click();await page.locator('[data-act=shortcuts]').click();
+const existing=page.locator('[data-shortcut-action=insert][data-shortcut-id=prior]');assert.equal(await existing.count(),1);await existing.waitFor({state:'visible'});assert.match(await existing.locator('..').innerText(),/Prior shortcut/);
+await page.locator('#closeSheet').click();await page.setViewportSize({width:1440,height:1000});
+const tools=page.locator('#deskLeft');
 assert.equal(await tools.locator('summary button,[data-tool-add],[data-desk-cable]').count(),0);
 assert.equal(await tools.locator('[data-section="cabling"]').count(),0);
 assert.equal(await tools.locator('[data-section="equipment"] summary').textContent(),'روشنایی');
 assert.equal(await tools.locator('[data-section="shortcuts"] .tool-card').count(),0);
-for(const id of ['architecture','equipment','loads'])await tools.locator('[data-section="'+id+'"] summary').click();
+for(const id of ['general','architecture','equipment','loads']){const group=tools.locator('[data-section="'+id+'"]');if(await group.getAttribute('open')===null)await group.locator('summary').click();}
 const card=tools.locator('[data-section="equipment"] .tool-card').first();
 assert.equal(await card.locator('span').count(),0);
 assert.equal(await tools.locator('[data-section="equipment"] .tool-grid').evaluate(n=>getComputedStyle(n).gridTemplateColumns.split(' ').length),4);
@@ -23,13 +29,15 @@ assert.equal(await card.locator('img').evaluate(async n=>{await n.decode();retur
 const rect=tools.locator('[data-desk-arch="rectangle"]');assert.equal(await rect.locator('img').evaluate(async n=>{await n.decode();return n.naturalWidth>0}),true);
 await rect.hover();await page.waitForTimeout(700);assert.equal(await page.locator('#toolSymbolPreview p').textContent(),'مستطیل');
 const preview=await page.locator('#toolSymbolPreview').boundingBox();assert.ok(preview.width>180);assert.ok(preview.x>=0);
-await card.hover();await page.waitForTimeout(300);assert.equal(await page.locator('#toolSymbolPreview small').textContent(),'1L');
-await page.screenshot({path:'work/compact-toolbox-preview.png'});
+await card.hover();await page.waitForTimeout(300);assert.equal(await page.locator('#toolSymbolPreview small').textContent(),'1L-NE');
+await page.screenshot({path:process.env.TEST_ARTIFACT_PATH||'work/compact-toolbox-preview.png'});
 await card.click();assert.equal(await page.locator('#toolSymbolPreview').count(),0);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'1L-NE');
-await tools.locator('#deskToolSearch').fill('8L');assert.equal(await tools.locator('[data-section="equipment"] .tool-card:visible').count(),1);assert.equal(await tools.locator('[data-section="equipment"] .tool-card:visible').getAttribute('data-symbol-code'),'8L');
+const visibleEquipment=tools.locator('[data-section="equipment"] .tool-card:visible');
+await tools.locator('#deskToolSearch').fill('8L');assert.deepEqual(await visibleEquipment.evaluateAll(nodes=>nodes.map(n=>n.dataset.symbolCode).sort()),['18L-AT','8L-NE']);
+await tools.locator('#deskToolSearch').fill('8L-NE');assert.equal(await visibleEquipment.count(),1);assert.equal(await visibleEquipment.getAttribute('data-symbol-code'),'8L-NE');await visibleEquipment.click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8L-NE');
 await tools.locator('#deskToolSearch').fill('');
 const load=tools.locator('[data-section="loads"] .tool-card').first();
 const source=await load.locator('img').getAttribute('src');const raw=decodeURIComponent(source.split(',')[1]);assert.ok(!raw.includes('<rect'));assert.ok(raw.includes('#e1edf5'));
 await page.mouse.move(700,500);await rect.focus();assert.equal(await page.locator('#toolSymbolPreview').count(),1);await page.keyboard.press('Escape');assert.equal(await page.locator('#toolSymbolPreview').count(),0);
-assert.deepEqual(errors,[]);console.log('PASS: compact borderless categories, four-column icon-only palette, no plus/cabling, empty shortcuts, bright transparent symbols, large hover/focus preview, search by code, and insertion.');
+assert.deepEqual(errors,[]);console.log('PASS: compact borderless categories, four-column icon-only palette, no plus/cabling, shortcut retention and menu visibility, bright transparent symbols, large hover/focus preview, search by code, and insertion.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

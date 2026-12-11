@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_SHORTCUT_CLIPBOARD",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_COMPACT_TOOLBOX_FIXTURE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "f9557e9418fa438b57099c2c9941565b95972e95",
+  "source_head": "18aa52de9a612f87111056f9944c1bdb302b0f20",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V434-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "bcfc8f82782a5e2fe82d64651888fa8a15e6966f",
+  "inventory_blob_sha": "5c920bdae472fb29c6c867bb43205006ce0ebd73",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2214,5 +2214,12 @@
     "baseline": "f9557e9418fa438b57099c2c9941565b95972e95",
     "report": "audit/professional-audit/rd-aud-04-11-v434-shortcut-clipboard-2026-12-11.md",
     "validation": "Exact V433 Chromium: Copy A, Paste, insert saved B via the real menu, then Paste again adds B (x 430) instead of A (x 260). V434 independently inserts B while preserving A and paste progression; locked rejection, empty clipboard, Undo/Redo and reload pass."
+  },
+  "professional_audit_compact_toolbox_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0019",
+    "baseline": "18aa52de9a612f87111056f9944c1bdb302b0f20",
+    "report": "audit/professional-audit/rd-aud-18-v434-compact-toolbox-2026-12-11.md",
+    "validation": "Original compact Toolbox suite fails on V432/V433/V434 while expecting deleted shortcuts. The V326 retention contract is now verified across startup, reload and responsive menu. Compact four-column UI, hover/focus, decoded artwork, partial 8L search and exact 1L-NE/8L-NE insertion passed. Product untouched."
   }
 }

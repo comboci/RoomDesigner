@@ -1,0 +1,6 @@
+# RD-AUD-18 | RD-BUG-TEST-0019 | V434-R (test only)
+
+- **Historical conflict:** The compact Toolbox regression expected on-startup deletion of a saved shortcut. The V326-R preservation change (6824cb6ecf21b52767576e048a2fb1e73069cf4a) deliberately removed that deletion. The assertion fails on old and current baselines for this reason, not because V433/V434 damaged stored shortcuts.
+- **Replacement evidence:** Assert existing shortcut ID, name and geometry/artwork at startup and exact normalized record equality after reload. Verify the record is visible in the actual responsive menu. Keep the desktop empty card section assertion, four columns, borderless/icon-only UI, image decode, keyboard and pointer preview, and clipping bounds.
+- **Current catalog:** Open General explicitly before rectangle hover. Validate the complete SKU 1L-NE in preview and after insertion. A partial 8L query must match 8L-NE and 18L-AT; a full 8L-NE query must select and insert the exact SKU.
+- **Scope:** Only regression source, evidence and audit metadata changed. No product file, product version, shortcut data or migration policy changed. Chromium desktop and responsive menu exercised; physical device and full acceptance remain open.
