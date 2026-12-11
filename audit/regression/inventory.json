@@ -4514,6 +4514,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-03-04-18-v446-storage-fixtures-2026-12-11.md",
+      "blob_sha": "88de2d8373b51dafe5f6e2405db4c2dc0e924d0f",
+      "mode": "100644",
+      "bytes": 2664,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-03-04-v428-mirror-feedback-2026-12-11.md",
       "blob_sha": "b88ce1b5bd39324be1b0c742fada1c89caebe6c8",
       "mode": "100644",
@@ -5199,10 +5208,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "a8ae13a7f5e4c0161c86fa496ac860a3272f0516",
+      "blob_sha": "969bae3a5ac63963ba3f1785208cd939869d2da1",
       "mode": "100644",
-      "bytes": 927795,
-      "lines": 13498,
+      "bytes": 928715,
+      "lines": 13514,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5523,10 +5532,10 @@
     },
     {
       "path": "tests/cross-store-write-gate.test.cjs",
-      "blob_sha": "82f2de608e85f49b9756d60207ab8259751257b2",
+      "blob_sha": "d06dbf2e06b39a1874aaf24f16cf038bdd7747bd",
       "mode": "100644",
-      "bytes": 4688,
-      "lines": 62,
+      "bytes": 5751,
+      "lines": 80,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6000,10 +6009,10 @@
     },
     {
       "path": "tests/invalid-last-resolution-rollback.test.cjs",
-      "blob_sha": "f90befdc731ca9422045514c517e9ca7f1650225",
+      "blob_sha": "c374eaad1f22783746e13930a0767cf638ed9efa",
       "mode": "100644",
-      "bytes": 2533,
-      "lines": 55,
+      "bytes": 3718,
+      "lines": 76,
       "category": "test_source_static_only",
       "binary": false
     },

@@ -2147,6 +2147,22 @@
   ],
   "records": [
     {
+      "id": "RD-AUD-TEST-0024-0025",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Storage and Recovery Test Evidence",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01",
+      "source_actor": "Reza",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V446",
+      "status": "PARTIAL",
+      "user_statement": "Review every test and keep recovery protections independently verified.",
+      "assistant_interpretation": "Repair stale fixture assumptions without modifying the product or weakening behavior assertions.",
+      "implementation_status": "TEST_FIXTURES_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "CHROMIUM_SCOPED_PASS_FULL_ACCEPTANCE_PENDING",
+      "verification_evidence": "RD-BUG-TEST-0024/0025: 10 targeted Node passes, full Node 328 pass/12 fail/1 skip, two isolated Chromium mirror-abort scenarios passed. No change to product."
+    },
+    {
       "id": "RD-001",
       "record_type": "user_requirement",
       "module": "architecture",

@@ -12,8 +12,26 @@ test('startup waits for conflict protection and absent-local recovery before fir
 });
 test('blocked storage cannot schedule a save or write the current mirror',()=>{
  for(const name of ['saveAuto','scheduleSave','saveLocal','applyRoomImport','commitPdfPageRecords','mirrorOperation'])assert.match(extractFunction(name),/safeStorage\.crossStoreWriteBlocked/,name);
- assert.match(html,/setItem\(key,value\) \{ if\(safeStorage\.crossStoreWriteBlocked&&key\.startsWith\('rd_'\)\)return false/);
- assert.match(html,/removeItem\(key\) \{ if\(safeStorage\.crossStoreWriteBlocked&&key\.startsWith\('rd_'\)\)return false/);
+ const vm=require('node:vm');
+ const start=html.indexOf('let rdLastBlocked=false');
+ const end=html.indexOf('function readLocalJSON(',start);
+ assert.ok(start>=0&&end>start,'storage scope must exist');
+ const values=new Map([['rd_last','old bytes'],['rd_profiles','old profiles']]),writes=[];
+ const context=vm.createContext({window:{localStorage:{
+  getItem:key=>values.get(key)??null,
+  setItem:(key,value)=>{writes.push(['set',key]);values.set(key,value)},
+  removeItem:(key)=>{writes.push(['remove',key]);values.delete(key)}
+ }}});
+ vm.runInContext(html.slice(start,end),context);
+ assert.equal(vm.runInContext("safeStorage.crossStoreWriteBlocked=true;safeStorage.setItem('rd_last','new')",context),false);
+ assert.equal(vm.runInContext("safeStorage.setItem('rd_profiles','new')",context),false);
+ assert.equal(vm.runInContext("safeStorage.removeItem('rd_last')",context),false);
+ assert.equal(vm.runInContext("safeStorage.removeItem('rd_profiles')",context),false);
+ assert.equal(vm.runInContext("safeStorage.getItem('rd_last')",context),'old bytes');
+ assert.equal(values.get('rd_profiles'),'old profiles');
+ assert.deepEqual(writes,[]);
+ assert.equal(vm.runInContext("safeStorage.crossStoreWriteBlocked=false;safeStorage.setItem('rd_last','new')",context),true);
+ assert.equal(values.get('rd_last'),'new');
 });
 test('conflict review only resolves after confirmed export and fresh recheck',()=>{
  const review=extractFunction('offerDivergentSnapshotBackup');

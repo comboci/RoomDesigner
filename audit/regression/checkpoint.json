@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_LOCAL_PREVIEW_AND_DXF",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_STORAGE_FIXTURE_EVIDENCE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "571f62db281e83ed77450b7ce456b74e362ab899",
+  "source_head": "9faf551151fa2c92f8bc21cc78b8a337be66aa70",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V446-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "451e70d7417769e2af1e8396949d787c55ec9a77",
+  "inventory_blob_sha": "fef75eaafc9d3309e9250b68b0d7f3193c3a4673",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2331,6 +2331,16 @@
     ],
     "report": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md",
     "verification": "Exact V445 served drawing-geometry.js as HTTP 404 on official loopback preview. V446 adds only that explicit dependency. Real Chromium startup and HTTP allowlist regression passed. The unrevised application importer recovered 11 legacy VM cases after test fixture repair; full Node suite still has open failures. GDAL 3.10.3 renders Unicode names using explicit DXF_ENCODING=UTF-8 for app and independent R2007 source. No Unicode writer change or native CAD acceptance.",
+    "new_sequential_coverage_credited": false
+  },
+  "professional_audit_storage_fixtures": {
+    "status": "PARTIAL_TEST_FIXTURES_CORRECTED",
+    "findings": [
+      "RD-BUG-TEST-0024",
+      "RD-BUG-TEST-0025"
+    ],
+    "report": "audit/professional-audit/rd-aud-03-04-18-v446-storage-fixtures-2026-12-11.md",
+    "verification": "10 targeted Node passes; full 328/12/1; two isolated Chromium mirror-abort and restart cases pass. Product unchanged.",
     "new_sequential_coverage_credited": false
   }
 }
