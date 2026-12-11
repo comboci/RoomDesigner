@@ -23,3 +23,13 @@ test('negative XY OCS mirrors curved/polyline X correctly',()=>{const p=E.parse(
 
 test('cropped disconnected contours receive separate editable shape identities',()=>{const parsed={segments:[{a:{x:0,y:5},b:{x:20,y:5},layer:'a',shapeId:'poly'},{a:{x:20,y:5},b:{x:20,y:8},layer:'a',shapeId:'poly'},{a:{x:20,y:8},b:{x:0,y:8},layer:'a',shapeId:'poly'}]};const selected=E.select(parsed,['a'],{x:0,y:0,w:10,h:10});assert.equal(selected.length,2);assert.notEqual(selected[0].shapeId,selected[1].shapeId)});
 test('mesh polylines are reported rather than joined into false room outlines',()=>{const p=E.parse(dxf(line()+'0\nPOLYLINE\n70\n64\n0\nVERTEX\n10\n0\n20\n0\n0\nVERTEX\n10\n5\n20\n10\n0\nSEQEND\n'));assert.equal(p.segments.length,1);assert.equal(p.warnings['POLYLINE MESH'],1)});
+
+
+test('explicit LINE ACI survives crop, special and invalid ACI do not become overrides',()=>{
+ const colors=[1,255,0,256,-3,257,2.5];
+ const source=dxf(colors.map((c,i)=>line('walls',-20,-i,20,-i)+'62\n'+c+'\n').join(''));
+ const parsed=E.parse(source),selected=E.select(parsed,['walls'],{x:-10,y:-1,w:20,h:10});
+ assert.deepEqual(parsed.segments.map(s=>s.entityAci),[1,255,undefined,undefined,undefined,undefined,undefined]);
+ assert.deepEqual(selected.map(s=>s.entityAci),parsed.segments.map(s=>s.entityAci));
+ assert(selected.every(s=>s.a.x===-10&&s.b.x===10));
+});

@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V443",
-    "project_evolution_version": "V443",
+    "software_version": "V444",
+    "project_evolution_version": "V444",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V443-R",
+  "current_source_release": "V444-R",
+  "v444_dxf_entity_aci_audit": {
+    "release": "V444-R",
+    "finding": "RD-BUG-DXF-0011",
+    "baseline": "ed2bcea629b6c21ab98da98b71a49e7db1c2fed5",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md",
+    "verification": "Exact V443 actual second export loses explicit line ACI 5 despite identical coordinates. V444 preserves ACI 1/5/1 by coordinate across imports, matching local/IndexedDB persistence, reload and second download. 75 targeted Node tests and Chromium 60-room geometry control passed; ezdxf four baseline/candidate downloads audit clean. BYBLOCK/True Color, native object color, Unicode output and CorelDRAW remain open/not tested."
+  },
   "v443_dxf_layer_aci_audit": {
     "release": "V443-R",
     "finding": "RD-BUG-DXF-0010",
@@ -2098,6 +2106,12 @@
       "date": "2026-12-11",
       "summary": "Preserve valid layer ACI across DXF import and export.",
       "evidence": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
+    },
+    {
+      "version": "V444-R",
+      "date": "2026-12-11",
+      "summary": "Preserve explicit LINE ACI in repeated DXF import/export.",
+      "evidence": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
     }
   ],
   "records": [
@@ -9452,6 +9466,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
+    },
+    {
+      "id": "RD-BUG-DXF-0011",
+      "record_type": "functional-audit-finding",
+      "module": "DXF",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; owner requested large hotel DXF roundtrip",
+      "source_actor": "owner",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V444",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "DXF ایمپورت و اکسپورت با نقشهٔ بزرگ نمونهٔ هتل و انتخاب اجزا جامع آزمون شود.",
+      "assistant_interpretation": "Check editable explicit LINE ACI through repeated DXF import/export and storage.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
     }
   ],
   "analyses": [
@@ -13216,6 +13246,13 @@
       "finding": "RD-BUG-DXF-0010",
       "description": "Preserve imported layer ACI and line overrides for same-named source layers.",
       "verification": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
+    },
+    {
+      "version": "V444",
+      "date": "2026-12-11",
+      "finding": "RD-BUG-DXF-0011",
+      "description": "Retain validated entity ACI on editable LINE geometry.",
+      "verification": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md"
     }
   ],
   "current_release_gate": {

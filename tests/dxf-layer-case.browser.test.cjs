@@ -28,6 +28,7 @@ assert.deepEqual(dup.layers,[{name:'Dup',off:true,frozen:true,color:1,count:1}])
 fs.writeFileSync(path.join(out,'mixed-layer-input.dxf'),data);
 const repeated=fileWithLayers([F.line(200,20,300,20,'A-WALL')],[['A-WALL',5,0]]);
 const cases=[['default',data,2],['opt-in',data,3],['same-name',data,3]];
+cases.push(['roundtrip',null,3]);
 if(process.env.TEST_HOTEL_CONTROL)cases.push(['hotel-control',fs.readFileSync(process.env.TEST_HOTEL_CONTROL,'utf8'),11263]);
 for(const [name,data] of cases){
  const ctx=await b.newContext({viewport:{width:1540,height:1040},acceptDownloads:true});
@@ -35,8 +36,9 @@ for(const [name,data] of cases){
  const p=await ctx.newPage(),errs=[];p.setDefaultTimeout(22000);p.on('pageerror',e=>errs.push(e.message));p.on('dialog',d=>d.accept());await p.goto(url);await p.waitForFunction(()=>window.__roomStartupReady&&!document.querySelector('#roomWriterBlocked'));
  const fileMenu=()=>p.locator('summary').filter({hasText:/^فایل$/}).click();
  await fileMenu();await p.locator('[data-desk-command="importMenu"]').click();await p.locator('#importFormat').selectOption('importDxf');
+ const input=name==='roundtrip'?fs.readFileSync(path.join(out,'same-name-output.dxf')):Buffer.from(data);
  const [picker]=await Promise.all([p.waitForEvent('filechooser'),p.locator('[data-act="importChoose"]').click()]);
- await picker.setFiles({name:name+'.dxf',mimeType:'application/dxf',buffer:Buffer.from(data)});
+ await picker.setFiles({name:name+'.dxf',mimeType:'application/dxf',buffer:input});
  const dlg=p.locator('#dxfImportDialog');await dlg.locator('.dxf-layers input').first().waitFor({state:'attached'});
  const selectedBefore=await dlg.locator('.dxf-layers input').evaluateAll(ns=>ns.map(n=>[n.dataset.layer,n.checked]));
  if(name==='opt-in') {
@@ -60,6 +62,21 @@ for(const [name,data] of cases){
   await secondDialog.waitFor({state:'detached'});
   await p.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last')||'{}').walls?.length===3);
  }
+ if(name==='roundtrip'){
+  await p.waitForFunction(async()=>{
+   const stored=localStorage.getItem('rd_last');
+   if(JSON.parse(stored||'{}').walls?.length!==3)return false;
+   const mirrored=await new Promise(resolve=>{
+    const open=indexedDB.open('room-designer-recovery',1);
+    open.onerror=()=>resolve(null);
+    open.onsuccess=()=>{const db=open.result;if(!db.objectStoreNames.contains('backups')){db.close();resolve(null);return}
+     const tx=db.transaction('backups'),read=tx.objectStore('backups').get('last');
+     read.onsuccess=()=>resolve(read.result);read.onerror=()=>resolve(null);tx.oncomplete=()=>db.close()};
+   });
+   return stored===mirrored;
+  },null,{timeout:15000});
+  await p.reload();await p.waitForFunction(()=>window.__roomStartupReady&&!document.querySelector('#roomWriterBlocked'));
+ }
  const walls=await p.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).walls);
  await p.screenshot({path:path.join(out,name+'.png')});
  await fileMenu();const [download]=await Promise.all([p.waitForEvent('download'),p.locator('[data-desk-command="dxf"]').click()]);const dst=path.join(out,name+'-output.dxf');await download.saveAs(dst);
@@ -67,15 +84,19 @@ for(const [name,data] of cases){
  const row={name,n:walls.length,bounds:bounds(walls),positions:name==='scaled-array'?points(walls):null,outN:result.segments.length,outBounds:bounds(result.segments),layerColors:result.layers.map(l=>[l.name,l.color]),selectedBefore,sameLines:JSON.stringify(points(walls))===JSON.stringify(points(result.segments)),warning,errs};
  console.log(JSON.stringify(row));rows.push(row);await ctx.close();
 }
-const [def,opt,sameName,hotel]=rows;
+const [def,opt,sameName,roundtrip,hotel]=rows;
+assert.deepEqual(roundtrip.layerColors,[['A-WALL',1]]);
+assert.equal(roundtrip.n,3);
+assert.deepEqual(roundtrip.bounds,sameName.bounds);
 assert.equal(sameName.n,3);
 assert.deepEqual(sameName.layerColors,[['A-WALL',1]]);
 // Distinct source layers with the same CAD name keep the color on each line.
-const colorGroups=fs.readFileSync(path.join(out,'same-name-output.dxf'),'utf8').trimEnd().split('\n').reduce((a,v,i,all)=>{
+const colorGroups=name=>fs.readFileSync(path.join(out,name+'-output.dxf'),'utf8').trimEnd().split('\n').reduce((a,v,i,all)=>{
  if(i%2===0&&v==='0'&&all[i+1]==='LINE'){for(let j=i+2;j<all.length&&all[j]!=='0';j+=2){if(all[j]==='62'){a.push(Number(all[j+1]));break}}}
  return a;
 },[]);
-assert.deepEqual(colorGroups,[1,1,5]);
+assert.deepEqual(colorGroups('same-name'),[1,1,5]);
+assert.deepEqual(colorGroups('roundtrip'),[1,1,5]);
 assert.deepEqual(def.selectedBefore,[['A-WALL',true],['A-REF',false]]);
 assert.equal(def.n,2);assert.deepEqual(def.bounds,[500,30]);
 assert.equal(opt.n,3);assert.deepEqual(opt.bounds,[6000,30]);

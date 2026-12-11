@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_ACI",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_LINE_ACI",
   "execution_timestamp": "2026-12-11",
-  "source_head": "37768fb22f85f67b2caf53fdb18a09abb7f9e0fd",
+  "source_head": "ed2bcea629b6c21ab98da98b71a49e7db1c2fed5",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V443-R",
+  "product_release": "V444-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "3642e2ce9930c185ff0e5debf158f4e6b47dd35a",
+  "inventory_blob_sha": "216522b052b09dd84ba024f90c1dac81524bc6a5",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2307,6 +2307,13 @@
     "finding": "RD-BUG-DXF-0010",
     "report": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md",
     "verification": "Exact V442 lost explicit ACI. Chromium actual imports/downloads preserve visible/opt-in layer ACI, two same-named inputs with different entity ACI, and every endpoint and six layer colors of 11,263 hotel lines. Independent ezdxf four outputs, zero audit errors/fixes. Three additional Chromium suites passed. Wider Node 80 PASS / same 11 pre-existing VM structuredClone failures; Native CAD, True Color and Unicode output pending.",
+    "new_sequential_coverage_credited": false
+  },
+  "professional_audit_dxf_line_aci": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "finding": "RD-BUG-DXF-0011",
+    "report": "audit/professional-audit/rd-aud-13-14-v444-dxf-line-aci-2026-12-11.md",
+    "verification": "Exact V443 actual second export loses explicit line ACI 5 despite identical coordinates. V444 preserves ACI 1/5/1 by coordinate across imports, matching local/IndexedDB persistence, reload and second download. 75 targeted Node tests and Chromium 60-room geometry control passed; ezdxf four baseline/candidate downloads audit clean. BYBLOCK/True Color, native object color, Unicode output and CorelDRAW remain open/not tested.",
     "new_sequential_coverage_credited": false
   }
 }
