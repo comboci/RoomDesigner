@@ -2,11 +2,11 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_MODEL_SPACE_ARRAY",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_BLOCK_CASE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "0adcd3886e5116ac2e36137ed6985e889ab7bab2",
+  "source_head": "fd39b5ce3c76c74f0dc12f34f8e3ca52cf2e49dc",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V439-R",
+  "product_release": "V440-R",
   "inventory_path": "audit/regression/inventory.json",
   "inventory_blob_sha": "0efd379956f6c70c09cb4b74aef2d7ca943fa935",
   "policy_path": "audit/regression/POLICY.md",
@@ -2280,5 +2280,12 @@
     ],
     "report": "audit/professional-audit/rd-aud-13-14-v439-dxf-model-space-array-2026-12-11.md",
     "validation": "Paired Chromium mixed-space and scaled array actual import/export, independent ezdxf array oracle and structural audit of all three outputs. 60-room 11,263-line control, existing DXF browser suite and 55 related Node tests passed. No static sequential coverage credited; CorelDRAW NOT_RUN."
+  },
+  "professional_audit_dxf_block_case": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "finding": "RD-BUG-DXF-0006",
+    "report": "audit/professional-audit/rd-aud-13-14-v440-dxf-block-case-2026-12-11.md",
+    "verification": "Paired Chromium mixed-case import/export, independent ezdxf, 60-room control, 71 targeted Node pass. Wider scope: same 11 VM fixture failures on baseline and candidate. Native CAD remains NOT_RUN.",
+    "new_sequential_coverage_credited": false
   }
 }

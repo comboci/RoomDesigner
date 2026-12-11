@@ -31,3 +31,22 @@ test('unit-scale, single and translated/scaled nested-parent controls',()=>{
  const nested=DXF.parse(F.file([F.insert('OUTER',500,1000,{sx:3,sy:2})],[F.room,outer]));
  assert.deepEqual(anchors(nested.segments),[[350,-1600,350,-1640],[350,-1400,350,-1440],[800,-1600,800,-1640],[800,-1400,800,-1440]]);
 });
+
+test('block references ignore case, preserve definition names and keep recursion protection',()=>{
+ const room=F.block('GuestRoom',0,0,F.line(0,0,500,0,'0'));
+ const floor=F.block('Floor',0,0,F.insert('GUESTROOM',1000,200),F.insert('fLOOr',0,0));
+ const parsed=DXF.parse(F.file([F.line(0,0,0,100),F.insert('floor',0,0),F.insert('Unlisted',0,0)],[room,floor]));
+ assert.equal(parsed.segments.length,2);
+ assert.deepEqual(parsed.segments[1].blockNames,['Floor','GuestRoom']);
+ assert.deepEqual(parsed.segments[1].a,{x:1000,y:-200});
+ assert.equal(parsed.warnings['RECURSIVE BLOCK'],1);
+ assert.equal(parsed.warnings['MISSING BLOCK'],1);
+});
+
+test('colliding block definitions of different case are not resolved arbitrarily',()=>{
+ const first=F.block('GuestRoom',0,0,F.line(0,0,500,0,'0'));
+ const second=F.block('GUESTROOM',0,0,F.line(0,0,800,0,'0'));
+ const parsed=DXF.parse(F.file([F.line(0,0,0,100),F.insert('GuestRoom',1000,200)],[first,second]));
+ assert.equal(parsed.segments.length,1);
+ assert.equal(parsed.warnings['AMBIGUOUS BLOCK'],1);
+});

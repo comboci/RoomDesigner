@@ -13,7 +13,10 @@ const points=xs=>xs.map(lineKey).sort((a,b)=>a[0]-b[0]||a[1]-b[1]);
 (async()=>{let b;try{await new Promise(r=>server.listen(0,'127.0.0.1',r));const url='http://127.0.0.1:'+server.address().port+'/';
 b=await chromium.launch({headless:true,...(process.env.TEST_BROWSER_PATH?{executablePath:process.env.TEST_BROWSER_PATH}:{})});
 const rows=[];
-const cases=[['mixed-model-paper',F.mixed(),2],['scaled-array',F.scaled(),4]];
+const guestRoom=F.block('GuestRoom',0,0,F.line(0,0,500,0,'0'));
+const caseVariant=F.file([F.line(0,0,0,100),F.insert('GUESTROOM',1000,200)],[guestRoom]);
+fs.writeFileSync(path.join(out,'mixed-case-input.dxf'),caseVariant);
+const cases=[['mixed-model-paper',F.mixed(),2],['scaled-array',F.scaled(),4],['mixed-case',caseVariant,2]];
 if(process.env.TEST_HOTEL_CONTROL)cases.push(['hotel-control',fs.readFileSync(process.env.TEST_HOTEL_CONTROL,'utf8'),11263]);
 for(const [name,data] of cases){
  const ctx=await b.newContext({viewport:{width:1540,height:1040},acceptDownloads:true});
@@ -37,9 +40,10 @@ for(const [name,data] of cases){
  const row={name,n:walls.length,bounds:bounds(walls),positions:name==='scaled-array'?points(walls):null,outN:result.segments.length,outBounds:bounds(result.segments),sameLines:JSON.stringify(points(walls))===JSON.stringify(points(result.segments)),warning,errs};
  console.log(JSON.stringify(row));rows.push(row);await ctx.close();
 }
-const [mixed,array,hotel]=rows;
+const [mixed,array,caseResult,hotel]=rows;
 assert.equal(mixed.n,2);assert.deepEqual(mixed.bounds,[6000,3200]);assert.match(mixed.warning,/Paper Space/);
 assert.equal(array.n,4);assert.deepEqual(array.positions,[[-50,-300,-50,-320],[-50,-200,-50,-220],[100,-300,100,-320],[100,-200,100,-220]]);
+assert.equal(caseResult.n,2);assert.deepEqual(caseResult.bounds,[1500,200]);assert.doesNotMatch(caseResult.warning,/MISSING BLOCK/);
 if(hotel){assert.equal(hotel.n,11263);assert.deepEqual(hotel.bounds,[6000,3200]);assert.match(hotel.warning,/TEXT/)}
 for(const x of rows){assert.equal(x.outN,x.n);assert.equal(x.sameLines,true);assert.deepEqual(x.errs,[])}
 console.log('PASS: actual DXF picker, model geometry, scaled array, canvas and export.');
