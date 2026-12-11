@@ -2151,5 +2151,12 @@
     "baseline": "799c9b2a4c51a16303553931bedaf2658382ab9a",
     "report": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
     "validation": "Chromium 158: bedside, doorbell and item-top-left old selectors failed; three pass with actual radio interactions. Automatic iconic frame color assertion remains open, unchanged in Git."
+  },
+  "professional_audit_outline_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0013",
+    "baseline": "1604aadab339a36c613ee102a106b5ff0171fce6",
+    "report": "audit/professional-audit/rd-aud-07-18-v427-outline-fixture-2026-12-11.md",
+    "validation": "Chromium 158 confirms unchanged object count and identity for stale 8R-AL fixture. Current 8R-AL-L with explicit insertion assertion passes every original frame/mode/reload check; 4 Node handoff tests pass. Product remains V427-R."
   }
 }

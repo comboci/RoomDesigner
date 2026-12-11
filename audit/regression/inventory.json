@@ -4559,6 +4559,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-07-18-v427-outline-fixture-2026-12-11.md",
+      "blob_sha": "98c8322db8573c564438c78fe11b9a744d7f4304",
+      "mode": "100644",
+      "bytes": 1410,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
       "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
       "mode": "100644",
@@ -5010,9 +5019,9 @@
     },
     {
       "path": "tests/automatic-iconic-frame.browser.test.cjs",
-      "blob_sha": "a921565969b65eb1b0a5300967dbe6bbe45d7521",
+      "blob_sha": "7b6bfd2fb6dccb18ecd77eab1c73212e037db47d",
       "mode": "100644",
-      "bytes": 5974,
+      "bytes": 6300,
       "lines": 28,
       "category": "test_source_static_only",
       "binary": false
