@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_MOBILE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_FURNITURE_PALETTE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "575b060cdb81728eecf1eae3ecbe2cd394f92862",
+  "source_head": "1a2f7b3476f1b440eb285c36272a0f672594abb5",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V432-R",
+  "product_release": "V433-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "004b062b58fb87393d5bd00a1004d337c50c9055",
+  "inventory_blob_sha": "3e04c43cc09716720b87a18c4e5369e3d5e1ef45",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2200,5 +2200,12 @@
     "baseline": "575b060cdb81728eecf1eae3ecbe2cd394f92862",
     "report": "audit/professional-audit/rd-aud-06-v432-door-mobile-angle-2026-12-11.md",
     "validation": "Paired Chromium touch: V431 120° resets to 90° and attaches; V432 retains 120° without incompatible attachment. Compatible 90°, Undo/Redo, IndexedDB agreement and reload pass. Physical mobile NOT_RUN."
+  },
+  "professional_audit_furniture_palette": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-FURNITURE-0001",
+    "baseline": "1a2f7b3476f1b440eb285c36272a0f672594abb5",
+    "report": "audit/professional-audit/rd-aud-06-v433-double-bed-palette-2026-12-11.md",
+    "validation": "Exact V432 desktop Chromium shows zero double-bed cards. V433 desktop Furniture and mobile plan library both insert and reload all three furniture symbols with correct dimensions and artwork. Physical mobile and native CAD export NOT_RUN."
   }
 }

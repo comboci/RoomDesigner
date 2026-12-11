@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V432",
-    "project_evolution_version": "V432",
+    "software_version": "V433",
+    "project_evolution_version": "V433",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V432-R",
+  "current_source_release": "V433-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13095,13 +13095,19 @@
       "date": "2026-12-11",
       "change": "حفاظت از زاویهٔ دستی در هنگام استفاده از منوی چرخش لمسی.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V433-R",
+      "date": "2026-12-11",
+      "change": "بازگرداندن گزینهٔ تخت دونفرهٔ کتابخانه به بخش مبلمان دسکتاپ.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V432-R",
+    "release": "V433-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-06-v432-door-mobile-angle-2026-12-11.md"
+    "audit": "audit/professional-audit/rd-aud-06-v433-double-bed-palette-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
@@ -13219,5 +13225,12 @@
     "baseline": "575b060cdb81728eecf1eae3ecbe2cd394f92862",
     "report": "audit/professional-audit/rd-aud-06-v432-door-mobile-angle-2026-12-11.md",
     "validation": "Paired Chromium touch: V431 120° resets to 90° and attaches; V432 retains 120° without incompatible attachment. Compatible 90°, Undo/Redo, IndexedDB agreement and reload pass. Physical mobile NOT_RUN."
+  },
+  "professional_audit_furniture_palette": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-FURNITURE-0001",
+    "baseline": "1a2f7b3476f1b440eb285c36272a0f672594abb5",
+    "report": "audit/professional-audit/rd-aud-06-v433-double-bed-palette-2026-12-11.md",
+    "validation": "Exact V432 desktop Chromium shows zero double-bed cards. V433 desktop Furniture and mobile plan library both insert and reload all three furniture symbols with correct dimensions and artwork. Physical mobile and native CAD export NOT_RUN."
   }
 }
