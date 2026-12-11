@@ -4559,6 +4559,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-07-18-v427-model-border-2026-12-11.md",
+      "blob_sha": "8fd820634ce5a61bb3b3f3bc1213f3971226bf91",
+      "mode": "100644",
+      "bytes": 1209,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-07-18-v427-outline-fixture-2026-12-11.md",
       "blob_sha": "98c8322db8573c564438c78fe11b9a744d7f4304",
       "mode": "100644",
@@ -4947,10 +4956,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "2b6d2ac78f3e9b83ef9be7f3a82bc1b7bb970dea",
+      "blob_sha": "ca8e1231c3d967a362d79c347bad23c4840b3bdc",
       "mode": "100644",
-      "bytes": 906748,
-      "lines": 13146,
+      "bytes": 907238,
+      "lines": 13153,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5775,10 +5784,10 @@
     },
     {
       "path": "tests/model-iconic-border.browser.test.cjs",
-      "blob_sha": "1703f67478f3e8c7232f014d4dace6e817996abb",
+      "blob_sha": "365b7c7d959e48daae577a6f466d0a4477e3ccd4",
       "mode": "100644",
-      "bytes": 5028,
-      "lines": 24,
+      "bytes": 5610,
+      "lines": 56,
       "category": "test_source_static_only",
       "binary": false
     },

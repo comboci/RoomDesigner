@@ -13142,5 +13142,12 @@
     "baseline": "51f9451cda8e890666380e13a54ff0aacb04fcbc",
     "report": "audit/professional-audit/rd-aud-07-18-v427-palette-2026-12-11.md",
     "validation": "Exact palettes, six products, modes/mounts, reload confirmed in Chromium 158. Product version unchanged."
+  },
+  "professional_audit_model_outline_width_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0016",
+    "baseline": "a43b6c72dbcc607d016803605d5fec71cee7501c",
+    "report": "audit/professional-audit/rd-aud-07-18-v427-model-border-2026-12-11.md",
+    "validation": "Chromium 158 confirms three catalog products, automatic SVG stroke and code-mode width isolated and persisted; independent frame suite and six Node checks passed. Product version unchanged."
   }
 }

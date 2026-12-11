@@ -11,14 +11,46 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 
-await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='request-8r')));const root=page.locator('#deskProperties');
-for(const [model,color,locked]of [['negin','#000000',false],['azin','#e9ca16',true],['almas','#000000',false]]){
- await root.locator('[data-desk-prop="lightingModel"]').selectOption(model);assert.equal(await root.locator('[data-desk-prop="borderColor"]').inputValue(),color);assert.equal(await root.locator('[data-desk-prop="borderColor"]').isDisabled(),true);assert.equal(await root.locator('[data-desk-prop="borderWidth"]').isDisabled(),true);assert.equal(await root.locator('[data-desk-prop="borderVisible"]').isDisabled(),locked);
- if(!locked)await root.locator('[data-desk-prop="borderVisible"]').uncheck();else assert.equal(await root.locator('[data-desk-prop="borderVisible"]').isChecked(),true);
- const art=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(art.includes('stroke="'+(locked?color:'none')+'"'));
- if(!locked)await root.locator('[data-desk-prop="borderVisible"]').check();
+const root=page.locator('#deskProperties');
+const field=key=>root.locator('[data-desk-prop="'+key+'"]');
+const mode=value=>root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+value+'"]');
+const stroke=()=>page.evaluate(()=>{const d=audit.doc.devices.at(-1),r=new DOMParser().parseFromString(audit.effectiveArtwork(d),'image/svg+xml').querySelector('rect');return {color:r?.getAttribute('stroke'),width:r?.getAttribute('stroke-width')}});
+const cases=[['8R-NE','negin',false],['8R-AL-L','almas',false],['8R-AZ','azin',true]];
+for(const [code,model,gold] of cases){
+ const inserted=await page.evaluate(code=>{const i=audit.catalog.findIndex(t=>t.code===code);if(i<0)throw new Error('Missing product '+code);const before=audit.doc.devices.length;audit.addDevice(i);const d=audit.doc.devices.at(-1);return [audit.doc.devices.length-before,d.code,d.lightingModel]},code);
+ assert.deepEqual(inserted,[1,code,model]);
+ const baseStroke=gold?'#e9ca16':'none';
+ assert.equal((await stroke()).color,baseStroke);
+ assert.equal(await field('borderWidth').isDisabled(),true);
+ assert.equal(await field('borderVisible').isDisabled(),true);
+ await field('backgroundVisible').uncheck();
+ assert.equal((await stroke()).color,gold?'#e9ca16':'#000000');
+ assert.equal(await field('borderColor').isDisabled(),gold);
+ await mode('code').check();
+ assert.equal(await field('borderWidth').isEnabled(),true);
+ assert.equal(await field('borderColor').isEnabled(),true);
+ await field('borderWidth').fill('7');await field('borderWidth').press('Tab');
+ assert.equal(await field('borderWidth').inputValue(),'7');
+ const widthCode=await page.evaluate(()=>audit.doc.devices.at(-1).borderWidth);
+ assert.equal(widthCode,7);
+ await mode('iconic').check();
+ assert.equal(await field('borderWidth').isDisabled(),true);
+ assert.notEqual((await stroke()).width,'7');
+ assert.equal((await stroke()).color,gold?'#e9ca16':'#000000');
+ await field('backgroundVisible').check();
+ assert.equal((await stroke()).color,baseStroke);
+ await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
-await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.equal(await root.locator('[data-desk-prop="borderColor"]').isEnabled(),true);assert.equal(await root.locator('[data-desk-prop="borderWidth"]').isEnabled(),true);await root.locator('[data-desk-prop="borderWidth"]').fill('7');await root.locator('[data-desk-prop="borderWidth"]').press('Tab');
-await root.locator('[data-desk-prop="displayMode"]').selectOption('iconic');assert.equal(await root.locator('[data-desk-prop="borderWidth"]').inputValue(),'2');await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);await page.evaluate(()=>audit.select(audit.doc.devices.at(-1).id));assert.equal(await root.locator('[data-desk-prop="borderColor"]').inputValue(),'#e9ca16');assert.equal(await root.locator('[data-desk-prop="borderVisible"]').isDisabled(),true);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));assert.deepEqual(errors,[]);console.log('PASS: Negin/Almas optional black border, Azin mandatory gold, fixed iconic thickness/color, editable code appearance and reload.');
+await page.waitForTimeout(800);
+await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+for(const [code,model,gold] of cases){
+ await page.evaluate(code=>audit.select(audit.doc.devices.find(d=>d.code===code).id),code);
+ assert.equal(await field('borderColor').inputValue(),gold?'#e9ca16':'#000000');
+ assert.equal(await field('borderVisible').isDisabled(),true);
+ assert.equal(await mode('iconic').isChecked(),true);
+ await mode('code').check();assert.equal(await field('borderWidth').inputValue(),'7');
+ await mode('iconic').check();
+}
+assert.deepEqual(errors,[]);
+console.log('PASS: independent Negin, Almas and Azin fixtures; automatic stroke, code width 7 isolated from iconic outline and persisted across reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
