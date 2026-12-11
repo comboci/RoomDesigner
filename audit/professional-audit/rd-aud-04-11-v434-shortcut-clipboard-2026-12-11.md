@@ -1,0 +1,6 @@
+# RD-AUD-04/11 | RD-BUG-CLIPBOARD-0001 | V434-R
+
+- **P2:** On exact V433-R, Copy A, Paste, then insert saved shortcut B from the actual responsive menu. The next ordinary Paste inserts B again and resets the user's sequence for A. The shortcut path also assigned its source before the placement engine checked the locked destination.
+- **Correction:** Ordinary Paste and shortcut insertion share the same validation, geometry, identity and Undo routine. Shortcut insertion passes its own source and its original insertion offset without changing the user clipboard or paste count; ordinary Paste keeps ownership of its sequence.
+- **Evidence:** Actual Chromium 158, separate isolated success, locked and initially empty clipboard fixtures. The V433 unlocked result inserted a second B at x430. V434 preserved A at x260 after B or after a locked rejection; an originally empty clipboard remained empty after insertion. Undo/Redo, distinct IDs, reload and the independent port-and-cable clipboard scenario passed. Ten NRD portable-assets checks passed.
+- **Scope:** No product data, shortcut deletion, native or operational deployment. The older compact Toolbox oracle expecting shortcut deletion is a separate follow-up.

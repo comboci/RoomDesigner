@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_FURNITURE_PALETTE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_SHORTCUT_CLIPBOARD",
   "execution_timestamp": "2026-12-11",
-  "source_head": "1a2f7b3476f1b440eb285c36272a0f672594abb5",
+  "source_head": "f9557e9418fa438b57099c2c9941565b95972e95",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V433-R",
+  "product_release": "V434-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "3e04c43cc09716720b87a18c4e5369e3d5e1ef45",
+  "inventory_blob_sha": "bcfc8f82782a5e2fe82d64651888fa8a15e6966f",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2207,5 +2207,12 @@
     "baseline": "1a2f7b3476f1b440eb285c36272a0f672594abb5",
     "report": "audit/professional-audit/rd-aud-06-v433-double-bed-palette-2026-12-11.md",
     "validation": "Exact V432 desktop Chromium shows zero double-bed cards. V433 desktop Furniture and mobile plan library both insert and reload all three furniture symbols with correct dimensions and artwork. Physical mobile and native CAD export NOT_RUN."
+  },
+  "professional_audit_shortcut_clipboard": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CLIPBOARD-0001",
+    "baseline": "f9557e9418fa438b57099c2c9941565b95972e95",
+    "report": "audit/professional-audit/rd-aud-04-11-v434-shortcut-clipboard-2026-12-11.md",
+    "validation": "Exact V433 Chromium: Copy A, Paste, insert saved B via the real menu, then Paste again adds B (x 430) instead of A (x 260). V434 independently inserts B while preserving A and paste progression; locked rejection, empty clipboard, Undo/Redo and reload pass."
   }
 }
