@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_HANDLE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_MOBILE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "77d4c001da02fd08f40f271a041841c9c08ace36",
+  "source_head": "575b060cdb81728eecf1eae3ecbe2cd394f92862",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V431-R",
+  "product_release": "V432-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "af5cc06082b4948445c1a3cce260df519042503d",
+  "inventory_blob_sha": "004b062b58fb87393d5bd00a1004d337c50c9055",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2193,5 +2193,12 @@
     "baseline": "77d4c001da02fd08f40f271a041841c9c08ace36",
     "report": "audit/professional-audit/rd-aud-06-v431-door-handle-angle-2026-12-11.md",
     "validation": "Paired uninstrumented Chromium. No additional static line coverage credited."
+  },
+  "professional_audit_door_mobile_angle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0004",
+    "baseline": "575b060cdb81728eecf1eae3ecbe2cd394f92862",
+    "report": "audit/professional-audit/rd-aud-06-v432-door-mobile-angle-2026-12-11.md",
+    "validation": "Paired Chromium touch: V431 120° resets to 90° and attaches; V432 retains 120° without incompatible attachment. Compatible 90°, Undo/Redo, IndexedDB agreement and reload pass. Physical mobile NOT_RUN."
   }
 }

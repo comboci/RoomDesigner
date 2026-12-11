@@ -1,0 +1,5 @@
+# RD-AUD-06 | RD-BUG-CANVAS-0004 | V432-R
+- **P1, authored orientation:** On V431-R (575b060cdb81728eecf1eae3ecbe2cd394f92862), long-press a synthetic door initially at 30°, tap the 90° clockwise action, then drag the 120° door near the vertical wall. The saved angle became 90° and the door attached.
+- **Cause and fix:** The mobile long-press actions delegate to a quick handler that rotated directly without setting the manual-orientation marker. Route quick left/right through the established single-device rotation command, preserving the existing lock checks and using the same explicit Undo and persistence behavior.
+- **Evidence:** Actual Chromium 158, emulated touch viewport: real touch long press, tap and drag. V432 keeps 120° without attaching, while compatible 90° still snaps. Undo/Redo, LocalStorage and IndexedDB mirror plus reload verified. Synthetic layout only; physical hardware and other browsers NOT_RUN.
+- **Scope:** No fresh-door auto-orientation policy change and no change to wall, cable, or group transforms. Legacy sheet actions are not claimed covered.
