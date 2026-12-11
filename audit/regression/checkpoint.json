@@ -6,7 +6,7 @@
   "execution_timestamp": "2026-12-11",
   "source_head": "97452dcdb044cfe9d6dc9315666d7fff000e6ea2",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V427-R",
+  "product_release": "V428-R",
   "inventory_path": "audit/regression/inventory.json",
   "inventory_blob_sha": "a74ccf05f9aca963db2822adce8d24e1630d25ce",
   "policy_path": "audit/regression/POLICY.md",
@@ -2158,5 +2158,12 @@
     "baseline": "1604aadab339a36c613ee102a106b5ff0171fce6",
     "report": "audit/professional-audit/rd-aud-07-18-v427-outline-fixture-2026-12-11.md",
     "validation": "Chromium 158 confirms unchanged object count and identity for stale 8R-AL fixture. Current 8R-AL-L with explicit insertion assertion passes every original frame/mode/reload check; 4 Node handoff tests pass. Product remains V427-R."
+  },
+  "professional_audit_revision_mirror_feedback": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-STORAGE-0001",
+    "baseline": "1b0c5edd2ed713b0bed0d990403f2a6ded5026e9",
+    "report": "audit/professional-audit/rd-aud-03-04-v428-mirror-feedback-2026-12-11.md",
+    "validation": "Chromium two synthetic IndexedDB-abort scenarios, warning, evidence retention, explicit review and subsequent save."
   }
 }

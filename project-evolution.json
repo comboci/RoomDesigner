@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V427",
-    "project_evolution_version": "V427",
+    "software_version": "V428",
+    "project_evolution_version": "V428",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V427-R",
+  "current_source_release": "V428-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13067,13 +13067,19 @@
       "date": "2026-12-11",
       "change": "استفاده مجدد محدود از نتیجه SVG یکسان در همان رندر بدون تغییر هندسه و ماندگاری",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V428-R",
+      "date": "2026-12-11",
+      "change": "نمایش هشدار پایدار هنگام ذخیرهٔ موفق Revision محلی و شکست تراکنش آینه؛ بدون تغییر سیاست بازیابی.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V427-R",
+    "release": "V428-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-15-v427-repeat-svg-2026-12-11.md"
+    "audit": "audit/professional-audit/rd-aud-03-04-v428-mirror-feedback-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
@@ -13156,5 +13162,12 @@
     "baseline": "25958fcc59c11304c4eb1e8327461e594c794a4b",
     "report": "audit/professional-audit/rd-aud-07-18-v427-orientation-2026-12-11.md",
     "validation": "Chromium 158 confirms 27 exact entries, switch mounting and label controls; separate palette suite and 6 Node cases passed. Product version unchanged."
+  },
+  "professional_audit_revision_mirror_feedback": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-STORAGE-0001",
+    "baseline": "1b0c5edd2ed713b0bed0d990403f2a6ded5026e9",
+    "report": "audit/professional-audit/rd-aud-03-04-v428-mirror-feedback-2026-12-11.md",
+    "validation": "Chromium paired mirror abort reproduces missing warning on V427-R; V428-R exposes NRD backup and preserves both copies through explicit review."
   }
 }
