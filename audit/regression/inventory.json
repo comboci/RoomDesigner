@@ -4568,6 +4568,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-06-18-v429-door-fixture-2026-12-11.md",
+      "blob_sha": "afd751414e48d813a9f94c5f38f5f754f0372ffb",
+      "mode": "100644",
+      "bytes": 1126,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
       "blob_sha": "27b2ed1567e09a7506a197ba9cba738867c29e23",
       "mode": "100644",
@@ -5361,10 +5370,10 @@
     },
     {
       "path": "tests/door-selection.browser.test.cjs",
-      "blob_sha": "06931fb2d419b76279ffac8796fc37ee4b989c79",
+      "blob_sha": "ccc8c26631cc7bf3966f21b85b514a50b0921655",
       "mode": "100644",
-      "bytes": 4576,
-      "lines": 19,
+      "bytes": 6228,
+      "lines": 43,
       "category": "test_source_static_only",
       "binary": false
     },

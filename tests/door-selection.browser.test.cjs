@@ -12,8 +12,32 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 await page.locator('[data-section="architecture"] summary').click();await page.locator('[data-desk-built="archDoor"]').click();const root=page.locator('#deskProperties');assert.equal(await root.locator('[data-desk-prop="name"]').inputValue(),'در');
-const box=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),node=document.querySelector('#drawing g[data-id="'+d.id+'"]'),copy=node.cloneNode(true);copy.querySelectorAll('text').forEach(n=>n.remove());node.parentNode.append(copy);const b=copy.getBBox();copy.remove();return {x:b.x,y:b.y,w:b.width,h:b.height,d:{x:d.x,y:d.y,w:d.w,h:d.h}}});assert.ok(Math.abs(box.x-(box.d.x-box.d.w/2))<.01);assert.ok(Math.abs(box.w-box.d.w)<.01);assert.ok(Math.abs(box.y-(box.d.y-box.d.h/2))<2);assert.ok(Math.abs(box.h-box.d.h)<2);
-await root.locator('[data-desk-prop="h"]').fill('130');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).h),130);
-const snapped=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);Object.assign(d,{x:203,y:250,rotation:23});audit.doc.walls=[{id:'near',a:{x:200,y:100},b:{x:200,y:400},width:2}];audit.snapDoorToWall(d);audit.render();return {angle:d.rotation,wall:d.attachedWallId}});assert.equal(snapped.angle,23);assert.equal(snapped.wall,'near');
+// The white wall-gap mask extends beyond the logical object and is not door ink.
+async function assertDoorGeometry(){
+ const result=await page.evaluate(()=>{
+  const d=audit.doc.devices.at(-1),node=[...document.querySelectorAll('#drawing g[data-kind="device"]')].find(n=>n.dataset.id===d.id);
+  const outline=[...document.querySelectorAll('[data-device-outline]')].find(n=>n.dataset.deviceOutline===d.id);
+  const bounds=n=>{const b=n.getBBox();return {x:b.x,y:b.y,w:b.width,h:b.height}};
+  const mask=node.querySelector('[data-door-gap-mask]'),arc=node.querySelector('path[stroke-dasharray]'),hinge=node.querySelector('circle');
+  return {d:{x:d.x,y:d.y,w:d.w,h:d.h},outline:bounds(outline.querySelector('path')),body:bounds(node.querySelector('.body')),
+   mask:bounds(mask),maskPointer:mask.getAttribute('pointer-events'),arc:bounds(arc),hinge:bounds(hinge),handles:outline.querySelectorAll('[data-resize-handle]').length};
+ });
+ const {d,outline,body,mask,maskPointer,arc,hinge,handles}=result,left=d.x-d.w/2,top=d.y-d.h/2,base=d.y+d.h/2-9,opening=d.w*.78;
+ const near=(actual,expected)=>assert.ok(Math.abs(actual-expected)<.01,JSON.stringify({actual,expected}));
+ for(const [key,value] of Object.entries({x:left,y:top,w:d.w,h:d.h}))near(outline[key],value);
+ assert.equal(handles,8);
+ for(const [key,value] of Object.entries({x:left,y:base-9,w:opening,h:18}))near(body[key],value);
+ for(const [key,value] of Object.entries({x:left+4,y:top+1.5,w:opening-4,h:d.h-10.5}))near(arc[key],value);
+ near(hinge.x,left);near(hinge.y,base-4);near(hinge.w,8);near(hinge.h,8);
+ near(mask.x,left-8);near(mask.y,base);near(mask.w,opening+16);assert.equal(maskPointer,'none');
+}
+await assertDoorGeometry();
+await root.locator('[data-desk-prop="h"]').fill('130');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).h),130);await assertDoorGeometry();
+const snapped=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);Object.assign(d,{x:203,y:250,rotation:23,doorOrientationManual:true});const theta=23*Math.PI/180;
+const near={id:'near',a:{x:200-150*Math.cos(theta),y:250-150*Math.sin(theta)},b:{x:200+150*Math.cos(theta),y:250+150*Math.sin(theta)},width:2};
+audit.doc.walls=[near];audit.snapDoorToWall(d);const compatible={angle:d.rotation,wall:d.attachedWallId};
+Object.assign(d,{x:203,y:250});audit.doc.walls=[{id:'perpendicular',a:{x:200,y:100},b:{x:200,y:400},width:2}];audit.snapDoorToWall(d);audit.render();
+return {compatible,incompatible:{angle:d.rotation,wall:d.attachedWallId}}});
+assert.deepEqual(snapped.compatible,{angle:23,wall:'near'});assert.deepEqual(snapped.incompatible,{angle:23,wall:null});
 await page.evaluate(()=>{audit.doc.devices.push({id:'legacy-door',kind:'door',name:'Door',x:400,y:400,w:100,h:36,ports:[],rotation:0});audit.render()});const legacyDoor=await page.evaluate(()=>audit.doc.devices.find(d=>d.id==='legacy-door'));assert.equal(legacyDoor.name,'در');assert.equal(legacyDoor.h,96);assert.equal(legacyDoor.y,361);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));assert.deepEqual(errors,[]);console.log('PASS: Persian door name, tight full-face selection geometry, resize, wall proximity preserves manual angle, legacy bounds migration.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

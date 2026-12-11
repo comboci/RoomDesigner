@@ -8,7 +8,7 @@
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V429-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "48ad97336dba92d4787516232bae6806d71087b9",
+  "inventory_blob_sha": "40b92e04e68bd9f35cc633d49db365c23739a19a",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2172,5 +2172,12 @@
     "baseline": "0ca44fa20567039db0e4dabbfaa9f68e644dd6e6",
     "report": "audit/professional-audit/rd-aud-05-v429-attached-door-lock-2026-12-11.md",
     "validation": "Paired real Chromium and selection geometry; no additional static coverage credited."
+  },
+  "professional_audit_door_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0018",
+    "baseline": "500286325bdad3c541e9947fdb3cf572b94cf572",
+    "report": "audit/professional-audit/rd-aud-06-18-v429-door-fixture-2026-12-11.md",
+    "validation": "Two Chromium suites and 17 Node tests. Product untouched. Non-manual rotation policy remains open."
   }
 }
