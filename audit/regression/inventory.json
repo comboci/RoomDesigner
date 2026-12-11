@@ -4559,6 +4559,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-03-18-v446-import-journal-fixtures-2026-12-11.md",
+      "blob_sha": "f7ec75b65ed87653f086304ca0ea2095a7bd0432",
+      "mode": "100644",
+      "bytes": 1269,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-04-11-v434-shortcut-clipboard-2026-12-11.md",
       "blob_sha": "eed49c3c7ffcbb01e9b041a0009c67dcaedc294e",
       "mode": "100644",
@@ -6513,10 +6522,10 @@
     },
     {
       "path": "tests/regression.test.mjs",
-      "blob_sha": "ce219453a6077f73efc5899c1f05683821c6ee4f",
+      "blob_sha": "049032ce3f47885381b4d7506f23958d6098c460",
       "mode": "100644",
-      "bytes": 14770,
-      "lines": 248,
+      "bytes": 15524,
+      "lines": 255,
       "category": "test_source_static_only",
       "binary": false
     },

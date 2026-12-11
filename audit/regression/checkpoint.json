@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_REVISION_SNAPSHOT_FIXTURE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_IMPORT_JOURNAL_FIXTURE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "1515dbfde1d4511679a1d2686c3f47839984c67c",
+  "source_head": "c7b9e048a474620fbf68639b580f3fa6749cbc39",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V446-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "25595d61df8139da58cacf199f85162ff905c5bd",
+  "inventory_blob_sha": "52e41319d384cb928a8dbfe0840e404aa047b2b7",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2348,5 +2348,11 @@
     "finding": "RD-BUG-TEST-0026",
     "report": "audit/professional-audit/rd-aud-04-18-v446-revision-snapshot-fixture-2026-12-11.md",
     "verification": "Baseline unresolved real artwork helper; 2 targeted Node passes after fixture correction; official full Node 329/11/1. Product and sequential coverage unchanged."
+  },
+  "professional_audit_import_journal_fixtures": {
+    "status": "PARTIAL_TEST_FIXTURES_CORRECTED",
+    "finding": "RD-BUG-TEST-0027",
+    "report": "audit/professional-audit/rd-aud-03-18-v446-import-journal-fixtures-2026-12-11.md",
+    "verification": "Three baseline fixture failures due to missing real journal helper; 3 targeted Node passes after fixture correction; official full Node 332/8/1. Product and sequential coverage unchanged."
   }
 }
