@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V430",
-    "project_evolution_version": "V430",
+    "software_version": "V431",
+    "project_evolution_version": "V431",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V430-R",
+  "current_source_release": "V431-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13083,13 +13083,19 @@
       "date": "2026-12-11",
       "change": "حفظ زاویهٔ دستی در که از پنل Properties ثبت شده است.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V431-R",
+      "date": "2026-12-11",
+      "change": "حفظ زاویه‌ای که با دستگیرهٔ چرخش در تعیین شده است.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V430-R",
+    "release": "V431-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md"
+    "audit": "audit/professional-audit/rd-aud-06-v431-door-handle-angle-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
@@ -13193,5 +13199,12 @@
     "baseline": "e370146771763e31245a6f1fdb633a08fc2ad132",
     "report": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md",
     "validation": "Exact V429 Chromium reproduces 23 to 90 degrees after real drag. V430 preserves 23 degrees and rejects incompatible wall; compatible 90 degrees still attaches. Undo/Redo and mirror/reload pass."
+  },
+  "professional_audit_door_handle_angle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0003",
+    "baseline": "77d4c001da02fd08f40f271a041841c9c08ace36",
+    "report": "audit/professional-audit/rd-aud-06-v431-door-handle-angle-2026-12-11.md",
+    "validation": "V430 exact Chromium reproduces 30 to 90 after pointer rotation and drag. V431 preserves 30 and rejects incompatible wall; compatible 90 still attaches. Undo/Redo and mirror/reload pass."
   }
 }

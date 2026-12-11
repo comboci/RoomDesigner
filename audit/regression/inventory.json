@@ -4586,6 +4586,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-06-v431-door-handle-angle-2026-12-11.md",
+      "blob_sha": "ce9072d443453c68a89d8cea65544da57195ecb2",
+      "mode": "100644",
+      "bytes": 1046,
+      "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
       "blob_sha": "27b2ed1567e09a7506a197ba9cba738867c29e23",
       "mode": "100644",
@@ -4956,9 +4965,9 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "c23ebc96d313607ec6d4c3f63aeed42d791007b2",
+      "blob_sha": "d5cb9e6d359ab74dcac2d3753573ac6d0397d26b",
       "mode": "100644",
-      "bytes": 670367,
+      "bytes": 670447,
       "lines": 4242,
       "category": "source_or_configuration",
       "binary": false
@@ -4974,7 +4983,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "cfd665d69353b143f09167aff6d6393db1e6c5e8",
+      "blob_sha": "faa0659460b104681f0dce662a31d3ab22a7b292",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4983,7 +4992,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "e9936bace31ee4192612001c842455b7cebeef96",
+      "blob_sha": "75c656c5bfbf88030df290cb9f8f003890003e9b",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5001,10 +5010,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "221284dacfe45c2c1678e391a6b175f493a6b862",
+      "blob_sha": "68a1d84f41aca4e8e9603e63bff276ab18ec0186",
       "mode": "100644",
-      "bytes": 909972,
-      "lines": 13197,
+      "bytes": 910707,
+      "lines": 13210,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5374,6 +5383,15 @@
       "mode": "100644",
       "bytes": 2037,
       "lines": 19,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/door-handle-orientation.browser.test.cjs",
+      "blob_sha": "a488e240d52adbba563f882c33df5025f1eb552c",
+      "mode": "100644",
+      "bytes": 5004,
+      "lines": 44,
       "category": "test_source_static_only",
       "binary": false
     },

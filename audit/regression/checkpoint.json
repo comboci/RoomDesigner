@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_PROPERTIES_ANGLE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_HANDLE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "e370146771763e31245a6f1fdb633a08fc2ad132",
+  "source_head": "77d4c001da02fd08f40f271a041841c9c08ace36",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V430-R",
+  "product_release": "V431-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "7347de6acea5abc78e039ee0fa45f9010f5afccb",
+  "inventory_blob_sha": "af5cc06082b4948445c1a3cce260df519042503d",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2185,6 +2185,13 @@
     "finding": "RD-BUG-CANVAS-0002",
     "baseline": "e370146771763e31245a6f1fdb633a08fc2ad132",
     "report": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md",
+    "validation": "Paired uninstrumented Chromium. No additional static line coverage credited."
+  },
+  "professional_audit_door_handle_angle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0003",
+    "baseline": "77d4c001da02fd08f40f271a041841c9c08ace36",
+    "report": "audit/professional-audit/rd-aud-06-v431-door-handle-angle-2026-12-11.md",
     "validation": "Paired uninstrumented Chromium. No additional static line coverage credited."
   }
 }
