@@ -47,9 +47,16 @@ test('Layers preserves ordinary selection for ungrouped objects and ignores miss
  h.selectLayerObject('device','missing');assert.equal(h.state().selection.id,'solo');
 });
 test('revision snapshot includes layers, active layer, without nested revisions',()=>{
- const scope=context(extractFunction('snapshot'));const d={name:'demo',date:'2026-10-15',devices:[{id:'a'}],cables:[],walls:[],layers:[{id:'main',name:'original',locked:true}],activeLayer:'main',revisions:[{snapshot:{revisions:[]}}]};
+ // A raster image exercises the real snapshot and artwork collector without a catalog SVG dependency.
+ const scope=context(['pinRevisionSvgArtwork','snapshot'].map(extractFunction).join('\n'),{
+  RoomEquipment:{release:'fixture-equipment'},RoomConnections:{version:'fixture-connections'}
+ });
+ const d={name:'demo',date:'2026-10-15',devices:[{id:'a',kind:'image'}],cables:[],walls:[],layers:[{id:'main',name:'original',locked:true}],activeLayer:'main',revisions:[{snapshot:{revisions:[]}}]};
  const snap=scope.snapshot(d);assert.equal(snap.schemaVersion,4);assert.equal(snap.activeLayer,'main');assert.equal(snap.layers[0].locked,true);
  assert.equal('revisions' in snap,false);
+ assert.equal(snap.equipmentRelease,'fixture-equipment');assert.equal(snap.connectionModel,'fixture-connections');
+ assert.equal(snap.historicalArtwork.format,'roomdesigner-revision-artwork/v1');
+ assert.equal(snap.historicalArtwork.assets.length,0);assert.equal(snap.historicalArtwork.devices.length,0);
  d.layers[0].name='changed';d.devices[0].id='changed';
  assert.equal(snap.layers[0].name,'original');assert.equal(snap.devices[0].id,'a');
 });

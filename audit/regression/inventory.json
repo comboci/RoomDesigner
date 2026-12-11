@@ -4568,6 +4568,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04-18-v446-revision-snapshot-fixture-2026-12-11.md",
+      "blob_sha": "a0106e9e2dceaf1f6b2a5aa84860c9128ee85a6a",
+      "mode": "100644",
+      "bytes": 1545,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -6504,10 +6513,10 @@
     },
     {
       "path": "tests/regression.test.mjs",
-      "blob_sha": "8f5d7618fd8e859b6afa0a338fd8ac82b8aae25e",
+      "blob_sha": "ce219453a6077f73efc5899c1f05683821c6ee4f",
       "mode": "100644",
-      "bytes": 14207,
-      "lines": 241,
+      "bytes": 14770,
+      "lines": 248,
       "category": "test_source_static_only",
       "binary": false
     },
