@@ -13128,5 +13128,12 @@
     "source_of_truth": "project-evolution.json",
     "svg_engine": "Implemented in V139; see SVG-ENGINE.md",
     "runtime_acceptance_owner": "user"
+  },
+  "professional_audit_seven_gang_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0014",
+    "baseline": "83824ae2e0cb114dc86f259b98d44cbe9fcfe15b",
+    "report": "audit/professional-audit/rd-aud-07-18-v427-seven-gang-2026-12-11.md",
+    "validation": "Chromium 158 confirms exact 7L variants and save/reopen, plus independent iconic-frame suite. Six Node cases passed. No product version change."
   }
 }

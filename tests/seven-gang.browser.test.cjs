@@ -10,22 +10,39 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 await page.locator('#deskLeft [data-section="equipment"] summary').click();
-const tile=page.locator('#deskLeft [data-symbol-code="7L"]');assert.equal(await tile.count(),1);assert.equal(await tile.locator('img').evaluate(async n=>{await n.decode();return n.naturalWidth>0}),true);
-await tile.hover();await page.waitForTimeout(600);assert.equal(await page.locator('#toolSymbolPreview small').textContent(),'7L');await tile.click();
-assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangCount),7);assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]}),[50,70]);
-const root=page.locator('#deskProperties');assert.deepEqual(await root.locator('[data-desk-prop="lightingModel"] option').evaluateAll(nodes=>nodes.map(n=>n.value)),['negin','azin']);
-await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),7);
-await root.locator('[data-lighting-picker="6"]').click();await page.locator('[data-lighting-gang="6"][data-lighting-choice="spot"]').click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[6]),'spot');
-await root.locator('[data-inspector-tab="general"]').click();
-for(const model of ['negin','azin']){
- await root.locator('[data-desk-prop="lightingModel"]').selectOption(model);
- await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>7L-'+(model==='azin'?'AZ':'NE')+'</text>'));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-7l'+(model==='azin'?'-azin':''));
- assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]}),[50,70]);
+const root=page.locator('#deskProperties');
+for (const [model,code,asset] of [['negin','7L-NE','nsp-7l'],['azin','7L-AZ','nsp-7l-azin']]) {
+ const tile=page.locator('#deskLeft [data-symbol-code="'+code+'"]');
+ assert.equal(await tile.count(),1);
+ assert.equal(await tile.locator('img').evaluate(async n=>{await n.decode();return n.naturalWidth>0}),true);
+ await tile.hover();
+ await page.locator('#toolSymbolPreview small').waitFor();
+ assert.equal(await page.locator('#toolSymbolPreview small').textContent(),code);
+ const count=await page.evaluate(()=>audit.doc.devices.length);
+ await tile.click();
+ const inserted=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {count:audit.doc.devices.length,code:d.code,gangs:d.gangCount,model:d.lightingModel,w:d.w,h:d.h}});
+ assert.deepEqual(inserted,{count:count+1,code,gangs:7,model,w:50,h:70});
+ assert.equal(await root.locator('[data-desk-prop="lightingModel"],[data-desk-prop="orientation"]').count(),0);
+ await root.locator('[data-inspector-tab="lighting"]').click();
+ assert.equal(await root.locator('[data-lighting-picker]').count(),7);
+ await root.locator('[data-lighting-picker="6"]').click();
+ await page.locator('[data-lighting-gang="6"][data-lighting-choice="spot"]').click();
+ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[6]),'spot');
+ await root.locator('[data-inspector-tab="general"]').click();
+ await root.locator('[data-desk-prop="displayMode"][value="code"]').check();
+ assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>'+code+'</text>'));
+ await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
+ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),asset);
+ const [w,h,ratio]=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h,RoomEquipment.variantFor(d).realAspectRatio]});
+ assert.ok(w<h); assert.ok(Number.isFinite(ratio) && Math.abs(w/h-ratio)<1e-8);
  await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'7L-AZ');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[6]),'spot');
+await page.waitForTimeout(800);
+await page.reload();
+await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+for(const [i,code] of [[-2,'7L-NE'],[-1,'7L-AZ']]) {
+ assert.deepEqual(await page.evaluate(i=>{const d=audit.doc.devices.at(i);return [d.code,d.gangIcons[6],d.displayMode]},i),[code,'spot','real']);
+}
 const gallery=await page.evaluate(()=>['negin','azin','iconic'].map(model=>({name:model,svg:audit.effectiveArtwork({kind:'lighting-switch',gangCount:7,lightingModel:model==='iconic'?'negin':model,displayMode:model==='iconic'?'iconic':'real',w:50,h:70,equipmentRelease:audit.catalog[0].equipmentRelease})})));
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:20px">'+gallery.map(({name,svg})=>'<div><p>7L '+name+'</p><img width="260" height="364" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/seven-gang-gallery.png'});
 assert.deepEqual(errors,[]);console.log('PASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.');
