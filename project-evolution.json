@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V442",
-    "project_evolution_version": "V442",
+    "software_version": "V443",
+    "project_evolution_version": "V443",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V442-R",
+  "current_source_release": "V443-R",
+  "v443_dxf_layer_aci_audit": {
+    "release": "V443-R",
+    "finding": "RD-BUG-DXF-0010",
+    "baseline": "37768fb22f85f67b2caf53fdb18a09abb7f9e0fd",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md",
+    "verification": "Exact V442 lost explicit ACI. Chromium actual imports/downloads preserve visible/opt-in layer ACI, two same-named inputs with different entity ACI, and every endpoint and six layer colors of 11,263 hotel lines. Independent ezdxf four outputs, zero audit errors/fixes. Three additional Chromium suites passed. Wider Node 80 PASS / same 11 pre-existing VM structuredClone failures; Native CAD, True Color and Unicode output pending."
+  },
   "v442_dxf_modern_decode_audit": {
     "release": "V442-R",
     "finding": "RD-BUG-DXF-0009",
@@ -2084,6 +2092,12 @@
       "date": "2026-12-10",
       "change": "هماهنگ‌سازی نسخهٔ کش ماژول تجهیزات و اتصالات هنگام ارتقا برای جلوگیری از اجرای HTML جدید با ماژول‌های قدیمی.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V443-R",
+      "date": "2026-12-11",
+      "summary": "Preserve valid layer ACI across DXF import and export.",
+      "evidence": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
     }
   ],
   "records": [
@@ -9422,6 +9436,22 @@
       "implementation_status": "به‌روزرسانی دکمه Paste بلافاصله پس از Copy.",
       "runtime_status": "Scoped Chromium PASS; full acceptance pending",
       "verification_evidence": "audit/professional-audit/rd-aud-11-v421-clipboard-endpoints-2026-12-10.md"
+    },
+    {
+      "id": "RD-BUG-DXF-0010",
+      "record_type": "functional-audit-finding",
+      "module": "DXF",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; owner requested large hotel DXF roundtrip",
+      "source_actor": "owner",
+      "recorded_by": "Makhte",
+      "created_at": "2026-12-11",
+      "target_version": "V443",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "DXF ایمپورت و اکسپورت با نقشهٔ بزرگ نمونهٔ هتل و انتخاب اجزا جامع آزمون شود.",
+      "assistant_interpretation": "Check source layer AutoCAD Color Index survival through DXF import and subsequent export.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_CHROMIUM_PASS; OWNER_AND_NATIVE_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
     }
   ],
   "analyses": [
@@ -13179,6 +13209,13 @@
       "date": "2026-12-11",
       "change": "نمایش مدل و پارت‌نامبر مستقل در کارت‌های دسته‌بندی موبایل.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V443",
+      "date": "2026-12-11",
+      "finding": "RD-BUG-DXF-0010",
+      "description": "Preserve imported layer ACI and line overrides for same-named source layers.",
+      "verification": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md"
     }
   ],
   "current_release_gate": {

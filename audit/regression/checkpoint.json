@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_MODERN_DECODE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_ACI",
   "execution_timestamp": "2026-12-11",
-  "source_head": "427ab8f2d172345ec6e88dd92f7ea521f50a365f",
+  "source_head": "37768fb22f85f67b2caf53fdb18a09abb7f9e0fd",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V442-R",
+  "product_release": "V443-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "80842d1114dc28dc5fbbb048530cea45cde7fc8b",
+  "inventory_blob_sha": "3642e2ce9930c185ff0e5debf158f4e6b47dd35a",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2300,6 +2300,13 @@
     "finding": "RD-BUG-DXF-0009",
     "report": "audit/professional-audit/rd-aud-14-v442-modern-dxf-import-2026-12-11.md",
     "verification": "Paired Chromium actual picker with ezdxf AC1021 fixture: original Persian and accented names and scale retained; 74 related Node passes. Legacy export RD-BUG-DXF-0008 and native CAD remain open.",
+    "new_sequential_coverage_credited": false
+  },
+  "professional_audit_dxf_layer_aci": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "finding": "RD-BUG-DXF-0010",
+    "report": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md",
+    "verification": "Exact V442 lost explicit ACI. Chromium actual imports/downloads preserve visible/opt-in layer ACI, two same-named inputs with different entity ACI, and every endpoint and six layer colors of 11,263 hotel lines. Independent ezdxf four outputs, zero audit errors/fixes. Three additional Chromium suites passed. Wider Node 80 PASS / same 11 pre-existing VM structuredClone failures; Native CAD, True Color and Unicode output pending.",
     "new_sequential_coverage_credited": false
   }
 }

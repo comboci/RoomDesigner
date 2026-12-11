@@ -213,9 +213,9 @@
     },
     {
       "path": "assets/dxf-import.js",
-      "blob_sha": "093d5de8a2fa694cf5e81763fc0e6faa89537bfd",
+      "blob_sha": "32083103f3abb9cdb678738812319009a8efe0de",
       "mode": "100644",
-      "bytes": 23710,
+      "bytes": 23770,
       "lines": 124,
       "category": "source_or_configuration",
       "binary": false
@@ -4802,6 +4802,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-14-v443-dxf-layer-aci-2026-12-11.md",
+      "blob_sha": "040541f7115d5d2d67512daae2cfc39cffd04df2",
+      "mode": "100644",
+      "bytes": 2444,
+      "lines": 9,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
       "blob_sha": "e3056e26cb5bf5d6d508425f45703f4f2a9fadc3",
       "mode": "100644",
@@ -5109,10 +5118,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "39d401316608b066b071eebcb780d2dd32bba0e7",
+      "blob_sha": "0ac5d2eea934bdbe2562d68761cb4a23a17b68d5",
       "mode": "100644",
-      "bytes": 671730,
-      "lines": 4259,
+      "bytes": 672613,
+      "lines": 4265,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5127,7 +5136,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "1728f12919adc20fa554de90f1e075e562fbc914",
+      "blob_sha": "bf8090a55f487d173424e333bede8ee0013f3c50",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5136,7 +5145,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "7c1b154acfe175ee4dcbc2a2e487b59448888a0a",
+      "blob_sha": "2181c71e477f55837fc4de01f24d1dd1a0b5b03a",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5154,10 +5163,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "82943b8076e253e5d3daa13074c412f693af6a15",
+      "blob_sha": "9ec5f4ff905149e21030a2112409504e2c6d0cb9",
       "mode": "100644",
-      "bytes": 918027,
-      "lines": 13328,
+      "bytes": 920204,
+      "lines": 13365,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5703,10 +5712,10 @@
     },
     {
       "path": "tests/dxf-layer-case.browser.test.cjs",
-      "blob_sha": "1803a2eba143a231e0d67c539fc8ff200c98f7d7",
+      "blob_sha": "51a9de0b8ceb15906ab76c6b46c221a2260fffd0",
       "mode": "100644",
-      "bytes": 6143,
-      "lines": 67,
+      "bytes": 7591,
+      "lines": 87,
       "category": "test_source_static_only",
       "binary": false
     },

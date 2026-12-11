@@ -26,7 +26,8 @@ const dup=E.parse(fileWithLayers([F.line(0,0,10,0,'DUP')],[['Dup',1,0],['dup',-1
 assert.equal(dup.warnings['DUPLICATE LAYER'],1);
 assert.deepEqual(dup.layers,[{name:'Dup',off:true,frozen:true,color:1,count:1}]);
 fs.writeFileSync(path.join(out,'mixed-layer-input.dxf'),data);
-const cases=[['default',data,2],['opt-in',data,3]];
+const repeated=fileWithLayers([F.line(200,20,300,20,'A-WALL')],[['A-WALL',5,0]]);
+const cases=[['default',data,2],['opt-in',data,3],['same-name',data,3]];
 if(process.env.TEST_HOTEL_CONTROL)cases.push(['hotel-control',fs.readFileSync(process.env.TEST_HOTEL_CONTROL,'utf8'),11263]);
 for(const [name,data] of cases){
  const ctx=await b.newContext({viewport:{width:1540,height:1040},acceptDownloads:true});
@@ -48,6 +49,17 @@ for(const [name,data] of cases){
  await dlg.locator('[data-dxf-preserve-coordinates]').check();
  await dlg.locator('[data-dxf-confirm-unit]').check();await dlg.locator('[data-dxf-import]').click();await dlg.waitFor({state:'detached',timeout:45000});
  await p.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last')||'{}').walls?.length>0);
+ if(name==='same-name'){
+  await fileMenu();await p.locator('[data-desk-command="importMenu"]').click();await p.locator('#importFormat').selectOption('importDxf');
+  const [second]=await Promise.all([p.waitForEvent('filechooser'),p.locator('[data-act="importChoose"]').click()]);
+  await second.setFiles({name:'second.dxf',mimeType:'application/dxf',buffer:Buffer.from(repeated)});
+  const secondDialog=p.locator('#dxfImportDialog');
+  await secondDialog.locator('.dxf-layers input').first().waitFor({state:'attached'});
+  await secondDialog.locator('[data-dxf-preserve-coordinates]').check();
+  await secondDialog.locator('[data-dxf-confirm-unit]').check();await secondDialog.locator('[data-dxf-import]').click();
+  await secondDialog.waitFor({state:'detached'});
+  await p.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last')||'{}').walls?.length===3);
+ }
  const walls=await p.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).walls);
  await p.screenshot({path:path.join(out,name+'.png')});
  await fileMenu();const [download]=await Promise.all([p.waitForEvent('download'),p.locator('[data-desk-command="dxf"]').click()]);const dst=path.join(out,name+'-output.dxf');await download.saveAs(dst);
@@ -55,12 +67,20 @@ for(const [name,data] of cases){
  const row={name,n:walls.length,bounds:bounds(walls),positions:name==='scaled-array'?points(walls):null,outN:result.segments.length,outBounds:bounds(result.segments),layerColors:result.layers.map(l=>[l.name,l.color]),selectedBefore,sameLines:JSON.stringify(points(walls))===JSON.stringify(points(result.segments)),warning,errs};
  console.log(JSON.stringify(row));rows.push(row);await ctx.close();
 }
-const [def,opt,hotel]=rows;
+const [def,opt,sameName,hotel]=rows;
+assert.equal(sameName.n,3);
+assert.deepEqual(sameName.layerColors,[['A-WALL',1]]);
+// Distinct source layers with the same CAD name keep the color on each line.
+const colorGroups=fs.readFileSync(path.join(out,'same-name-output.dxf'),'utf8').trimEnd().split('\n').reduce((a,v,i,all)=>{
+ if(i%2===0&&v==='0'&&all[i+1]==='LINE'){for(let j=i+2;j<all.length&&all[j]!=='0';j+=2){if(all[j]==='62'){a.push(Number(all[j+1]));break}}}
+ return a;
+},[]);
+assert.deepEqual(colorGroups,[1,1,5]);
 assert.deepEqual(def.selectedBefore,[['A-WALL',true],['A-REF',false]]);
 assert.equal(def.n,2);assert.deepEqual(def.bounds,[500,30]);
 assert.equal(opt.n,3);assert.deepEqual(opt.bounds,[6000,30]);
-assert.deepEqual(def.layerColors.map(l=>l[0]),['A-WALL']);
-assert.deepEqual(opt.layerColors.map(l=>l[0]),['A-WALL','A-REF']);
+assert.deepEqual(def.layerColors,[['A-WALL',1]]);
+assert.deepEqual(opt.layerColors,[['A-WALL',1],['A-REF',3]]);
 if(hotel){assert.equal(hotel.n,11263);assert.deepEqual(hotel.bounds,[6000,3200]);}
 for(const x of rows){assert.equal(x.outN,x.n);assert.equal(x.sameLines,true);assert.deepEqual(x.errs,[])}
 console.log('PASS: layer IDs, hidden default, explicit override and actual exports.');
