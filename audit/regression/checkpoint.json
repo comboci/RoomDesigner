@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_REPEATED_SVG",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_ATTACHED_DOOR_LOCK",
   "execution_timestamp": "2026-12-11",
-  "source_head": "97452dcdb044cfe9d6dc9315666d7fff000e6ea2",
+  "source_head": "0ca44fa20567039db0e4dabbfaa9f68e644dd6e6",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V428-R",
+  "product_release": "V429-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "a74ccf05f9aca963db2822adce8d24e1630d25ce",
+  "inventory_blob_sha": "48ad97336dba92d4787516232bae6806d71087b9",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2165,5 +2165,12 @@
     "baseline": "1b0c5edd2ed713b0bed0d990403f2a6ded5026e9",
     "report": "audit/professional-audit/rd-aud-03-04-v428-mirror-feedback-2026-12-11.md",
     "validation": "Chromium two synthetic IndexedDB-abort scenarios, warning, evidence retention, explicit review and subsequent save."
+  },
+  "professional_audit_attached_door_lock": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0001",
+    "baseline": "0ca44fa20567039db0e4dabbfaa9f68e644dd6e6",
+    "report": "audit/professional-audit/rd-aud-05-v429-attached-door-lock-2026-12-11.md",
+    "validation": "Paired real Chromium and selection geometry; no additional static coverage credited."
   }
 }

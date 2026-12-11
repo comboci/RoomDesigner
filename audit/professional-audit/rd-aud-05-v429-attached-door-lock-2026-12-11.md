@@ -1,0 +1,7 @@
+# RD-AUD-05 | RD-BUG-CANVAS-0001 | V429-R
+
+- **Severity P1, geometry/lock:** select an editable two-segment wall in the layer tree with a door attached to the second segment on a locked layer. Right-click the middle line node and remove the bend. Exact V428-R (0ca44fa20567039db0e4dabbfaa9f68e644dd6e6) removed that segment and silently stripped the locked door's attachment in persisted data.
+- **Root cause:** line-handle and bend-command guards only checked wall segment locks despite line compaction affecting dependencies. The regular canvas click path did not expose the locked case; the layer tree did.
+- **Correction:** check the line and dependent locks in the handle render, drag entry/update, compaction, and context-action invocation before checkpoint. Do not change unlocked semantics, file schema, or recovery. A separately unlocked example still changes the line and detaches the removed segment as before.
+- **Evidence:** isolated Chromium 158, unchanged app scripts and actual layer tree/context menu, protected on both layer-lock and direct object-lock, unlocked control with LocalStorage/IndexedDB agreement, Undo and reload. Selection handles and Node geometry tests executed separately. The legacy door-selection bounds check fails at the same line on both V428 and V429, independently of this correction; keep open without weakening the assertion.
+- **Remaining:** determine whether intentional reattachment is required after unlocked segment removal; not changed here. Full RoomDesigner audit and native/other browser/owner acceptance remain open.

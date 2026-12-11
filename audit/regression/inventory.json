@@ -4559,6 +4559,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-05-v429-attached-door-lock-2026-12-11.md",
+      "blob_sha": "50f70ab9865a1fec6c1c964db9887232876f76cb",
+      "mode": "100644",
+      "bytes": 1571,
+      "lines": 7,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-07-18-v427-display-radio-2026-12-11.md",
       "blob_sha": "27b2ed1567e09a7506a197ba9cba738867c29e23",
       "mode": "100644",
@@ -4929,10 +4938,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "606ea315dff43429b51788831dd1142c59688299",
+      "blob_sha": "8e50431dfb98f3d9929d22c1dc781ed7690d26e3",
       "mode": "100644",
-      "bytes": 669969,
-      "lines": 4236,
+      "bytes": 670315,
+      "lines": 4242,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4947,7 +4956,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "6167ba205bc7c10a81a3cec29c968e3e4cb5bbbb",
+      "blob_sha": "e6d68af5f76edf683253eafae3c583926415263a",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4956,7 +4965,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "3e7e3fe8f79313c512f9dd7eaef4f285edff751a",
+      "blob_sha": "ee102673066b30d0923ba4ecb0c02e3ac6af9e38",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4974,10 +4983,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "a7b11443478b59cfde83089e962bd8c60ab9ff29",
+      "blob_sha": "1029586dd1c686eeccc0c268d87acdc69ed8801a",
       "mode": "100644",
-      "bytes": 908471,
-      "lines": 13173,
+      "bytes": 909222,
+      "lines": 13184,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5752,6 +5761,15 @@
       "mode": "100644",
       "bytes": 12718,
       "lines": 51,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/locked-attached-door-line-edit.browser.test.cjs",
+      "blob_sha": "790168f54821120e76f01058883a8698ab01a7b8",
+      "mode": "100644",
+      "bytes": 4285,
+      "lines": 35,
       "category": "test_source_static_only",
       "binary": false
     },
