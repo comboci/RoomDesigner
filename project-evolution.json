@@ -13135,5 +13135,12 @@
     "baseline": "83824ae2e0cb114dc86f259b98d44cbe9fcfe15b",
     "report": "audit/professional-audit/rd-aud-07-18-v427-seven-gang-2026-12-11.md",
     "validation": "Chromium 158 confirms exact 7L variants and save/reopen, plus independent iconic-frame suite. Six Node cases passed. No product version change."
+  },
+  "professional_audit_fixed_palette_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0015",
+    "baseline": "51f9451cda8e890666380e13a54ff0aacb04fcbc",
+    "report": "audit/professional-audit/rd-aud-07-18-v427-palette-2026-12-11.md",
+    "validation": "Exact palettes, six products, modes/mounts, reload confirmed in Chromium 158. Product version unchanged."
   }
 }

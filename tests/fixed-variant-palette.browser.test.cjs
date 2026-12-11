@@ -11,21 +11,50 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 
-for(const category of ['equipment','requests'])await page.locator('[data-section="'+category+'"] summary').click();
-assert.equal(await page.locator('[data-section="equipment"] [data-desk-add]').count(),14);assert.equal(await page.locator('[data-section="requests"] [data-desk-add]').count(),12);
-const root=page.locator('#deskProperties');
-const cases=[['equipment','1L-NE','negin','landscape'],['equipment','1L-AZ','azin','landscape'],['equipment','8L-L-NE','negin','landscape'],['equipment','8L-P-NE','negin','portrait'],['requests','8R-NE','negin','landscape'],['requests','8R-AZ','azin','landscape'],['requests','8R-L-AL','almas','landscape'],['requests','8R-P-AL','almas','portrait']];
-for(const [category,code,model,orientation]of cases){
- const tile=page.locator('[data-section="'+category+'"] [data-symbol-code="'+code+'"]');assert.equal(await tile.count(),1);await tile.locator('img').evaluate(n=>n.decode());await tile.click();
- const d=await page.evaluate(()=>audit.doc.devices.at(-1));assert.equal(d.code,code);assert.equal(d.lightingModel,model);assert.equal(d.orientation,orientation);assert.equal(d.backgroundColor,'#000000');assert.equal(d.iconColor,'#ffffff');assert.ok(d.gangIconColors.every(c=>c==='#ffffff'));assert.equal(await root.locator('[data-desk-prop="lightingModel"],[data-desk-prop="orientation"]').count(),0);assert.ok(d.paletteVariantId);
- assert.equal(await root.locator('[data-desk-prop="borderColor"]').inputValue(),model==='azin'?'#e9ca16':'#000000');assert.equal(await root.locator('[data-desk-prop="borderWidth"]').isDisabled(),model==='azin');
- if(orientation==='portrait')assert.ok(d.h>d.w);
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);if(orientation==='portrait'){assert.ok(raw.includes('data-upright-symbol="7"'));assert.ok((await page.evaluate(()=>audit.doc.devices.at(-1))).h>50)}
- await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),code);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).w),50);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).h),25);
- await root.locator('[data-desk-prop="displayMode"]').selectOption('iconic');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).orientation),orientation);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+const expected={
+ equipment:['1L-NE','1L-AZ','2L-NE','2L-AZ','3L-NE','3L-AZ','4L-NE','4L-AZ','6L-NE','6L-AZ','7L-NE','7L-AZ','8L-NE','18L-AT','کد تأیید نشده'],
+ requests:['2R-NE','2R-AZ','3R-NE','3R-AZ','4R-NE','4R-AZ','6R-NE','6R-AZ','8R-NE','8R-AZ','SOS-NE','SOS-AZ']
+};
+for(const category of [...Object.keys(expected),'combined-products'])await page.locator('[data-section="'+category+'"] summary').click();
+for(const [category,codes] of Object.entries(expected)){
+ const actual=await page.locator('[data-section="'+category+'"] [data-desk-add]').evaluateAll(nodes=>nodes.map(n=>n.dataset.symbolCode));
+ assert.deepEqual(actual,codes);
 }
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8R-P-AL');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).orientation),'portrait');
+const root=page.locator('#deskProperties');
+const cases=[
+ ['equipment','1L-NE','negin',false],['equipment','1L-AZ','azin',false],['equipment','8L-NE','negin',true],
+ ['requests','8R-NE','negin',false],['requests','8R-AZ','azin',false],['combined-products','8R-AL-L','almas',true]
+];
+for(const [category,code,model,selectMount]of cases){
+ const tile=page.locator('[data-section="'+category+'"] [data-symbol-code="'+code+'"]');
+ assert.equal(await tile.count(),1);await tile.locator('img').evaluate(n=>n.decode());
+ const count=await page.evaluate(()=>audit.doc.devices.length);await tile.click();
+ const d=await page.evaluate(()=>audit.doc.devices.at(-1));
+ assert.equal(await page.evaluate(()=>audit.doc.devices.length),count+1);
+ assert.equal(d.code,code);assert.equal(d.lightingModel,model);assert.equal(d.orientation,'landscape');
+ assert.equal(d.backgroundColor,'#000000');assert.equal(d.iconColor,'#ffffff');assert.ok(d.gangIconColors.every(c=>c==='#ffffff'));
+ assert.equal(await root.locator('[data-desk-prop="lightingModel"],[data-desk-prop="orientation"]').count(),0);assert.ok(d.paletteVariantId);
+ assert.equal(await root.locator('[data-desk-prop="borderColor"]').inputValue(),model==='azin'?'#e9ca16':'#000000');
+ assert.equal(await root.locator('[data-desk-prop="borderWidth"]').isDisabled(),true);
+ const mount=root.locator('[data-desk-prop="installationDirection"]');
+ assert.equal(await mount.count(),selectMount?1:0);
+ if(selectMount)await mount.selectOption('portrait');
+ await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
+ const real=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {h:d.h,w:d.w,asset:d.realAssetId,svg:audit.effectiveArtwork(d)}});
+ assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,real.svg),true);
+ assert.ok(real.asset);
+ if(selectMount){assert.ok(real.h>real.w);if(model==='almas')assert.equal(real.asset,'nsp-8r-almas-portrait');}
+ const mountedCode=selectMount&&model==='almas'?'8R-AL':code;
+ await root.locator('[data-desk-prop="displayMode"][value="code"]').check();
+ assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.code,d.w,d.h]}),[mountedCode,50,25]);
+ if(selectMount)assert.equal(await mount.isDisabled(),true);
+ await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
+ const after=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);audit.validateRoomDocument(audit.doc);return [d.code,d.orientation,d.installationDirection,d.paletteVariantId]});
+ assert.deepEqual(after,[mountedCode,'landscape',selectMount?'portrait':d.installationDirection,d.paletteVariantId]);
+}
+await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.code,d.orientation,d.installationDirection]}),['8R-AL','landscape','portrait']);
 const gallery=await page.evaluate(()=>audit.doc.devices.slice(-6).map(d=>({code:d.code,real:audit.effectiveArtwork({...d,displayMode:'real'}),icon:audit.effectiveArtwork({...d,displayMode:'iconic'})})));
 await page.setContent('<html><body style="background:#aaa;font:14px Arial;display:flex;gap:12px">'+gallery.map(d=>'<div style="width:180px"><p>'+d.code+'</p><img style="width:180px;height:220px;object-fit:contain" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.real)+'"><p>Iconic</p><img style="width:180px;height:220px;object-fit:contain" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.icon)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/fixed-variant-gallery.png'});
-assert.deepEqual(errors,[]);console.log('PASS: flattened model/direction palette, four8R choices, upright portrait SVGs, black/white defaults, removed selectors, mode changes and reference-only reload.');
+assert.deepEqual(errors,[]);console.log('PASS: exact palettes, six separate insertions, fixed identity and model, 8L and 8R Almas mounting, valid SVGs, code bounds and portrait reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
