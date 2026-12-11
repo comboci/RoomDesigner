@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V436",
-    "project_evolution_version": "V436",
+    "software_version": "V437",
+    "project_evolution_version": "V437",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,15 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V436-R",
+  "current_source_release": "V437-R",
+  "v437_dxf_room_number_digits_audit": {
+    "release": "V437-R",
+    "finding": "RD-BUG-DXF-0002",
+    "baseline": "ecfc035d1c237591199108c5c5ef024061c9ede8",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
+    "verification": "Paired Chromium Properties and actual DXF downloads, six exact numeric labels and independent structural verification. Eleven Node tests. Stacked glyph positioning and CorelDRAW pending."
+  },
   "v436_svg_bounds_opacity_audit": {
     "release": "V436-R",
     "finding": "RD-BUG-SVG-0001",

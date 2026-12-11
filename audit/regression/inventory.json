@@ -4757,6 +4757,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
+      "blob_sha": "e3056e26cb5bf5d6d508425f45703f4f2a9fadc3",
+      "mode": "100644",
+      "bytes": 2003,
+      "lines": 9,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-14-18-v421-dxf-browser-fixture-2026-12-11.md",
       "blob_sha": "bc0947576e506cb71c5a6963a757bd83d95dd0d5",
       "mode": "100644",
@@ -5037,9 +5046,9 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "feebe76270da42fe4361b36dbecaf969ede0967b",
+      "blob_sha": "8c4922da562485be0de5be1302a3b70bc732eb39",
       "mode": "100644",
-      "bytes": 670576,
+      "bytes": 670647,
       "lines": 4243,
       "category": "source_or_configuration",
       "binary": false
@@ -5055,7 +5064,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "c7547429f5b18b7286b207e764de609cf2392de1",
+      "blob_sha": "9b9c8771aa081b69143086ce7f997bc2a9f898b0",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5064,7 +5073,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "b118af014bf01bd5323fa50b4b9a1b4416a890cc",
+      "blob_sha": "241e5f778dd8630451d080e603a4a4f62b0f394f",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5082,10 +5091,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "6d34dd103a7249224546fc47b6d706e6c041dffa",
+      "blob_sha": "725ba90bb75c175ed8c77280d6469ac7db3c741b",
       "mode": "100644",
-      "bytes": 914782,
-      "lines": 13277,
+      "bytes": 915295,
+      "lines": 13285,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5491,6 +5500,15 @@
       "mode": "100644",
       "bytes": 6228,
       "lines": 43,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/doorbell-dxf-digits.browser.test.cjs",
+      "blob_sha": "b295b0caaae9b7f074a8c4e58ffe7e4acbf8e422",
+      "mode": "100644",
+      "bytes": 4330,
+      "lines": 46,
       "category": "test_source_static_only",
       "binary": false
     },

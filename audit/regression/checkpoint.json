@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_SVG_OPACITY",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_ROOM_NUMBER_DIGITS",
   "execution_timestamp": "2026-12-11",
-  "source_head": "a5cd97623526a95457de3256e1267b78cbf0c25c",
+  "source_head": "ecfc035d1c237591199108c5c5ef024061c9ede8",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V436-R",
+  "product_release": "V437-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "2acf7f2529426205602b0101bfc7b5cf0d268aba",
+  "inventory_blob_sha": "9f22cd208d77471a2ec433957fdce1b7737c8276",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2247,5 +2247,11 @@
     "finding": "RD-BUG-SVG-0001",
     "report": "audit/professional-audit/rd-aud-08-v436-svg-bounds-opacity-2026-12-11.md",
     "validation": "Paired UI and exact standalone browser pass. Three DXF Node tests pass; two pre-existing jsdom startup failures unchanged. No sequential line coverage credited."
+  },
+  "professional_audit_dxf_room_number_digits": {
+    "status": "PARTIAL",
+    "finding": "RD-BUG-DXF-0002",
+    "report": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
+    "validation": "Paired Chromium actual DXF: six labels now 012. Independent ezdxf zero errors/fixes. Eleven Node passes. Stacked text fidelity separate and open."
   }
 }
