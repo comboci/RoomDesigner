@@ -4703,6 +4703,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-08-18-v438-dom-harness-2026-12-11.md",
+      "blob_sha": "8342c609440bc59c80f7c19e6644b537fedc7f80",
+      "mode": "100644",
+      "bytes": 2565,
+      "lines": 16,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-08-v436-svg-bounds-opacity-2026-12-11.md",
       "blob_sha": "4ca5a6f0b82f5c872269935bd2c23144b4499a60",
       "mode": "100644",
@@ -5469,10 +5478,10 @@
     },
     {
       "path": "tests/dom-harness.cjs",
-      "blob_sha": "aba615b80241523869fdbd760655df13977e3d14",
+      "blob_sha": "c302336b874f383f99a01383e4e516d9a18a25a4",
       "mode": "100644",
-      "bytes": 2037,
-      "lines": 19,
+      "bytes": 3749,
+      "lines": 42,
       "category": "test_source_static_only",
       "binary": false
     },
