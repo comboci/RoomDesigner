@@ -1,0 +1,6 @@
+# RD-AUD-06 | RD-BUG-CANVAS-0002 | V430-R
+
+- **Severity P1, authored orientation:** On exact V429-R (e370146771763e31245a6f1fdb633a08fc2ad132), input 23° in the real Properties panel of a fresh door and drag it toward a vertical wall. The saved angle changed to 90° and acquired the wall attachment. The running Chromium persisted both changes. RD-058 records the user's instruction not to reset manual angles on movement.
+- **Root cause and correction:** The Properties numerical editor recorded the rotation but not its manual provenance. Record both in the same existing Undo/Save patch for door objects only. No change to unedited-door automatic alignment, compatibility thresholds, wall geometry, or schema.
+- **Evidence:** Actual Chromium 158, uninstrumented app with two synthetic projects. 23° survives drag and rejects incompatible attachment; 90° attaches to the vertical wall with the base aligned. Undo and Redo preserve manual angle; local and IndexedDB mirror match and document reopens. Existing door selection and lock cases plus Node geometry/DXF controls run independently.
+- **Remaining:** Validate standalone rotation handle, mobile buttons and transformation paths separately. Fresh-door automatic rotation policy and full owner/browser/native acceptance remain open.

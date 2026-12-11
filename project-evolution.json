@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V429",
-    "project_evolution_version": "V429",
+    "software_version": "V430",
+    "project_evolution_version": "V430",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V429-R",
+  "current_source_release": "V430-R",
   "project_identity_and_technical_profile": {
     "product_name": "Room Designer — Powered by NSP",
     "record_scope": "standalone, framework-independent roadmap",
@@ -13077,13 +13077,19 @@
       "date": "2026-12-11",
       "change": "حفاظت از اتصال درِ قفل‌شده هنگام ویرایش خط دیوار.",
       "status": "SOURCE_FIXED_RUNTIME_PENDING"
+    },
+    {
+      "version": "V430-R",
+      "date": "2026-12-11",
+      "change": "حفظ زاویهٔ دستی در که از پنل Properties ثبت شده است.",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING"
     }
   ],
   "current_release_gate": {
-    "release": "V429-R",
+    "release": "V430-R",
     "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
     "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-05-v429-attached-door-lock-2026-12-11.md"
+    "audit": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
@@ -13180,5 +13186,12 @@
     "baseline": "0ca44fa20567039db0e4dabbfaa9f68e644dd6e6",
     "report": "audit/professional-audit/rd-aud-05-v429-attached-door-lock-2026-12-11.md",
     "validation": "Paired Chromium: layer-tree path detached a locked door on V428; direct and layer locks remain intact on V429, unlocked control and Undo/reload pass. Existing bounds suite fails identically on both."
+  },
+  "professional_audit_door_properties_angle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0002",
+    "baseline": "e370146771763e31245a6f1fdb633a08fc2ad132",
+    "report": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md",
+    "validation": "Exact V429 Chromium reproduces 23 to 90 degrees after real drag. V430 preserves 23 degrees and rejects incompatible wall; compatible 90 degrees still attaches. Undo/Redo and mirror/reload pass."
   }
 }

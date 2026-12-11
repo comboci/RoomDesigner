@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_ATTACHED_DOOR_LOCK",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOOR_PROPERTIES_ANGLE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "0ca44fa20567039db0e4dabbfaa9f68e644dd6e6",
+  "source_head": "e370146771763e31245a6f1fdb633a08fc2ad132",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V429-R",
+  "product_release": "V430-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "40b92e04e68bd9f35cc633d49db365c23739a19a",
+  "inventory_blob_sha": "7347de6acea5abc78e039ee0fa45f9010f5afccb",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2179,5 +2179,12 @@
     "baseline": "500286325bdad3c541e9947fdb3cf572b94cf572",
     "report": "audit/professional-audit/rd-aud-06-18-v429-door-fixture-2026-12-11.md",
     "validation": "Two Chromium suites and 17 Node tests. Product untouched. Non-manual rotation policy remains open."
+  },
+  "professional_audit_door_properties_angle": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-CANVAS-0002",
+    "baseline": "e370146771763e31245a6f1fdb633a08fc2ad132",
+    "report": "audit/professional-audit/rd-aud-06-v430-door-properties-angle-2026-12-11.md",
+    "validation": "Paired uninstrumented Chromium. No additional static line coverage credited."
   }
 }
