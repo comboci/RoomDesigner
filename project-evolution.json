@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V438",
-    "project_evolution_version": "V438",
+    "software_version": "V439",
+    "project_evolution_version": "V439",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,18 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V438-R",
+  "current_source_release": "V439-R",
+  "v439_dxf_model_space_and_array_audit": {
+    "release": "V439-R",
+    "findings": [
+      "RD-BUG-DXF-0004",
+      "RD-BUG-DXF-0005"
+    ],
+    "baseline": "0adcd3886e5116ac2e36137ed6985e889ab7bab2",
+    "status": "IMPLEMENTED_PENDING_VALIDATION",
+    "report": "audit/professional-audit/rd-aud-13-14-v439-dxf-model-space-array-2026-12-11.md",
+    "verification": "Paired real Chromium imports and exports. Paper-space records excluded with an explicit count. Correct non-uniform/rotated array spacing agrees with independent ezdxf. 60-room browser control and 55 related Node tests. CorelDRAW and native CAD owner acceptance pending."
+  },
   "v438_dxf_stacked_room_digits_audit": {
     "release": "V438-R",
     "finding": "RD-BUG-DXF-0003",

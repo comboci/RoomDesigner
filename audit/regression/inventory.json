@@ -51,10 +51,10 @@
     },
     {
       "path": "DXF-IMPORT.md",
-      "blob_sha": "9163e3d0d1cf4a5857578c09b7b8a940b4abf2cc",
+      "blob_sha": "ae02b7964217aca3c0a3a55b235254dfee312223",
       "mode": "100644",
-      "bytes": 9664,
-      "lines": 56,
+      "bytes": 10484,
+      "lines": 62,
       "category": "reference_or_binary",
       "binary": false
     },
@@ -213,9 +213,9 @@
     },
     {
       "path": "assets/dxf-import.js",
-      "blob_sha": "198a9eab2b55456703e1cf26f8c0292843ba71a0",
+      "blob_sha": "093d5de8a2fa694cf5e81763fc0e6faa89537bfd",
       "mode": "100644",
-      "bytes": 23660,
+      "bytes": 23710,
       "lines": 124,
       "category": "source_or_configuration",
       "binary": false
@@ -4775,6 +4775,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-14-v439-dxf-model-space-array-2026-12-11.md",
+      "blob_sha": "89cdd5065744084213ce22650625d59dde758e4a",
+      "mode": "100644",
+      "bytes": 2521,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
       "blob_sha": "e3056e26cb5bf5d6d508425f45703f4f2a9fadc3",
       "mode": "100644",
@@ -5037,10 +5046,10 @@
     },
     {
       "path": "dxf-engine.js",
-      "blob_sha": "5f9636fcf59b9b9c3585659aaf11d802a76bf479",
+      "blob_sha": "74df74f1d0da56b5588bc4ccb56eef5d2231a0bc",
       "mode": "100644",
-      "bytes": 11625,
-      "lines": 62,
+      "bytes": 12290,
+      "lines": 71,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5073,7 +5082,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "4f3d6f30b819697025b67b895103c50e12abf1f9",
+      "blob_sha": "773c7fccdaffe109228cb1afe484696a5e9bd088",
       "mode": "100644",
       "bytes": 671730,
       "lines": 4259,
@@ -5091,7 +5100,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "9510bf26ce5d909055e0a745d14a875653a50f08",
+      "blob_sha": "b1a5460adb21bd04158e40cd06acc8d97cdb520e",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5100,7 +5109,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "31f47ab2c7af86ba13ff248633b86977845a9a64",
+      "blob_sha": "ea19e7a6a97db69b0fe01aa40bd93935dbbde248",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5118,10 +5127,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "8050511533d7c5f27be63f004155163d2e2b46e1",
+      "blob_sha": "0e81b99c7bfe9d822f2aaf7ed9d2a6a36fca5e96",
       "mode": "100644",
-      "bytes": 915822,
-      "lines": 13293,
+      "bytes": 916466,
+      "lines": 13304,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5689,6 +5698,33 @@
       "mode": "100644",
       "bytes": 2683,
       "lines": 10,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/dxf-space-array-fixture.cjs",
+      "blob_sha": "95fe9101bcb2dea80a5119b0c790c0403d4d88a9",
+      "mode": "100644",
+      "bytes": 1341,
+      "lines": 13,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/dxf-space-array.browser.test.cjs",
+      "blob_sha": "26a0c4220aba05d3e290d3eacefa8d2c900ab56b",
+      "mode": "100644",
+      "bytes": 4710,
+      "lines": 46,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/dxf-space-array.test.cjs",
+      "blob_sha": "6c31bd72acd4f2e72859e25c4028d375446d0c3a",
+      "mode": "100644",
+      "bytes": 2255,
+      "lines": 33,
       "category": "test_source_static_only",
       "binary": false
     },

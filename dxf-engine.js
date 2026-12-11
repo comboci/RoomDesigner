@@ -11,7 +11,7 @@ function number(r,code,fallback=0){const v=value(r,code,null);return v===null?fa
 function parse(source){
  if(typeof source!=='string'||/^AutoCAD Binary DXF/i.test(source)||source.includes('\0'))throw Error('این ورودی DXF متنی نیست؛ خروجی ASCII DXF را انتخاب کنید');
  const lines=source.replace(/^\uFEFF/,'').replace(/\r/g,'').split('\n');if(lines.length>MAX_PAIRS*2)throw Error('تعداد داده‌های DXF بیش از حد مجاز است');
- const roots=[],blocks=new Map(),layerMeta=new Map(),warnings={},segments=[];let section='',pending=false,current=null,block=null,polyline=null,recordCount=0,unitCode=0,headerKey='',eof=false,invalid=0,activeBlockNames=[],activeBlockPath='';
+ const roots=[],blocks=new Map(),layerMeta=new Map(),warnings={},segments=[];let section='',pending=false,current=null,block=null,polyline=null,skippedPaperChildren='',recordCount=0,unitCode=0,headerKey='',eof=false,invalid=0,activeBlockNames=[],activeBlockPath='';
  const warn=type=>warnings[type]=(warnings[type]||0)+1;
  function accept(r){
   if(!r)return;if(++recordCount>MAX_RECORDS)throw Error('تعداد آبجکت‌های DXF بیش از حد مجاز است');
@@ -21,11 +21,20 @@ function parse(source){
   if(r.type==='ENDBLK'){block=null;polyline=null;return}
   const target=section==='BLOCKS'?block?.entities:roots;if(!target)return;
   if(r.type==='VERTEX'&&polyline){polyline.vertices.push({x:number(r,10),y:number(r,20),z:number(r,30),bulge:number(r,42)});return}
-  if(r.type==='SEQEND'){polyline=null;return}
-  polyline=null;if(r.type==='POLYLINE'){r.vertices=[];polyline=r}target.push(r);
+  if(r.type==='SEQEND'){polyline=null;skippedPaperChildren='';return}
+  // A paper-space compound entity owns its VERTEX/ATTRIB records even when
+  // those records omit group 67. Do not apply this policy to block definitions.
+  if(r.type===skippedPaperChildren)return;
+  polyline=null;skippedPaperChildren='';
+  if(section==='ENTITIES'&&number(r,67)===1){
+   warn('PAPER SPACE');
+   skippedPaperChildren=r.type==='POLYLINE'?'VERTEX':r.type==='INSERT'&&number(r,66)===1?'ATTRIB':'';
+   return;
+  }
+  if(r.type==='POLYLINE'){r.vertices=[];polyline=r}target.push(r);
  }
  for(let i=0;i+1<lines.length;i+=2){const rawCode=lines[i].trim(),v=lines[i+1].trim();if(!/^\d+$/.test(rawCode)){if(!rawCode&&!v)continue;throw Error('ساختار جفت‌داده DXF معتبر نیست')}const code=Number(rawCode);
-  if(code===0){accept(current);current=null;if(v==='SECTION'){pending=true;continue}if(v==='ENDSEC'){section='';block=null;polyline=null;continue}if(v==='EOF'){eof=true;break}if(!pending&&section!=='HEADER')current={type:v,pairs:[],id:recordCount};continue}
+  if(code===0){accept(current);current=null;if(v==='SECTION'){pending=true;continue}if(v==='ENDSEC'){section='';block=null;polyline=null;skippedPaperChildren='';continue}if(v==='EOF'){eof=true;break}if(!pending&&section!=='HEADER')current={type:v,pairs:[],id:recordCount};continue}
   if(pending&&code===2){section=v;pending=false;continue}
   if(section==='HEADER'){if(code===9)headerKey=v;else if(headerKey==='$INSUNITS'&&code===70)unitCode=Number(v);continue}
   if(current)current.pairs.push([code,v]);
@@ -45,11 +54,11 @@ function parse(source){
    if(r.type==='ARC'||r.type==='CIRCLE'||r.type==='ELLIPSE'){const centerZ=number(r,30),majorAxisZ=r.type==='ELLIPSE'?number(r,31):0;if(!Number.isFinite(centerZ)||!Number.isFinite(majorAxisZ)||Math.abs(centerZ)>1e-9||Math.abs(majorAxisZ)>1e-9){warn('NON-XY CURVE');continue}}
    if(r.type==='ARC'||r.type==='CIRCLE'){const cx=number(r,10),cy=number(r,20),radius=number(r,40);if(!Number.isFinite(radius)||radius<=0){invalid++;continue}const start=r.type==='CIRCLE'?0:number(r,50)*Math.PI/180;let span=r.type==='CIRCLE'?Math.PI*2:((number(r,51)-number(r,50))%360+360)%360*Math.PI/180;if(span===0)span=Math.PI*2;if(![cx,cy,start,span].every(Number.isFinite)){warn('INVALID CURVE');continue}const n=Math.max(2,Math.ceil(span/(Math.PI/36)));let prev={x:cx+radius*Math.cos(start),y:cy+radius*Math.sin(start)};for(let j=1;j<=n;j++){const p={x:cx+radius*Math.cos(start+span*j/n),y:cy+radius*Math.sin(start+span*j/n)};add(prev,p,em,l,id);prev=p}continue}
    if(r.type==='ELLIPSE'){const nx=number(r,210),ny=number(r,220),nz=number(r,230,1);if(![nx,ny,nz].every(Number.isFinite)||Math.abs(nx)>1e-9||Math.abs(ny)>1e-9||Math.abs(Math.abs(nz)-1)>1e-6){warn('NON-XY OCS');continue}const c={x:number(r,10),y:number(r,20)},u={x:number(r,11),y:number(r,21)},ratio=number(r,40,1),v={x:-u.y*ratio*Math.sign(nz),y:u.x*ratio*Math.sign(nz)},start=number(r,41),end=number(r,42,Math.PI*2),span=end>start?end-start:end-start+Math.PI*2;if(![c.x,c.y,u.x,u.y,ratio,start,end,span].every(Number.isFinite)||ratio<=0||ratio>1||Math.hypot(u.x,u.y)<=1e-9||span<=0||span>Math.PI*2+1e-6){warn('INVALID ELLIPSE');continue}const n=Math.max(2,Math.min(144,Math.ceil(span/(Math.PI/36))));let prev=null;for(let j=0;j<=n;j++){const t=start+span*j/n,p={x:c.x+u.x*Math.cos(t)+v.x*Math.sin(t),y:c.y+u.y*Math.cos(t)+v.y*Math.sin(t)};if(prev)add(prev,p,em,l,id);prev=p}continue}
-   if(r.type==='INSERT'){const insertionZ=number(r,30);if(!Number.isFinite(insertionZ)||Math.abs(insertionZ)>1e-9){warn('NON-XY INSERT');continue}const name=value(r,2),b=blocks.get(name);if(!b){warn('MISSING BLOCK');continue}if(!Number.isFinite(b.base.z)||Math.abs(b.base.z)>1e-9){warn('NON-XY BLOCK BASE');continue}if(stack.includes(name)||stack.length>=8){warn('RECURSIVE BLOCK');continue}const sx=number(r,41,1),sy=number(r,42,1),t=number(r,50)*Math.PI/180,co=Math.cos(t),si=Math.sin(t),columns=number(r,70,1),rows=number(r,71,1);if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<1||rows<1||columns*rows>100){warn('INSERT ARRAY LIMIT');continue}if(![sx,sy,t,number(r,10),number(r,20),number(r,44),number(r,45),b.base.x,b.base.y].every(Number.isFinite)||sx===0||sy===0){warn('INVALID INSERT');continue}for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){const px=col*number(r,44)-b.base.x,py=row*number(r,45)-b.base.y,local=[co*sx,si*sx,-si*sy,co*sy,number(r,10)+co*sx*px-si*sy*py,number(r,20)+si*sx*px+co*sy*py];walk(b.entities,multiply(em,local),l,[...stack,name],id+':'+row+':'+col)}continue}
+   if(r.type==='INSERT'){const insertionZ=number(r,30);if(!Number.isFinite(insertionZ)||Math.abs(insertionZ)>1e-9){warn('NON-XY INSERT');continue}const name=value(r,2),b=blocks.get(name);if(!b){warn('MISSING BLOCK');continue}if(!Number.isFinite(b.base.z)||Math.abs(b.base.z)>1e-9){warn('NON-XY BLOCK BASE');continue}if(stack.includes(name)||stack.length>=8){warn('RECURSIVE BLOCK');continue}const sx=number(r,41,1),sy=number(r,42,1),t=number(r,50)*Math.PI/180,co=Math.cos(t),si=Math.sin(t),columns=number(r,70,1),rows=number(r,71,1);if(!Number.isInteger(columns)||!Number.isInteger(rows)||columns<1||rows<1||columns*rows>100){warn('INSERT ARRAY LIMIT');continue}if(![sx,sy,t,number(r,10),number(r,20),number(r,44),number(r,45),b.base.x,b.base.y].every(Number.isFinite)||sx===0||sy===0){warn('INVALID INSERT');continue}for(let row=0;row<rows;row++)for(let col=0;col<columns;col++){const px=col*number(r,44)-sx*b.base.x,py=row*number(r,45)-sy*b.base.y,local=[co*sx,si*sx,-si*sy,co*sy,number(r,10)+co*px-si*py,number(r,20)+si*px+co*py];walk(b.entities,multiply(em,local),l,[...stack,name],id+':'+row+':'+col)}continue}
    warn(r.type);
   }
  }
- walk(roots,identity,null,[],'root');if(!segments.length)throw Error('خط یا منحنی قابل ورود در این DXF پیدا نشد');
+ walk(roots,identity,null,[],'root');if(!segments.length)throw Error(warnings['PAPER SPACE']?'هندسهٔ قابل ورود در Model Space پیدا نشد؛ '+warnings['PAPER SPACE']+' آیتم Paper Space (شیت چاپ) کنار گذاشته شد.':'خط یا منحنی قابل ورود در این DXF پیدا نشد');
  const layers=new Map();for(const s of segments){if(!layers.has(s.layer))layers.set(s.layer,{...(layerMeta.get(s.layer)||{name:s.layer,off:false,frozen:false,color:7}),count:0});layers.get(s.layer).count++}
  if(invalid)warnings['INVALID GEOMETRY']=invalid;
  return {segments,layers:[...layers.values()],unit:unitTable[unitCode]||null,unitCode,warnings,entityCount:recordCount};

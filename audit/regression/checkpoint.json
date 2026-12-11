@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CABLE_COLOR_FIXTURE",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_MODEL_SPACE_ARRAY",
   "execution_timestamp": "2026-12-11",
-  "source_head": "6510e899bf46af8297b561edea8dc9216ea0f3c9",
+  "source_head": "0adcd3886e5116ac2e36137ed6985e889ab7bab2",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V438-R",
+  "product_release": "V439-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "98694a76ba997a384f041e39af8405af00efd7d6",
+  "inventory_blob_sha": "0efd379956f6c70c09cb4b74aef2d7ca943fa935",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2271,5 +2271,14 @@
     "finding": "RD-BUG-TEST-0022",
     "report": "audit/professional-audit/rd-aud-09-18-v438-cable-color-fixture-2026-12-11.md",
     "validation": "Paired Chromium: stale order assertion replaced with full current order and functional color stroke, endpoint/waypoint stability and reload coverage. Original Flow, label and Shift checks passed. Product untouched; three older cable fixtures remain open. No sequential line coverage credited."
+  },
+  "professional_audit_dxf_model_space_and_array": {
+    "status": "PARTIAL_SOURCE_FIXED_SCOPED_PASS",
+    "findings": [
+      "RD-BUG-DXF-0004",
+      "RD-BUG-DXF-0005"
+    ],
+    "report": "audit/professional-audit/rd-aud-13-14-v439-dxf-model-space-array-2026-12-11.md",
+    "validation": "Paired Chromium mixed-space and scaled array actual import/export, independent ezdxf array oracle and structural audit of all three outputs. 60-room 11,263-line control, existing DXF browser suite and 55 related Node tests passed. No static sequential coverage credited; CorelDRAW NOT_RUN."
   }
 }
