@@ -4631,6 +4631,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-15-v426-context-menu-2026-12-11.md",
+      "blob_sha": "52f6fce0e1b59e4dfe9a7bfdea01d76b6d7314aa",
+      "mode": "100644",
+      "bytes": 2012,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -4839,10 +4848,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "5db1d0b35893ef1cb988b54b6569d21a3fd333d0",
+      "blob_sha": "9f73f1eae77c16cd5fdbfa4f04337340b6c45799",
       "mode": "100644",
-      "bytes": 668099,
-      "lines": 4211,
+      "bytes": 668929,
+      "lines": 4221,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -4857,7 +4866,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "96e1a294d20d6dbadd4c9868dd1a819629cc1df4",
+      "blob_sha": "f90b910fb583c88ea6a29b2d3689b995594e02c3",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -4866,7 +4875,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "1841327e4a1ebb3d9e505ba8166d44d4fedfd916",
+      "blob_sha": "fcd8fbfff52e3e1a7a148fcf34ec53794c4e31f9",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -4884,10 +4893,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "eeb7b94f7d9c1938db1a2524431f8d8874075493",
+      "blob_sha": "9ce64609cc8fc4b3d2b204baef360e47340d9bc1",
       "mode": "100644",
-      "bytes": 905290,
-      "lines": 13118,
+      "bytes": 905648,
+      "lines": 13125,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -6108,10 +6117,10 @@
     },
     {
       "path": "tests/rotation-submenu.browser.test.cjs",
-      "blob_sha": "cd0d4dee25fb019d52e55e4c47a7babc1ea062ae",
+      "blob_sha": "8a85acdeb06e8453a28ddc23ee8ffafdade6c18c",
       "mode": "100644",
-      "bytes": 6131,
-      "lines": 33,
+      "bytes": 6777,
+      "lines": 42,
       "category": "test_source_static_only",
       "binary": false
     },

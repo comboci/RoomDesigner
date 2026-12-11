@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_WHEEL_PAN",
-  "execution_timestamp": "2026-12-10",
-  "source_head": "45d8c0880c6168845d07a0ec17ff5049237189eb",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CONTEXT_MENU",
+  "execution_timestamp": "2026-12-11",
+  "source_head": "2133e979b78c3e98d9d1f9860d21a1f1cefa67e1",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V425-R",
+  "product_release": "V426-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "ba83e04653cd2e2cde7d50ec6288319d1cc0c858",
+  "inventory_blob_sha": "747f5aefe8391dab5dff3cf8e3e2be71e52aea9e",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2123,5 +2123,12 @@
     "baseline": "45d8c0880c6168845d07a0ec17ff5049237189eb",
     "report": "audit/professional-audit/rd-aud-15-v425-wheel-pan-2026-12-11.md",
     "validation": "Chromium actual idle wheel regression and independent groups suite passed; 34 Node passed. 1500-device + 1500-wall fixture median wheel 413.2 to 50.7 ms, n=3 each."
+  },
+  "professional_audit_context_menu": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-PERF-0002",
+    "baseline": "2133e979b78c3e98d9d1f9860d21a1f1cefa67e1",
+    "report": "audit/professional-audit/rd-aud-15-v426-context-menu-2026-12-11.md",
+    "validation": "Paired Chromium baseline DOM witness fails, candidate passes, and rotation submenu, layers/group, desktop wheel regression pass. Unread ranges and historical evidence retained."
   }
 }

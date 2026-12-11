@@ -15,6 +15,15 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.code==='CR3R-AL')));const id=await page.evaluate(()=>audit.doc.devices.at(-1).id);
 async function openMenu(x=700,y=500){await page.evaluate(({id,x,y})=>{audit.select(id);document.querySelector('g[data-kind="device"][data-id="'+id+'"]').dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:x,clientY:y}))},{id,x,y});}
 const trigger=page.locator('[data-context-action="rotation"]'),sub=page.locator('#rdRotationSubmenu');
+// A menu for the already painted selection must not rebuild scene or handles.
+assert.equal(await page.evaluate(id=>{
+ audit.select(id);
+ const node=document.querySelector('[data-kind="device"][data-id="'+id+'"]');
+ const handle=document.querySelector('[data-rotate-kind="device"]');
+ node.dispatchEvent(new MouseEvent('contextmenu',{bubbles:true,cancelable:true,clientX:700,clientY:500}));
+ return !!handle&&node===document.querySelector('[data-kind="device"][data-id="'+id+'"]')&&handle===document.querySelector('[data-rotate-kind="device"]')&&!!document.querySelector('#rdObjectContextMenu');
+},id),true);
+await page.keyboard.press('Escape');
 for(const [delta,expected]of [[-90,270],[90,0],[-180,180],[180,0]]){
  await openMenu();assert.equal(await page.locator('[data-context-action="rotateLeft"],[data-context-action="rotateRight"]').count(),0);await trigger.hover();assert.equal(await sub.isVisible(),true);assert.equal(await sub.locator('[data-context-rotation]').count(),4);assert.deepEqual(await sub.locator('[data-context-flip]').evaluateAll(nodes=>nodes.map(n=>n.dataset.contextFlip)),['x','y']);
  await page.locator('[data-context-rotation="'+delta+'"]').click();assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,id),expected);assert.equal(await page.locator('#rdObjectContextMenu').count(),0);
