@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_ROOM_NUMBER_DIGITS",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DXF_STACKED_DIGITS",
   "execution_timestamp": "2026-12-11",
-  "source_head": "ecfc035d1c237591199108c5c5ef024061c9ede8",
+  "source_head": "c8956a747d54487bd336905b15262e8694443683",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V437-R",
+  "product_release": "V438-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "9f22cd208d77471a2ec433957fdce1b7737c8276",
+  "inventory_blob_sha": "0b1c0537a0aa656d2453cfaa46489020a0b7ba53",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2253,5 +2253,11 @@
     "finding": "RD-BUG-DXF-0002",
     "report": "audit/professional-audit/rd-aud-13-v437-doorbell-dxf-digits-2026-12-11.md",
     "validation": "Paired Chromium actual DXF: six labels now 012. Independent ezdxf zero errors/fixes. Eleven Node passes. Stacked text fidelity separate and open."
+  },
+  "professional_audit_dxf_stacked_digits": {
+    "status": "PARTIAL",
+    "finding": "RD-BUG-DXF-0003",
+    "report": "audit/professional-audit/rd-aud-13-v438-dxf-stacked-digits-2026-12-11.md",
+    "validation": "Paired Chromium actual DXF and independent ezdxf pass for six stock objects, three individual rotated/resized glyph anchors verified. 21 Node passes. CorelDRAW not run."
   }
 }

@@ -4766,6 +4766,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-13-v438-dxf-stacked-digits-2026-12-11.md",
+      "blob_sha": "6f2075080f8cec6f20199494b2a45af005a52a15",
+      "mode": "100644",
+      "bytes": 1856,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-14-18-v421-dxf-browser-fixture-2026-12-11.md",
       "blob_sha": "bc0947576e506cb71c5a6963a757bd83d95dd0d5",
       "mode": "100644",
@@ -5046,10 +5055,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "8c4922da562485be0de5be1302a3b70bc732eb39",
+      "blob_sha": "4f3d6f30b819697025b67b895103c50e12abf1f9",
       "mode": "100644",
-      "bytes": 670647,
-      "lines": 4243,
+      "bytes": 671730,
+      "lines": 4259,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5064,7 +5073,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "9b9c8771aa081b69143086ce7f997bc2a9f898b0",
+      "blob_sha": "9510bf26ce5d909055e0a745d14a875653a50f08",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5073,7 +5082,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "241e5f778dd8630451d080e603a4a4f62b0f394f",
+      "blob_sha": "31f47ab2c7af86ba13ff248633b86977845a9a64",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5091,10 +5100,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "725ba90bb75c175ed8c77280d6469ac7db3c741b",
+      "blob_sha": "8050511533d7c5f27be63f004155163d2e2b46e1",
       "mode": "100644",
-      "bytes": 915295,
-      "lines": 13285,
+      "bytes": 915822,
+      "lines": 13293,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5505,10 +5514,10 @@
     },
     {
       "path": "tests/doorbell-dxf-digits.browser.test.cjs",
-      "blob_sha": "b295b0caaae9b7f074a8c4e58ffe7e4acbf8e422",
+      "blob_sha": "615265b8aad68ac66934fd98a8ba74ca7da0f3f7",
       "mode": "100644",
-      "bytes": 4330,
-      "lines": 46,
+      "bytes": 6682,
+      "lines": 81,
       "category": "test_source_static_only",
       "binary": false
     },
