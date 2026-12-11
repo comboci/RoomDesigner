@@ -4721,6 +4721,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-09-18-v438-cable-color-fixture-2026-12-11.md",
+      "blob_sha": "00207f5bd2b075ff0e9e0eb3088487980021e2d5",
+      "mode": "100644",
+      "bytes": 1587,
+      "lines": 8,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-09-v419-wire-vertex-2026-12-10.md",
       "blob_sha": "6c87c37d4ed27aef3a56bdc945016cc0ded83ae3",
       "mode": "100644",
@@ -5262,10 +5271,10 @@
     },
     {
       "path": "tests/cable-flow-shift.browser.test.cjs",
-      "blob_sha": "687b3766f3735438ae3942d6671a73375820a013",
+      "blob_sha": "9a5a2044d3b514caf61f332ab046d5c27e24da02",
       "mode": "100644",
-      "bytes": 10407,
-      "lines": 39,
+      "bytes": 11051,
+      "lines": 44,
       "category": "test_source_static_only",
       "binary": false
     },

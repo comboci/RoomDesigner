@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_DOM_HARNESS",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CABLE_COLOR_FIXTURE",
   "execution_timestamp": "2026-12-11",
-  "source_head": "8fe14551be45d378f734ad9a7d8e6728f61f3529",
+  "source_head": "6510e899bf46af8297b561edea8dc9216ea0f3c9",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V438-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "9e7a33ff1c4e67d7dcc681ccdf525a7892d837eb",
+  "inventory_blob_sha": "98694a76ba997a384f041e39af8405af00efd7d6",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2265,5 +2265,11 @@
     "finding": "RD-BUG-TEST-0021",
     "report": "audit/professional-audit/rd-aud-08-18-v438-dom-harness-2026-12-11.md",
     "validation": "All five old jsdom startup failures recovered with unchanged criteria. Full Node 300 pass / 27 pre-existing fail / 1 skipped. Targeted actual Chromium clipping pass. Product untouched; no sequential coverage credited."
+  },
+  "professional_audit_cable_color_fixture": {
+    "status": "TEST_ONLY_SCOPED_PASS",
+    "finding": "RD-BUG-TEST-0022",
+    "report": "audit/professional-audit/rd-aud-09-18-v438-cable-color-fixture-2026-12-11.md",
+    "validation": "Paired Chromium: stale order assertion replaced with full current order and functional color stroke, endpoint/waypoint stability and reload coverage. Original Flow, label and Shift checks passed. Product untouched; three older cable fixtures remain open. No sequential line coverage credited."
   }
 }
