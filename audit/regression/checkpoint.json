@@ -2,13 +2,13 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_CONTEXT_MENU",
+  "execution_source": "RD_FULL_PROFESSIONAL_AUDIT_01_REPEATED_SVG",
   "execution_timestamp": "2026-12-11",
-  "source_head": "2133e979b78c3e98d9d1f9860d21a1f1cefa67e1",
+  "source_head": "97452dcdb044cfe9d6dc9315666d7fff000e6ea2",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V426-R",
+  "product_release": "V427-R",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "747f5aefe8391dab5dff3cf8e3e2be71e52aea9e",
+  "inventory_blob_sha": "a74ccf05f9aca963db2822adce8d24e1630d25ce",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
   "coverage_note": "Focused clipboard correction; historical stale blob records retained.",
@@ -2130,5 +2130,12 @@
     "baseline": "2133e979b78c3e98d9d1f9860d21a1f1cefa67e1",
     "report": "audit/professional-audit/rd-aud-15-v426-context-menu-2026-12-11.md",
     "validation": "Paired Chromium baseline DOM witness fails, candidate passes, and rotation submenu, layers/group, desktop wheel regression pass. Unread ranges and historical evidence retained."
+  },
+  "professional_audit_repeated_svg": {
+    "status": "SOURCE_FIXED_SCOPED_VALIDATION_FULL_ACCEPTANCE_PENDING",
+    "finding": "RD-BUG-PERF-0003",
+    "baseline": "97452dcdb044cfe9d6dc9315666d7fff000e6ea2",
+    "report": "audit/professional-audit/rd-aud-15-v427-repeat-svg-2026-12-11.md",
+    "validation": "Chromium paired parsed-document count 200 to 2 with byte-identical rendered image attributes and persisted rotation; 14 Node pass. Unread ranges and historical evidence retained. Five scoped Chromium suites passed; unchanged baseline/candidate strict-locator error stopped the legacy Real Image Resize test before product assertions."
   }
 }
