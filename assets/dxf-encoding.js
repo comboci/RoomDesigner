@@ -3,21 +3,31 @@
 'use strict';
 const aliases={UTF8:'utf-8','UTF-8':'utf-8',ANSI_1250:'windows-1250',ANSI_1251:'windows-1251',ANSI_1252:'windows-1252',ANSI_1253:'windows-1253',ANSI_1254:'windows-1254',ANSI_1255:'windows-1255',ANSI_1256:'windows-1256',ANSI_1257:'windows-1257',ANSI_1258:'windows-1258',ANSI_932:'shift_jis',ANSI_936:'gb18030',ANSI_949:'euc-kr',ANSI_950:'big5'};
 const selectable=new Set(['utf-8','windows-1250','windows-1251','windows-1252','windows-1256','shift_jis','gb18030','euc-kr','big5']);
-function headerCodepage(bytes){
- const limit=Math.min(bytes.byteLength,65536);let sample='';
- for(let i=0;i<limit;i++){const b=bytes[i];sample+=b<128?String.fromCharCode(b):'?'}
- const section=sample.match(/(?:^|\n)0\s*\nSECTION\s*\n2\s*\nHEADER\s*\n([\s\S]*?)(?:\n0\s*\nENDSEC|$)/i);
- return section?.[1]?.match(/(?:^|\n)9\s*\n\$DWGCODEPAGE\s*\n3\s*\n([A-Z0-9_-]+)/i)?.[1]?.toUpperCase()||null;
+function headerFields(bytes){
+ const limit=Math.min(bytes.byteLength,65536),start=bytes[0]===239&&bytes[1]===187&&bytes[2]===191?3:0;let sample='';
+ for(let i=start;i<limit;i++){const b=bytes[i];sample+=b<128?String.fromCharCode(b):'?'}
+ const lines=sample.split(/\r?\n/);let header=false,key='',acadVersion=null,declared=null;
+ for(let i=0;i+1<lines.length;i+=2){
+  const code=lines[i].trim(),value=lines[i+1].trim().toUpperCase();
+  if(!header){if(code==='0'&&value==='SECTION'&&lines[i+2]?.trim()==='2'&&lines[i+3]?.trim().toUpperCase()==='HEADER'){header=true;i+=2}continue}
+  if(code==='0')break;
+  if(code==='9'){key=value;continue}
+  if(code==='1'&&key==='$ACADVER'&&!acadVersion&&/^AC\d{4}$/.test(value))acadVersion=value;
+  if(code==='3'&&key==='$DWGCODEPAGE'&&!declared&&/^[A-Z0-9_-]+$/.test(value))declared=value;
+ }
+ return {acadVersion,declared};
 }
+function headerCodepage(bytes){return headerFields(bytes).declared}
 function inspect(bytes,choice='auto'){
  if(!(bytes instanceof Uint8Array)||!bytes.byteLength)throw Error('فایل DXF خالی یا نامعتبر است');
- const declared=headerCodepage(bytes),hasBom=bytes[0]===239&&bytes[1]===187&&bytes[2]===191;
+ const {acadVersion,declared}=headerFields(bytes),hasBom=bytes[0]===239&&bytes[1]===187&&bytes[2]===191;
  const nonAscii=bytes.some(b=>b>=128);
  const mapped=declared?aliases[declared]||null:null;
  if(choice!=='auto'&&!selectable.has(choice))throw Error('Encoding انتخاب‌شده پشتیبانی نمی‌شود');
- const encoding=choice==='auto'?(hasBom?'utf-8':mapped||(!nonAscii?'utf-8':null)):choice;
+ const modern=acadVersion!==null&&Number(acadVersion.slice(2))>=1021;
+ const encoding=choice==='auto'?(hasBom||modern?'utf-8':mapped||(!nonAscii?'utf-8':null)):choice;
  const needsChoice=!encoding;
- return {encoding,declared,hasBom,nonAscii,needsChoice,explicit:choice!=='auto',detected:hasBom?'UTF-8 BOM':declared||'نامشخص'};
+ return {encoding,acadVersion,declared,hasBom,nonAscii,needsChoice,explicit:choice!=='auto',detected:hasBom?'UTF-8 BOM':modern?'UTF-8 ('+acadVersion+')':declared||'نامشخص'};
 }
 function decode(bytes,choice='auto'){
  const info=inspect(bytes,choice);

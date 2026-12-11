@@ -44,9 +44,29 @@ test('crop pointermove updates only overlay while release computes clipped segme
 test('DXF importer explicitly declares decoding and selection UI',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
  const importer=fs.readFileSync(path.join(__dirname,'..','assets','dxf-import.js'),'utf8');
- assert.match(html,/assets\/dxf-encoding\.js\?v=398/);
+ assert.match(html,/assets\/dxf-encoding\.js\?v=442/);
  assert.match(importer,/data-dxf-encoding/);
  assert.match(importer,/RoomDXFEncoding\.decode\(sourceBytes,encodingSelect\.value\)/);
  assert.match(importer,/declaredCodepage:/);
 });
 
+
+test('padded modern HEADER uses UTF-8 rather than stale legacy codepage',()=>{
+ const bytes=fs.readFileSync(path.join(__dirname,'fixtures','dxf-modern-unicode.dxf'));
+ const {text,info}=codec.decode(bytes);
+ assert.equal(info.acadVersion,'AC1021');
+ assert.equal(info.declared,'ANSI_1252');
+ assert.equal(info.encoding,'utf-8');assert.equal(info.hasBom,false);
+ assert.match(text,/دیوار/);assert.match(text,/Café/);
+ assert.equal(codec.decode(bytes,'windows-1252').info.explicit,true);
+});
+test('padded R12 header still honours its declared legacy encoding; body is not header',()=>{
+ const b=Buffer.from('  0\r\nSECTION\r\n  2\r\nHEADER\r\n  9\r\n$ACADVER\r\n  1\r\nAC1009\r\n  9\r\n$DWGCODEPAGE\r\n  3\r\nANSI_1252\r\n  0\r\nENDSEC\r\n  9\r\n$ACADVER\r\n  1\r\nAC1021\r\né\r\n','latin1');
+ const {text,info}=codec.decode(b);
+ assert.equal(info.acadVersion,'AC1009');assert.equal(info.encoding,'windows-1252');assert.match(text,/é/);
+});
+test('modern illegitimate UTF-8 bytes are rejected; manual salvage still explicit',()=>{
+ const b=Buffer.concat([Buffer.from('0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1032\n9\n$DWGCODEPAGE\n3\nANSI_1252\n0\nENDSEC\n'),Buffer.from([0xe9])]);
+ assert.throws(()=>codec.decode(b),/سازگار/);
+ assert.match(codec.decode(b,'windows-1252').text,/é/);
+});
