@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 23,
+  "version": 24,
   "symbols": [
     {
       "id": "single_bed",
@@ -2952,6 +2952,44 @@
       "version": 1,
       "assignedEquipmentTypes": [
         "rd415-8r-almas-landscape"
+      ]
+    },
+    {
+      "id": "rd447-command-unconfirmed",
+      "name": "فرمان نامشخص — موقت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd447-command-unconfirmed.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd447-al-nine-socket-fixed",
+      "name": "9R الماس — پریز موقت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd447-al-nine-socket-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd447-al-nine-socket-real",
+      "name": "9R مدل الماس با پریز — تصویر موقت",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd447-al-nine-socket-real.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd447-al-nine-socket-real"
       ]
     }
   ]

@@ -22,7 +22,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   assert.equal(await sheet.locator('.equipment-item .equipment-code').getByText('SOS-AZ',{exact:true}).count(),1,'default equipment list already shows exact code');
   for(const tab of tabs){
    await pickTab(tab);
-   const entries=await sheet.locator('.tile[data-add]').evaluateAll(nodes=>nodes.map(el=>[Number(el.dataset.add),el.innerText.replace(/\s+/g,' ').trim()]));
+   const entries=await sheet.locator('.tile[data-add]').evaluateAll(nodes=>nodes.map(el=>[el.dataset.add+'|'+(el.dataset.palettePart||''),el.innerText.replace(/\s+/g,' ').trim()]));
    assert.ok(entries.length,tab);all.push({tab,entries});
   }
   console.log(JSON.stringify(all));

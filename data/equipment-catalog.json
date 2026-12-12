@@ -2849,7 +2849,9 @@
                   "rd415-dnd-tag",
                   "rd415-laundry-basket"
                 ]
-              }
+              },
+              "directPalette": true,
+              "paletteTitle": "پاور سوئیچ سه فرمان نگین"
             }
           },
           "fields": {}
@@ -3175,7 +3177,10 @@
                     61.877394636015325
                   ]
                 ]
-              }
+              },
+              "partNumber": "CR4R-AL-L",
+              "directPalette": true,
+              "paletteTitle": "پاور سوئیچ چهار فرمان الماس"
             }
           },
           "fields": {}
@@ -4730,7 +4735,8 @@
           "defaultValues": {
             "roomNumber": "201"
           },
-          "dynamicRoomNumber": true
+          "dynamicRoomNumber": true,
+          "paletteTitle": "دوربل پلاک فیروزه"
         }
       ],
       "portPolicy": "fixed",
@@ -5041,6 +5047,135 @@
       "partNumberPending": true,
       "referenceImage": "image-1796889642961.jpg",
       "physicalDimensionsStatus": "UNCONFIRMED"
+    },
+    {
+      "catalogId": "rd447-al-nine-socket",
+      "kind": "combined-panel",
+      "typeId": "combined-panel",
+      "subtypeId": "al-nine-socket",
+      "name": "9R مدل الماس با پریز — تصویر موقت",
+      "category": "equipment",
+      "code": "9R-AL-L",
+      "w": 100,
+      "h": 50,
+      "ports": [
+        {
+          "id": "socket-power-1",
+          "name": "برق پریز 1",
+          "type": "power",
+          "side": "bottom",
+          "enabled": false
+        }
+      ],
+      "gangCount": 9,
+      "gangIcons": [
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed",
+        "rd447-command-unconfirmed"
+      ],
+      "gangIconColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#000000",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "iconic",
+      "lightingModel": "almas",
+      "orientation": "landscape",
+      "realAssetCropped": true,
+      "iconLayout": {
+        "width": 200,
+        "height": 100,
+        "iconSize": 17,
+        "centers": [
+          [
+            112,
+            23
+          ],
+          [
+            144,
+            23
+          ],
+          [
+            176,
+            23
+          ],
+          [
+            112,
+            50
+          ],
+          [
+            144,
+            50
+          ],
+          [
+            176,
+            50
+          ],
+          [
+            112,
+            77
+          ],
+          [
+            144,
+            77
+          ],
+          [
+            176,
+            77
+          ]
+        ]
+      },
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 100,
+          "h": 50
+        },
+        "real": {
+          "w": 100,
+          "h": 50
+        }
+      },
+      "codeColor": "#ffffff",
+      "borderVisible": true,
+      "borderColor": "#000000",
+      "variants": [
+        {
+          "modelId": "almas",
+          "realAssetId": "rd447-al-nine-socket-real",
+          "orientationIds": [
+            "landscape"
+          ],
+          "realAspectRatio": 2,
+          "fields": {},
+          "fixedArtworkAssetId": "rd447-al-nine-socket-fixed",
+          "paletteTitle": "9R مدل الماس با پریز — تصویر موقت"
+        }
+      ],
+      "portPolicy": "fixed",
+      "referenceImage": "9R-AL-L.jpg",
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "partNumber": "9R-AL-L",
+      "referenceStatus": "PENDING_REFERENCE"
     }
   ],
   "schemaVersion": 2,
@@ -5399,6 +5534,11 @@
           "id": "socket-combination",
           "name": "پنل ترکیبی سوکت و پریز",
           "controlCount": 0
+        },
+        {
+          "id": "al-nine-socket",
+          "name": "9R مدل الماس با پریز — تصویر موقت",
+          "controlCount": 9
         }
       ]
     },
@@ -6060,6 +6200,15 @@
       "category": "equipment",
       "productIds": [
         "rd413-tmp7sec-3r"
+      ]
+    },
+    {
+      "id": "rd447-command-unconfirmed",
+      "name": "فرمان نامشخص — موقت",
+      "assetId": "rd447-command-unconfirmed",
+      "category": "lighting",
+      "productIds": [
+        "rd447-al-nine-socket"
       ]
     }
   ],

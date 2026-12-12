@@ -13,7 +13,7 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 await page.locator('[data-section="power-switches"] summary').click();
-assert.equal(await page.locator('[data-section="power-switches"] [data-symbol-code]').count(),7);
+assert.equal(await page.locator('[data-section="power-switches"] [data-symbol-code]').count(),9);
 const root=page.locator('#deskProperties');
 for(const [code,count] of [['CR3R-AL',3],['CR4R-AL',4],['CR-NE',0],['CR-AZ',0]]){
  await page.locator('[data-symbol-code="'+code+'"]').click();
@@ -28,7 +28,7 @@ for(const [code,count] of [['CR3R-AL',3],['CR4R-AL',4],['CR-NE',0],['CR-AZ',0]])
   const dirs=code==='CR4R-AL'&&mode!=='code'?['landscape','portrait']:[null];
   for(const dir of dirs){if(dir)await root.locator('[data-desk-prop="installationDirection"]').selectOption(dir);
    const a=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),v=RoomEquipment.variantFor(d);audit.validateRoomDocument(audit.doc);return {code:d.code,count:d.gangCount,icons:d.gangIcons,ratio:d.w/d.h,expected:v.realAspectRatio,svg:!!SvgEngine.sanitize(audit.effectiveArtwork(d))}});
-   assert.equal(a.code,code);assert.equal(a.count,count);assert.equal(a.svg,true);if(count)assert.equal(a.icons[0],'power-service-cleaning');if(mode==='real')assert.ok(Math.abs(a.ratio-a.expected)<1e-8);
+   assert.equal(a.code,code==='CR4R-AL'&&dir==='landscape'?'CR4R-AL-L':code);assert.equal(a.count,count);assert.equal(a.svg,true);if(count)assert.equal(a.icons[0],'power-service-cleaning');if(mode==='real')assert.ok(Math.abs(a.ratio-a.expected)<1e-8);
   }
  }
 }

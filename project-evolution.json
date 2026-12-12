@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V446-R",
+  "current_source_release": "V447",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2143,6 +2143,12 @@
       "date": "2026-12-11",
       "summary": "Include drawing geometry in local preview assets and recover DXF coverage.",
       "evidence": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
+    },
+    {
+      "version": "V447",
+      "date": "2026-12-12",
+      "summary": "اصلاح انتخاب مستقیم محصولات هندآف طراح، افزودن نمونه موقت 9R، و تنظیم نما هنگام بازکردن NRD.",
+      "evidence": "audit/designer-handoff-v447-2026-12-12.md"
     }
   ],
   "records": [
@@ -9577,6 +9583,54 @@
       "implementation_status": "TEST_FIX_ONLY",
       "runtime_status": "SCOPED_VALIDATION; OWNER_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
+    },
+    {
+      "id": "RD447-DESIGNER-CATALOG",
+      "record_type": "DESIGNER_RUNTIME_REVIEW",
+      "module": "Catalog / desktop and mobile palette",
+      "source": "RoomDesigner handoffs 2026-12-12; designer runtime screenshot; owner request",
+      "source_actor": "Reza / designer",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V447",
+      "status": "PARTIAL",
+      "user_statement": "چهار محصول هندآف ۱۲ دسامبر قابل انتخاب باشند؛ تمام هندآف‌های قبلی با سورس تطبیق داده شوند.",
+      "assistant_interpretation": "Expose CR3R-NE-L and CR4R-AL-L as direct mounting choices without duplicated stock; use requested titles; DB-FI-BP remains existing; provisional 9R-AL-L is clearly marked and uses nine editable unspecified-command placeholders, not invented reference details.",
+      "implementation_status": "SOURCE_IMPLEMENTED_REFERENCE_PENDING",
+      "runtime_status": "PENDING_DESIGNER_ACCEPTANCE",
+      "verification_evidence": "audit/designer-handoff-v447-2026-12-12.md"
+    },
+    {
+      "id": "RD447-DESIGNER-NRD",
+      "record_type": "DESIGNER_RUNTIME_REVIEW",
+      "module": "Save / Open NRD",
+      "source": "RoomDesigner handoffs 2026-12-12; designer runtime screenshot; owner request",
+      "source_actor": "Reza / designer",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V447",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "نقشه‌های ذخیره‌شده باز نمی‌شوند؛ فقط PDF باز می‌شود.",
+      "assistant_interpretation": "Fit the newly opened drawing content after file import or local profile open; label editable NRD download; preserve transaction/recovery semantics. Original failing NRD not supplied.",
+      "implementation_status": "SOURCE_FIXED_VIEWPORT_ONLY",
+      "runtime_status": "PENDING_DESIGNER_ACCEPTANCE",
+      "verification_evidence": "audit/designer-handoff-v447-2026-12-12.md"
+    },
+    {
+      "id": "RD447-DESIGNER-DXF",
+      "record_type": "DESIGNER_RUNTIME_REVIEW",
+      "module": "DXF panel export",
+      "source": "RoomDesigner handoffs 2026-12-12; designer runtime screenshot; owner request",
+      "source_actor": "Reza / designer",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V447",
+      "status": "PARTIAL",
+      "user_statement": "پنل‌ها در DXF منطبق با طراحی و قابل انتخاب به صورت یکپارچه باشند.",
+      "assistant_interpretation": "Audit V414 and later nested SVG, block and path work; no speculative DXF engine changes without a reproducer or CorelDRAW result.",
+      "implementation_status": "PREEXISTING_SOURCE_REVIEWED",
+      "runtime_status": "PENDING_DESIGNER_ACCEPTANCE",
+      "verification_evidence": "audit/designer-handoff-v447-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11646,6 +11700,40 @@
         "Three part numbers and physical/electrical specs pending; tight/bend wire intersections remain.",
         "Full sequential audit and previous milestone debt OPEN."
       ]
+    },
+    {
+      "id": "RD447-DESIGNER-CATALOG-ANALYSIS",
+      "record_id": "RD447-DESIGNER-CATALOG",
+      "created_at": "2026-12-12",
+      "module": "Catalog / desktop and mobile palette",
+      "problem": "چهار محصول هندآف ۱۲ دسامبر قابل انتخاب باشند؛ تمام هندآف‌های قبلی با سورس تطبیق داده شوند.",
+      "decision": "Expose CR3R-NE-L and CR4R-AL-L as direct mounting choices without duplicated stock; use requested titles; DB-FI-BP remains existing; provisional 9R-AL-L is clearly marked and uses nine editable unspecified-command placeholders, not invented reference details.",
+      "remaining_risks": [
+        "Missing latest CR4R and 9R reference photos; exact graphics/physical dimensions/electrical details not certified.",
+        "Browser click, drag, persistence and existing projects pending."
+      ]
+    },
+    {
+      "id": "RD447-DESIGNER-NRD-ANALYSIS",
+      "record_id": "RD447-DESIGNER-NRD",
+      "created_at": "2026-12-12",
+      "module": "Save / Open NRD",
+      "problem": "نقشه‌های ذخیره‌شده باز نمی‌شوند؛ فقط PDF باز می‌شود.",
+      "decision": "Fit the newly opened drawing content after file import or local profile open; label editable NRD download; preserve transaction/recovery semantics. Original failing NRD not supplied.",
+      "remaining_risks": [
+        "Actual failing NRD and designer browser not available; other validation/storage errors may remain."
+      ]
+    },
+    {
+      "id": "RD447-DESIGNER-DXF-ANALYSIS",
+      "record_id": "RD447-DESIGNER-DXF",
+      "created_at": "2026-12-12",
+      "module": "DXF panel export",
+      "problem": "پنل‌ها در DXF منطبق با طراحی و قابل انتخاب به صورت یکپارچه باشند.",
+      "decision": "Audit V414 and later nested SVG, block and path work; no speculative DXF engine changes without a reproducer or CorelDRAW result.",
+      "remaining_risks": [
+        "Actual DXF output and CorelDRAW runtime absent; full grouping/fidelity acceptance pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13365,13 +13453,24 @@
       ],
       "description": "Local preview explicitly serves drawing-geometry.js; update stale DXF test harness.",
       "verification": "audit/professional-audit/rd-aud-02-13-18-v446-local-preview-and-dxf-2026-12-11.md"
+    },
+    {
+      "version": "V447",
+      "date": "2026-12-12",
+      "findings": [
+        "RD447-DESIGNER-CATALOG",
+        "RD447-DESIGNER-NRD",
+        "RD447-DESIGNER-DXF"
+      ],
+      "description": "اصلاح کاتالوگ، انتخاب مدل افقی و نمای پروژه بازشده؛ حفظ سوابق و قرارداد ذخیره‌سازی.",
+      "verification": "audit/designer-handoff-v447-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V435-R",
-    "source_status": "SOURCE_FIXED_RUNTIME_PENDING",
-    "runtime_status": "ISOLATED_CHROMIUM_SCOPED_PASS; FULL_ACCEPTANCE_PENDING",
-    "audit": "audit/professional-audit/rd-aud-07-v435-mobile-catalog-labels-2026-12-11.md"
+    "release": "V447",
+    "source_status": "SOURCE_FIXED_PARTIAL_REFERENCE_PENDING",
+    "runtime_status": "ISOLATED_MODEL_AND_VIEWPORT_CHECKS_PASS; NODE_SUITE_BROWSER_CORELDRAW_OWNER_PENDING",
+    "audit": "audit/designer-handoff-v447-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
