@@ -78,7 +78,7 @@ function startupRun(values){
  const run=new Function('data','writes','notices',[
  'let recoveryWritesBlocked=false,manualSaveFailed=false,svgDrafts={},svgReferenceCache=new Map();const fallbackStore=new Map();',
  "const safeStorage={getItem:k=>data.get(k)??null,setItem(k,v){writes.push([k,v]);data.set(k,String(v));return true},removeItem(k){writes.push([k,null]);data.delete(k);return true}};",
- 'const notify=m=>notices.push(m),svgArtwork=v=>v;',
+ 'const window={localStorage:safeStorage};const notify=m=>notices.push(m),svgArtwork=v=>v;',
  'const readLocalJSON=(key,fallback,validate)=>{try{const v=JSON.parse(safeStorage.getItem(key));return validate(v)?v:fallback}catch(_){return fallback}};',
  "const validateRoomDocument=v=>{if(!v||!Array.isArray(v.devices))throw Error('invalid');return v};",
  checksumCode,helpers,startup,

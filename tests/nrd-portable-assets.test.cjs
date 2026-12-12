@@ -1,9 +1,9 @@
 'use strict';
 // Authored regression coverage only: policy prohibits running tests during source remediation.
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
-const {extractFunction}=require('./source-harness.cjs');
+const {extractFunction,html}=require('./source-harness.cjs');
 const funcs=['mirrorChecksum','normalizeSvgReferences','roomSvgReferenceIds','buildPortableRoomEnvelope',
- 'stagePortableRoomSvg','prepareRoomImport','applyRoomImport','validRecoveryJournal']
+ 'stagePortableRoomSvg','prepareRoomImport','applyRoomImport','validRecoveryJournal',...(html.includes('function importDurableValues(')?['importDurableValues']:[])]
  .map(extractFunction).join('\n');
 const svgA='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>';
 const svgB='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3"/></svg>';
@@ -28,6 +28,7 @@ function harness({local={},published={},current=drawing('current','stock-svg'),f
   svgArtwork:svg=>typeof svg==='string'&&svg.startsWith('<svg ')&&!/<script|onload=|foreignObject/i.test(svg)?svg:null,
   libraryAsset:id=>ctx.svgDrafts.assets[id]||ctx.svgLibrary.assets[id]||ctx.SvgLibraryBuiltin.assets[id],
   libraryEntries:()=>ctx.svgDrafts.symbols,
+  window:{localStorage:{getItem:key=>storage.get(key)??null}},
   safeStorage:{
    getItem:key=>storage.get(key)??null,
    setItem(key,value){writes.push([key,value]);if(key===failWrite&&failureCount++===0)return false;storage.set(key,String(value));return true},

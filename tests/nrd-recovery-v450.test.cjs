@@ -5,7 +5,7 @@ const range=(start,end)=>{const a=src.indexOf(start),b=src.indexOf(end,a+start.l
 const checksumSource=range('function mirrorChecksum(', '// V404-R:');
 const checksum=new Function(checksumSource+';return mirrorChecksum')();
 const startup=range("const pendingImport=readLocalJSON('rd_pending_import'",'// Invalid, future-schema');
-const validator=range('function validRecoveryJournal(', 'async function saveLocal(');
+const validator=range(src.includes('function importDurableValues(')?'function importDurableValues(':'function validRecoveryJournal(', 'async function saveLocal(');
 const saveSource=range('function saveAuto(){','// Read-only detection:');
 const makeDoc=name=>JSON.stringify({id:'doc-1',name,date:'2026-12-12',devices:[],walls:[],cables:[]});
 const catalog='[{"name":"imported"}]',types='{"knx":{"name":"KNX","color":"#123"}}',staged=makeDoc('Imported'),later=makeDoc('Later edit'),previous=makeDoc('Previous');
@@ -24,16 +24,16 @@ function storage(data,fail=false){return {getItem:k=>data.get(k)??null,setItem(k
 function readLocalJSON(s,k,fallback,validate){try{const v=JSON.parse(s.getItem(k));return validate(v)?v:fallback}catch(_){return fallback}}
 function startupRun(data){
  const safeStorage=storage(data),notices=[];
- const run=new Function('safeStorage','mirrorChecksum','readLocalJSON','validateRoomDocument','clearRecoveryJournal','notify',
- 'let conflictingRecoveryJournals=false,recoveryIncomplete=false,manualSaveFailed=false,svgDrafts={},svgReferenceCache=new Map();'+validator+startup+';return {recoveryIncomplete,manualSaveFailed}');
- const result=run(safeStorage,checksum,(...a)=>readLocalJSON(safeStorage,...a),v=>{if(!v||!Array.isArray(v.devices))throw Error('invalid');return v},k=>safeStorage.removeItem(k),m=>notices.push(m));
+ const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','validateRoomDocument','clearRecoveryJournal','notify',
+ 'let conflictingRecoveryJournals=false,recoveryIncomplete=false,recoveryWritesBlocked=false,manualSaveFailed=false,svgDrafts={},svgReferenceCache=new Map();'+validator+startup+';return {recoveryIncomplete,manualSaveFailed}');
+ const result=run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),v=>{if(!v||!Array.isArray(v.devices))throw Error('invalid');return v},k=>safeStorage.removeItem(k),m=>notices.push(m));
  return {result,notices};
 }
 async function saveRun(data,{fail=false,strict=false}={}){
  const safeStorage=storage(data,fail),mirrors=[],notices=[];
- const run=new Function('safeStorage','mirrorChecksum','readLocalJSON','mirrorOperation','notify','clearRecoveryJournal','initial','strict',
- "let doc=JSON.parse(initial),documentEpoch=0,mirrorGeneration=0,mirrorQueue=Promise.resolve(),mirrorSaveOk=false,mirrorPending=false,manualSaveFailed=false,primarySaveOk=true,rdLastBlocked=false,rdLastWarningShown=false,recoveryWritesBlocked=false;const recoveryJournalPending=()=>safeStorage.getItem('rd_pending_import')!==null;const normalizeSvgReferences=()=>{},persistenceStatus=()=>{},$=()=>({});"+saveSource+";const saved=saveAuto(strict);return mirrorQueue.then(()=>({saved,manualSaveFailed,recoveryWritesBlocked}));");
- const result=await run(safeStorage,checksum,(...a)=>readLocalJSON(safeStorage,...a),async(_mode,v)=>{mirrors.push(v);return true},m=>notices.push(m),k=>safeStorage.removeItem(k),later,strict);
+ const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','mirrorOperation','notify','clearRecoveryJournal','initial','strict',
+ "let doc=JSON.parse(initial),documentEpoch=0,mirrorGeneration=0,mirrorQueue=Promise.resolve(),mirrorSaveOk=false,mirrorPending=false,manualSaveFailed=false,primarySaveOk=true,rdLastBlocked=false,rdLastWarningShown=false,recoveryWritesBlocked=false;const recoveryJournalPending=()=>safeStorage.getItem('rd_pending_import')!==null;const normalizeSvgReferences=()=>{},persistenceStatus=()=>{},$=()=>({});"+validator+saveSource+";const saved=saveAuto(strict);return mirrorQueue.then(()=>({saved,manualSaveFailed,recoveryWritesBlocked}));");
+ const result=await run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),async(_mode,v)=>{mirrors.push(v);return true},m=>notices.push(m),k=>safeStorage.removeItem(k),later,strict);
  return {result,mirrors,notices};
 }
 test('startup retains valid later drawing and journal when catalog does not match',()=>{

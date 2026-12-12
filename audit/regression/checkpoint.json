@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04K",
+  "execution_source": "RD-AUD-04L",
   "execution_timestamp": "2026-12-12",
-  "source_head": "83ba7630e2f5c04d03b788930adff3ce63686496",
+  "source_head": "8a97e2a1bc807ee8f82ec54dc9b7d5bb9dc1d362",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V465",
+  "product_release": "V466",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "8aaeb6788a269bdfffd6bf59f8d1d032e56cebb4",
+  "inventory_blob_sha": "c5d9cded8d2b42ceb46be277426f32141664c4e0",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V464 tree and exact V465 candidate blobs; focused multiple-of-five maintenance recorded; prior coverage retained, no broad sequential review credit.",
+  "coverage_note": "Verified actual V465 tree against pinned inventory; exact changed V466 candidate blobs inventoried. Focused Import Journal audit only; no broad sequential source coverage credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1809,6 +1809,36 @@
       "severity": "P3",
       "status": "FIXTURE_FIXED_SCOPED_PASS",
       "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD466-01",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD466-02",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD466-03",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD466-04",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD466-T01",
+      "severity": "P3",
+      "status": "FIXTURE_FIXED_SCOPED_PASS",
+      "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1824,7 +1854,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04K."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04L."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1835,7 +1865,8 @@
     "testing_owner": "USER",
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
-    "runtime_review": "PENDING_USER"
+    "runtime_review": "PENDING_USER",
+    "latest_scoped_checks": "V466_RD_AUD_04L_167_PASS_0_FAIL_V8_ADAPTERS; NATIVE_FULL_SUITE_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -1850,12 +1881,12 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git recursive tree verified against baseline inventory; exact candidate blob metadata.",
-    "baseline_head": "83ba7630e2f5c04d03b788930adff3ce63686496",
-    "entries": 827,
-    "candidate_files": 8,
+    "method": "Pinned Git recursive tree verified against baseline inventory; exact changed candidate blob metadata calculated with Git inventory rules.",
+    "baseline_head": "8a97e2a1bc807ee8f82ec54dc9b7d5bb9dc1d362",
+    "entries": 829,
+    "candidate_files": 12,
     "no_product_execution": true,
-    "notes": "No new broad sequential source coverage credit; scoped V8 extraction only."
+    "notes": "No new broad sequential source coverage credit; scoped V8 extraction only; inventory excludes its own and checkpoint blobs."
   },
   "branch_review": {
     "branches": [
@@ -2131,6 +2162,15 @@
       "findings": 4,
       "validation": "229/229 scoped V8 checks; new baseline 5/10 PASS, 5/10 FAIL; fixed 10/10 PASS; V409 7/7 and V405 8/8; full runtime NOT_RUN",
       "scope": "RD-AUD-04K"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md",
+      "source_head": "8a97e2a1bc807ee8f82ec54dc9b7d5bb9dc1d362",
+      "release": "V466",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 5,
+      "validation": "167/167 scoped V8 checks; 43 new baseline 12 PASS/31 FAIL, candidate 43 PASS; 124 inherited targeted controls PASS; full runtime NOT_RUN",
+      "scope": "RD-AUD-04L"
     }
   ],
   "rd_full_professional_audit": {
@@ -2696,5 +2736,30 @@
     "next_prospective_boundary": "V470",
     "import_journal_durable_proof": "OPEN_SEPARATE_AUDIT_TARGET",
     "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04l": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING_STAGE4_OPEN",
+    "baseline": "8a97e2a1bc807ee8f82ec54dc9b7d5bb9dc1d362",
+    "report": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md",
+    "validation": {
+      "inherited_targeted_pass": 124,
+      "new_baseline_pass": 12,
+      "new_baseline_fail": 31,
+      "new_candidate_pass": 43,
+      "candidate_total_pass": 167,
+      "candidate_fail": 0,
+      "inline_scripts_compiled_v8": 2,
+      "prior_229_freshly_rerun": false,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "original_backupMap_real_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "import_journal_durable_proof": "SCOPED_SOURCE_FIXED",
+    "next_mission": "RD-AUD-04M — Revision startup/manual-review durable proof and simultaneous/replaced journal/cross-store handling",
+    "new_sequential_coverage_credited": false,
+    "next_prospective_boundary": "V470"
   }
 }

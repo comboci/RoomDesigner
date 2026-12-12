@@ -4,7 +4,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),vm=requir
 const {extractFunction,html}=require('./source-harness.cjs');
 const image='data:image/png;base64,QUJD',crop={x:0,y:0,w:1,h:1};
 const page=(n,data=image)=>({data,width:100,height:80,page:n,fileName:'test.pdf',crop});
-function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false,validateError=false}={}){
+function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false,validateError=false,foreignJournal=false}={}){
  const original={devices:[],cables:[],walls:[],imageAssets:{},activeLayer:'main',layers:[{id:'main',name:'main'}]};
  const store=new Map([['rd_last','prior']]),writes=[],messages=[];let id=0;
  const context=vm.createContext({
@@ -15,8 +15,10 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   recoveryJournalPending:()=>store.has('rd_pending_import')||store.has('rd_pending_revision'),
   canCreateInActiveLayer:()=>true,allowDocumentGrowth:()=>true,structuredClone,uid:()=>('x'+String(++id).padStart(12,'0')),
   placeNewDevice:d=>{d.x=10;d.y=20},validateRoomDocument:d=>{if(validateError)throw Error('invalid candidate');return d},
+  window:{localStorage:{getItem:key=>store.get(key)??null}},
   safeStorage:{getItem:key=>store.get(key)??null,setItem:(key,value)=>{
    writes.push([key,value]);
+   if(foreignJournal&&key==='rd_import_committed'){store.set('rd_pending_import','foreign durable journal');return false}
    if(key==='rd_last'&&!quota&&value!=='prior'||key==='rd_pending_import'&&!journal||key==='rd_import_committed'&&!marker)return false;
    store.set(key,value);return true;
   },removeItem:key=>{store.delete(key);return true}},
@@ -28,7 +30,7 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   readLocalJSON:(key,fallback,check)=>{try{const x=JSON.parse(store.get(key));return !check||check(x)?x:fallback}catch{return fallback}},
   clearRecoveryJournal:key=>{store.delete(key);return true}
  });
- for(const name of ['historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
+ for(const name of [...(html.includes('function importDurableValues(')?['importDurableValues','importDurableSnapshot','importCommitMarker','durableImportCommit','validRecoveryJournal']:[]),'historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
  return {context,original,store,writes,messages,commit:(records=[page(1)])=>context.commitPdfPageRecords(records,original,1)};
 }
 test('detached import deduplicates repeated rasters and retains previous drawing',()=>{
@@ -97,12 +99,12 @@ test('stale epoch refuses import before any write',()=>{
 });
 test('PDF recovery on startup requires matching PDF transaction ID, not staged bytes alone',()=>{
  assert.match(html,/const pdfIntent=pendingImport\.format===3&&pendingImport\.scope==='pdf'/);
- assert.match(html,/const markerOwnsPdf=pdfIntent&&committed\?\.txId===pendingImport\.txId/);
+ assert.match(html,/const markerOwnsPdf=pdfIntent&&markerOwnsImport/);assert.match(html,/const markerOwnsImport=.*committed\.txId===pendingImport\.txId.*mirrorChecksum\(rawImported\)===committed\.checksum/);
  assert.match(html,/pdfIntent\?markerOwnsPdf:/);
  assert.match(html,/pdfIntent&&stagedMatches&&!markerOwnsPdf/);
 });
 test('autosave retains matching PDF transaction ID while its mirror is pending',()=>{
- assert.match(extractFunction('saveAuto'),/priorImportMarker\?\.txId/);
+ assert.match(extractFunction('saveAuto'),/ownsImportMarker\(priorImportMarker\)/);assert.match(extractFunction('saveAuto'),/txId:priorImportMarker\.txId/);
 });
 test('PDF direct export remains bounded and encodes one JPEG per page',()=>{
  const s=extractFunction('saveDrawingPdf');
@@ -116,3 +118,5 @@ test('modal enforces aggregate PDF raster and source page budgets',()=>{
  assert.match(src,/MAX_PDF_SOURCE_PAGES=500/);
 });
 
+
+test('PDF rollback cannot delete another durable Journal',()=>{const h=boot({foreignJournal:true});assert.throws(()=>h.commit(),/نشانگر Commit|Journal/);assert.equal(h.context.doc,h.original);assert.equal(h.store.get('rd_pending_import'),'foreign durable journal');assert.equal(h.context.recoveryWritesBlocked,true);assert.equal(JSON.parse(h.store.get('rd_last')).devices.length,1)});

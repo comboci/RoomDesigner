@@ -4928,6 +4928,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md",
+      "blob_sha": "89fb0ea90ad61c5e4654c6437d7d57d1ab12480d",
+      "mode": "100644",
+      "bytes": 6056,
+      "lines": 38,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5550,10 +5559,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "01578a773f7875eda53c058a621b760aac9e8aff",
+      "blob_sha": "ee8299f31333da68eed5bcf7cbb756b58379264b",
       "mode": "100644",
-      "bytes": 691297,
-      "lines": 4491,
+      "bytes": 695790,
+      "lines": 4531,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5568,7 +5577,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "2c0c74a5a350793de1842e7836415b2a08e2af46",
+      "blob_sha": "6dc0468485f946e0ca43617fdd0e14741eed378b",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5577,7 +5586,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "f74a103ef5327d4656e4a936094e8b7f5c808278",
+      "blob_sha": "d89423ffc8714e4f3903e84a7128edd1221cfd80",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5595,10 +5604,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "91f4bb5f62a5de73bd79eb7ff8a783e7e23e0bd4",
+      "blob_sha": "25263e545e57ed91edc408c405aad10f54ab0a55",
       "mode": "100644",
-      "bytes": 981182,
-      "lines": 14353,
+      "bytes": 988805,
+      "lines": 14462,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -6386,11 +6395,20 @@
       "binary": false
     },
     {
-      "path": "tests/import-validation.test.cjs",
-      "blob_sha": "2e814c2f43cd1ca74f870113c632cdb5b403fa25",
+      "path": "tests/import-durable-journal-v466.test.cjs",
+      "blob_sha": "4eeee5821f952b3e8c321af5aeb4bf4a2007c40d",
       "mode": "100644",
-      "bytes": 11139,
-      "lines": 140,
+      "bytes": 11433,
+      "lines": 131,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/import-validation.test.cjs",
+      "blob_sha": "2af7d1b24e662c84e42c9a34ea52a7ef816beecf",
+      "mode": "100644",
+      "bytes": 11286,
+      "lines": 141,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6594,10 +6612,10 @@
     },
     {
       "path": "tests/nrd-portable-assets.test.cjs",
-      "blob_sha": "5120a62d6e981f2a89f5e4bf94efb4670d68f337",
+      "blob_sha": "abcff10f225b046650cadfea78988c21c0d07b85",
       "mode": "100644",
-      "bytes": 11951,
-      "lines": 173,
+      "bytes": 12098,
+      "lines": 174,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6621,9 +6639,9 @@
     },
     {
       "path": "tests/nrd-recovery-v450.test.cjs",
-      "blob_sha": "ba092c09ff7b71396d95198821e92dee5ffe06f4",
+      "blob_sha": "607e0a4cf60812447359ef68d97b91aa7d2d6ddb",
       "mode": "100644",
-      "bytes": 8399,
+      "bytes": 8587,
       "lines": 94,
       "category": "test_source_static_only",
       "binary": false
@@ -6711,10 +6729,10 @@
     },
     {
       "path": "tests/pdf-resource-budget.test.cjs",
-      "blob_sha": "d7d66254a1e9029c9db0db06e96fccfd90411e99",
+      "blob_sha": "ed052ed03c48b5b82d5676795c667468178cf15c",
       "mode": "100644",
-      "bytes": 8061,
-      "lines": 118,
+      "bytes": 9025,
+      "lines": 122,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6900,10 +6918,10 @@
     },
     {
       "path": "tests/project-closure-v454.test.cjs",
-      "blob_sha": "e653438d32a18284d4408309802f4d9f3c141251",
+      "blob_sha": "4a5e4e4fcc3f60d48c645d67a10d9ce11ec94341",
       "mode": "100644",
-      "bytes": 11265,
-      "lines": 73,
+      "bytes": 12865,
+      "lines": 77,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -7098,9 +7116,9 @@
     },
     {
       "path": "tests/revision-rollback-v452.test.cjs",
-      "blob_sha": "3ebf54fcd0dbe8d2d3f96bf4434f709285d02700",
+      "blob_sha": "c4efd5429cb8683318a72926348ca25d98de7c63",
       "mode": "100644",
-      "bytes": 14281,
+      "bytes": 14321,
       "lines": 122,
       "category": "test_source_static_only",
       "binary": false
