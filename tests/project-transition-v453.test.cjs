@@ -1,0 +1,53 @@
+'use strict';
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),test=require('node:test');
+const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const range=(a,b,source=src)=>{const i=source.indexOf(a),j=source.indexOf(b,i+a.length);assert.ok(i>=0&&j>i,a);return source.slice(i,j)};
+const optional=(a,b)=>src.includes(a)?range(a,b):'';
+const checksum=range('function mirrorChecksum(','// V404-R:');
+const storage=range('const safeStorage = {','\n\nrecoveryWritesBlocked=');
+const helpers=range('function recoveryJournalPending()','async function saveLocal(');
+const save=range('function saveAuto(){','// Read-only detection:');
+const shared=optional('function assertSharedRoomWritable(){','function commitSvgDrafts(');
+const transitions=optional('function assertProjectReplacementAllowed(){','function saveDialog(');
+const apply=range('function applyRoomImport(candidate)','// RR-006:');
+const handler=range("$('fileInput').addEventListener('change',async e=>{",'let recoveryIncomplete=false;');
+function harness(options={}){
+ const run=new Function('options','structuredClone',[
+ "const initial={id:'old',name:'Old',date:'2026-12-12',devices:[],walls:[],cables:[]},incoming={id:'new',name:'New',date:'2026-12-12',devices:[],walls:[],cables:[]};",
+ "let doc=structuredClone(initial),types={ethernet:{name:'Ethernet',color:'#123'}},catalog=[{name:'Old catalog'}],svgDrafts={assets:{},symbols:[],map:{}},svgLibrary={assets:{}},svgReferenceCache=new Map();",
+ "let selection={kind:'device',id:'old'},multiSelection={devices:['old']},history=['undo'],redoHistory=['redo'],drag=null,wireDrag=null,wallGesture=null,wallStart=null,polyPreview=null,start=null,routePoints=[],previewPoint=null,cableGesture=null,pinch=null,tool='select',resizeMode=true,view={x:1,y:2,w:3,h:4},liveEditSession={},inspectorDeviceId='old',svgEditor={},svgLibraryTarget='old';",
+ "let recoveryWritesBlocked=false,manualSaveFailed=false,rdLastBlocked=false,rdLastWarningShown=false,documentEpoch=0,mirrorGeneration=0,mirrorPending=false,mirrorSaveOk=true,primarySaveOk=true,drawingChangedSinceStartup=false,persistTimer=options.queued?123:null;",
+ "const stored=new Map([['rd_last',JSON.stringify(initial)],['rd_catalog',JSON.stringify(catalog)],['rd_types',JSON.stringify(types)],['rd_svg_drafts',JSON.stringify(svgDrafts)]]),fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();",
+ "if(options.pending)stored.set('rd_pending_import','pending');if(options.volatile){fallbackStore.set('rd_last',JSON.stringify(initial));volatileStorageKeys.add('rd_last')}",
+ "let attempts=0,writes=[],mirrors=[],notices=[],cleared=[],fits=[],handlerFn;const input={dataset:{importKind:'project'},value:'selected',files:[],addEventListener(_type,fn){handlerFn=fn}};",
+ "const window={localStorage:{getItem:k=>stored.get(k)??null,setItem(k,v){writes.push(k);if(k==='rd_last')attempts++;if((k===options.failKey&&(!options.failOnce||writes.filter(x=>x===k).length===1))||(k==='rd_last'&&options.failSecond&&attempts===2))throw Error('quota');stored.set(k,String(v))},removeItem:k=>stored.delete(k)}};",
+ storage,checksum,helpers,
+ "const $=id=>id==='fileInput'?input:{};const notify=m=>notices.push(m),persistenceStatus=()=>{},normalizeSvgReferences=()=>{},validateRoomDocument=x=>x,uid=()=> 'xtransaction-453';",
+ "const RoomConnections={normalizeTypes:x=>x},readLocalJSON=(key,fallback,validate)=>{try{const v=JSON.parse(safeStorage.getItem(key));return validate(v)?v:fallback}catch(_){return fallback}};",
+ "const clearPointerState=()=>{},clearTimeout=x=>cleared.push(x),close=()=>{},updateHistoryControls=()=>{},setTool=t=>{tool=t},render=()=>{},positionWorkspaceView=(...a)=>fits.push(a),populateDesktopToolbox=()=>{},scheduleSave=()=>{persistTimer=999},flushPendingSave=()=>{persistTimer=null;saveAuto()},confirm=()=>true;",
+ "const mirrorOperation=async(_mode,v)=>{mirrors.push(v);return true};let mirrorQueue=Promise.resolve();",
+ save,shared,transitions,apply,
+ "const candidate=()=>({doc:structuredClone(incoming),types:{knx:{name:'KNX',color:'#456'}},catalog:[{name:'New catalog'}],typesJSON:'{\"knx\":{\"name\":\"KNX\",\"color\":\"#456\"}}',catalogJSON:'[{\"name\":\"New catalog\"}]',svgDraftsJSON:null,nextSvgDrafts:null});",
+ "const prepareRoomImport=()=>candidate();",
+ handler,
+ "const state=()=>({doc:JSON.stringify(doc),history:JSON.stringify(history),selection:JSON.stringify(selection),last:stored.get('rd_last'),catalog:JSON.stringify(catalog),storedCatalog:stored.get('rd_catalog'),types:JSON.stringify(types),storedTypes:stored.get('rd_types'),drafts:JSON.stringify(svgDrafts),shadow:safeStorage.getItem('rd_last'),catalogShadow:safeStorage.getItem('rd_catalog'),pending:stored.has('rd_pending_import'),marker:stored.get('rd_import_committed')??null,timer:persistTimer,mirrors:mirrors.slice(),writes:writes.slice(),notices:notices.slice(),fit:fits.length});",
+ "return {state,initial,incoming,stored,input,done:()=>mirrorQueue,transition:()=>{if(typeof switchLocalRoomProject!=='function')throw Error('switch helper absent');return switchLocalRoomProject(incoming,true)},apply:()=>applyRoomImport(candidate()),shared:()=>{if(typeof commitSharedRoomState!=='function')throw Error('shared helper absent');const next=[{name:'replacement'}];commitSharedRoomState('rd_catalog',next);catalog=next},change(kind){if(kind==='catalog')catalog.push({name:'intervening'});if(kind==='types')types.knx={name:'Intervening'};if(kind==='drafts')svgDrafts.assets.extra='asset';if(kind==='published')svgLibrary={assets:{extra:'svg'}};if(kind==='stored')stored.set('rd_catalog','external');if(kind==='journal')stored.set('rd_pending_revision','pending');if(kind==='doc')doc.name='intervening'},submit(){let release;const gate=new Promise(r=>release=r);input.files=[{name:'test.nrd',size:10,text:()=>gate}];input.dataset.importKind='project';const p=handlerFn({target:input});return {release:()=>release('{}'),p}}};"
+ ].join('\n'));
+ return run(options,structuredClone);
+}
+const beforeFields=['doc','history','selection','last','catalog','storedCatalog','types','storedTypes','drafts','shadow','catalogShadow','timer'];
+function unchanged(h,b){for(const k of beforeFields)assert.equal(h.state()[k],b[k],k)}
+test('New / local Open reject a pending journal before mutation',()=>{const h=harness({pending:true,queued:true}),b=h.state();assert.throws(()=>h.transition(),/بازیابی/);unchanged(h,b);assert.equal(h.state().writes.length,0)});
+test('project switch rejects a volatile newer primary',()=>{const h=harness({volatile:true}),b=h.state();assert.throws(()=>h.transition(),/بازیابی/);unchanged(h,b)});
+test('strict project switch failure preserves previous editor, shadow, timer and mirror',async()=>{const h=harness({failKey:'rd_last',queued:true}),b=h.state();assert.throws(()=>h.transition(),/ناموفق/);await h.done();unchanged(h,b);assert.equal(h.state().mirrors.length,0)});
+test('successful project switch commits candidate before clearing selection/history and old timer',async()=>{const h=harness({queued:true});h.transition();await h.done();const r=h.state();assert.equal(JSON.parse(r.doc).id,'new');assert.equal(r.last,r.doc);assert.equal(r.history,'[]');assert.equal(r.selection,'null');assert.equal(r.timer,null);assert.equal(r.mirrors.length,1);assert.equal(r.fit,1)});
+test('local New/Open and Save As route through replacement guard',()=>{assert.ok(src.includes("switchLocalRoomProject(fresh())"));assert.ok(src.includes("switchLocalRoomProject(profiles[b.dataset.open],true)"));assert.ok(src.includes("if(copy)try{assertProjectReplacementAllowed()}"))});
+for(const kind of ['catalog','types','drafts','published','stored','journal','doc'])test('slow NRD read rejects changed '+kind+' without replacing current project',async()=>{const h=harness();const pending=h.submit();h.change(kind);const b=h.state();pending.release();await pending.p;await h.done();assert.equal(h.state().doc,b.doc);assert.equal(h.state().catalog,b.catalog);assert.equal(h.state().types,b.types);assert.equal(h.state().drafts,b.drafts);assert.equal(h.state().writes.length,0);assert.ok(h.state().notices.length)});
+test('newer NRD read wins; superseded read cannot clear its picker or commit',async()=>{const h=harness();const first=h.submit(),second=h.submit();first.release();await first.p;assert.equal(h.input.dataset.importKind,'project');assert.equal(h.state().writes.length,0);second.release();await second.p;await h.done();assert.equal(JSON.parse(h.state().doc).id,'new')});
+test('failed import marker rolls back all staged keys and retains old editor/timer',async()=>{const h=harness({failKey:'rd_import_committed',failOnce:true,queued:true}),b=h.state();assert.throws(()=>h.apply(),/ناموفق/);await h.done();unchanged(h,b);assert.equal(h.state().pending,false);assert.equal(h.state().marker,null);assert.equal(h.state().mirrors.length,0)});
+test('failed final strict primary write rolls back marker, keys and editor',async()=>{const h=harness({failSecond:true,queued:true}),b=h.state();assert.throws(()=>h.apply(),/ناموفق/);await h.done();unchanged(h,b);assert.equal(h.state().pending,false);assert.equal(h.state().marker,null);assert.equal(h.state().mirrors.length,0)});
+test('valid import still commits marker and mirror and clears history',async()=>{const h=harness();h.apply();await h.done();const r=h.state();assert.equal(JSON.parse(r.doc).id,'new');assert.equal(r.last,r.doc);assert.equal(r.mirrors.length,1);assert.equal(r.history,'[]');assert.equal(r.pending,false);assert.ok(JSON.parse(r.marker).txId)});
+test('shared catalog write blocked during journal without changing live/durable bytes',()=>{const h=harness({pending:true}),b=h.state();assert.throws(()=>h.shared(),/بازیابی/);unchanged(h,b);assert.equal(h.state().writes.length,0)});
+test('shared catalog quota rejection restores exact old read-through bytes',()=>{const h=harness({failKey:'rd_catalog'}),b=h.state();assert.throws(()=>h.shared(),/ناموفق/);unchanged(h,b)});
+test('successful shared catalog write publishes only verified candidate',()=>{const h=harness();h.shared();assert.equal(h.state().catalog,'[{"name":"replacement"}]');assert.equal(h.state().catalog,h.state().storedCatalog);assert.equal(h.state().catalog,h.state().catalogShadow)});
+test('catalog/type/delete and SVG commit paths use shared durable writer',()=>{for(const needle of ["commitSharedRoomState('rd_svg_drafts',next)","commitSharedRoomState('rd_types',next)","const next=catalog.filter((_,index)=>index!==i);try{commitSharedRoomState('rd_catalog',next)","const next=[...catalog,{name,equipmentRelease:RoomEquipment.release"])assert.ok(src.includes(needle),needle)});

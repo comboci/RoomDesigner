@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const {extractFunction}=require('./source-harness.cjs');
-const source=['validateRoomDocument','prepareRoomImport','applyRoomImport','mirrorChecksum','roomSvgReferenceIds','stagePortableRoomSvg'].map(extractFunction).join('\n')+'\n'+html.slice(html.indexOf("$('fileInput').addEventListener('change',async e=>{"),html.indexOf('let recoveryIncomplete=false;'));
+const source=['validateRoomDocument','prepareRoomImport','applyRoomImport','captureRoomProjectContext','mirrorChecksum','roomSvgReferenceIds','stagePortableRoomSvg'].map(extractFunction).join('\n')+'\n'+html.slice(html.indexOf("$('fileInput').addEventListener('change',async e=>{"),html.indexOf('let recoveryIncomplete=false;'));
 
 function drawing(name='Current'){
  return {schema:'room-designer/v0.3',id:name,name,date:'2026-10-11',devices:[{id:'d1',name:'A',kind:'custom',x:100,y:100,w:120,h:65,ports:[{id:'p1',name:'LAN',type:'ethernet',side:'right'}]}],cables:[],walls:[],layers:[{id:'main',name:'Main',visible:true}],activeLayer:'main'};
@@ -85,12 +85,12 @@ test('valid envelope replaces drawing, types and catalog after validation',async
  const h=harness();await h.importFile({doc:drawing('Imported'),types:{knx:{name:'KNX',color:'#abc'}},catalog:[{name:'New',kind:'custom',ports:[{name:'BUS',type:'knx',side:'left'}]}]});
  assert.equal(h.context.doc.name,'Imported');assert.equal(h.context.types.knx.name,'KNX');assert.equal(h.context.catalog[0].name,'New');
  assert.equal(h.context.selection,null);assert.equal(h.context.multiSelection,null);assert.equal(h.context.history.length,0);assert.equal(h.context.redoHistory.length,0);
- assert.deepEqual(h.state.writes.map(x=>x[0]),['rd_pending_import','rd_last','rd_types','rd_catalog','rd_last','rd_import_committed']);assert.equal(h.state.saved,true);
+ assert.deepEqual(h.state.writes.map(x=>x[0]),['rd_pending_import','rd_last','rd_types','rd_catalog','rd_import_committed','rd_last']);assert.equal(h.state.saved,true);
 });
 test('legacy bare drawing retains existing types and catalog',async()=>{
  const h=harness(),oldTypes=h.context.types,oldCatalog=h.context.catalog;const legacy=drawing('Legacy');delete legacy.layers;delete legacy.activeLayer;delete legacy.walls;
  await h.importFile(legacy);assert.equal(h.context.doc.name,'Legacy');assert.equal(h.context.doc.walls.length,0);
- assert.deepEqual(h.context.types,oldTypes);assert.deepEqual(h.context.catalog,oldCatalog);assert.deepEqual(JSON.parse(h.state.stored.get('rd_catalog')),oldCatalog);assert.deepEqual(h.state.writes.map(x=>x[0]),['rd_pending_import','rd_last','rd_catalog','rd_last','rd_import_committed']);
+ assert.deepEqual(h.context.types,oldTypes);assert.deepEqual(h.context.catalog,oldCatalog);assert.deepEqual(JSON.parse(h.state.stored.get('rd_catalog')),oldCatalog);assert.deepEqual(h.state.writes.map(x=>x[0]),['rd_pending_import','rd_last','rd_catalog','rd_import_committed','rd_last']);
 });
 test('old revision snapshot without walls or layers remains importable',async()=>{
  const h=harness(),old=drawing('Old');delete old.layers;delete old.walls;delete old.activeLayer;

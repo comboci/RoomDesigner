@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V452",
+  "current_source_release": "V453",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2179,6 +2179,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-03C: non-destructive Revision rollback and legacy journal ownership safeguards; scoped native Node and V8 validation.",
       "evidence": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
+    },
+    {
+      "version": "V453",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-03D: durable local project switching, stale NRD read protection, marker rollback, and guarded shared-library writes.",
+      "evidence": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
     }
   ],
   "records": [
@@ -9725,6 +9731,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_NATIVE_NODE_V8_PASS; REAL_STORAGE_AND_FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
+    },
+    {
+      "id": "RD453-PROJECT-TRANSITION-ATOMICITY",
+      "record_type": "professional-audit",
+      "module": "Save / Open / Shared Library",
+      "source": "RD-AUD-03D V452",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V453",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "حفاظت از تغییر پروژه، Autosave، تراکنش NRD و کتابخانه در وضعیت بازیابی.",
+      "assistant_interpretation": "Guard replacement, verify strict primary write, reject stale async inputs and roll back failed marker/primary writes.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11874,6 +11896,17 @@
       "remaining_risks": [
         "Real IndexedDB crash/abort, browser storage quota and full suite pending."
       ]
+    },
+    {
+      "id": "RD453-PROJECT-TRANSITION-ATOMICITY-ANALYSIS",
+      "record_id": "RD453-PROJECT-TRANSITION-ATOMICITY",
+      "created_at": "2026-12-12",
+      "module": "Save / Open / Shared Library",
+      "problem": "New/Open could discard live state before durable save; asynchronous input and shared writes could invalidate pending transactions.",
+      "decision": "Use guarded strict switches and staged shared writes; roll back import marker and final primary failure.",
+      "remaining_risks": [
+        "Native full suite, real IndexedDB/Quota/Crash, actual designer NRD and renderer failure after local switch pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13640,17 +13673,27 @@
       ],
       "description": "جلوگیری از بازنویسی آینه هنگام Rollback و حفاظت Journalهای قدیمی.",
       "verification": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
+    },
+    {
+      "version": "V453",
+      "date": "2026-12-12",
+      "findings": [
+        "RD453-PROJECT-TRANSITION-ATOMICITY"
+      ],
+      "description": "جداسازی تغییر پروژه، جلوگیری از ورود دیررس و حفاظت از تراکنش و کتابخانه.",
+      "verification": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V452",
-    "source_status": "SOURCE_FIXED_SCOPED_NATIVE_NODE_V8_PASS",
+    "release": "V453",
+    "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING",
-    "audit": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
+    "audit": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V453: native suite and actual browser project switch, crash/IndexedDB, quota and designer NRD acceptance remain pending; validate changed New and library guard behavior.",
       "V452: full real browser/IndexedDB crash, quota, actual designer NRD and native full-suite acceptance remain pending; do not auto-replay unproven legacy journals.",
       "V451: real origin native browser quota/IndexedDB crash reload, full Node regression and actual designer NRD Save/Open remain pending; export fix is scoped validated.",
       "V450: full Node/browser tests, real IndexedDB failure/reload and actual designer NRD cross-browser portable SVG round-trip remain pending; preserve V449 visuals.",
