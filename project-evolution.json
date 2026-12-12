@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V464",
-    "project_evolution_version": "V464",
+    "software_version": "V465",
+    "project_evolution_version": "V465",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -38,9 +38,18 @@
     "status": "adopted_for_future_releases",
     "multiple_of_five_release_gate": true,
     "rule": "At V10, V15, V20... record applicable source maintenance and audit evidence; no claim of successful runtime test without user confirmation.",
-    "next_due_boundary": "V420-R",
-    "historical_reconciliation_status": "OPEN; stale V290 future-boundary label superseded in V332-R; no historical audit credited by this correction",
+    "next_due_boundary": "V470",
+    "historical_reconciliation_status": "OPEN; V465 focused boundary recorded; stale V420 next-due label advanced prospectively, no earlier full-source or runtime audit credit.",
     "last_boundary": {
+      "release": "V465",
+      "source_audit": "FOCUSED_STATIC_AND_SCOPED_V8_CHECKS",
+      "full_source_audit": "OPEN",
+      "runtime": "PENDING_USER",
+      "test_and_build": "229_SCOPED_V8_PASS; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
+      "prior_full_boundaries": "OPEN; no historical full-audit credit"
+    },
+    "previous_recorded_boundary": {
       "release": "V415-R",
       "source_audit": "FOCUSED_STATIC_ONLY",
       "full_source_audit": "OPEN",
@@ -72,7 +81,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V464",
+  "current_source_release": "V465",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2251,6 +2260,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04J: preserve structurally validated current-equipment mirror wiring when the per-document connection model marker is absent or null; leave explicit legacy and LocalStorage migration policies unchanged.",
       "evidence": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
+    },
+    {
+      "version": "V465",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04K: unify durable Revision cleanup proof, reject duplicate latest Revision in continuation, repair obsolete V409/V405 fixtures and record scoped multiple-of-five maintenance.",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
     }
   ],
   "records": [
@@ -9989,6 +10004,38 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "204_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD465-DURABLE-REVISION-JOURNAL",
+      "record_type": "professional-audit",
+      "module": "Revision / Autosave / Recovery Journal",
+      "source": "RD-AUD-04K continuation (N); actual V464 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V465",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue Stage 4 integrated recovery audit and V465 maintenance; preserve previous fixes and publish only valid corrections.",
+      "assistant_interpretation": "The exact Revision commit cleanup path could consume a durable or foreign journal using safeStorage fallback bytes. Require direct equality of durable profile, current drawing and journal in both exact and continuation paths; retain journal and block further recovery writes if the proof fails. Match startup's unique-latest-record continuation condition. Fault-injection only, not a proven production event.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "229_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD465-LEGACY-FIXTURES",
+      "record_type": "professional-audit",
+      "module": "Regression fixtures / Revision / Recovery",
+      "source": "RD-AUD-04K continuation (N); actual V464 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V465",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue Stage 4 integrated recovery audit and V465 maintenance; preserve previous fixes and publish only valid corrections.",
+      "assistant_interpretation": "V409 library helper dependencies and obsolete pre-staging restore assertion; V405 archive identity source assertion and missing doc/profiles dependencies. Update fixtures to current contracts; strengthen denied library commit assertion. No product rollback or relaxed protection.",
+      "implementation_status": "FIXTURE_FIXED",
+      "runtime_status": "229_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -14129,17 +14176,28 @@
       ],
       "description": "حفظ شناسه پورت‌ها، کابل‌ها و تاریخچه نقشه معتبر در بازیابی آینه با تجهیزات فعلی و نشانگر مدل غایب یا null؛ سیاست مهاجرت LocalStorage و مدل صراحتاً قدیمی بدون تغییر.",
       "verification": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
+    },
+    {
+      "version": "V465",
+      "date": "2026-12-12",
+      "findings": [
+        "RD465-DURABLE-REVISION-JOURNAL",
+        "RD465-LEGACY-FIXTURES"
+      ],
+      "description": "الزام اثبات داده پایدار پیش از حذف Journal در هر دو مسیر Commit مستقیم و ادامه Revision؛ رد Revision تکراری در اثبات ادامه؛ همگام‌سازی آزمون‌های V409/V405؛ ثبت نقطه کنترل V465.",
+      "verification": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V464",
+    "release": "V465",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V465 RD-AUD-04K: 229/229 scoped V8 checks (204 inherited, 10 new, 7 V409, 8 V405); exact and continued Revision durable cleanup proof unified, latest duplicate rejected, two obsolete fixtures fixed. V465 focused maintenance only. Native full suite, real browser/IndexedDB, physical archive/large NRD, original backupMap and V449 runtime/owner acceptance NOT_RUN. Import journal side-store durable proof remains a separate audit target.",
       "V464 RD-AUD-04J: 204/204 scoped V8 checks (187 inherited, 11 new, 6 mirror precedence); four baseline mirror connection-marker failures fixed. Actual backupMap/browser/IndexedDB, physical archive reopen, native full suite, large NRD, V409 and V449 runtime/owner acceptance NOT_RUN. LocalStorage and explicitly obsolete model migration policies unchanged.",
       "V463 RD-AUD-04I: 187/187 scoped V8 checks; independent V462 workspace identity fix preserved; archive identity collision guard. Full native/browser/real IndexedDB/quota/physical archive reopen/large NRD/old V409 fixture/owner runtime NOT_RUN.",
       "V462 RD-AUD-04H: 183/183 scoped V8 checks; new baseline 12/15 PASS, 3 FAIL, candidate 15/15 PASS; actual Chromium navigation blocked by administrator. Full native/real browser/IndexedDB/quota/archive/large NRD/old V409 fixture and owner acceptance NOT_RUN. Stage 3/4 full runtime acceptance pending.",

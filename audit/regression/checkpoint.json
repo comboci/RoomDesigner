@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04J",
+  "execution_source": "RD-AUD-04K",
   "execution_timestamp": "2026-12-12",
-  "source_head": "82b0636c10a67990c90a61e3d2c550a25cf6acf5",
+  "source_head": "83ba7630e2f5c04d03b788930adff3ce63686496",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V464",
+  "product_release": "V465",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "440ad83714abd408eda3b6e9cb7096cc55d47f9e",
+  "inventory_blob_sha": "8aaeb6788a269bdfffd6bf59f8d1d032e56cebb4",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V463 tree and exact V464 candidate blobs; prior coverage retained, no broad sequential review credit.",
+  "coverage_note": "Verified actual V464 tree and exact V465 candidate blobs; focused multiple-of-five maintenance recorded; prior coverage retained, no broad sequential review credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1785,6 +1785,30 @@
       "severity": "P2",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "evidence": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD465-01",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD465-02",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD465-T01",
+      "severity": "P3",
+      "status": "FIXTURE_FIXED_SCOPED_PASS",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD465-T02",
+      "severity": "P3",
+      "status": "FIXTURE_FIXED_SCOPED_PASS",
+      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1800,7 +1824,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04J."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04K."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1827,9 +1851,9 @@
   },
   "inventory_refresh": {
     "method": "Pinned Git recursive tree verified against baseline inventory; exact candidate blob metadata.",
-    "baseline_head": "82b0636c10a67990c90a61e3d2c550a25cf6acf5",
-    "entries": 825,
-    "candidate_files": 6,
+    "baseline_head": "83ba7630e2f5c04d03b788930adff3ce63686496",
+    "entries": 827,
+    "candidate_files": 8,
     "no_product_execution": true,
     "notes": "No new broad sequential source coverage credit; scoped V8 extraction only."
   },
@@ -2098,6 +2122,15 @@
       "findings": 1,
       "validation": "204/204 scoped V8 checks; new baseline 7/11 PASS, 4/11 FAIL; fixed 11/11 PASS; mirror precedence 6/6 PASS; full runtime NOT_RUN",
       "scope": "RD-AUD-04J"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
+      "source_head": "83ba7630e2f5c04d03b788930adff3ce63686496",
+      "release": "V465",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 4,
+      "validation": "229/229 scoped V8 checks; new baseline 5/10 PASS, 5/10 FAIL; fixed 10/10 PASS; V409 7/7 and V405 8/8; full runtime NOT_RUN",
+      "scope": "RD-AUD-04K"
     }
   ],
   "rd_full_professional_audit": {
@@ -2633,6 +2666,35 @@
     },
     "localstorage_explicit_legacy_migration_policy_unchanged": true,
     "synthetic_backupMap_not_production_evidence": true,
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04k": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+    "baseline": "83ba7630e2f5c04d03b788930adff3ce63686496",
+    "report": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
+    "validation": {
+      "inherited_scoped_pass": 204,
+      "new_baseline_pass": 5,
+      "new_baseline_fail": 5,
+      "new_candidate_pass": 10,
+      "v409_unmodified_pass": 5,
+      "v409_unmodified_fail": 2,
+      "v409_corrected_pass": 7,
+      "v405_unmodified_pass": 6,
+      "v405_unmodified_fail": 2,
+      "v405_corrected_pass": 8,
+      "candidate_total_pass": 229,
+      "candidate_fail": 0,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "original_backupMap_real_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "maintenance_boundary": "V465_FOCUSED_ONLY_FULL_AUDIT_OPEN",
+    "next_prospective_boundary": "V470",
+    "import_journal_durable_proof": "OPEN_SEPARATE_AUDIT_TARGET",
     "new_sequential_coverage_credited": false
   }
 }

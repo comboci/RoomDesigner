@@ -56,7 +56,9 @@ test('controlled restore is journaled only after verified external backup and fr
  assert.match(code,/sameMirrorPair\(current,finalMirror\)/);
  assert.match(code,/archiveRestoreStateUnchanged\(state\)/);
  assert.match(code,/await preserveMirrorForMigration\(current,'before-controlled-restore'\)/);
- assert.match(code,/candidate\.doc\.id=uid\(\)/);
+ assert.match(code,/const recoveredId=uid\(\)/);
+ assert.match(code,/recoveredId===doc\.id\|\|recoveredId===before\.id\|\|Object\.hasOwn\(profiles,recoveredId\)/);
+ assert.match(code,/candidate\.doc\.id=recoveredId/);
  assert.doesNotMatch(code,/safeStorage\.(?:setItem|removeItem)\(/);
  assert.match(extractFunction('archiveRestoreStateUnchanged'),/window\.localStorage\.getItem/);
  assert.match(extractFunction('offerMigrationArchive'),/migrationArchiveRestore/);
@@ -73,7 +75,7 @@ function restoreHarness({download=true,answer=true,changed=false,archived=true}=
   confirm:()=>++confirms===1?true:answer,packRecoveryDrawing:()=>({doc:{},assets:{svg:[]}}),libraryAsset:()=>null,
   file:async()=>{calls.push('backup');return download},sameMirrorPair:(a,b)=>a.mirror===b.mirror,
   preserveMirrorForMigration:async()=>{calls.push('archive');return archived},
-  uid:()=> 'new-id',applyRoomImport:c=>calls.push(['apply',c.doc.id,c.doc.name]),notify:m=>calls.push(['notice',m])
+  doc:{id:'active'},profiles:{existing:{id:'existing'}},uid:()=> 'new-id',applyRoomImport:c=>calls.push(['apply',c.doc.id,c.doc.name]),notify:m=>calls.push(['notice',m])
  });
  vm.runInContext(extractFunction('restoreSelectedArchive'),ctx);
  return {ctx,calls,entry:{store:'local',key:'archive'}}

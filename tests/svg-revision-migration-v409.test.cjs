@@ -9,12 +9,13 @@ function harness({published={},local={},deny=false}={}){
  const storage=new Map([['rd_svg_drafts',JSON.stringify(draft)]]);let next=0,ctx;
  ctx=vm.createContext({svgDrafts:draft,svgLibrary:{assets:{...published}},SvgLibraryBuiltin:{assets:{...published}},EquipmentCatalogBuiltin:{iconAliases:{}},svgReferenceCache:new Map(),structuredClone,
   svgArtwork:raw=>typeof raw==='string'&&raw.startsWith('<svg ')?raw:null,SvgEngine:{parse:()=>({documentElement:{getAttribute:()=> '0 0 10 10'}})},
+  fallbackStore:new Map(),volatileStorageKeys:new Set(),recoveryWritesBlocked:false,manualSaveFailed:false,recoveryJournalPending:()=>false,persistenceStatus:()=>{},
   safeStorage:{getItem:k=>storage.get(k)??null,setItem(k,v){if(deny)return false;storage.set(k,v);return true}},
   libraryAsset:id=>ctx.svgDrafts.assets[id]||ctx.svgLibrary.assets[id],
   libraryEntries:()=>ctx.svgDrafts.symbols,svgTypeOptions:()=>['device'],
   libraryDefault:type=>({id:ctx.svgDrafts.map[type]}),uid:()=> 'x'+(++next)
  });
- vm.runInContext(['normalizeSvgReferences','commitSvgDrafts','saveLibrarySvgVersion','roomSvgReferenceIds'].map(extractFunction).join('\n'),ctx);
+ vm.runInContext(['normalizeSvgReferences','assertSharedRoomWritable','captureStorageShadow','commitSharedRoomState','commitSvgDrafts','saveLibrarySvgVersion','roomSvgReferenceIds'].map(extractFunction).join('\n'),ctx);
  return {ctx,storage};
 }
 test('inline published artwork cannot be replaced by a different local shadow',()=>{
@@ -49,15 +50,19 @@ test('library edit creates a versioned ID and changes only future default assign
 });
 test('failed library edit leaves old symbol, assignment and registry unchanged',()=>{
  const {ctx,storage}=harness({local:{shared:A},deny:true}),before=storage.get('rd_svg_drafts');
- assert.throws(()=>ctx.saveLibrarySvgVersion('shared',B,[0,0,10,10]));
+ assert.throws(()=>ctx.saveLibrarySvgVersion('shared',B,[0,0,10,10]),/ذخیره پایدار کتابخانه/);
  assert.equal(JSON.stringify(ctx.svgDrafts),before);assert.equal(storage.get('rd_svg_drafts'),before);
 });
 test('startup migration avoids direct document writes and explicit restore stages resources on a copy',()=>{
  const migrate=extractFunction('migrateSvgReferenceStorage');
  assert.match(migrate,/recoveryJournalPending\(\).*recoveryWritesBlocked/);
  assert.doesNotMatch(migrate,/safeStorage\.setItem/);
- assert.match(html,/const snap=structuredClone\(rev\.snapshot\)/);
- assert.match(html,/if\(prepared\.nextSvgDrafts\)commitSvgDrafts\(prepared\.nextSvgDrafts\);checkpoint\(\)/);
+ const restore=extractFunction('restoreSavedRevision');
+ assert.match(restore,/\bsnap=structuredClone\(rev\.snapshot\)/);
+ assert.match(restore,/const nextHistory=\[\.\.\.history,historyDocumentBytes\(doc\)\]/);
+ const trial=restore.indexOf('render(true)'),commit=restore.indexOf('commitSvgDrafts(prepared.nextSvgDrafts)'),autosave=restore.indexOf('scheduleSave()');
+ assert.ok(trial>=0&&commit>trial&&autosave>commit);
+ assert.match(restore,/\(\{doc,svgDrafts,history,redoHistory,selection,multiSelection,liveEditSession,inspectorDeviceId,view\}=previous\)/);
  assert.match(extractFunction('snapshot'),/equipmentRelease:d\.equipmentRelease\|\|RoomEquipment\.release/);
  const prepare=extractFunction('prepareRoomImport');assert.ok(prepare.indexOf('if(envelope)stagePortableRoomSvg')<prepare.indexOf('normalizeSvgReferences(importedDoc'),'portable references are remapped before inline SVG conversion');
 });
