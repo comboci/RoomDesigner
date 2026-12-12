@@ -43,7 +43,7 @@ function harness({failRender=false,failBoundsAt=0,failValidation=false}={}){
   notify(message){count.notify++;notes.push(message)},
   setTimeout:()=>123,clearTimeout:()=>{}
  });
- vm.runInContext(extractFunction('applyRoomDXFGeometry'),scope);
+ vm.runInContext(extractFunction('historyDocumentBytes')+'\n'+extractFunction('applyRoomDXFGeometry'),scope);
  return {scope,count,notes,original,before,oldSelection,oldView,oldHistory,oldRedo};
 }
 function assertUnchanged(h){

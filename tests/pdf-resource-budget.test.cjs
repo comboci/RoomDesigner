@@ -28,7 +28,7 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   readLocalJSON:(key,fallback,check)=>{try{const x=JSON.parse(store.get(key));return !check||check(x)?x:fallback}catch{return fallback}},
   clearRecoveryJournal:key=>{store.delete(key);return true}
  });
- for(const name of ['preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
+ for(const name of ['historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
  return {context,original,store,writes,messages,commit:(records=[page(1)])=>context.commitPdfPageRecords(records,original,1)};
 }
 test('detached import deduplicates repeated rasters and retains previous drawing',()=>{
