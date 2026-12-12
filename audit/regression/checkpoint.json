@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04G",
+  "execution_source": "RD-AUD-04H",
   "execution_timestamp": "2026-12-12",
-  "source_head": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
+  "source_head": "a9066f0a0d70a33450af8fe08dfc5a1b2905cceb",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V461",
+  "product_release": "V462",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "67c3dea0248d9de81c95d6cfa62200d470e5e75a",
+  "inventory_blob_sha": "90b83678250e523420b524a7e3282ea51ec15a60",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V460 tree and exact V461 candidate blobs; prior coverage retained, no broad sequential review credit.",
+  "coverage_note": "Verified actual V461 tree and exact V462 candidate blobs; prior coverage retained, no broad sequential review credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1767,6 +1767,12 @@
       "severity": "P2",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
+    },
+    {
+      "id": "RD462-01",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1782,7 +1788,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04G."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04H."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1809,11 +1815,11 @@
   },
   "inventory_refresh": {
     "method": "Pinned Git recursive tree verified against baseline inventory; exact fetched candidate blob metadata.",
-    "baseline_head": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
-    "entries": 819,
+    "baseline_head": "a9066f0a0d70a33450af8fe08dfc5a1b2905cceb",
+    "entries": 821,
     "candidate_files": 6,
     "no_product_execution": true,
-    "notes": "No new broad sequential source coverage credit."
+    "notes": "No new broad sequential source coverage credit; scoped extracted-source tests reported separately."
   },
   "branch_review": {
     "branches": [
@@ -2053,6 +2059,15 @@
       "findings": 1,
       "validation": "168/168 scoped V8 checks; new baseline 5/7 PASS, 2/7 FAIL; fixed 7/7 PASS; full runtime NOT_RUN",
       "scope": "RD-AUD-04G"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md",
+      "source_head": "a9066f0a0d70a33450af8fe08dfc5a1b2905cceb",
+      "release": "V462",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 1,
+      "validation": "183/183 scoped V8 checks; new baseline 12/15 PASS, 3/15 FAIL; candidate 15/15 PASS; full runtime NOT_RUN",
+      "scope": "RD-AUD-04H"
     }
   ],
   "rd_full_professional_audit": {
@@ -2526,6 +2541,25 @@
     },
     "collision_injection_not_observed_production_collision": true,
     "concurrent_v460_preserved": true,
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04h": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+    "baseline": "a9066f0a0d70a33450af8fe08dfc5a1b2905cceb",
+    "report": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md",
+    "validation": {
+      "inherited_scoped_pass": 168,
+      "new_baseline_pass": 12,
+      "new_baseline_fail": 3,
+      "new_candidate_pass": 15,
+      "candidate_total_pass": 183,
+      "candidate_fail": 0,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN_BLOCKED_BY_ADMINISTRATOR",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
     "new_sequential_coverage_credited": false
   }
 }

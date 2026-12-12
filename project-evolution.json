@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V461",
-    "project_evolution_version": "V461",
+    "software_version": "V462",
+    "project_evolution_version": "V462",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V461",
+  "current_source_release": "V462",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2233,6 +2233,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04G: reject Save As identity collision, validate additional Profile rollback controls after main advanced to V460.",
       "evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
+    },
+    {
+      "version": "V462",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04H: align Workspace Recovery Profile identity preflight with V460/V461 Revision Save without weakening nested unsafe-key guards.",
+      "evidence": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
     }
   ],
   "records": [
@@ -9923,6 +9929,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "168_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
+    },
+    {
+      "id": "RD462-WORKSPACE-PROFILE-RECOVERY",
+      "record_type": "professional-audit",
+      "module": "Revision / Profile Registry / Workspace Recovery",
+      "source": "Continuation of final Stage 4 audit; actual V461 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V462",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "چت ممیزی نهایی مرحله چهارم را به صورت کامل بررسی کن و ادامه بده.",
+      "assistant_interpretation": "Continue from verified current main, reproduce and correct only a distinct source defect; preserve prior fixes and runtime gates. Do not deploy or intentionally invoke Actions.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "183_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12175,6 +12197,18 @@
         "No observed production random UUID collision; test uses injected output.",
         "Native full suite, actual DOM/browser/IndexedDB/quota/crash/reload, real archive reopen, large NRD and owner acceptance NOT_RUN. Stage 3/4 full runtime gates remain open."
       ]
+    },
+    {
+      "id": "RD462-WORKSPACE-PROFILE-RECOVERY-ANALYSIS",
+      "record_id": "RD462-WORKSPACE-PROFILE-RECOVERY",
+      "created_at": "2026-12-12",
+      "module": "Workspace Recovery / Profile identity",
+      "problem": "Workspace restore preflight rejects valid prototype-named own Profile IDs saved by V460/V461.",
+      "decision": "Only permit root registry keys as IDs, never assign them onto another object, preserve all nested reserved-key guards and existing identity, checksums and resource validation.",
+      "remaining_risks": [
+        "Native full suite, actual browser/IndexedDB/quota/crash/reload, real archives, large NRD and owner acceptance NOT_RUN.",
+        "Prior legacy backupMap connection-model migration observation and old V409 fixture remain unverified in actual runtime."
+      ]
     }
   ],
   "deferred_scope": [
@@ -14024,17 +14058,27 @@
       ],
       "description": "جلوگیری از تداخل شناسه Save As با نقشه فعال یا Profile موجود؛ پوشش تکمیلی شکست ذخیره Profile و حفظ V460 منتشرشده.",
       "verification": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
+    },
+    {
+      "version": "V462",
+      "date": "2026-12-12",
+      "findings": [
+        "RD462-01"
+      ],
+      "description": "رفع ناسازگاری شناسه‌های مستقل Profile در بازیابی Workspace، حفظ کنترل امنیتی کلیدهای تو‌در‌تو و اجرای Regression محدود.",
+      "verification": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V461",
+    "release": "V462",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V462 RD-AUD-04H: 183/183 scoped V8 checks; new baseline 12/15 PASS, 3 FAIL, candidate 15/15 PASS; actual Chromium navigation blocked by administrator. Full native/real browser/IndexedDB/quota/archive/large NRD/old V409 fixture and owner acceptance NOT_RUN. Stage 3/4 full runtime acceptance pending.",
       "V461 RD-AUD-04G: 168/168 scoped V8 checks; actual V460 baseline verified, identity collision injection fails before fix and passes after. Full native/browser/quota/IndexedDB/archive/large NRD/old V409 fixture and owner runtime NOT_RUN.",
       "V460 RD-AUD-04F: 161/161 scoped V8 checks; mandatory multiple-of-five checkpoint recorded without claiming full source audit; real browser, native full suite, archives, storage faults, real large NRD and owner acceptance NOT_RUN. Older V409 fixture still unverified.",
       "V459 RD-AUD-04E: native targeted 12/12 PASS and inherited 135/135 V8 checks. Chromium navigation blocked by administrator; actual runtime/archives/large NRD and owner acceptance still NOT_RUN.",
