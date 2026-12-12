@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V454",
+  "current_source_release": "V455",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2191,6 +2191,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-03E: precommit staged render/fit, NRD guard and durable marker failure protection; stage 3 scoped source closure.",
       "evidence": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
+    },
+    {
+      "version": "V455",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04: protected Undo/Redo and selected history, Revision gesture guard; V455 five-release maintenance checkpoint recorded.",
+      "evidence": "audit/professional-audit/rd-aud-04-v455-history-transaction-2026-12-12.md"
     }
   ],
   "records": [
@@ -9769,6 +9775,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
+    },
+    {
+      "id": "RD455-HISTORY-TRANSACTION",
+      "record_type": "professional-audit",
+      "module": "Revision / Undo / Redo / History",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; RD-AUD-04; V454",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V455",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "از V454 مرحله چهارم ممیزی اصلی را اجرا کن، اصلاح معتبر روی main، بدون Deploy یا اجرای عمدی CI.",
+      "assistant_interpretation": "Audit Revision and operation history; stage history rendering and block unsafe live gestures.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04-v455-history-transaction-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11940,6 +11962,17 @@
       "remaining_risks": [
         "Native full suite, real browser/IndexedDB/Quota/Crash, actual designer NRD and repeated renderer failure acceptance pending."
       ]
+    },
+    {
+      "id": "RD455-HISTORY-TRANSACTION-ANALYSIS",
+      "record_id": "RD455-HISTORY-TRANSACTION",
+      "created_at": "2026-12-12",
+      "module": "Revision / Undo / Redo / History",
+      "problem": "History jump bypassed rollback and ordinary renderer scheduled saves during tentative Undo/Redo; normal Revision lacked active gesture guard.",
+      "decision": "Unify history transaction with staged rendering and defer autosave; reject unsafe Revision capture.",
+      "remaining_risks": [
+        "V455 mandatory maintenance checkpoint partial: full native suite, real browser/IndexedDB/Quota/Crash, actual designer NRD and Revision restore/retention remain pending. Stage 3 runtime gate stays open."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13724,17 +13757,27 @@
       ],
       "description": "رسم آزمایشی پیش از Commit، حفاظت Autosave و Journal در شکست ذخیره.",
       "verification": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
+    },
+    {
+      "version": "V455",
+      "date": "2026-12-12",
+      "findings": [
+        "RD455-HISTORY-TRANSACTION"
+      ],
+      "description": "تراکنش امن Undo/Redo و تاریخچه انتخابی، حفاظت Revision هنگام حرکت فعال؛ ثبت checkpoint ممیزی دوره‌ای V455.",
+      "verification": "audit/professional-audit/rd-aud-04-v455-history-transaction-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V454",
+    "release": "V455",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
-    "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING",
-    "audit": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
+    "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN",
+    "audit": "audit/professional-audit/rd-aud-04-v455-history-transaction-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V455 RD-AUD-04 checkpoint: continue Revision restore UI, archive/retention, history resource budget and full runtime validation. Stage 3 closure stays scoped; real Node/browser/IndexedDB and designer NRD remain pending.",
       "V454 stage 3 scoped source closure only: full native suite, real browser/IndexedDB/quota/crash, actual designer NRD and repeated renderer failure acceptance remain mandatory.",
       "V453: native suite and actual browser project switch, crash/IndexedDB, quota and designer NRD acceptance remain pending; validate changed New and library guard behavior.",
       "V452: full real browser/IndexedDB crash, quota, actual designer NRD and native full-suite acceptance remain pending; do not auto-replay unproven legacy journals.",

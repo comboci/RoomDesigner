@@ -199,7 +199,7 @@ test('rollback failure identifies damaged storage keys and prevents success noti
 });
 
 test('undo rejects invalid history without mutating stacks',()=>{
- const c=context("let doc={id:'current',devices:[],cables:[]},history=['{invalid'],redoHistory=[],selection=null,multiSelection=null;"+
+ const c=context("let doc={id:'current',devices:[],cables:[]},history=['{invalid'],redoHistory=[],selection=null,multiSelection=null;let liveEditSession=null,inspectorDeviceId=null,view={},drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null,rdLastBlocked=false,recoveryWritesBlocked=false;const safeStorage={crossStoreWriteBlocked:false};"+
  extractFunction('restoreHistoryDocument')+extractFunction('applyHistoryStep')+extractFunction('performUndo')+
  "function state(){return {id:doc.id,history:[...history],redoHistory:[...redoHistory]}}",
  {validateRoomDocument:x=>x,notify:()=>{},clearPointerState:()=>{},scheduleSave:()=>{},render:()=>{},updateHistoryControls:()=>{}});
@@ -211,7 +211,7 @@ test('undo rejects invalid history without mutating stacks',()=>{
 test('undo and redo round-trip a valid snapshot',()=>{
  const before={id:'same-drawing',name:'before',revision:2,devices:[],cables:[],walls:[]};
  const after={id:'same-drawing',name:'after',revision:7,devices:[],cables:[],walls:[]};
- const code="let doc="+JSON.stringify(after)+",history=["+JSON.stringify(JSON.stringify(before))+"],redoHistory=[],selection=null,multiSelection=null;"+
+ const code="let doc="+JSON.stringify(after)+",history=["+JSON.stringify(JSON.stringify(before))+"],redoHistory=[],selection=null,multiSelection=null;let liveEditSession=null,inspectorDeviceId=null,view={},drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null,rdLastBlocked=false,recoveryWritesBlocked=false;const safeStorage={crossStoreWriteBlocked:false};"+
  extractFunction('restoreHistoryDocument')+extractFunction('applyHistoryStep')+extractFunction('performUndo')+extractFunction('performRedo')+
  "function state(){return {name:doc.name,revision:doc.revision,history:[...history],redoHistory:[...redoHistory]}}";
  const c=context(code,{structuredClone,validateRoomDocument:x=>x,notify:()=>{},clearPointerState:()=>{},scheduleSave:()=>{},render:()=>{},updateHistoryControls:()=>{}});

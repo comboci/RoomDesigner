@@ -44,7 +44,7 @@ const integration=new Function('options','structuredClone',[
  "const original={id:'drawing',name:'Prior',date:'2026-12-12',devices:[],walls:[],cables:[],revisions:[],revision:0};",
  "const later={...original,name:'Later',devices:[{id:'newer'}]};",
  'const before=JSON.stringify(original),newer=JSON.stringify(later),previousProfiles=JSON.stringify({drawing:original});',
- "let doc=structuredClone(original),profiles={drawing:structuredClone(original)},catalog=[],svgDrafts={},svgLibrary={},activeUser='audit',history=[],redoHistory=[];",
+ "let doc=structuredClone(original),profiles={drawing:structuredClone(original)},catalog=[],svgDrafts={},svgLibrary={},activeUser='audit',history=[],redoHistory=[];let drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null;",
  'let recoveryWritesBlocked=false,manualSaveFailed=false,rdLastBlocked=false,rdLastWarningShown=false,documentEpoch=0,mirrorGeneration=0,mirrorPending=false,mirrorSaveOk=false,primarySaveOk=true;',
  "const stored=new Map([['rd_last',before],['rd_profiles',previousProfiles]]),fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();",
  'let lastAttempts=0,mirror=options.aligned?before:newer,mirrorWrites=[],notices=[];',

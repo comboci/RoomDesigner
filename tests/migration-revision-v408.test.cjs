@@ -17,7 +17,8 @@ test('Undo cannot revive absent saved metadata',()=>{
 });
 test('Undo/Redo and selected history use the same helper; Save As isolates stacks',()=>{
  assert.match(extractFunction('applyHistoryStep'),/restoreHistoryDocument\(from\[from\.length-1\],doc\)/);
- assert.match(html,/restoreHistoryDocument\(history\[index\],doc\)/);
+ assert.match(extractFunction('applyHistoryStep'),/restoreHistoryDocument\(from\[index\],doc\)/);
+ assert.match(html,/applyHistoryStep\(history,redoHistory,[^\n]+,index\)/);
  assert.match(extractFunction('saveLocal'),/if\(copy\)\{history=\[\];redoHistory=\[\];updateHistoryControls\(\)\}/);
 });
 function model(file){
