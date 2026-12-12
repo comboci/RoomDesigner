@@ -71,7 +71,7 @@ async function migration(opts={}){
  if(opts.pending)seed.rd_pending_import='pending-import';
  const s=local(seed),calls=[],window={localStorage:s};
  const mirrorDb=Promise.resolve({}),indexedDB={};
- const RoomStorageSafety={...api,resumeWorkspaceRestore:async()=>false,readWorkspaceControl:async()=>({intent:opts.workspaceIntent?{id:'foreign'}:null})};
+ const RoomStorageSafety={...api,resumeWorkspaceRestore:async()=>false,ensureLegacyMirrorArchive:async()=>true,readWorkspaceControl:async()=>({intent:opts.workspaceIntent?{id:'foreign'}:null})};
  const RoomConnections={version:connectionVersion,resetKey:'rd_storage_reset_physical_v1',resetBrowserData:storage=>{calls.push('reset');storage.setItem('rd_storage_reset_physical_v1','done')}};
  const RoomEquipment={release:equipmentRelease,migrateStorage:storage=>{calls.push('equipment');storage.setItem('rd_equipment_release',equipmentRelease)}};
  const preserveMirrorForMigration=async()=>{calls.push('preserve-mirror');if(opts.mutate)s.data.set('rd_last','independent');return !opts.mirrorFail};

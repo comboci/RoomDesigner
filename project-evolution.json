@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V469",
-    "project_evolution_version": "V469",
+    "software_version": "V470",
+    "project_evolution_version": "V470",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -38,16 +38,25 @@
     "status": "adopted_for_future_releases",
     "multiple_of_five_release_gate": true,
     "rule": "At V10, V15, V20... record applicable source maintenance and audit evidence; no claim of successful runtime test without user confirmation.",
-    "next_due_boundary": "V470",
-    "historical_reconciliation_status": "OPEN; V465 focused boundary recorded; stale V420 next-due label advanced prospectively, no earlier full-source or runtime audit credit.",
+    "next_due_boundary": "V475",
+    "historical_reconciliation_status": "OPEN; V470 prospective focused boundary recorded, full-source and runtime audit not accepted.",
     "last_boundary": {
-      "release": "V465",
-      "source_audit": "FOCUSED_STATIC_AND_SCOPED_V8_CHECKS",
+      "release": "V470",
+      "source_audit": "FOCUSED_STATIC_SOURCE_MAINTENANCE_SYNTAX_ONLY",
       "full_source_audit": "OPEN",
       "runtime": "PENDING_USER",
-      "test_and_build": "229_SCOPED_V8_PASS; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
-      "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
-      "prior_full_boundaries": "OPEN; no historical full-audit credit"
+      "test_and_build": "11_AUTHORED_NOT_RUN; V469_28_NOT_RUN; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+      "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "prior_full_boundaries": "OPEN; no historical full-audit credit",
+      "preceding_boundary": {
+        "release": "V465",
+        "source_audit": "FOCUSED_STATIC_AND_SCOPED_V8_CHECKS",
+        "full_source_audit": "OPEN",
+        "runtime": "PENDING_USER",
+        "test_and_build": "229_SCOPED_V8_PASS; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+        "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
+        "prior_full_boundaries": "OPEN; no historical full-audit credit"
+      }
     },
     "previous_recorded_boundary": {
       "release": "V415-R",
@@ -81,7 +90,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V469",
+  "current_source_release": "V470",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2290,6 +2299,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04P — source mitigations for integrated Mirror Queue, Generation/Commit Receipt, durable recovery hold, Workspace/Migration and archive guard; capacity relief and runtime acceptance open.",
       "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
+    },
+    {
+      "version": "V470",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04Q — focused V470 maintenance: guarded database open/archive separation, external reopened hold proof, read-only capacity diagnostics and historical fixture adaptation.",
+      "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
     }
   ],
   "records": [
@@ -10482,6 +10497,74 @@
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
       "remaining_limitation": "Safe capacity relief while a durable workspace intent is pending remains OPEN; never delete existing archives to make a pending restore succeed. LocalStorage projection cannot be rolled back by IDB abort. Need real quota/crash/rollback and physical archive export/reopen validation; a separately authorized bounded capacity-resolution procedure is still required."
+    },
+    {
+      "id": "RD470-01",
+      "record_type": "professional-audit",
+      "module": "Startup recovery authority",
+      "source": "RD-AUD-04Q continuation (N); pinned V469 HEAD 8a7b655137a32cfacb7d69194daf8d65bb3ef224",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V470",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04Q: V470 maintenance boundary, independent review of V469 guards, previous fixture compatibility and safe storage capacity.",
+      "assistant_interpretation": "V470 separates DB opening from payload mutation, handles late successful handles conservatively, checks hold and replays verified workspace first. Legacy archive creation uses a separate guarded transaction, add-only, never replacing an existing record. When replay succeeds, its existing intent/history retains prior authority, and legacy initialization is skipped in that startup. Archive transaction failure leaves startup blocked but the open handle remains available for read-only inspection. No ordinary Autosave authority cutover.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "remaining_limitation": "Real browser IDB opening, blocked events, transaction abort, quota and replay remain untested. New DB schema creation is still permitted; no claim of zero physical browser writes on new-origin initialization."
+    },
+    {
+      "id": "RD470-02",
+      "record_type": "professional-audit",
+      "module": "Recovery hold external evidence",
+      "source": "RD-AUD-04Q continuation (N); pinned V469 HEAD 8a7b655137a32cfacb7d69194daf8d65bb3ef224",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V470",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04Q: V470 maintenance boundary, independent review of V469 guards, previous fixture compatibility and safe storage capacity.",
+      "assistant_interpretation": "V470 requires two explicit actions: export deterministic v2 review bundle, then reopen the actual selected file and compare exact text. A separate confirmation is required; release API rejects missing or mismatched proof and rechecks strict current local and IDB evidence in the transaction before removing only the hold. Two direct local captures, bounded bundle and strict serialization (including rejection of -0) reduce false evidence. No Journal, workspace marker or archive is removed by hold review.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "remaining_limitation": "The file's text equality is proof of readable content, not future physical retention or filesystem durability. Oversized or non-serializable recovery evidence blocks this release path; raw record access remains. The fundamental non-atomic LocalStorage/IDB boundary and post-remove readback failures remain runtime risks."
+    },
+    {
+      "id": "RD470-03",
+      "record_type": "professional-audit",
+      "module": "Storage capacity / archive preservation",
+      "source": "RD-AUD-04Q continuation (N); pinned V469 HEAD 8a7b655137a32cfacb7d69194daf8d65bb3ef224",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V470",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04Q: V470 maintenance boundary, independent review of V469 guards, previous fixture compatibility and safe storage capacity.",
+      "assistant_interpretation": "V470 provides observational Origin quota/usage (when supplied by browser), approximate managed LocalStorage text size and IndexedDB record count without loading archive payloads or writing/deleting records. The blocked startup panel offers read-only raw exports and explicit safe capacity guidance. No automatic archive deletion, pending-intent prune exception, quota bypass or destructive recovery added. Existing archive protection remains.",
+      "implementation_status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "remaining_limitation": "Origin estimates do not prove LocalStorage quota or IDB transaction success. Freeing external disk space may not relieve an origin quota. A complete capacity-relief procedure for a pending restore, without compromising archives, remains OPEN. Separate explicit policy/owner acceptance and real quota validation required."
+    },
+    {
+      "id": "RD470-04",
+      "record_type": "professional-audit",
+      "module": "Historical regression fixture reconciliation",
+      "source": "RD-AUD-04Q continuation (N); pinned V469 HEAD 8a7b655137a32cfacb7d69194daf8d65bb3ef224",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V470",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04Q: V470 maintenance boundary, independent review of V469 guards, previous fixture compatibility and safe storage capacity.",
+      "assistant_interpretation": "Six fixture sources adapted: V469 exact reopen proof, V468 startup adapter, V465 hold retirement removal sequence, V466 and V467 preflight protective marker expectations, V454 marker-write failure blocks mirror and permits only expected hold write. Existing application-data no-write assertions retained where relevant. New V470 fixture defines 11 cases (9 declarations with one 3-way parameterized test).",
+      "implementation_status": "STATIC_FIXTURE_ADAPTATION_PENDING_EXECUTION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "remaining_limitation": "No tests were executed. Wider historical fixture coverage, any remaining adapter differences and all inherited assertions must be independently reconciled in an owner-authorized regression cycle. No prior pass-count transfer."
     }
   ],
   "analyses": [
@@ -12816,6 +12899,20 @@
         "RD469-05: Intentional conservative availability change: editing in a session whose LocalStorage or IndexedDB authority cannot be read is not enabled. Owner must confirm the new degraded-mode behavior; no silent primary-only edit fallback. Real blocked/denied and cross-tab behavior NOT_RUN.",
         "RD469-06: Safe capacity relief while a durable workspace intent is pending remains OPEN; never delete existing archives to make a pending restore succeed. LocalStorage projection cannot be rolled back by IDB abort. Need real quota/crash/rollback and physical archive export/reopen validation; a separately authorized bounded capacity-resolution procedure is still required."
       ]
+    },
+    {
+      "id": "RD470-MAINTENANCE-HOLD-CAPACITY",
+      "record_id": "RD470-01",
+      "created_at": "2026-12-12",
+      "module": "Storage / Recovery / Maintenance",
+      "problem": "V469 startup archive creation precedes authority checks; external hold review lacks exact reopened evidence; capacity and test fixtures remain open.",
+      "decision": "Scoped V470 source guard improvements with strictly read-only capacity inspection, no pending archive deletion or automatic cutover. Maintain all unresolved runtime and full-source gates.",
+      "remaining_risks": [
+        "RD470-01: Real browser IDB opening, blocked events, transaction abort, quota and replay remain untested. New DB schema creation is still permitted; no claim of zero physical browser writes on new-origin initialization.",
+        "RD470-02: The file's text equality is proof of readable content, not future physical retention or filesystem durability. Oversized or non-serializable recovery evidence blocks this release path; raw record access remains. The fundamental non-atomic LocalStorage/IDB boundary and post-remove readback failures remain runtime risks.",
+        "RD470-03: Origin estimates do not prove LocalStorage quota or IDB transaction success. Freeing external disk space may not relieve an origin quota. A complete capacity-relief procedure for a pending restore, without compromising archives, remains OPEN. Separate explicit policy/owner acceptance and real quota validation required.",
+        "RD470-04: No tests were executed. Wider historical fixture coverage, any remaining adapter differences and all inherited assertions must be independently reconciled in an owner-authorized regression cycle. No prior pass-count transfer."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12983,6 +13080,22 @@
         "browser_indexeddb": "NOT_RUN",
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
+      }
+    },
+    {
+      "type": "RD_AUD_04Q",
+      "version": "V470",
+      "date": "2026-12-12",
+      "result": {
+        "syntax": "2 inline scripts, storage-safety module and 7 fixture source files parsed without execution",
+        "new_case_definitions": 11,
+        "tests": "NOT_RUN",
+        "prior_28": "NOT_RUN",
+        "prior_320": "HISTORICAL_NOT_RERUN",
+        "build": "NOT_RUN",
+        "browser_indexeddb": "NOT_RUN",
+        "owner_acceptance": "PENDING_USER",
+        "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
       }
     }
   ],
@@ -14828,17 +14941,30 @@
       ],
       "description": "کنترل مالکیت Mirror Queue، اعتبار Generation، قفل پایدار بررسی بازیابی، توقف در مرجع نامعلوم و کنترل حذف آرشیو؛ رفع کمبود ظرفیت در بازیابی معلق همچنان باز.",
       "verification": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
+    },
+    {
+      "version": "V470",
+      "date": "2026-12-12",
+      "findings": [
+        "RD470-01",
+        "RD470-02",
+        "RD470-03",
+        "RD470-04"
+      ],
+      "description": "تفکیک بازکردن پایگاه از ایجاد آرشیو، اثبات بازخوانی فایل قفل بازیابی، بررسی فقط‌خواندنی ظرفیت و تطبیق هدفمند فیکسچرهای قدیمی؛ آزادسازی ظرفیت بازیابی معلق همچنان باز.",
+      "verification": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V469",
-    "source_status": "SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
-    "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
+    "release": "V470",
+    "source_status": "FOCUSED_MAINTENANCE_SOURCE_MITIGATIONS_SYNTAX_PARSED_TESTS_NOT_RUN",
+    "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+    "audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V470 RD-AUD-04Q prospective maintenance: guarded DB open/archive, exact external re-open hold review, read-only capacity diagnostics, six adapted fixtures, 11 authored tests NOT_RUN. No automatic archive prune, pending-prune exception or authority cutover. Full source/runtime and capacity resolution OPEN; next RD-AUD-04R, V475 prospective maintenance boundary.",
       "V469 RD-AUD-04P: six findings source-mitigated (O06 capacity resolution partial/open), 28 cases authored NOT_RUN, seven adapted fixtures syntax-only. Previous 320 historical NOT_RERUN. No Autosave authority cutover, archive auto-prune or runtime acceptance. Next RD-AUD-04Q / prospective V470 maintenance boundary; Stage 4 OPEN.",
       "V468 RD-AUD-04O static audit: RD468-O01..O06 OPEN (3 P1, 3 P2). No product source change; native/browser/IDB/quota and owner acceptance NOT_RUN. Next RD-AUD-04P, prospective V469 repair and focused fault verification. Stage 4 OPEN; no Autosave authority cutover.",
       "V468 RD-AUD-04N: 320/320 scoped V8 checks; 44 new cases baseline 8/44, candidate 44/44; 276 inherited controls. Durable journal removal proof, Import rollback protection, workspace authority/receipt before projection, startup preservation/migration gate. Next RD-AUD-04O: integrated stage-4 queue, receipt and recovery boundary reconciliation. Native/browser/real IDB/quota/archives/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",

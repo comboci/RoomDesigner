@@ -76,6 +76,28 @@
  }
  function workspaceEqual(a,b){return !!a&&!!b&&workspaceKeys.every(k=>Object.prototype.hasOwnProperty.call(a,k)&&Object.prototype.hasOwnProperty.call(b,k)&&a[k]===b[k])}
  function exactJson(a,b){return JSON.stringify(a??null)===JSON.stringify(b??null)}
+ // A normal open may create the schema, but must not write recovery payloads.
+ function openRecoveryDb(idb){
+  if(!idb)return Promise.resolve(null);
+  return new Promise(resolve=>{
+   let settled=false;
+   const finish=db=>{if(settled){db?.close();return}settled=true;resolve(db)};
+   try{
+    const req=idb.open('room-designer-recovery',1);
+    req.onupgradeneeded=()=>{try{if(settled){req.transaction.abort();return}if(!req.result.objectStoreNames.contains('backups'))req.result.createObjectStore('backups')}catch(_){try{req.transaction.abort()}catch(_){}finish(null)}};
+    req.onblocked=()=>finish(null);req.onerror=()=>finish(null);
+    req.onsuccess=()=>{const db=req.result;if(!db.objectStoreNames.contains('backups')){db.close();finish(null);return}finish(db)}
+   }catch(_){finish(null)}
+  })
+ }
+ function ensureLegacyMirrorArchive(db,storage){
+  if(!storage)return Promise.reject(Error('LocalStorage در دسترس نیست'));
+  return workspaceTransaction(db,'readwrite',[workspaceIntentKey,'preserved-before-v325','last','last-meta'],(d,store)=>{
+   if(storage.getItem('rd_recovery_hold_v469')!==null||storage.getItem(workspaceMarker)!==null||d[workspaceIntentKey]!==null)throw Error('مرجع بازیابی پیش از ثبت آرشیو قدیمی تغییر کرده است');
+   if(d['preserved-before-v325']===null)store.add({mirror:d.last,mirrorMeta:d['last-meta']},'preserved-before-v325');
+   return true
+  })
+ }
  // All read/compare/write callbacks run inside the same IDB transaction.
  function workspaceTransaction(db,mode,keys,action){
   if(!db)return Promise.reject(Error('IndexedDB در دسترس نیست'));
@@ -285,17 +307,28 @@
  // A durable review hold is never projected or silently cleared.
  function captureRecoveryHoldValues(storage){
   if(!storage)throw Error('LocalStorage در دسترس نیست');
-  const keys=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key==='string'&&key.startsWith('rd_'))keys.push(key)}
-  keys.sort();const values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
-  if(keys.some(k=>typeof values[k]!=='string')||storage.getItem('rd_recovery_hold_v469')!==values.rd_recovery_hold_v469)throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+  const capture=()=>{
+   const keys=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key==='string'&&key.startsWith('rd_'))keys.push(key)}
+   keys.sort();const values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
+   if(keys.some(k=>typeof values[k]!=='string'))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+   return values
+  };
+  const values=capture();
+  if(!exactJson(values,capture())||storage.getItem('rd_recovery_hold_v469')!==(values.rd_recovery_hold_v469??null))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
   return values
  }
- function releaseRecoveryHoldAfterReview(db,storage,expected,authority){
+ function makeRecoveryHoldReviewBundle(values,authority){
+  if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
+  const raw=serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-review/v2',values,authority});
+  if(raw.length>64000000)throw Error('حجم بررسی بیش از سقف امن است؛ داده‌ها را جداگانه صادر کنید');
+  return raw
+ }
+ function releaseRecoveryHoldAfterReview(db,storage,expected,authority,reopenedRaw){
   const key='rd_recovery_hold_v469';
-  if(typeof expected?.[key]!=='string'||!authority||!Object.hasOwn(authority,'intent'))return Promise.reject(Error('رفع قفل مستقل قابل اثبات نیست'));
+  try{if(typeof reopenedRaw!=='string'||reopenedRaw!==makeRecoveryHoldReviewBundle(expected,authority))throw Error('فایل بازخوانی‌شده با شواهد بررسی یکسان نیست')}catch(error){return Promise.reject(error)}
   return workspaceTransaction(db,'readonly',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta'],d=>{
    const current={checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']};
-   if(!exactJson(current,authority)||!exactJson(captureRecoveryHoldValues(storage),expected))throw Error('شواهد بازیابی پس از خروجی تغییر کرده‌اند');
+   if(makeRecoveryHoldReviewBundle(captureRecoveryHoldValues(storage),current)!==reopenedRaw)throw Error('شواهد بازیابی پس از خروجی تغییر کرده‌اند');
    if(storage.removeItem(key)===false||storage.getItem(key)!==null)throw Error('رفع پایدار قفل تأیید نشد');
    return true
   })
@@ -349,14 +382,33 @@
    }catch(error){reject(error)}
   })
  }
+ // Capacity is observational. Do not write, prune or estimate success from quota.
+ async function inspectRecoveryCapacity(storage,db,estimate=null){
+  const finite=n=>typeof n==='number'&&Number.isFinite(n)&&n>=0?n:null;
+  let localTextBytes=null,localRecordCount=null,indexedRecordCount=null;
+  if(storage)try{
+   let count=0,total=0;const limit=10000;
+   if(storage.length>limit)throw Error('record limit');
+   for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key!=='string')throw Error('key unavailable');if(!key.startsWith('rd_'))continue;const value=storage.getItem(key);if(typeof value!=='string')throw Error('record unavailable');count++;total+=(key.length+value.length)*2}
+   localTextBytes=total;localRecordCount=count
+  }catch(_){}
+  if(db)try{
+   indexedRecordCount=await new Promise((resolve,reject)=>{
+    try{const tx=db.transaction('backups','readonly'),req=tx.objectStore('backups').count();let count=null;
+     req.onsuccess=()=>{count=req.result};tx.oncomplete=()=>resolve(count);tx.onabort=()=>reject(tx.error||Error('count failed'));tx.onerror=()=>{}
+    }catch(error){reject(error)}
+   })
+  }catch(_){}
+  return {quotaBytes:finite(estimate?.quota),usageBytes:finite(estimate?.usage),localTextBytes,localRecordCount,indexedRecordCount}
+ }
  // Refuse lossy JSON conversion of unexpected structured-clone values.
  function serializeRawRecoveryRecord(record){
   return JSON.stringify(record,function(key,value){
    const original=this[key],kind=typeof original;
-   if(original===null||kind==='string'||kind==='boolean'||kind==='number'&&Number.isFinite(original))return value;
+   if(original===null||kind==='string'||kind==='boolean'||kind==='number'&&Number.isFinite(original)&&!Object.is(original,-0))return value;
    if(kind==='object'&&(Array.isArray(original)||Object.prototype.toString.call(original)==='[object Object]'))return value;
    throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست')
   })
  }
- global.RoomStorageSafety=Object.freeze({captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);

@@ -94,8 +94,8 @@ test('independent hold blocks workspace capture and replay',async()=>{
 test('reviewed hold release requires unchanged local and IDB evidence',async()=>{
  const api=safetyApi(),db=await openDb(),s=local({[LAST]:old,[HOLD]:'review'});try{
   const values=api.captureRecoveryHoldValues(s),authority=await api.readWorkspaceAuthority(db);s.setItem(LAST,payload);
-  await assert.rejects(api.releaseRecoveryHoldAfterReview(db,s,values,authority));assert.equal(s.getItem(HOLD),'review');
-  const current=api.captureRecoveryHoldValues(s);assert.equal(await api.releaseRecoveryHoldAfterReview(db,s,current,authority),true);assert.equal(s.getItem(HOLD),null);assert.equal(s.getItem(LAST),payload)
+  await assert.rejects(api.releaseRecoveryHoldAfterReview(db,s,values,authority,api.makeRecoveryHoldReviewBundle(values,authority)));assert.equal(s.getItem(HOLD),'review');
+  const current=api.captureRecoveryHoldValues(s);assert.equal(await api.releaseRecoveryHoldAfterReview(db,s,current,authority,api.makeRecoveryHoldReviewBundle(current,authority)),true);assert.equal(s.getItem(HOLD),null);assert.equal(s.getItem(LAST),payload)
  }finally{db.close()}
 });
 test('archive deletion rechecks local guard inside transaction and retains archive on change',async()=>{
@@ -110,7 +110,7 @@ test('migration archive quota failure does not prune previously valid archive',(
 test('explicit hold review never consumes a simultaneous workspace intent or its marker',async()=>{
  const api=safetyApi(),db=await openDb(),s=local({[LAST]:old,[HOLD]:'review',[api.workspaceMarker]:'prepare:pending'}),intent={id:'pending'};
  try{await put(db,[['workspace-restore-intent-v1',intent]]);const values=api.captureRecoveryHoldValues(s),authority=await api.readWorkspaceAuthority(db);
-  assert.equal(await api.releaseRecoveryHoldAfterReview(db,s,values,authority),true);
+  assert.equal(await api.releaseRecoveryHoldAfterReview(db,s,values,authority,api.makeRecoveryHoldReviewBundle(values,authority)),true);
   assert.equal(s.getItem(HOLD),null);assert.equal(s.getItem(api.workspaceMarker),'prepare:pending');assert.deepEqual(await get(db,'workspace-restore-intent-v1'),intent)
  }finally{db.close()}
 });

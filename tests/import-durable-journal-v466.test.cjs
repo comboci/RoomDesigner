@@ -79,16 +79,16 @@ test('PDF mirror completion denies unreadable durable marker',async()=>{
  const h=harness({mode:'pdf',phase:'mirror',fault:'deny',key:'rd_import_committed'}),r=await h.run();retained(h,r);assert.equal(r.marker,h.marker);
 });
 test('Before Autosave a shadow marker must not be overwritten to manufacture commit proof',async()=>{
- const h=harness({phase:'before',fault:'shadow',key:'rd_import_committed'}),r=await h.run();assert.equal(r.accepted,false);retained(h,r,'rd_import_committed');assert.equal(r.writes.length,0);assert.equal(r.mirrors.length,0);
+ const h=harness({phase:'before',fault:'shadow',key:'rd_import_committed'}),r=await h.run();assert.equal(r.accepted,false);retained(h,r,'rd_import_committed');assert.ok(r.writes.every(([k])=>k==='rd_recovery_hold_v469'));assert.ok(h.stored.get('rd_recovery_hold_v469'));assert.equal(r.mirrors.length,0);
 });
 test('Before Autosave a stale owned marker must not be refreshed into proof',async()=>{
- const h=harness({staleChecksum:true}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.equal(r.marker,h.marker);assert.equal(r.writes.length,0);
+ const h=harness({staleChecksum:true}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.equal(r.marker,h.marker);assert.ok(r.writes.every(([k])=>k==='rd_recovery_hold_v469'));assert.ok(h.stored.get('rd_recovery_hold_v469'));
 });
 test('Hidden durable Journal blocks Autosave before writes',async()=>{
- const h=harness({phase:'before',fault:'hidden',key:'rd_pending_import'}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.equal(r.writes.length,0);
+ const h=harness({phase:'before',fault:'hidden',key:'rd_pending_import'}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.ok(r.writes.every(([k])=>k==='rd_recovery_hold_v469'));assert.ok(h.stored.get('rd_recovery_hold_v469'));
 });
 test('Malformed expected key set cannot authorize Autosave cleanup',async()=>{
- const h=harness({malformed:true}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.equal(r.writes.length,0);
+ const h=harness({malformed:true}),r=await h.run();assert.equal(r.accepted,false);retained(h,r);assert.ok(r.writes.every(([k])=>k==='rd_recovery_hold_v469'));assert.ok(h.stored.get('rd_recovery_hold_v469'));
 });
 test('Exact durable Autosave retires the Journal',async()=>{
  const h=harness({exact:true}),r=await h.run();assert.equal(r.accepted,true);assert.equal(r.remaining,null);assert.equal(r.local,h.staged);assert.equal(r.mirrors.length,1);

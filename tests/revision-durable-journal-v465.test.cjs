@@ -37,7 +37,7 @@ test('exact Revision commit cannot consume Journal when durable profile read is 
  const h=harness({denied:'rd_profiles'}),r=await h.run();assert.equal(r.remaining,h.journal);assert.equal(r.removals.length,0);assert.equal(r.blocked,true);
 });
 test('exact Revision commit with durable matching bytes cleans its own Journal',async()=>{
- const h=harness(),r=await h.run();assert.equal(r.remaining,null);assert.deepEqual(r.removals,['rd_pending_revision']);assert.equal(r.local,h.payload);assert.equal(r.mirror,h.payload);
+ const h=harness(),r=await h.run();assert.equal(r.remaining,null);assert.deepEqual(r.removals,['rd_pending_revision','rd_recovery_hold_v469']);assert.equal(r.local,h.payload);assert.equal(r.mirror,h.payload);
 });
 test('valid continued edit still retires its committed Revision Journal',async()=>{
  const h=harness({continued:true}),r=await h.run();assert.equal(r.remaining,null);assert.equal(r.mirror,h.payload);
