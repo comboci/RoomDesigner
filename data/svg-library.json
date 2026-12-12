@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 24,
+  "version": 25,
   "symbols": [
     {
       "id": "single_bed",
@@ -2990,6 +2990,238 @@
       "version": 1,
       "assignedEquipmentTypes": [
         "rd447-al-nine-socket-real"
+      ]
+    },
+    {
+      "id": "rd449-curtain-split-inward",
+      "name": "پرده دوطرفه؛ فلش رو به داخل (مطابق تصویر)",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-curtain-split-inward.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-curtain-full-outward",
+      "name": "پرده بسته؛ فلش رو به بیرون (مطابق تصویر)",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-curtain-full-outward.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-lit-bulb",
+      "name": "لامپ روشن با پرتو نور",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-lit-bulb.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-power-outline",
+      "name": "پاور با حاشیه دوبل",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-power-outline.svg",
+      "viewBox": "0 0 64 64",
+      "defaultWidth": 64,
+      "defaultHeight": 64,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-8r-almas-landscape",
+      "name": "8R الماس — چیدمان مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-8r-almas-landscape.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-8r-almas-landscape"
+      ]
+    },
+    {
+      "id": "rd449-bsp12tl-fixed",
+      "name": "BSP12TL-AL-L — نمایشگر V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-bsp12tl-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-bsp12tl-almas",
+      "name": "BSP12TL-AL-L — چیدمان مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-bsp12tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-bsp12tl-almas"
+      ]
+    },
+    {
+      "id": "rd449-bsp9tl-fixed",
+      "name": "BSP9TL-AL-L — نمایشگر V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-bsp9tl-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-bsp9tl-almas",
+      "name": "BSP9TL-AL-L — چیدمان مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-bsp9tl-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-bsp9tl-almas"
+      ]
+    },
+    {
+      "id": "rd449-tmp7sec-4l-fixed",
+      "name": "TMP7sec-4L-AL — سرمایش/گرمایش و فن چهارپره",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-tmp7sec-4l-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-tmp7sec-4l-almas",
+      "name": "TMP7sec-4L-AL — نمای مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-tmp7sec-4l-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-tmp7sec-4l-almas"
+      ]
+    },
+    {
+      "id": "rd449-tmp7sec-3r-fixed",
+      "name": "TMP7sec-3R-AL — سرمایش/گرمایش و فن چهارپره",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-tmp7sec-3r-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-tmp7sec-3r-almas",
+      "name": "TMP7sec-3R-AL — نمای مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-tmp7sec-3r-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-tmp7sec-3r-almas"
+      ]
+    },
+    {
+      "id": "rd449-doorbell-fi-bp-fixed",
+      "name": "دوربل پلاک فیروزه — لوگوی برداری و نشان نواری",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-doorbell-fi-bp-fixed.svg",
+      "viewBox": "0 0 65 100",
+      "defaultWidth": 65,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-doorbell-fi-bp-firoozeh",
+      "name": "دوربل پلاک فیروزه — لوگو و آیکون‌های مرجع",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-doorbell-fi-bp-firoozeh.svg",
+      "viewBox": "0 0 65 100",
+      "defaultWidth": 65,
+      "defaultHeight": 100,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-doorbell-fi-bp-firoozeh"
+      ]
+    },
+    {
+      "id": "rd449-8r-at-socket-atlas",
+      "name": "8R اطلس همراه پریز — فاصله و نمادهای مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-8r-at-socket-atlas.svg",
+      "viewBox": "0 0 300 90",
+      "defaultWidth": 100,
+      "defaultHeight": 30,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-8r-at-socket-atlas"
+      ]
+    },
+    {
+      "id": "rd449-al-four-socket-fixed",
+      "name": "پنل چهارکلید الماس — شکل پریز یونیورسال مرجع",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-al-four-socket-fixed.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": []
+    },
+    {
+      "id": "rd449-al-four-socket-almas",
+      "name": "پنل چهارکلید الماس — نمای مرجع V449",
+      "category": "equipment",
+      "filePath": "assets/svg/equipment/rd449-al-four-socket-almas.svg",
+      "viewBox": "0 0 200 100",
+      "defaultWidth": 100,
+      "defaultHeight": 50,
+      "preserveAspectRatio": "xMidYMid meet",
+      "version": 1,
+      "assignedEquipmentTypes": [
+        "rd449-al-four-socket-almas"
       ]
     }
   ]

@@ -1049,7 +1049,7 @@
           ],
           "defaultInstallationDirection": "landscape",
           "installationAssets": {
-            "landscape": "rd415-8r-almas-landscape",
+            "landscape": "rd449-8r-almas-landscape",
             "portrait": "nsp-8r-almas-portrait"
           },
           "installationProperties": {
@@ -1080,35 +1080,35 @@
                 "iconSize": 19,
                 "centers": [
                   [
-                    28,
+                    31,
                     33
                   ],
                   [
-                    76,
+                    72,
                     33
                   ],
                   [
-                    124,
+                    128,
                     33
                   ],
                   [
-                    172,
+                    169,
                     33
                   ],
                   [
-                    28,
+                    31,
                     67
                   ],
                   [
-                    76,
+                    72,
                     67
                   ],
                   [
-                    124,
+                    128,
                     67
                   ],
                   [
-                    172,
+                    169,
                     67
                   ]
                 ]
@@ -1116,9 +1116,9 @@
               "defaultValues": {
                 "gangIcons": [
                   "rd413-power",
-                  "rd413-strip",
-                  "rd413-open",
-                  "rd413-close",
+                  "rd415-dome",
+                  "rd449-curtain-split-inward",
+                  "rd449-curtain-full-outward",
                   "rd413-shade",
                   "rd413-bulb",
                   "rd415-dnd-tag",
@@ -4233,7 +4233,7 @@
       "gangCount": 12,
       "gangIcons": [
         "rd415-spotlight",
-        "rd413-sun",
+        "rd449-lit-bulb",
         "rd413-bulb",
         "rd413-shade",
         "rd415-dome",
@@ -4309,15 +4309,15 @@
             76
           ],
           [
-            135,
+            118,
             77
           ],
           [
-            159,
+            144,
             77
           ],
           [
-            183,
+            170,
             77
           ]
         ]
@@ -4342,13 +4342,13 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd415-bsp12tl-almas",
+          "realAssetId": "rd449-bsp12tl-almas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-bsp12tl-fixed"
+          "fixedArtworkAssetId": "rd449-bsp12tl-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -4370,7 +4370,7 @@
       "gangCount": 9,
       "gangIcons": [
         "rd415-reading",
-        "rd413-sun",
+        "rd449-lit-bulb",
         "rd413-bulb",
         "rd413-shade",
         "rd415-chandelier",
@@ -4428,15 +4428,15 @@
             74
           ],
           [
-            135,
+            118,
             76
           ],
           [
-            159,
+            144,
             76
           ],
           [
-            183,
+            170,
             76
           ]
         ]
@@ -4461,13 +4461,13 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd415-bsp9tl-almas",
+          "realAssetId": "rd449-bsp9tl-almas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-bsp9tl-fixed"
+          "fixedArtworkAssetId": "rd449-bsp9tl-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -4550,13 +4550,13 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd415-tmp7sec-4l-almas",
+          "realAssetId": "rd449-tmp7sec-4l-almas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-tmp7sec-4l-fixed"
+          "fixedArtworkAssetId": "rd449-tmp7sec-4l-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -4633,13 +4633,13 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd415-tmp7sec-3r-almas",
+          "realAssetId": "rd449-tmp7sec-3r-almas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-tmp7sec-3r-fixed"
+          "fixedArtworkAssetId": "rd449-tmp7sec-3r-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -4660,9 +4660,9 @@
       "ports": [],
       "gangCount": 3,
       "gangIcons": [
-        "rd413-clean",
+        "rd415-maid",
         "rd413-bell",
-        "rd413-dnd"
+        "rd415-dnd-tag"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4725,13 +4725,13 @@
       "variants": [
         {
           "modelId": "firoozeh",
-          "realAssetId": "rd413-doorbell-fi-bp-firoozeh",
+          "realAssetId": "rd449-doorbell-fi-bp-firoozeh",
           "orientationIds": [
             "portrait"
           ],
           "realAspectRatio": 0.65,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-doorbell-fi-bp-fixed",
+          "fixedArtworkAssetId": "rd449-doorbell-fi-bp-fixed",
           "defaultValues": {
             "roomNumber": "201"
           },
@@ -4770,7 +4770,7 @@
         "rd415-dome",
         "rd415-cup",
         "rd415-dnd-tag",
-        "rd413-sun",
+        "rd449-lit-bulb",
         "rd413-bulb",
         "rd415-laundry-basket",
         "rd415-broom-bucket"
@@ -4799,35 +4799,35 @@
         "iconSize": 17,
         "centers": [
           [
-            23,
+            32,
             27
           ],
           [
-            65,
+            77,
             27
           ],
           [
-            107,
+            137,
             27
           ],
           [
-            149,
+            178,
             27
           ],
           [
-            23,
+            32,
             63
           ],
           [
-            65,
+            77,
             63
           ],
           [
-            107,
+            137,
             63
           ],
           [
-            149,
+            178,
             63
           ]
         ]
@@ -4852,7 +4852,7 @@
       "variants": [
         {
           "modelId": "atlas",
-          "realAssetId": "rd415-8r-at-socket-atlas",
+          "realAssetId": "rd449-8r-at-socket-atlas",
           "orientationIds": [
             "landscape"
           ],
@@ -4887,7 +4887,7 @@
       ],
       "gangCount": 4,
       "gangIcons": [
-        "rd413-power",
+        "rd449-power-outline",
         "rd413-ceiling",
         "rd415-chandelier",
         "rd415-wall-right"
@@ -4949,13 +4949,13 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd415-al-four-socket-almas",
+          "realAssetId": "rd449-al-four-socket-almas",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-al-four-socket-fixed"
+          "fixedArtworkAssetId": "rd449-al-four-socket-fixed"
         }
       ],
       "portPolicy": "fixed",
@@ -6072,7 +6072,8 @@
       "category": "equipment",
       "productIds": [
         "rd413-bsp12tl",
-        "rd413-8r-at-socket"
+        "rd413-8r-at-socket",
+        "request-8r"
       ]
     },
     {
@@ -6143,7 +6144,8 @@
       "productIds": [
         "power-switch-3r",
         "rd413-8r-at-socket",
-        "request-8r"
+        "request-8r",
+        "rd413-doorbell-fi-bp"
       ]
     },
     {
@@ -6172,7 +6174,8 @@
       "assetId": "rd415-maid",
       "category": "equipment",
       "productIds": [
-        "power-switch-3r"
+        "power-switch-3r",
+        "rd413-doorbell-fi-bp"
       ]
     },
     {
@@ -6209,6 +6212,44 @@
       "category": "lighting",
       "productIds": [
         "rd447-al-nine-socket"
+      ]
+    },
+    {
+      "id": "rd449-curtain-split-inward",
+      "name": "پرده دوطرفه؛ فلش رو به داخل (مطابق تصویر)",
+      "assetId": "rd449-curtain-split-inward",
+      "category": "equipment",
+      "productIds": [
+        "request-8r"
+      ]
+    },
+    {
+      "id": "rd449-curtain-full-outward",
+      "name": "پرده بسته؛ فلش رو به بیرون (مطابق تصویر)",
+      "assetId": "rd449-curtain-full-outward",
+      "category": "equipment",
+      "productIds": [
+        "request-8r"
+      ]
+    },
+    {
+      "id": "rd449-lit-bulb",
+      "name": "لامپ روشن با پرتو نور",
+      "assetId": "rd449-lit-bulb",
+      "category": "equipment",
+      "productIds": [
+        "rd413-bsp12tl",
+        "rd413-bsp9tl",
+        "rd413-8r-at-socket"
+      ]
+    },
+    {
+      "id": "rd449-power-outline",
+      "name": "پاور با حاشیه دوبل",
+      "assetId": "rd449-power-outline",
+      "category": "equipment",
+      "productIds": [
+        "rd413-al-four-socket"
       ]
     }
   ],

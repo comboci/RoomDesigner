@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V448",
+  "current_source_release": "V449",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2155,6 +2155,12 @@
       "date": "2026-12-12",
       "summary": "رفع خطای قطعی اعتبارسنجی هندسه DXF در NRD و جداسازی انتخاب فایل پروژه.",
       "evidence": "audit/designer-handoff-v448-nrd-2026-12-12.md"
+    },
+    {
+      "version": "V449",
+      "date": "2026-12-12",
+      "summary": "ممیزی تصویری ۱۳ مدل دارای عکس و اصلاح هشت مدل با SVG نسخه‌دار.",
+      "evidence": "audit/designer-handoff-v449-visual-2026-12-12.md"
     }
   ],
   "records": [
@@ -9653,6 +9659,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "ISOLATED_SOURCE_CHECKS_PASS; REAL_RUNTIME_PENDING",
       "verification_evidence": "audit/designer-handoff-v448-nrd-2026-12-12.md"
+    },
+    {
+      "id": "RD449-DESIGNER-VISUAL-AUDIT",
+      "record_type": "designer-handoff",
+      "module": "Catalog / SVG",
+      "source": "Products Handoff V3 ZIP: 11 photographs; 2026-12-12 MD; stage 2",
+      "source_actor": "owner / designer",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V449",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "تطبیق دقیق گرافیک محصولات با تصاویر مرجع و اصلاح مغایرت‌ها در سورس.",
+      "assistant_interpretation": "Compare supplied photos with actual vectors/defaults; correct demonstrated visual differences without guessing new reference images or changing connections.",
+      "implementation_status": "SOURCE_FIXED_REFERENCE_PARTIAL",
+      "runtime_status": "ISOLATED_MODEL_CHECKS_PASS; REAL_RUNTIME_PENDING",
+      "verification_evidence": "audit/designer-handoff-v449-visual-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11768,6 +11790,18 @@
         "Actual designer NRD not supplied; exact runtime failure not yet established.",
         "Missing 9R and CR4R reference imagery; real DXF/PDF/CorelDRAW acceptance pending."
       ]
+    },
+    {
+      "id": "RD449-DESIGNER-VISUAL-AUDIT-ANALYSIS",
+      "record_id": "RD449-DESIGNER-VISUAL-AUDIT",
+      "created_at": "2026-12-12",
+      "module": "Catalog / SVG",
+      "problem": "8R dome and curtain arrows, LCD/control spacing, heat/cool and fan glyphs, DB logo/service symbols, Atlas spacing and universal socket differ from photos.",
+      "decision": "Use versioned vectors and stock defaults from reference; preserve old assets, custom icon arrays, IDs, physical dimensions and ports.",
+      "remaining_risks": [
+        "Two new reference images absent; source photos do not establish physical dimensions or commercial identity.",
+        "Contour-traced logo approximate; official master, actual browser rendering and CorelDRAW acceptance pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13507,17 +13541,27 @@
       ],
       "description": "رفع ReferenceError در بازکردن پروژه حاوی DXF و انتخاب مستقل فایل NRD.",
       "verification": "audit/designer-handoff-v448-nrd-2026-12-12.md"
+    },
+    {
+      "version": "V449",
+      "date": "2026-12-12",
+      "findings": [
+        "RD449-DESIGNER-VISUAL-AUDIT"
+      ],
+      "description": "تطبیق نمادها و هندسه نسبی پنل‌های NSP با تصاویر مرجع.",
+      "verification": "audit/designer-handoff-v449-visual-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V448",
+    "release": "V449",
     "source_status": "SOURCE_FIXED_PARTIAL_REFERENCE_PENDING",
-    "runtime_status": "ISOLATED_SOURCE_CHECKS_PASS; FULL_NODE_BROWSER_CORELDRAW_OWNER_PENDING",
-    "audit": "audit/designer-handoff-v448-nrd-2026-12-12.md"
+    "runtime_status": "ISOLATED_MODEL_CHECKS_PASS; BROWSER_CORELDRAW_OWNER_PENDING",
+    "audit": "audit/designer-handoff-v449-visual-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V449 stage 2: 13 reference-photo faces inspected; corrected 8 models. Owner visual comparison in Runtime; CR4R-AL-L.jpg, 9R-AL-L.jpg still required. Stage 3: actual Save/Open NRD, legacy import, fresh profile and storage guards.",
       "V448: test actual designer NRD containing CAD geometry and fresh browser/device transfer, native picker, legacy revisions and invalid file rollback; V447 product reference acceptance and CorelDRAW remain pending.",
       "V424-R: verify slow NRD import following New, actual edit protection, and unchanged inherited portable SVG/import assertions independently.",
       "V423-R: verify immediate PDF import after New, rejection of real edits during preview, busy modal close guard and persistent geometry; Safari, native and full acceptance remain open.",

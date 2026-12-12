@@ -17,7 +17,7 @@ test('CR3R Negin landscape uses reference command order only on explicit untouch
 test('12L nine lighting symbols, 9R distinct lamps, Atlas cup and black-face socket',()=>{
  const get=id=>eq.defaults().find(e=>e.catalogId===id);
  const a=get('rd413-bsp12tl'),b=get('rd413-bsp9tl'),s=get('rd413-8r-at-socket');
- assert.deepEqual(plain(a.gangIcons.slice(0,9)),['rd415-spotlight','rd413-sun','rd413-bulb','rd413-shade','rd415-dome','rd415-reading','rd415-wall-left','rd415-double-pendant','rd415-chandelier']);
+ assert.deepEqual(plain(a.gangIcons.slice(0,9)),['rd415-spotlight','rd449-lit-bulb','rd413-bulb','rd413-shade','rd415-dome','rd415-reading','rd415-wall-left','rd415-double-pendant','rd415-chandelier']);
  assert.equal(b.gangIcons[0],'rd415-reading');assert.equal(b.gangIcons[5],'rd415-wall-right');
  assert.equal(s.gangIcons[2],'rd415-cup');assert.equal(s.gangIcons[6],'rd415-laundry-basket');
  assert.equal(eq.variantFor(s).fixedArtworkAssetId,'rd415-8r-at-socket-fixed');
