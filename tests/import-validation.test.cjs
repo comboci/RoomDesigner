@@ -34,7 +34,7 @@ function harness(){
   doc:drawing(),types:{ethernet:{name:'Ethernet',color:'#17b77f'}},
   catalog:[{name:'Original',ports:[]}],selection:{kind:'device',id:'d1'},
   multiSelection:{devices:['d1'],walls:[],cables:[]},history:['previous'],redoHistory:['future'],
-  drag:null,wallGesture:null,wallStart:null,polyPreview:null,start:null,routePoints:[],
+  drag:null,wireDrag:null,pinch:null,rdLastBlocked:false,volatileStorageKeys:new Set(),view:{x:0,y:0,w:960,h:680},wallGesture:null,wallStart:null,polyPreview:null,start:null,routePoints:[],
   previewPoint:null,cableGesture:null,tool:'select',resizeMode:false,persistTimer:null,
   documentEpoch:0,drawingChangedSinceStartup:false,manualSaveFailed:false,
   flushPendingSave:()=>{context.clearTimeout(context.persistTimer);context.persistTimer=null;context.saveAuto()},

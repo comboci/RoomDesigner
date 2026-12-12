@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V453",
+  "current_source_release": "V454",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2185,6 +2185,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-03D: durable local project switching, stale NRD read protection, marker rollback, and guarded shared-library writes.",
       "evidence": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
+    },
+    {
+      "version": "V454",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-03E: precommit staged render/fit, NRD guard and durable marker failure protection; stage 3 scoped source closure.",
+      "evidence": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
     }
   ],
   "records": [
@@ -9747,6 +9753,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
+    },
+    {
+      "id": "RD454-SAVE-OPEN-CLOSURE",
+      "record_type": "professional-audit",
+      "module": "Save / Open / Recovery",
+      "source": "RD-AUD-03E V453",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V454",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "ممیزی نهایی Save/Open/Recovery و حفاظت از تراکنش هنگام شکست Renderer.",
+      "assistant_interpretation": "Precommit staged rendering and fit; preserve old document/timer on failure and require durable marker proof.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11907,6 +11929,17 @@
       "remaining_risks": [
         "Native full suite, real IndexedDB/Quota/Crash, actual designer NRD and renderer failure after local switch pending."
       ]
+    },
+    {
+      "id": "RD454-SAVE-OPEN-CLOSURE-ANALYSIS",
+      "record_id": "RD454-SAVE-OPEN-CLOSURE",
+      "created_at": "2026-12-12",
+      "module": "Save / Open / Recovery",
+      "problem": "Renderer/fit ran after commit or scheduled autosave during tentative import; marker shadow could masquerade as durable.",
+      "decision": "Stage rendering before strict commit, suppress renderer persistence, block unproven marker cleanup.",
+      "remaining_risks": [
+        "Native full suite, real browser/IndexedDB/Quota/Crash, actual designer NRD and repeated renderer failure acceptance pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13682,17 +13715,27 @@
       ],
       "description": "جداسازی تغییر پروژه، جلوگیری از ورود دیررس و حفاظت از تراکنش و کتابخانه.",
       "verification": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
+    },
+    {
+      "version": "V454",
+      "date": "2026-12-12",
+      "findings": [
+        "RD454-SAVE-OPEN-CLOSURE"
+      ],
+      "description": "رسم آزمایشی پیش از Commit، حفاظت Autosave و Journal در شکست ذخیره.",
+      "verification": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V453",
+    "release": "V454",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING",
-    "audit": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md"
+    "audit": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V454 stage 3 scoped source closure only: full native suite, real browser/IndexedDB/quota/crash, actual designer NRD and repeated renderer failure acceptance remain mandatory.",
       "V453: native suite and actual browser project switch, crash/IndexedDB, quota and designer NRD acceptance remain pending; validate changed New and library guard behavior.",
       "V452: full real browser/IndexedDB crash, quota, actual designer NRD and native full-suite acceptance remain pending; do not auto-replay unproven legacy journals.",
       "V451: real origin native browser quota/IndexedDB crash reload, full Node regression and actual designer NRD Save/Open remain pending; export fix is scoped validated.",

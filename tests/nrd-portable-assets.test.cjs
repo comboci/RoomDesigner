@@ -43,7 +43,7 @@ function harness({local={},published={},current=drawing('current','stock-svg'),f
    return value
   },
   selection:{kind:'device',id:'device'},multiSelection:null,history:['prior'],redoHistory:['redo'],
-  drag:null,wallGesture:null,wallStart:null,polyPreview:null,start:null,routePoints:[],previewPoint:null,
+  drag:null,wireDrag:null,pinch:null,rdLastBlocked:false,volatileStorageKeys:new Set(),view:{x:0,y:0,w:960,h:680},wallGesture:null,wallStart:null,polyPreview:null,start:null,routePoints:[],previewPoint:null,
   cableGesture:null,tool:'select',resizeMode:false,persistTimer:1,
   documentEpoch:0,drawingChangedSinceStartup:false,mirrorGeneration:0,mirrorSaveOk:true,
   mirrorQueue:Promise.resolve(),manualSaveFailed:false,recoveryWritesBlocked:false,
