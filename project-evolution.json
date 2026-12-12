@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V451",
+  "current_source_release": "V452",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2173,6 +2173,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-03B: emergency NRD export detached from persistent SVG storage; scoped Node and Chromium DOM evidence.",
       "evidence": "audit/designer-handoff-v451-nrd-export-2026-12-12.md"
+    },
+    {
+      "version": "V452",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-03C: non-destructive Revision rollback and legacy journal ownership safeguards; scoped native Node and V8 validation.",
+      "evidence": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
     }
   ],
   "records": [
@@ -9703,6 +9709,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_NATIVE_NODE_AND_CHROMIUM_DOM_PASS; REAL_STORAGE_AND_FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/designer-handoff-v451-nrd-export-2026-12-12.md"
+    },
+    {
+      "id": "RD452-MIRROR-ROLLBACK-LEGACY-JOURNAL",
+      "record_type": "professional-audit",
+      "module": "Save / Revision / Recovery",
+      "source": "RD-AUD-03C V451",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V452",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "حفاظت از نسخه آینه و داده‌های جدید در شکست ذخیره و بازیابی Journal.",
+      "assistant_interpretation": "Never overwrite an independent mirror after a rejected strict Revision; preserve unproven legacy transactions.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_NATIVE_NODE_V8_PASS; REAL_STORAGE_AND_FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11841,6 +11863,17 @@
       "remaining_risks": [
         "Full project suite unavailable; real origin/IndexedDB/Crash and designer NRD validation pending."
       ]
+    },
+    {
+      "id": "RD452-MIRROR-ROLLBACK-LEGACY-JOURNAL-ANALYSIS",
+      "record_id": "RD452-MIRROR-ROLLBACK-LEGACY-JOURNAL",
+      "created_at": "2026-12-12",
+      "module": "Save / Revision / Recovery",
+      "problem": "Strict rejection still scheduled an older compensating mirror write; legacy recovery lacked commit proof.",
+      "decision": "Use read-only rollback verification and explicit legacy journal review.",
+      "remaining_risks": [
+        "Real IndexedDB crash/abort, browser storage quota and full suite pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13598,17 +13631,27 @@
       ],
       "description": "خروجی مستقل NRD از ذخیره مرورگر و حفاظت از داده زنده.",
       "verification": "audit/designer-handoff-v451-nrd-export-2026-12-12.md"
+    },
+    {
+      "version": "V452",
+      "date": "2026-12-12",
+      "findings": [
+        "RD452-MIRROR-ROLLBACK-LEGACY-JOURNAL"
+      ],
+      "description": "جلوگیری از بازنویسی آینه هنگام Rollback و حفاظت Journalهای قدیمی.",
+      "verification": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V451",
-    "source_status": "SOURCE_FIXED_SCOPED_NATIVE_NODE_CHROMIUM_DOM_PASS",
+    "release": "V452",
+    "source_status": "SOURCE_FIXED_SCOPED_NATIVE_NODE_V8_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING",
-    "audit": "audit/designer-handoff-v451-nrd-export-2026-12-12.md"
+    "audit": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V452: full real browser/IndexedDB crash, quota, actual designer NRD and native full-suite acceptance remain pending; do not auto-replay unproven legacy journals.",
       "V451: real origin native browser quota/IndexedDB crash reload, full Node regression and actual designer NRD Save/Open remain pending; export fix is scoped validated.",
       "V450: full Node/browser tests, real IndexedDB failure/reload and actual designer NRD cross-browser portable SVG round-trip remain pending; preserve V449 visuals.",
       "V449 stage 2: 13 reference-photo faces inspected; corrected 8 models. Owner visual comparison in Runtime; CR4R-AL-L.jpg, 9R-AL-L.jpg still required. Stage 3: actual Save/Open NRD, legacy import, fresh profile and storage guards.",
