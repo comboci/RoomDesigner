@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V465",
-    "project_evolution_version": "V465",
+    "software_version": "V469",
+    "project_evolution_version": "V469",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -81,7 +81,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V468",
+  "current_source_release": "V469",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2284,6 +2284,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04N: prove durable journal removal, protect Import rollback, verify workspace authority before local projection and guard migration boundaries.",
       "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "version": "V469",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04P — source mitigations for integrated Mirror Queue, Generation/Commit Receipt, durable recovery hold, Workspace/Migration and archive guard; capacity relief and runtime acceptance open.",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     }
   ],
   "records": [
@@ -10374,6 +10380,108 @@
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD469-01",
+      "record_type": "professional-audit",
+      "module": "Mirror Queue",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O01",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Current-generation permit binds exact direct LocalStorage drawing observation, journal bytes and dependencies, commit marker or Revision proof and absence of independent recovery/Workspace marker. Recheck before enqueue execution, after DB availability, inside the actual IDB readwrite transaction before both puts, and before retirement. Read current workspace intent in that transaction; pending intent aborts both writes. Block marker-update failure from enqueueing. No stale callback may modify current status. Ordinary primary-write-failed mirror remains possible when direct prior drawing and journal absence are readable.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "An already committed IDB operation cannot be retroactively aborted; no cross-store atomicity or production loss claim. Synchronous ordinary primary write still precedes IDB intent read; an out-of-band hidden IDB intent created during an active session is not fully covered. Existing origin writer lock and startup checks remain required."
+    },
+    {
+      "id": "RD469-02",
+      "record_type": "professional-audit",
+      "module": "Mirror outcome / status",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O02",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Autosave, NRD and PDF use shared queue outcome handling. Rejected/uncertain operations cannot silently retire Import/Revision Journal; unresolved journal or recovery hold keeps emergency export visible. Thrown current journal completion latches independent recovery review. Stale detached NRD failure callback is generation-guarded.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "No native or browser execution; previously accepted ordinary primary-only status on an ordinary mirror rejection is preserved when there is no journal or authority uncertainty."
+    },
+    {
+      "id": "RD469-03",
+      "record_type": "professional-audit",
+      "module": "Generation / Commit Receipt",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O03",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Canonical nonnegative safe integer decimal; absent sidecar starts at one, malformed/exhausted/denied/no-op/unproven writes produce null generation. Exact primary and direct sidecar readback required; recheck before IDB commit metadata. Invalid numeric receipt generation is unverified. Workspace target generation canonicalized. Never rank independent copies by sidecar or generation.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "Legacy malformed sidecars are preserved rather than rewritten; diagnosis may remain unknown."
+    },
+    {
+      "id": "RD469-04",
+      "record_type": "professional-audit",
+      "module": "Durable recovery hold",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O04",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Add independent rd_recovery_hold_v469 outside managed workspace projection. Exact full Journal and PDF marker evidence staged and directly read back before destructive retirement. Failed pre-stage leaves original journal intact. Verify journal/PDF marker removal and hold cleanup. Managed writes and history stop while blocked; synchronous narrowly scoped owned legacy rollback can pass a provisional journal gate but cannot bypass independent hold. Direct startup check and explicit export, confirmation and unchanged local/IDB evidence review required to release only the hold. A simultaneous workspace intent/marker is retained. Read-only raw records and session evidence remain accessible.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "Full raw journal duplication increases LocalStorage pressure. If persistent hold write fails, session latch is active but cross-reload persistence cannot be guaranteed; never claim otherwise. Confirmed external download retention and actual browser crash behavior not tested. If review bundle exceeds 64M characters or contains non-losslessly serializable IDB data, read-only record exports remain available and manual safe resolution is still needed."
+    },
+    {
+      "id": "RD469-05",
+      "record_type": "professional-audit",
+      "module": "Workspace Restore / Migration",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O05",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Unavailable IndexedDB or LocalStorage is explicitly unknown, not empty authority. Startup stops before workspace projection/migration and supplies read-only raw recovery access. Hold is included in startup capture/recheck and workspace legacy exclusion. Re-read hold after asynchronous control read; preserve existing verified projection and receipt sequencing. Ordinary primary write failure with readable ownership can still mirror.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "Intentional conservative availability change: editing in a session whose LocalStorage or IndexedDB authority cannot be read is not enabled. Owner must confirm the new degraded-mode behavior; no silent primary-only edit fallback. Real blocked/denied and cross-tab behavior NOT_RUN."
+    },
+    {
+      "id": "RD469-06",
+      "record_type": "professional-audit",
+      "module": "Archive retention / quota",
+      "source": "RD-AUD-04P continuation (N); V468 baseline 6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23; addresses RD468-O06",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04P, repair six findings from RD-AUD-04O; keep storage and archive integrity.",
+      "assistant_interpretation": "Revalidate direct local marker, recovery latch, save readiness and journal absence before archive prune and inside its IDB transaction. Existing pending-intent and latest-receipt protection remains. Failed hold preparation leaves original journal, and migration archive quota failure does not authorize removal. No automated archive deletion or schema/authority cutover.",
+      "implementation_status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "remaining_limitation": "Safe capacity relief while a durable workspace intent is pending remains OPEN; never delete existing archives to make a pending restore succeed. LocalStorage projection cannot be rolled back by IDB abort. Need real quota/crash/rollback and physical archive export/reopen validation; a separately authorized bounded capacity-resolution procedure is still required."
     }
   ],
   "analyses": [
@@ -12692,6 +12800,22 @@
         "RD468-O05: Unavailable IndexedDB is not distinguished from proven absence of pending workspace intent",
         "RD468-O06: Quota failure can strand recovery; archive-prune guards do not include the local uncertainty latch"
       ]
+    },
+    {
+      "id": "RD469-INTEGRATED-RECOVERY-GUARD-ANALYSIS",
+      "record_id": "RD469-01",
+      "created_at": "2026-12-12",
+      "module": "Storage / Mirror / Workspace",
+      "problem": "V468 RD-AUD-04O six findings: asynchronous ownership and status, invalid generations, independent recovery uncertainty, unknown authority and capacity/retention boundaries.",
+      "decision": "Scoped fail-closed source guards, direct proof, independent review hold, no automatic archive deletion or cross-store authority cutover. Source-only validation under repository POLICY.",
+      "remaining_risks": [
+        "RD469-01: An already committed IDB operation cannot be retroactively aborted; no cross-store atomicity or production loss claim. Synchronous ordinary primary write still precedes IDB intent read; an out-of-band hidden IDB intent created during an active session is not fully covered. Existing origin writer lock and startup checks remain required.",
+        "RD469-02: No native or browser execution; previously accepted ordinary primary-only status on an ordinary mirror rejection is preserved when there is no journal or authority uncertainty.",
+        "RD469-03: Legacy malformed sidecars are preserved rather than rewritten; diagnosis may remain unknown.",
+        "RD469-04: Full raw journal duplication increases LocalStorage pressure. If persistent hold write fails, session latch is active but cross-reload persistence cannot be guaranteed; never claim otherwise. Confirmed external download retention and actual browser crash behavior not tested. If review bundle exceeds 64M characters or contains non-losslessly serializable IDB data, read-only record exports remain available and manual safe resolution is still needed.",
+        "RD469-05: Intentional conservative availability change: editing in a session whose LocalStorage or IndexedDB authority cannot be read is not enabled. Owner must confirm the new degraded-mode behavior; no silent primary-only edit fallback. Real blocked/denied and cross-tab behavior NOT_RUN.",
+        "RD469-06: Safe capacity relief while a durable workspace intent is pending remains OPEN; never delete existing archives to make a pending restore succeed. LocalStorage projection cannot be rolled back by IDB abort. Need real quota/crash/rollback and physical archive export/reopen validation; a separately authorized bounded capacity-resolution procedure is still required."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12844,6 +12968,21 @@
         "runtime": "NOT_RUN",
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      }
+    },
+    {
+      "type": "RD_AUD_04P",
+      "version": "V469",
+      "date": "2026-12-12",
+      "result": {
+        "syntax": "2 inline scripts, storage-safety and 8 fixture source files parsed without execution",
+        "new_case_definitions": 28,
+        "tests": "NOT_RUN",
+        "prior_320": "HISTORICAL_NOT_RERUN",
+        "build": "NOT_RUN",
+        "browser_indexeddb": "NOT_RUN",
+        "owner_acceptance": "PENDING_USER",
+        "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
       }
     }
   ],
@@ -14675,17 +14814,32 @@
       ],
       "description": "اثبات حذف واقعی Journal، حفاظت Rollback ورود، تطبیق مرجع و رسید Workspace قبل از تغییر LocalStorage، حفاظت داده‌های محلی و آینه پیش از Migration.",
       "verification": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "version": "V469",
+      "date": "2026-12-12",
+      "findings": [
+        "RD469-01",
+        "RD469-02",
+        "RD469-03",
+        "RD469-04",
+        "RD469-05",
+        "RD469-06"
+      ],
+      "description": "کنترل مالکیت Mirror Queue، اعتبار Generation، قفل پایدار بررسی بازیابی، توقف در مرجع نامعلوم و کنترل حذف آرشیو؛ رفع کمبود ظرفیت در بازیابی معلق همچنان باز.",
+      "verification": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V468",
-    "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
-    "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    "release": "V469",
+    "source_status": "SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
+    "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN",
+    "audit": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V469 RD-AUD-04P: six findings source-mitigated (O06 capacity resolution partial/open), 28 cases authored NOT_RUN, seven adapted fixtures syntax-only. Previous 320 historical NOT_RERUN. No Autosave authority cutover, archive auto-prune or runtime acceptance. Next RD-AUD-04Q / prospective V470 maintenance boundary; Stage 4 OPEN.",
       "V468 RD-AUD-04O static audit: RD468-O01..O06 OPEN (3 P1, 3 P2). No product source change; native/browser/IDB/quota and owner acceptance NOT_RUN. Next RD-AUD-04P, prospective V469 repair and focused fault verification. Stage 4 OPEN; no Autosave authority cutover.",
       "V468 RD-AUD-04N: 320/320 scoped V8 checks; 44 new cases baseline 8/44, candidate 44/44; 276 inherited controls. Durable journal removal proof, Import rollback protection, workspace authority/receipt before projection, startup preservation/migration gate. Next RD-AUD-04O: integrated stage-4 queue, receipt and recovery boundary reconciliation. Native/browser/real IDB/quota/archives/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",
       "V467 RD-AUD-04M: 226/226 scoped V8 checks; 52 new cases baseline 15/52, candidate 52/52; 174 inherited targeted controls. Direct Revision startup/rollback/cleanup proof, both journal identities, durable Manual Recovery and cross-store confirmation. Next RD-AUD-04N: remaining Import/workspace/migration cleanup and durable absence proof. Full native/browser/IDB/real archive/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",

@@ -54,7 +54,7 @@
   return ordered
  }
  function workspaceLegacyPending(storage){
-  return ['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null)
+  return ['rd_pending_import','rd_pending_revision','rd_recovery_hold_v469'].some(k=>storage.getItem(k)!==null)
  }
  function assertWorkspaceMarker(storage,expected){
   if(storage.getItem(workspaceMarker)!==expected||workspaceLegacyPending(storage))throw Error('نشانگر یا Journal بازیابی تغییر کرد')
@@ -140,7 +140,7 @@
  }
  function applyWorkspaceProjection(storage,intent){
   validateWorkspaceIntent(intent);
-  if(['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null))throw Error('Journal قدیمی با بازیابی فضای کاری تداخل دارد');
+  if(workspaceLegacyPending(storage))throw Error('Journal قدیمی یا قفل بررسی با بازیابی فضای کاری تداخل دارد');
   const marker=storage.getItem(workspaceMarker);
   if(marker!==null&&marker!==intent.id&&marker!==workspacePrepareMarker(intent.id))throw Error('شناسه بازیابی محلی متفاوت است');
   for(const key of workspaceKeys){const value=storage.getItem(key);if(value!==intent.before.values[key]&&value!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key)}
@@ -199,7 +199,7 @@
    if(d[workspaceIntentKey]!==null||!receipt||receipt.format!==1||receipt.id!==marker||!intent||intent.id!==marker||receipt.direction!==intent.direction)throw Error('رسید و آرشیو نهایی بازیابی قابل تطبیق نیست');
    validateWorkspaceIntent(intent);
    const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
-   if(storage.getItem(workspaceMarker)!==marker||['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null)||!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی پس از Commit بازیابی تغییر کرده است');
+   if(storage.getItem(workspaceMarker)!==marker||workspaceLegacyPending(storage)||!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی پس از Commit بازیابی تغییر کرده است');
    if(intent.direction==='rollback'){
     if(!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('مرجع قبلی بازیابی قابل تطبیق نیست')
    }else{
@@ -212,9 +212,11 @@
  }
  async function resumeWorkspaceRestore(db,storage){
   const marker=storage?storage.getItem(workspaceMarker):null;
-  if(!db){if(marker!==null)throw Error('IndexedDB برای تکمیل بازیابی فضای کاری در دسترس نیست');return false}
+  if(!db)throw Error('مرجع IndexedDB برای اثبات وضعیت بازیابی فضای کاری در دسترس نیست');
+  if(!storage)throw Error('LocalStorage برای اثبات وضعیت بازیابی فضای کاری در دسترس نیست');
+  if(storage.getItem('rd_recovery_hold_v469')!==null)throw Error('قفل مستقل بررسی بازیابی فعال است');
   const {intent,receipt}=await readWorkspaceControl(db);
-  if(storage&&storage.getItem(workspaceMarker)!==marker)throw Error('نشانگر بازیابی هنگام خواندن IndexedDB تغییر کرد');
+  if(storage&&(storage.getItem(workspaceMarker)!==marker||storage.getItem('rd_recovery_hold_v469')!==null))throw Error('نشانگر یا قفل بازیابی هنگام خواندن IndexedDB تغییر کرد');
   if(intent===null){
    if(marker!==null){
     if(isWorkspacePrepareMarker(marker)){
@@ -271,13 +273,31 @@
   if(!workspaceHistoryKey(key))return Promise.reject(Error('شناسه آرشیو نامعتبر است'));
   return workspaceTransaction(db,'readonly',[key],d=>d[key])
  }
- function removeExportedWorkspaceHistory(db,key,expected){
-  if(!workspaceHistoryKey(key)||expected==null)return Promise.reject(Error('آرشیو قابل پاک‌سازی نیست'));
+ function removeExportedWorkspaceHistory(db,key,expected,guard){
+  if(!workspaceHistoryKey(key)||expected==null||typeof guard!=='function'||!guard())return Promise.reject(Error('آرشیو قابل پاک‌سازی نیست'));
   return workspaceTransaction(db,'readwrite',[key,workspaceIntentKey,workspaceReceiptKey],(d,store)=>{
-   if(d[workspaceIntentKey]!==null||d[key]===null||!exactJson(d[key],expected))throw Error('بازیابی معلق است یا آرشیو تغییر کرده است');
+   if(!guard()||d[workspaceIntentKey]!==null||d[key]===null||!exactJson(d[key],expected))throw Error('بازیابی معلق است یا آرشیو تغییر کرده است');
    // Keep the last receipt's proof while it may still be needed for crash recovery.
    if(d[workspaceReceiptKey]&&key==='workspace-restore-history-v406:'+d[workspaceReceiptKey].id)throw Error('آرشیو آخرین رسید بازیابی محافظت شده است');
    store.delete(key);return true
+  })
+ }
+ // A durable review hold is never projected or silently cleared.
+ function captureRecoveryHoldValues(storage){
+  if(!storage)throw Error('LocalStorage در دسترس نیست');
+  const keys=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key==='string'&&key.startsWith('rd_'))keys.push(key)}
+  keys.sort();const values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
+  if(keys.some(k=>typeof values[k]!=='string')||storage.getItem('rd_recovery_hold_v469')!==values.rd_recovery_hold_v469)throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+  return values
+ }
+ function releaseRecoveryHoldAfterReview(db,storage,expected,authority){
+  const key='rd_recovery_hold_v469';
+  if(typeof expected?.[key]!=='string'||!authority||!Object.hasOwn(authority,'intent'))return Promise.reject(Error('رفع قفل مستقل قابل اثبات نیست'));
+  return workspaceTransaction(db,'readonly',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta'],d=>{
+   const current={checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']};
+   if(!exactJson(current,authority)||!exactJson(captureRecoveryHoldValues(storage),expected))throw Error('شواهد بازیابی پس از خروجی تغییر کرده‌اند');
+   if(storage.removeItem(key)===false||storage.getItem(key)!==null)throw Error('رفع پایدار قفل تأیید نشد');
+   return true
   })
  }
  // V411: independent read-only recovery access, including before editor initialization.
@@ -338,5 +358,5 @@
    throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست')
   })
  }
- global.RoomStorageSafety=Object.freeze({serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);

@@ -15,7 +15,7 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   recoveryJournalPending:()=>store.has('rd_pending_import')||store.has('rd_pending_revision'),
   canCreateInActiveLayer:()=>true,allowDocumentGrowth:()=>true,structuredClone,uid:()=>('x'+String(++id).padStart(12,'0')),
   placeNewDevice:d=>{d.x=10;d.y=20},validateRoomDocument:d=>{if(validateError)throw Error('invalid candidate');return d},
-  window:{localStorage:{getItem:key=>store.get(key)??null}},
+  window:{localStorage:{getItem:key=>store.get(key)??null,setItem:(key,value)=>store.set(key,String(value)),removeItem:key=>{store.delete(key)}}},
   safeStorage:{getItem:key=>store.get(key)??null,setItem:(key,value)=>{
    writes.push([key,value]);
    if(noopJournal&&key==='rd_pending_import')return true;
@@ -32,7 +32,7 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   readLocalJSON:(key,fallback,check)=>{try{const x=JSON.parse(store.get(key));return !check||check(x)?x:fallback}catch{return fallback}},
   clearRecoveryJournal:key=>{store.delete(key);return true}
  });
- for(const name of [...(html.includes('function importDurableValues(')?['importDurableValues','importDurableSnapshot','importCommitMarker','durableImportCommit','validRecoveryJournal',...(html.includes('function importRollbackKnown(')?['importRollbackKnown']:[])]:[]),'historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
+ for(const name of [...(html.includes('function importDurableValues(')?['importDurableValues','importDurableSnapshot','importCommitMarker','durableImportCommit','validRecoveryJournal',...(html.includes('function importRollbackKnown(')?['importRollbackKnown']:[])]:[]),'historyDocumentBytes','preparePdfPageRecords','nextDurableSaveGeneration','captureMirrorWritePermit','queueDrawingMirror','latchRecoveryHold','recoveryOwnedWrite','clearRecoveryJournal','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
  return {context,original,store,writes,messages,commit:(records=[page(1)])=>context.commitPdfPageRecords(records,original,1)};
 }
 test('detached import deduplicates repeated rasters and retains previous drawing',()=>{

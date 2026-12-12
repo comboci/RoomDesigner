@@ -69,8 +69,8 @@ test('invalid-last approval binds durable bytes, editor and mirror, and partial 
  assert.ok(restore.indexOf('sameInvalidLastEvidence(evidence,await captureInvalidLastEvidence())')<restore.indexOf('saveAuto(true)'))
 });
 test('denied recovery primary write returns before scheduling any mirror; damaged startup includes independent export',()=>{
- let calls=0;const ctx=vm.createContext({safeStorage:{crossStoreWriteBlocked:false,getItem:()=>null,setItem:()=>{calls++;return false}},recoveryWritesBlocked:false,rdLastBlocked:false,normalizeSvgReferences:()=>{},doc:{devices:[]},manualSaveFailed:false,primarySaveOk:true,persistenceStatus:()=>{}});
- vm.runInContext(extractFunction('saveAuto'),ctx);assert.equal(ctx.saveAuto(true),false);assert.equal(calls,1);
+ let calls=0;const ctx=vm.createContext({window:{localStorage:{getItem:()=>null}},safeStorage:{crossStoreWriteBlocked:false,getItem:()=>null,setItem:()=>{calls++;return false}},recoveryWritesBlocked:false,rdLastBlocked:false,normalizeSvgReferences:()=>{},doc:{devices:[]},manualSaveFailed:false,primarySaveOk:true,persistenceStatus:()=>{}});
+ vm.runInContext(['recoveryJournalObserved','saveAuto'].map(extractFunction).join('\n'),ctx);assert.equal(ctx.saveAuto(true),false);assert.equal(calls,1);
  const ui=extractFunction('attachRawRecoveryAccess');assert.match(ui,/openExistingRecoveryDb/);assert.match(ui,/readRawRecoveryRecord/);assert.doesNotMatch(ui,/\.(?:setItem|removeItem|clear|put)\(/);
  assert.match(extractFunction('protectCrossStoreStartup'),/attachRawRecoveryAccess\(gate\)/);
  assert.match(html,/damagedCritical\.length\)\{safeStorage\.crossStoreWriteBlocked=true;blockStartupForRawRecovery/);

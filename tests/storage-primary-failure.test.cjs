@@ -15,14 +15,14 @@ function harness(primarySaved, mirrorSaved) {
    getItem:key=>data.get(key)??null,
    setItem(key,value){if(key==='rd_last'&&!primarySaved)return false;data.set(key,String(value));return true;}
   },
-  mirrorChecksum:()=>'checksum',readLocalJSON:()=>null,
+  window:{localStorage:{getItem:key=>data.get(key)??null}},mirrorChecksum:()=>'checksum',readLocalJSON:()=>null,
   mirrorOperation:async()=>mirrorSaved,
   $:key=>key==='backupNow'?backup:key==='title'?title:null
  });
  const source=`
  let doc={id:'newer',name:'Newest',date:'2026-11-20'},documentEpoch=0,mirrorGeneration=0;
  let mirrorPending=false,mirrorSaveOk=false,primarySaveOk=true,mirrorQueue=Promise.resolve();
- `+extractFunction('persistenceStatus')+extractFunction('saveAuto')+`
+ `+['persistenceStatus','saveAuto','recoveryJournalObserved','importDurableValues','nextDurableSaveGeneration','captureMirrorWritePermit','queueDrawingMirror','latchRecoveryHold'].map(extractFunction).join('\n')+`
  function done(){return mirrorQueue}
  function state(){return {primarySaveOk,mirrorSaveOk,mirrorPending,manualSaveFailed}}
  `;

@@ -27,9 +27,10 @@ test('unavailable, absent and oversized primary observations fail conservatively
 });
 test('receipt and raw mirror use the same IDB transaction and failure aborts it',()=>{
  const code=extractFunction('mirrorOperation');
- assert.match(code,/buildMirrorCommitMeta\(value,snapshotGeneration,\(\)=>window\.localStorage\.getItem\('rd_last'\)\)/);
- assert.match(code,/store\.put\(value,key\)/);assert.match(code,/store\.put\(commitMeta,'last-meta'\)/);
- assert.match(code,/tx\.oncomplete/);assert.match(code,/tx\?\.abort\(\)/);
+ assert.match(code,/buildMirrorCommitMeta\(value,proven,\(\)=>window\.localStorage\.getItem\('rd_last'\)\)/);
+ assert.match(code,/store\.put\(value,key\)/);assert.match(code,/store\.put\(meta,'last-meta'\)/);
+ assert.ok(code.indexOf("store.get('workspace-restore-intent-v1')")<code.indexOf('store.put(value,key)'));
+ assert.match(code,/tx\.oncomplete/);assert.match(code,/tx\.abort\(\)/);
  const gate=extractFunction('protectCrossStoreStartup');
  assert.ok(gate.indexOf("await preserveMirrorForMigration(snapshot,'valid-conflict-before-review')")<gate.indexOf('await offerDivergentSnapshotBackup'));
  assert.match(gate,/classifyStorageReceipt/);

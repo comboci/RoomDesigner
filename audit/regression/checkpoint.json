@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04O",
+  "execution_source": "RD-AUD-04P",
   "execution_timestamp": "2026-12-12",
-  "source_head": "c70405020a271263d037c023faf2414c9aa6537a",
+  "source_head": "6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V468",
+  "product_release": "V469",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "4439e66370d0d03f850a8ab8db91bd6d23763820",
+  "inventory_blob_sha": "2049a8f71178d675206d497b138555089059b6d5",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Pinned V468 actual tree verified against inventory (833 entries, zero mismatches). Focused static integrated storage/recovery audit; audit-only, no product source changes, no broad sequential source coverage credit.",
+  "coverage_note": "Verified pinned V468 tree against 834-entry inventory. Exact changed V469 candidate blobs inventoried. Focused source mitigations; syntax parsing only; no broad sequential source coverage credit.",
   "segments": [
     {
       "path": "index.html",
@@ -20,7 +20,7 @@
       "actual_read_end_line": 282,
       "reviewed_start_line": 270,
       "reviewed_end_line": 282,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD331-01"
       ],
@@ -30,7 +30,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -40,7 +40,7 @@
       "actual_read_end_line": 440,
       "reviewed_start_line": 350,
       "reviewed_end_line": 440,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [],
       "reviewed_at": "2026-11-05T14:44:01.133195+00:00",
       "source_head": "73b63743f51b53a242c4527dcdc2a805a543e31e",
@@ -48,7 +48,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -58,7 +58,7 @@
       "actual_read_end_line": 1530,
       "reviewed_start_line": 1440,
       "reviewed_end_line": 1530,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD331-01",
         "RD331-02",
@@ -70,7 +70,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -80,7 +80,7 @@
       "actual_read_end_line": 1835,
       "reviewed_start_line": 1783,
       "reviewed_end_line": 1835,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD331-02"
       ],
@@ -90,7 +90,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -108,7 +108,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -132,7 +132,7 @@
       "actual_read_end_line": 1970,
       "reviewed_start_line": 1904,
       "reviewed_end_line": 1970,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "OPEN-JOURNAL-SCHEMA"
       ],
@@ -142,7 +142,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -160,7 +160,8 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
+      "historical_status": "STALE_BLOB"
     },
     {
       "path": "index.html",
@@ -169,7 +170,7 @@
       "actual_read_end_line": 286,
       "reviewed_start_line": 270,
       "reviewed_end_line": 286,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD332-06"
       ],
@@ -179,7 +180,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -189,7 +190,7 @@
       "actual_read_end_line": 414,
       "reviewed_start_line": 380,
       "reviewed_end_line": 414,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD332-02",
         "RD332-06",
@@ -201,7 +202,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -211,7 +212,7 @@
       "actual_read_end_line": 1560,
       "reviewed_start_line": 1444,
       "reviewed_end_line": 1560,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "OPEN-JOURNAL-SCHEMA",
         "RD332-02",
@@ -223,7 +224,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -233,7 +234,7 @@
       "actual_read_end_line": 2057,
       "reviewed_start_line": 1933,
       "reviewed_end_line": 2057,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "OPEN-JOURNAL-SCHEMA",
         "RD332-03",
@@ -246,7 +247,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -256,7 +257,7 @@
       "actual_read_end_line": 2426,
       "reviewed_start_line": 2408,
       "reviewed_end_line": 2426,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD332-06"
       ],
@@ -266,7 +267,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage.",
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -393,7 +394,8 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD.",
+      "historical_status": "STALE_BLOB"
     },
     {
       "path": "storage-safety.js",
@@ -410,7 +412,7 @@
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V407-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -419,7 +421,7 @@
       "actual_read_end_line": 376,
       "reviewed_start_line": 350,
       "reviewed_end_line": 376,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD390-INVALID-LAST-ROLLBACK"
       ],
@@ -430,7 +432,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dxf-import.js",
@@ -459,7 +461,7 @@
       "actual_read_end_line": 2476,
       "reviewed_start_line": 2402,
       "reviewed_end_line": 2476,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD391-DXF-IMPORT-ATOMIC-STAGING"
       ],
@@ -470,7 +472,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -479,7 +481,7 @@
       "actual_read_end_line": 2481,
       "reviewed_start_line": 2402,
       "reviewed_end_line": 2481,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD392-DXF-COMMIT-BOUNDARY-HARDENING"
       ],
@@ -490,7 +492,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -499,7 +501,7 @@
       "actual_read_end_line": 680,
       "reviewed_start_line": 591,
       "reviewed_end_line": 680,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -510,7 +512,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -519,7 +521,7 @@
       "actual_read_end_line": 2010,
       "reviewed_start_line": 1992,
       "reviewed_end_line": 2010,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -530,7 +532,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -539,7 +541,7 @@
       "actual_read_end_line": 2460,
       "reviewed_start_line": 2310,
       "reviewed_end_line": 2460,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -550,7 +552,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -559,7 +561,7 @@
       "actual_read_end_line": 2667,
       "reviewed_start_line": 2628,
       "reviewed_end_line": 2667,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD393-NRD-PORTABLE-SVG-ASSETS"
       ],
@@ -570,7 +572,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -579,7 +581,7 @@
       "actual_read_end_line": 2258,
       "reviewed_start_line": 2247,
       "reviewed_end_line": 2258,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD394-DXF-ROUNDTRIP-RASTER-DISCLOSURE"
       ],
@@ -590,7 +592,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -599,7 +601,7 @@
       "actual_read_end_line": 2282,
       "reviewed_start_line": 2274,
       "reviewed_end_line": 2282,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD394-DXF-ROUNDTRIP-RASTER-DISCLOSURE"
       ],
@@ -610,7 +612,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "assets/pdf-import.js",
@@ -639,7 +641,7 @@
       "actual_read_end_line": 755,
       "reviewed_start_line": 696,
       "reviewed_end_line": 755,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD395-PDF-RESOURCE-GUARDS"
       ],
@@ -650,7 +652,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -659,7 +661,7 @@
       "actual_read_end_line": 2210,
       "reviewed_start_line": 2163,
       "reviewed_end_line": 2210,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD395-PDF-RESOURCE-GUARDS"
       ],
@@ -670,7 +672,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "tests/pdf-resource-budget.test.cjs",
@@ -690,7 +692,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V397-R changed exact source blob; earlier segment is historical."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dwg-import.js",
@@ -751,7 +753,7 @@
       "actual_read_end_line": 788,
       "reviewed_start_line": 717,
       "reviewed_end_line": 788,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -762,7 +764,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -771,7 +773,7 @@
       "actual_read_end_line": 2636,
       "reviewed_start_line": 2610,
       "reviewed_end_line": 2636,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -782,7 +784,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -791,7 +793,7 @@
       "actual_read_end_line": 2777,
       "reviewed_start_line": 2758,
       "reviewed_end_line": 2777,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -802,7 +804,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -811,7 +813,7 @@
       "actual_read_end_line": 2110,
       "reviewed_start_line": 2095,
       "reviewed_end_line": 2110,
-      "status": "STALE_HISTORICAL_AFTER_V421",
+      "status": "STALE_BLOB",
       "findings": [
         "RD397-DXF-PDF-TRANSACTION-REMEDIATION"
       ],
@@ -822,7 +824,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V415-R changed blob; current blob UNREAD for sequential coverage."
+      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dxf-encoding.js",
@@ -1915,38 +1917,92 @@
     {
       "id": "RD468-O01",
       "severity": "P1",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-01",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     },
     {
       "id": "RD468-O02",
       "severity": "P2",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-02",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     },
     {
       "id": "RD468-O03",
       "severity": "P2",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-03",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     },
     {
       "id": "RD468-O04",
       "severity": "P1",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-04",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     },
     {
       "id": "RD468-O05",
       "severity": "P1",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-05",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
     },
     {
       "id": "RD468-O06",
       "severity": "P2",
-      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
-      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "source_mitigation": "RD469-06",
+      "mitigation_evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md"
+    },
+    {
+      "id": "RD469-01",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O01"
+    },
+    {
+      "id": "RD469-02",
+      "severity": "P2",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O02"
+    },
+    {
+      "id": "RD469-03",
+      "severity": "P2",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O03"
+    },
+    {
+      "id": "RD469-04",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O04"
+    },
+    {
+      "id": "RD469-05",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O05"
+    },
+    {
+      "id": "RD469-06",
+      "severity": "P2",
+      "status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "evidence": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+      "addresses": "RD468-O06"
     }
   ],
   "last_completed_segment": {
@@ -1974,7 +2030,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "RD_AUD_04O_STATIC_ONLY; V468_320_PASS_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
+    "latest_scoped_checks": "V469_RD_AUD_04P_SYNTAX_ONLY; 28_AUTHORED_NOT_RUN; V468_320_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -1989,12 +2045,12 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Verified pinned recursive Git tree against existing inventory path/SHA/mode/bytes (833/833). Created exact report and Project Evolution ledger blobs; updated deterministic manifest. State files excluded.",
-    "baseline_head": "c70405020a271263d037c023faf2414c9aa6537a",
-    "entries": 834,
-    "candidate_files": 2,
+    "method": "Pinned recursive Git tree against existing inventory verified (834/834); exact candidate blob metadata calculated using inventory rules; state files excluded.",
+    "baseline_head": "6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23",
+    "entries": 836,
+    "candidate_files": 14,
     "no_product_execution": true,
-    "notes": "No product source modifications or sequential review credit."
+    "notes": "Syntax parse only; no tests/build/runtime or sequential coverage credited."
   },
   "branch_review": {
     "branches": [
@@ -2991,5 +3047,57 @@
     "next_mission": "RD-AUD-04P — targeted O01-O06 repair, prospective V469",
     "new_sequential_coverage_credited": false,
     "next_prospective_boundary": "V470"
+  },
+  "rd_aud_04p": {
+    "status": "SOURCE_MITIGATIONS_RECORDED_TESTS_NOT_RUN_STAGE4_OPEN",
+    "baseline": "6f16cfdc1efa6bf157ae31f19d23359d6a6cfd23",
+    "report": "audit/professional-audit/rd-aud-04p-v469-integrated-recovery-guards-2026-12-12.md",
+    "findings": [
+      {
+        "id": "RD469-01",
+        "addresses": "RD468-O01",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD469-02",
+        "addresses": "RD468-O02",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD469-03",
+        "addresses": "RD468-O03",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD469-04",
+        "addresses": "RD468-O04",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD469-05",
+        "addresses": "RD468-O05",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD469-06",
+        "addresses": "RD468-O06",
+        "status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN"
+      }
+    ],
+    "validation": {
+      "syntax_inline_scripts": 2,
+      "syntax_storage_module": true,
+      "fixture_sources_syntax_parsed": 8,
+      "new_cases_authored": 28,
+      "tests": "NOT_RUN",
+      "build": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "prior_320_rerun": false,
+      "owner_acceptance": "NOT_RUN"
+    },
+    "capacity_resolution": "OPEN",
+    "next_mission": "RD-AUD-04Q / prospective V470 maintenance boundary",
+    "new_sequential_coverage_credited": false
   }
 }

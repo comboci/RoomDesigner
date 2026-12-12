@@ -85,13 +85,13 @@ test('history cap and pruning only affect exact selected historical entries, nev
  await seedMirror(db,'B');await api.writeWorkspaceCheckpoint(db,record(api,'b',{rd_last:'B'}),await api.readWorkspaceAuthority(db));
  await assert.rejects(api.readWorkspaceHistory(db,1));
  const [key]=await api.readWorkspaceHistory(db,0,true),old=await api.readWorkspaceHistoryEntry(db,key);
- await assert.rejects(api.removeExportedWorkspaceHistory(db,'workspace-commit-v1',old));
- await assert.rejects(api.removeExportedWorkspaceHistory(db,key,{...old,id:'wrong'}));
- await api.removeExportedWorkspaceHistory(db,key,old);
+ await assert.rejects(api.removeExportedWorkspaceHistory(db,'workspace-commit-v1',old,()=>true));
+ await assert.rejects(api.removeExportedWorkspaceHistory(db,key,{...old,id:'wrong'},()=>true));
+ await api.removeExportedWorkspaceHistory(db,key,old,()=>true);
  assert.equal(await api.readWorkspaceHistoryEntry(db,key),null);assert.equal((await api.readWorkspaceAuthority(db)).checkpoint.id,'b');db.close()
 });
 test('startup replay precedes legacy migration and UI restore stages only after backup acknowledgment',()=>{
- const early=html.indexOf('await RoomStorageSafety.resumeWorkspaceRestore(await mirrorDb,migrationStorage)');
+ const early=html.indexOf('await RoomStorageSafety.resumeWorkspaceRestore(startupDb,migrationStorage)');
  assert.ok(early>=0&&early<html.indexOf('RoomEquipment.migrateStorage(migrationStorage)',early));
  const code=extractFunction('restoreWorkspaceRecord');
  assert.ok(code.indexOf('await exportWorkspacePackage')<code.indexOf('beginWorkspaceRestore'));
@@ -139,7 +139,7 @@ test('latest recovery receipt history is protected from pruning',async()=>{
  await api.beginWorkspaceRestore(db,s,before,target,await api.readWorkspaceAuthority(db),'receipt2');
  await api.resumeWorkspaceRestore(db,s);
  const key='workspace-restore-history-v406:receipt2',value=await api.readWorkspaceHistoryEntry(db,key);
- await assert.rejects(api.removeExportedWorkspaceHistory(db,key,value));assert.ok(await api.readWorkspaceHistoryEntry(db,key));db.close()
+ await assert.rejects(api.removeExportedWorkspaceHistory(db,key,value,()=>true));assert.ok(await api.readWorkspaceHistoryEntry(db,key));db.close()
 });
 test('uncertain stage and old journal acknowledgment require a fresh startup before saving',()=>{
  const stage=extractFunction('restoreWorkspaceRecord'),review=extractFunction('offerPendingJournalReview');
