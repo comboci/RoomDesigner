@@ -7,7 +7,7 @@ const vm=require('node:vm');
 const path=require('node:path');
 const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const {extractFunction}=require('./source-harness.cjs');
-const source=['validateRoomDocument','prepareRoomImport','applyRoomImport','captureRoomProjectContext','mirrorChecksum','roomSvgReferenceIds','stagePortableRoomSvg',...(html.includes('function importDurableValues(')?['importDurableValues']:[])].map(extractFunction).join('\n')+'\n'+html.slice(html.indexOf("$('fileInput').addEventListener('change',async e=>{"),html.indexOf('let recoveryIncomplete=false;'));
+const source=['validateRoomDocument','prepareRoomImport','applyRoomImport','captureRoomProjectContext','mirrorChecksum','roomSvgReferenceIds','stagePortableRoomSvg',...(html.includes('function importDurableValues(')?['importDurableValues',...(html.includes('function importRollbackKnown(')?['importRollbackKnown']:[])]:[])].map(extractFunction).join('\n')+'\n'+html.slice(html.indexOf("$('fileInput').addEventListener('change',async e=>{"),html.indexOf('let recoveryIncomplete=false;'));
 
 function drawing(name='Current'){
  return {schema:'room-designer/v0.3',id:name,name,date:'2026-10-11',devices:[{id:'d1',name:'A',kind:'custom',x:100,y:100,w:120,h:65,ports:[{id:'p1',name:'LAN',type:'ethernet',side:'right'}]}],cables:[],walls:[],layers:[{id:'main',name:'Main',visible:true}],activeLayer:'main'};

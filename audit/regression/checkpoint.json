@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04M",
+  "execution_source": "RD-AUD-04N",
   "execution_timestamp": "2026-12-12",
-  "source_head": "d0040887cecdc11b7759b63262ed5d0687975989",
+  "source_head": "5d549a65093a4a0965f0edea8e17738b03885999",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V467",
+  "product_release": "V468",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "8435f28c531b2dbe1caa7c6827cd6a7b1ba14828",
+  "inventory_blob_sha": "b3e715fdf023caf5eb3de61ad805225e7574a751",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V466 tree against pinned inventory; exact changed V467 candidate blobs inventoried. Focused Revision startup/manual recovery audit only; no broad sequential source coverage credit.",
+  "coverage_note": "Verified actual V467 tree against pinned inventory; exact changed V468 candidate blobs inventoried. Focused Import/Workspace Restore/Startup Migration boundaries only; no broad sequential source coverage credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1875,6 +1875,42 @@
       "severity": "P3",
       "status": "FIXTURE_FIXED_SCOPED_PASS",
       "evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
+    },
+    {
+      "id": "RD468-01",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-02",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-03",
+      "severity": "P1",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-04",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-05",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_SCOPED_PASS_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-T01",
+      "severity": "P3",
+      "status": "FIXTURE_FIXED_SCOPED_PASS",
+      "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1890,7 +1926,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04M."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04N."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1902,7 +1938,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "V467_RD_AUD_04M_226_PASS_0_FAIL_V8_ADAPTERS; NATIVE_FULL_SUITE_NOT_RUN"
+    "latest_scoped_checks": "V468_RD_AUD_04N_320_PASS_0_FAIL_V8_ADAPTERS; NATIVE_FULL_SUITE_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -1918,9 +1954,9 @@
   },
   "inventory_refresh": {
     "method": "Pinned Git recursive tree verified against baseline inventory; exact changed candidate blob metadata calculated with Git inventory rules.",
-    "baseline_head": "d0040887cecdc11b7759b63262ed5d0687975989",
-    "entries": 831,
-    "candidate_files": 9,
+    "baseline_head": "5d549a65093a4a0965f0edea8e17738b03885999",
+    "entries": 833,
+    "candidate_files": 13,
     "no_product_execution": true,
     "notes": "No new broad sequential source coverage credit; scoped V8 extraction only; inventory excludes its own and checkpoint blobs."
   },
@@ -2216,6 +2252,15 @@
       "findings": 6,
       "validation": "226/226 scoped V8 checks; 52 new baseline 15 PASS/37 FAIL, candidate 52 PASS; 174 inherited targeted controls PASS; full runtime NOT_RUN",
       "scope": "RD-AUD-04M"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md",
+      "source_head": "5d549a65093a4a0965f0edea8e17738b03885999",
+      "release": "V468",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 6,
+      "validation": "320/320 scoped V8 checks; 44 new baseline 8 PASS/36 FAIL, candidate 44 PASS; 276 inherited targeted controls PASS; full runtime NOT_RUN",
+      "scope": "RD-AUD-04N"
     }
   ],
   "rd_full_professional_audit": {
@@ -2831,6 +2876,33 @@
     "revision_startup_manual_review_durable_proof": "SCOPED_SOURCE_FIXED",
     "cross_store_gate": "SCOPED_SOURCE_FIXED_NO_AUTHORITY_CUTOVER",
     "next_mission": "RD-AUD-04N — remaining Import/workspace/migration cleanup and durable absence proof",
+    "new_sequential_coverage_credited": false,
+    "next_prospective_boundary": "V470"
+  },
+  "rd_aud_04n": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING_STAGE4_OPEN",
+    "baseline": "5d549a65093a4a0965f0edea8e17738b03885999",
+    "report": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md",
+    "validation": {
+      "inherited_targeted_pass": 276,
+      "new_baseline_pass": 8,
+      "new_baseline_fail": 36,
+      "new_candidate_pass": 44,
+      "candidate_total_pass": 320,
+      "candidate_fail": 0,
+      "inline_scripts_compiled_v8": 2,
+      "storage_safety_module_compiled_v8": true,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "actual_cross_tab_writer_lock": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "import_cleanup_durable_proof": "SCOPED_SOURCE_FIXED",
+    "workspace_restore_authority_projection": "SCOPED_SOURCE_FIXED_NO_CROSS_STORE_ATOMICITY_CLAIM",
+    "startup_migration_gate": "SCOPED_SOURCE_FIXED_FORCED_ARCHIVE_QUOTA_RISK_RUNTIME_PENDING",
+    "next_mission": "RD-AUD-04O — integrated queue, receipt, write-block and recovery boundary reconciliation",
     "new_sequential_coverage_credited": false,
     "next_prospective_boundary": "V470"
   }

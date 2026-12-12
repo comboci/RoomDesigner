@@ -4,7 +4,7 @@ const {test}=require('node:test'),assert=require('node:assert/strict'),vm=requir
 const {extractFunction,html}=require('./source-harness.cjs');
 const image='data:image/png;base64,QUJD',crop={x:0,y:0,w:1,h:1};
 const page=(n,data=image)=>({data,width:100,height:80,page:n,fileName:'test.pdf',crop});
-function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false,validateError=false,foreignJournal=false}={}){
+function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false,validateError=false,foreignJournal=false,noopJournal=false,foreignDrawing=false}={}){
  const original={devices:[],cables:[],walls:[],imageAssets:{},activeLayer:'main',layers:[{id:'main',name:'main'}]};
  const store=new Map([['rd_last','prior']]),writes=[],messages=[];let id=0;
  const context=vm.createContext({
@@ -18,6 +18,8 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   window:{localStorage:{getItem:key=>store.get(key)??null}},
   safeStorage:{getItem:key=>store.get(key)??null,setItem:(key,value)=>{
    writes.push([key,value]);
+   if(noopJournal&&key==='rd_pending_import')return true;
+   if(foreignDrawing&&key==='rd_import_committed'){store.set('rd_last','independent drawing');return false}
    if(foreignJournal&&key==='rd_import_committed'){store.set('rd_pending_import','foreign durable journal');return false}
    if(key==='rd_last'&&!quota&&value!=='prior'||key==='rd_pending_import'&&!journal||key==='rd_import_committed'&&!marker)return false;
    store.set(key,value);return true;
@@ -30,7 +32,7 @@ function boot({quota=true,journal=true,marker=true,mirror=true,renderError=false
   readLocalJSON:(key,fallback,check)=>{try{const x=JSON.parse(store.get(key));return !check||check(x)?x:fallback}catch{return fallback}},
   clearRecoveryJournal:key=>{store.delete(key);return true}
  });
- for(const name of [...(html.includes('function importDurableValues(')?['importDurableValues','importDurableSnapshot','importCommitMarker','durableImportCommit','validRecoveryJournal']:[]),'historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
+ for(const name of [...(html.includes('function importDurableValues(')?['importDurableValues','importDurableSnapshot','importCommitMarker','durableImportCommit','validRecoveryJournal',...(html.includes('function importRollbackKnown(')?['importRollbackKnown']:[])]:[]),'historyDocumentBytes','preparePdfPageRecords','schedulePdfImportMirror','commitPdfPageRecords'])vm.runInContext(extractFunction(name),context);
  return {context,original,store,writes,messages,commit:(records=[page(1)])=>context.commitPdfPageRecords(records,original,1)};
 }
 test('detached import deduplicates repeated rasters and retains previous drawing',()=>{
@@ -120,3 +122,6 @@ test('modal enforces aggregate PDF raster and source page budgets',()=>{
 
 
 test('PDF rollback cannot delete another durable Journal',()=>{const h=boot({foreignJournal:true});assert.throws(()=>h.commit(),/نشانگر Commit|Journal/);assert.equal(h.context.doc,h.original);assert.equal(h.store.get('rd_pending_import'),'foreign durable journal');assert.equal(h.context.recoveryWritesBlocked,true);assert.equal(JSON.parse(h.store.get('rd_last')).devices.length,1)});
+
+test('V468 PDF refuses successful API result without durable Journal',()=>{const h=boot({noopJournal:true});assert.throws(()=>h.commit(),/Journal/);assert.equal(h.store.get('rd_last'),'prior');assert.equal(h.context.doc,h.original);assert.equal(h.writes.length,1)});
+test('V468 PDF rollback does not overwrite an independent durable drawing',()=>{const h=boot({foreignDrawing:true});assert.throws(()=>h.commit(),/نشانگر Commit|Journal/);assert.equal(h.store.get('rd_last'),'independent drawing');assert.equal(h.context.doc,h.original);assert.equal(h.store.has('rd_pending_import'),true);assert.equal(h.context.recoveryWritesBlocked,true)});

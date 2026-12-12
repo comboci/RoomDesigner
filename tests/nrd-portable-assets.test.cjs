@@ -3,7 +3,7 @@
 const test=require('node:test'),assert=require('node:assert/strict'),vm=require('node:vm'),fs=require('node:fs'),path=require('node:path');
 const {extractFunction,html}=require('./source-harness.cjs');
 const funcs=['mirrorChecksum','normalizeSvgReferences','roomSvgReferenceIds','buildPortableRoomEnvelope',
- 'stagePortableRoomSvg','prepareRoomImport','applyRoomImport','validRecoveryJournal',...(html.includes('function importDurableValues(')?['importDurableValues']:[])]
+ 'stagePortableRoomSvg','prepareRoomImport','applyRoomImport','validRecoveryJournal',...(html.includes('function importDurableValues(')?['importDurableValues',...(html.includes('function importRollbackKnown(')?['importRollbackKnown']:[])]:[])]
  .map(extractFunction).join('\n');
 const svgA='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><rect width="10" height="10"/></svg>';
 const svgB='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 10"><circle cx="5" cy="5" r="3"/></svg>';

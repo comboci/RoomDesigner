@@ -28,8 +28,8 @@
   const keys=Object.keys(a);
   return keys.length===Object.keys(b).length&&keys.every(k=>Object.prototype.hasOwnProperty.call(b,k)&&a[k]===b[k])
  }
- function preserveMigration(storage,equipmentRelease,connectionVersion){
-  if(storage.getItem('rd_equipment_release')===equipmentRelease&&storage.getItem('rd_connection_model')===connectionVersion)return false;
+ function preserveMigration(storage,equipmentRelease,connectionVersion,force=false){
+  if(!force&&storage.getItem('rd_equipment_release')===equipmentRelease&&storage.getItem('rd_connection_model')===connectionVersion)return false;
   // Never include earlier archives in a new archive or overwrite original bytes.
   const existing=migrationArchiveEntries(storage).map(entry=>({...entry,saved:validatedArchive(entry.raw)}));
   const values={};
@@ -53,8 +53,14 @@
   if(Object.values(ordered).reduce((n,v)=>n+(v?.length||0),0)>workspaceCharLimit)throw Error('حجم فضای کاری از سقف حفاظت نسخه بیشتر است');
   return ordered
  }
+ function workspaceLegacyPending(storage){
+  return ['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null)
+ }
+ function assertWorkspaceMarker(storage,expected){
+  if(storage.getItem(workspaceMarker)!==expected||workspaceLegacyPending(storage))throw Error('نشانگر یا Journal بازیابی تغییر کرد')
+ }
  function captureWorkspace(storage){
-  if(['rd_pending_import','rd_pending_revision',workspaceMarker].some(k=>storage.getItem(k)!==null))throw Error('ابتدا بازیابی معلق را تعیین تکلیف کنید');
+  if(workspaceLegacyPending(storage)||storage.getItem(workspaceMarker)!==null)throw Error('ابتدا بازیابی معلق را تعیین تکلیف کنید');
   return orderedWorkspaceValues(Object.fromEntries(workspaceKeys.map(k=>[k,storage.getItem(k)])))
  }
  function makeWorkspaceRecord(values,id,createdAt=new Date().toISOString()){
@@ -92,22 +98,23 @@
   return workspaceTransaction(db,'readonly',[workspaceIntentKey,workspaceReceiptKey],d=>({intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey]}))
  }
  function readWorkspaceAuthority(db){
-  return workspaceTransaction(db,'readonly',[workspaceCommitKey,workspaceIntentKey,'last','last-meta'],d=>({checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],mirror:d.last,mirrorMeta:d['last-meta']}))
+  return workspaceTransaction(db,'readonly',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta'],d=>({checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']}))
  }
  function writeWorkspaceCheckpoint(db,record,expected){
   const next=validateWorkspaceRecord(record);
-  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,'last','last-meta'],(d,store)=>{
-   if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta)||next.values.rd_last!==d.last)throw Error('نسخه آینه یا مرجع فضای کاری تغییر کرده است');
+  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta'],(d,store)=>{
+   if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceReceiptKey],expected.receipt)||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta)||next.values.rd_last!==d.last)throw Error('نسخه آینه یا مرجع فضای کاری تغییر کرده است');
    const old=d[workspaceCommitKey];
    if(old!==null){const valid=validateWorkspaceRecord(old);if(workspaceEqual(valid.values,next.values))return valid;store.add(valid,'workspace-checkpoint-history-v406:'+next.id)}
    store.put(next,workspaceCommitKey);return next
   })
  }
- function stageWorkspaceRestore(db,beforeRecord,targetRecord,expected,id){
+ function stageWorkspaceRestore(db,beforeRecord,targetRecord,expected,id,storage=null){
   const before=validateWorkspaceRecord(beforeRecord),target=validateWorkspaceRecord(targetRecord);
   if(target.values.rd_last===null||typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(id))return Promise.reject(Error('هدف بازیابی یا شناسه نامعتبر است'));
-  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,'last','last-meta'],(d,store)=>{
-   if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta))throw Error('وضعیت IndexedDB هنگام آماده‌سازی تغییر کرد');
+  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta','workspace-restore-history-v406:'+id],(d,store)=>{
+   if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceReceiptKey],expected.receipt)||d[workspaceReceiptKey]?.id===id||d['workspace-restore-history-v406:'+id]!==null||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta))throw Error('وضعیت IndexedDB یا شناسه بازیابی هنگام آماده‌سازی تغییر کرد');
+   if(storage){assertWorkspaceMarker(storage,workspacePrepareMarker(id));if(!workspaceKeys.every(k=>storage.getItem(k)===before.values[k]))throw Error('داده محلی هنگام ثبت Journal تغییر کرد')}
    const intent={format:1,id,direction:'restore',before,target,priorCheckpoint:d[workspaceCommitKey],priorMirror:d.last,priorMirrorMeta:d['last-meta']};
    if(JSON.stringify(intent).length>workspaceIntentLimit)throw Error('حجم عملیات بازیابی بیش از بودجه امن است؛ از فایل‌های مستقل استفاده کنید');
    store.add(intent,workspaceIntentKey);return intent
@@ -123,7 +130,7 @@
   const marker=workspacePrepareMarker(id);
   if(storage.setItem(workspaceMarker,marker)===false||storage.getItem(workspaceMarker)!==marker)throw Error('نشانگر اولیه بازیابی ثبت نشد');
   // On any uncertain failure retain the marker; startup will inspect the durable IDB intent.
-  return stageWorkspaceRestore(db,before,target,expected,id)
+  return stageWorkspaceRestore(db,before,target,expected,id,storage)
  }
  function validateWorkspaceIntent(intent){
   if(!object(intent)||intent.format!==1||typeof intent.id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(intent.id)||!['restore','rollback'].includes(intent.direction))throw Error('Journal فضای کاری معتبر نیست');
@@ -138,22 +145,32 @@
   if(marker!==null&&marker!==intent.id&&marker!==workspacePrepareMarker(intent.id))throw Error('شناسه بازیابی محلی متفاوت است');
   for(const key of workspaceKeys){const value=storage.getItem(key);if(value!==intent.before.values[key]&&value!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key)}
   if(storage.setItem(workspaceMarker,intent.id)===false||storage.getItem(workspaceMarker)!==intent.id)throw Error('ثبت نشانگر بازیابی محلی ناموفق بود');
+  assertWorkspaceMarker(storage,intent.id);
   const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
   // Only the explicit allowlist is projected. Null means explicitly absent in the selected backup.
   const order=[...workspaceKeys.filter(k=>chosen[k]===null),...workspaceKeys.filter(k=>chosen[k]!==null)];
   for(const key of order){
-   if(storage.getItem(key)===chosen[key])continue;
+   assertWorkspaceMarker(storage,intent.id);
+   const current=storage.getItem(key);
+   if(current!==intent.before.values[key]&&current!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key);
+   if(current===chosen[key])continue;
    if((chosen[key]===null?storage.removeItem(key):storage.setItem(key,chosen[key]))===false||storage.getItem(key)!==chosen[key])throw Error('ذخیره بازیابی ناموفق بود: '+key)
   }
+  assertWorkspaceMarker(storage,intent.id);
   if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('تطبیق نهایی فضای کاری ناموفق بود');
   return chosen
  }
- function finishWorkspaceRestore(db,intent,storage){
+ function finishWorkspaceRestore(db,intent,storage,marker,receipt){
   validateWorkspaceIntent(intent);
-  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,'last','last-meta'],(d,store)=>{
-   const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
-   if(storage.getItem(workspaceMarker)!==intent.id||!workspaceKeys.every(k=>storage.getItem(k)===chosen[k])||['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null))throw Error('داده محلی قبل از Commit نهایی تغییر کرد');
-   if(!exactJson(d[workspaceIntentKey],intent)||!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('Journal یا آینه هم‌زمان تغییر کرده؛ عملیات متوقف شد');
+  const historyKey='workspace-restore-history-v406:'+intent.id;
+  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store)=>{
+   // The authority and intent must be checked before the first local projection,
+   // under the same IDB transaction that publishes the final receipt.
+   if(!exactJson(d[workspaceIntentKey],intent)||!exactJson(d[workspaceReceiptKey],receipt)||d[workspaceReceiptKey]?.id===intent.id||d[historyKey]!==null||!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('Journal یا آینه هم‌زمان تغییر کرده؛ عملیات متوقف شد');
+   assertWorkspaceMarker(storage,marker);
+   const chosen=applyWorkspaceProjection(storage,intent);
+   assertWorkspaceMarker(storage,intent.id);
+   if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد');
    // Retain both original and target bytes before clearing the only pending intent.
    store.delete(workspaceIntentKey);
    store.add(intent,'workspace-restore-history-v406:'+intent.id);
@@ -171,11 +188,11 @@
   })
  }
  function clearWorkspaceMarker(storage,expected){
-  if(storage.getItem(workspaceMarker)!==expected)throw Error('نشانگر بازیابی تغییر کرد');
-  if(storage.removeItem(workspaceMarker)===false||storage.getItem(workspaceMarker)!==null)throw Error('پاک‌سازی نشانگر بازیابی ناموفق بود')
+  assertWorkspaceMarker(storage,expected);
+  if(storage.removeItem(workspaceMarker)===false||storage.getItem(workspaceMarker)!==null||workspaceLegacyPending(storage))throw Error('پاک‌سازی نشانگر بازیابی ناموفق بود')
  }
  // A receipt ID alone cannot prove that the projected workspace remains the committed one.
- function verifyCompletedWorkspaceRestore(db,storage,marker){
+ function verifyCompletedWorkspaceRestore(db,storage,marker,clear=false){
   const historyKey='workspace-restore-history-v406:'+marker;
   return workspaceTransaction(db,'readonly',[workspaceIntentKey,workspaceReceiptKey,historyKey,workspaceCommitKey,'last','last-meta'],d=>{
    const receipt=d[workspaceReceiptKey],intent=d[historyKey];
@@ -189,37 +206,34 @@
     const meta=d['last-meta'],raw=intent.target.values.rd_last;
     if(!exactJson(d[workspaceCommitKey],intent.target)||d.last!==raw||meta?.workspaceRestoreId!==marker||meta.format!==2||meta.length!==raw.length||meta.checksum!==workspaceChecksum(raw))throw Error('مرجع نهایی بازیابی قابل تطبیق نیست')
    }
+   if(clear)clearWorkspaceMarker(storage,marker);
    return chosen
   })
  }
  async function resumeWorkspaceRestore(db,storage){
   const marker=storage?storage.getItem(workspaceMarker):null;
   if(!db){if(marker!==null)throw Error('IndexedDB برای تکمیل بازیابی فضای کاری در دسترس نیست');return false}
-  const {intent}=await readWorkspaceControl(db);
+  const {intent,receipt}=await readWorkspaceControl(db);
+  if(storage&&storage.getItem(workspaceMarker)!==marker)throw Error('نشانگر بازیابی هنگام خواندن IndexedDB تغییر کرد');
   if(intent===null){
    if(marker!==null){
     if(isWorkspacePrepareMarker(marker)){
      // Only an uncommitted prepare marker can be cleared without a final receipt.
      // The projection always replaces prepare:ID with ID before changing managed keys.
-     await workspaceTransaction(db,'readonly',[workspaceIntentKey,workspaceReceiptKey],d=>{
-      if(d[workspaceIntentKey]!==null||d[workspaceReceiptKey]?.id===marker.slice(8)||['rd_pending_import','rd_pending_revision'].some(k=>storage.getItem(k)!==null))throw Error('وضعیت آماده‌سازی بازیابی نامشخص است');
+     await workspaceTransaction(db,'readonly',[workspaceIntentKey,workspaceReceiptKey,'workspace-restore-history-v406:'+marker.slice(8)],d=>{
+      if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceReceiptKey],receipt)||d[workspaceReceiptKey]?.id===marker.slice(8)||d['workspace-restore-history-v406:'+marker.slice(8)]!==null||workspaceLegacyPending(storage))throw Error('وضعیت آماده‌سازی بازیابی نامشخص است');
       clearWorkspaceMarker(storage,marker);return true
      })
     }else{
-     const chosen=await verifyCompletedWorkspaceRestore(db,storage,marker);
-     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی پیش از پاک‌سازی نشانگر تغییر کرد');
-     clearWorkspaceMarker(storage,marker)
+     await verifyCompletedWorkspaceRestore(db,storage,marker,true)
     }
    }
    return false
   }
   if(!storage)throw Error('LocalStorage برای تکمیل بازیابی در دسترس نیست');
   validateWorkspaceIntent(intent);
-  applyWorkspaceProjection(storage,intent);
-  await finishWorkspaceRestore(db,intent,storage);
-  const chosen=await verifyCompletedWorkspaceRestore(db,storage,intent.id);
-  if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی پیش از پاک‌سازی نشانگر تغییر کرد');
-  clearWorkspaceMarker(storage,intent.id);
+  await finishWorkspaceRestore(db,intent,storage,marker,receipt);
+  await verifyCompletedWorkspaceRestore(db,storage,intent.id,true);
   return true
  }
  function requestWorkspaceRollback(db,expected){

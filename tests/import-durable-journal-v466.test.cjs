@@ -22,8 +22,8 @@ function harness(options={}){
  const journal=JSON.stringify(intent),marker=JSON.stringify({format:1,txId:options.oldMarker?otherId:txId,checksum:options.staleChecksum?'00000000':checksum(staged)});
  const stored=new Map([...rows,['rd_pending_import',journal],['rd_import_committed',marker]]),fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();
  if(options.noMarker)stored.delete('rd_import_committed');
- if(options.realMismatch)stored.set('rd_catalog','[]');
- const writes=[],removals=[],notices=[],mirrors=[];let deniedRead=null;
+ if(options.realMismatch)stored.set('rd_catalog','[]');if(options.missingDrawing)stored.delete('rd_last');if(options.corruptDrawing)stored.set('rd_last','{corrupt independent drawing');if(options.previousDrawing)stored.set('rd_last',previous);
+ const writes=[],removals=[],notices=[],mirrors=[];let deniedRead=null,importReads=0;
  function foreignFor(k){return k==='rd_last'?foreignDrawing:k==='rd_pending_import'?JSON.stringify({...intent,txId:otherId}):k==='rd_import_committed'?JSON.stringify({format:1,txId:otherId,checksum:checksum(foreignDrawing)}):'independent durable '+k}
  function inject(){
   const k=options.key;if(!k)return;
@@ -33,7 +33,7 @@ function harness(options={}){
   if(options.fault==='shadow'){volatileStorageKeys.add(k);stored.set(k,foreignFor(k));return}
   if(options.fault==='visible'){stored.set(k,foreignFor(k));return}
  }
- const window={localStorage:{getItem(k){if(k===deniedRead)throw Error('denied read');return stored.get(k)??null},setItem(k,v){writes.push([k,String(v)]);if(options.failMarkerWrite&&k==='rd_import_committed')throw Error('quota');stored.set(k,String(v))},removeItem(k){removals.push(k);if(options.failRemoval&&k==='rd_pending_import')throw Error('denied removal');stored.delete(k)}}};
+ const window={localStorage:{getItem(k){if(k==='rd_pending_import'&&++importReads===2&&options.replaceOnParse)stored.set(k,foreignFor(k));if(k===deniedRead)throw Error('denied read');return stored.get(k)??null},setItem(k,v){writes.push([k,String(v)]);if(options.failMarkerWrite&&k==='rd_import_committed')throw Error('quota');stored.set(k,String(v))},removeItem(k){removals.push(k);if(options.failRemoval&&k==='rd_pending_import')throw Error('denied removal');if(options.noopRemoval===k)return;stored.delete(k);if(options.denyAfterRemoval===k)deniedRead=k;if(options.competingAfterRemoval&&k==='rd_pending_import')stored.set('rd_pending_revision','competing durable revision')}}};
  if(options.phase==='before'||options.mode==='startup')inject();
  const before=new Map(stored);
  const run=new Function('options','doc','window','stored','fallbackStore','volatileStorageKeys','invalidLocalData','notices','mirrors','removals','writes','journal','payload','txId','inject',[
@@ -129,3 +129,15 @@ test('Valid PDF mirror retires its own Journal and marker',async()=>{
 test('Failed PDF mirror preserves Journal and marker',async()=>{
  const h=harness({mode:'pdf',failMirror:true}),r=await h.run();assert.equal(r.remaining,h.journal);assert.equal(r.marker,h.marker);assert.equal(r.manualSaveFailed,true);
 });
+
+test('V468 generic mirror must not report successful Import Journal deletion on no-op removal',async()=>{const h=harness({noopRemoval:'rd_pending_import'}),r=await h.run();assert.equal(r.remaining,h.journal);assert.equal(r.blocked,true);assert.equal(r.manualSaveFailed,true)});
+test('V468 PDF mirror does not remove marker if journal remains durable',async()=>{const h=harness({mode:'pdf',noopRemoval:'rd_pending_import'}),r=await h.run();assert.equal(r.remaining,h.journal);assert.equal(r.marker,h.marker);assert.equal(r.blocked,true);assert.equal(r.manualSaveFailed,true)});
+test('V468 PDF marker no-op removal reports uncertain cleanup',async()=>{const h=harness({mode:'pdf',noopRemoval:'rd_import_committed'}),r=await h.run();assert.equal(r.remaining,null);assert.equal(r.marker,h.marker);assert.equal(r.blocked,true);assert.equal(r.manualSaveFailed,true)});
+test('V468 startup no-op removal keeps recovery incomplete',async()=>{const h=harness({mode:'startup',noopRemoval:'rd_pending_import'}),r=await h.run();assert.equal(r.remaining,h.journal);assert.equal(r.incomplete,true);assert.equal(r.blocked,true)});
+test('V468 denied read after Import Journal removal preserves uncertainty',async()=>{const h=harness({denyAfterRemoval:'rd_pending_import'}),r=await h.run();assert.equal(r.blocked,true);assert.equal(r.manualSaveFailed,true);assert.equal(r.visible,h.journal)});
+test('V468 competing Revision appearing during cleanup cannot unlock recovery',async()=>{const h=harness({competingAfterRemoval:true}),r=await h.run();assert.equal(h.stored.get('rd_pending_revision'),'competing durable revision');assert.equal(r.blocked,true);assert.equal(r.manualSaveFailed,true)});
+test('V468 startup rejects replaced journal between parse and snapshot',async()=>{const h=harness({mode:'startup',replaceOnParse:true}),r=await h.run();assert.equal(r.remaining,h.foreignFor('rd_pending_import'));assert.equal(r.incomplete,true);assert.equal(r.writes.length,0);assert.equal(r.removals.length,0)});
+test('V468 startup refuses rollback over independent catalog with missing drawing',async()=>{const h=harness({mode:'startup',missingDrawing:true,realMismatch:true}),r=await h.run();assert.equal(r.incomplete,true);assert.equal(h.stored.has('rd_last'),false);assert.equal(h.stored.get('rd_catalog'),'[]');assert.equal(r.writes.length,0)});
+test('V468 startup refuses rollback over corrupt independent drawing',async()=>{const h=harness({mode:'startup',corruptDrawing:true}),r=await h.run();assert.equal(r.incomplete,true);assert.equal(r.local,'{corrupt independent drawing');assert.equal(r.writes.length,0)});
+test('V468 known partial generic import can restore prior drawing and retain Journal',async()=>{const h=harness({mode:'startup',missingDrawing:true}),r=await h.run();assert.equal(r.incomplete,true);assert.equal(r.local,h.previous);assert.equal(r.remaining,h.journal)});
+test('V468 workspace marker prevents ordinary Import continuation',async()=>{const h=harness();h.stored.set('rd_workspace_restore_pending_v406','prepare:foreign');const r=await h.run();assert.equal(r.accepted,false);assert.equal(r.remaining,h.journal);assert.equal(r.writes.length,0);assert.equal(r.mirrors.length,0)});

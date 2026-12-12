@@ -289,7 +289,7 @@ body.desktop-layout header .desktop-clipboard{order:2!important}
 body.desktop-layout header #mobileLockAll,
 body.desktop-layout header #mobileGroupAll{display:none!important}
 </style></head><body><header><button id="menuBtn" aria-label="منو">☰</button><div class="brand">ROOM DESIGNER<small>Powered by NSP · V449</small></div><div class="grow"><div class="project-title" id="title">نقشه بدون نام</div><button id="backupNow" title="ذخیره محلی ناموفق؛ خروجی فوری بگیرید" style="display:none;background:#963d43;color:white;padding:4px;font-size:11px;min-height:25px">⚠ ذخیره‌نشده · خروجی</button></div><button id="historyBtn" title="تاریخچه عملیات" aria-label="تاریخچه عملیات"><span class="mobile-glyph">☷</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 8M3 4v6h6M12 7v5l4 3"/></svg></span></button><span id="sharedViewTools" class="shared-view-tools" aria-label="نمایش و حساب کاربری"><button id="headerColorMode" class="shared-header-command" type="button" title="نمایش رنگی / سیاه‌وسفید" aria-label="نمایش رنگی / سیاه‌وسفید" aria-pressed="false">◐</button><button id="headerDetails" class="shared-header-command" type="button" title="نمایش جزئیات محصول" aria-label="نمایش جزئیات محصول" aria-pressed="false">▤</button><button id="headerPorts" class="shared-header-command" type="button" title="نمایش پورت‌ها" aria-label="نمایش پورت‌ها" aria-pressed="false">⦿</button><button id="mobileLockAll" class="shared-header-command" type="button" title="قفل همه آبجکت‌ها" aria-label="قفل همه آبجکت‌ها" aria-pressed="false">🔒</button><button id="mobileGroupAll" class="shared-header-command" type="button" title="گروه‌بندی همه آبجکت‌ها" aria-label="گروه‌بندی همه آبجکت‌ها">⊞</button></span><button id="redoBtn" title="انجام مجدد" aria-label="Redo"><span class="mobile-glyph">↷</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12"/></svg></span></button><button id="undoBtn" title="بازگشت" aria-label="Undo"><span class="mobile-glyph">↶</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12"/></svg></span></button><button id="zoomBtn" title="بازنشانی نمایش">⌗</button></header><aside class="desk-pane desk-left" id="deskLeft"><div class="desk-heading"><strong>Toolbox · ابزارها</strong><span class="desk-head-actions"><button data-desk-all="left" title="جمع یا بازکردن همه گروه‌ها">▤</button><button data-desk-pin="left" title="برداشتن پین؛ بازشدن با اشاره ماوس" aria-pressed="true">📌</button></span></div><div class="desk-body"><div class="tool-search"><input type="search" id="deskToolSearch" placeholder="جستجوی ابزار، مستطیل، کابل..." aria-label="جستجوی ابزار Toolbox"></div><button data-desk-act="select">↖ انتخاب</button><details open><summary>▱ معماری</summary><button data-desk-arch="line">╱ خط صاف</button><button data-desk-arch="rectangle">▭ مستطیل</button><button data-desk-arch="square">□ مربع</button><details><summary>نمادهای معماری</summary><div id="deskArchSymbols"></div></details></details><details open><summary>⌁ کابل‌کشی</summary><button data-desk-cable="direct">↗ کابل مستقیم</button><button data-desk-cable="broken">⌁ کابل شکسته آزاد</button><button data-desk-cable="orthogonal">└ کابل شکسته قائم</button></details><details open><summary>⊕ تجهیزات</summary><div id="deskDeviceItems"></div><button data-desk-act="create">＋ تعریف تجهیز جدید</button><div id="deskSymbolItems"></div></details><details open><summary>⌘ دستورات و History</summary><button data-desk-act="undo">↶ Undo</button><button data-desk-act="redo">↷ Redo</button><button data-desk-act="history">☷ تاریخچه عملیات</button><button data-desk-act="save">ذخیره نقشه</button><label class="checkbox"><input id="deskGridSnap" type="checkbox" checked> چسبندگی به گرید ۲۰ واحدی</label></details></div><div class="desk-grip" data-resize="left"></div></aside><aside class="desk-pane desk-right" id="deskRight"><div class="desk-heading"><strong>Properties · Project Explorer</strong><span class="desk-head-actions"><button data-desk-all="right" title="جمع یا بازکردن همه گروه‌ها">▤</button><button data-desk-pin="right" title="برداشتن پین؛ بازشدن با اشاره ماوس" aria-pressed="true">📌</button></span></div><div class="desk-body"><details open><summary>ویژگی‌های انتخاب</summary><div id="deskProperties" class="desk-muted">یک آبجکت را انتخاب کنید.</div><button data-desk-act="properties">بازکردن جزئیات و ویرایش</button></details><details open><summary>ساختار پروژه</summary><div id="deskExplorer" class="desk-muted"></div><button data-desk-act="history">تاریخچه عملیات</button></details></div><div class="desk-grip" data-resize="right"></div></aside><main><svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#bfcdd5" stroke-width=".7"/></pattern></defs><g id="pageBackground" pointer-events="none"><rect id="paperRect" fill="#fff"/><rect id="canvasGrid" fill="url(#grid)"/><path id="pageDividers" vector-effect="non-scaling-stroke" fill="none" stroke="#aeb8c2" stroke-width="1" stroke-dasharray="6 5"/><rect id="pageOutline" vector-effect="non-scaling-stroke" fill="none" stroke="#aeb8c2" stroke-width="1"/></g><g id="drawing"></g></svg><button type="button" id="zoomIndicator" aria-label="بازنشانی زوم به صد درصد" title="بازگشت به زوم ۱۰۰ درصد">100%</button><div id="hint">از «افزودن» یک تجهیز انتخاب کن؛ برای کابل روی پورت‌های رنگی بزن.</div></main><footer><button id="selectTool" class="active">↖<br>انتخاب</button><button id="addBtn">⊕<br>افزودن</button><button id="cableBtn">⌁<br>کابل</button><button id="resizeBtn" style="display:none">⤢<br>اندازه</button><button id="propsBtn">☷<br>ویژگی‌ها</button></footer><div id="quickDock" class="quickdock"><button id="quickToggle" class="quicktoggle" aria-label="دسترسی سریع"><svg class="dockface" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#f5d768" stroke="#c38933" stroke-width="1.8"/><ellipse cx="16.5" cy="20" rx="3.1" ry="4.4" fill="#243247"/><ellipse cx="31.5" cy="20" rx="3.1" ry="4.4" fill="#243247"/><path class="dockmouth" d="M13 29 Q24 39 35 29" fill="none" stroke="#243247" stroke-width="3.2" stroke-linecap="round"/><circle cx="11" cy="26" r="3" fill="#f0a68e" opacity=".7"/><circle cx="37" cy="26" r="3" fill="#f0a68e" opacity=".7"/></svg></button><div id="quickActions" class="quickactions"><button data-quick="undo" title="بازگشت (Undo)" aria-label="بازگشت">↶</button><button data-quick="redo" title="انجام مجدد (Redo)" aria-label="انجام مجدد">↷</button><button data-quick="left" title="چرخش ۹۰ درجه به چپ" aria-label="چرخش ۹۰ درجه به چپ"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><rect x="11" y="10" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 6 A15 15 0 0 0 5 24 M5 24l-1-7 M5 24l7-2" fill="none" stroke="#50d7b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-quick="right" title="چرخش ۹۰ درجه به راست" aria-label="چرخش ۹۰ درجه به راست"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><rect x="11" y="10" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 6 A15 15 0 0 1 27 24 M27 24l1-7 M27 24l-7-2" fill="none" stroke="#50d7b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-quick="group" title="گروه‌بندی انتخاب‌ها" aria-label="گروه‌بندی">⊞</button><button data-quick="ungroup" title="لغو گروه" aria-label="لغو گروه">⊟</button><button data-quick="properties" title="ویژگی‌ها" aria-label="ویژگی‌ها"><svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true" fill="none" stroke="#e7f2ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h22M5 16h22M5 25h22"/><circle cx="12" cy="7" r="3.2" fill="#152337"/><circle cx="22" cy="16" r="3.2" fill="#152337"/><circle cx="13" cy="25" r="3.2" fill="#152337"/></svg></button></div></div><div class="overlay" id="overlay"></div><div class="sheet" id="sheet"><div class="row"><h2 id="sheetTitle" style="margin:0;flex:1"></h2><button id="closeSheet">✕</button></div><div id="sheetContent"></div></div><div class="toast" id="toast"></div><input type="file" id="fileInput" accept=".nrd,.roomplan,.json,.dxf,application/json" hidden><script>
-const APP_VERSION='V467';document.title='Room Designer · NSP · '+APP_VERSION;
+const APP_VERSION='V468';document.title='Room Designer · NSP · '+APP_VERSION;
 window.__roomEarlyErrors=window.__roomEarlyErrors||[];
 window.addEventListener('error',function(e){
  const earlyMessage=e.target&&e.target!==window&&e.target.tagName==='SCRIPT'?'فایل برنامه بارگذاری نشد: '+(e.target.getAttribute('src')||''):'خطای اجرا: '+(e.message||'نامشخص');
@@ -302,7 +302,7 @@ window.addEventListener('error',function(e){
   w.textContent=window.__roomScriptError+' — لطفاً تصویر این پیام را ارسال کنید.';
  }},0);
 },true);
-</script><script src="./storage-safety.js?v=411"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=415"></script><script src="./data/equipment-catalog-builtin.js?v=415"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=417"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=417"></script>
+</script><script src="./storage-safety.js?v=468"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=415"></script><script src="./data/equipment-catalog-builtin.js?v=415"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=417"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=417"></script>
 <script src="./drawing-geometry.js?v=419"></script><script>
 if(typeof window.SvgLibraryBuiltin==='undefined')window.SvgLibraryBuiltin={manifest:{schemaVersion:1,version:0,symbols:[]},map:{},assets:{}};
 
@@ -366,7 +366,7 @@ function mirrorChecksum(payload){
  return (hash>>>0).toString(16).padStart(8,'0')
 }
 // V404-R: capture original mirror bytes before legacy startup writes.
-let migrationStorage=null,startupHadProjectData=false;
+let migrationStorage=null,startupHadProjectData=false,startupMigrationDeferred=false;
 try{
  try{migrationStorage=window.localStorage;migrationStorage.getItem('rd_equipment_release')}catch(error){if(error?.name!=='SecurityError')throw error;migrationStorage=null}
  // Replay a previously confirmed workspace intent before legacy migration or any editor writes.
@@ -375,15 +375,21 @@ try{
   const migrationRequired=migrationStorage.getItem('rd_equipment_release')!==RoomEquipment.release||migrationStorage.getItem('rd_connection_model')!==RoomConnections.version;
   const pending=['rd_pending_import','rd_pending_revision'].some(key=>migrationStorage.getItem(key)!==null);
   startupHadProjectData=['rd_last','rd_profiles','rd_catalog','rd_shortcuts','rd_svg_drafts','rd_pending_import','rd_pending_revision'].some(key=>migrationStorage.getItem(key)!==null);
-  if(migrationRequired)RoomStorageSafety.preserveMigration(migrationStorage,RoomEquipment.release,RoomConnections.version);
+  startupMigrationDeferred=pending&&migrationRequired;
+  const sourceKeys=['rd_pending_import','rd_pending_revision',RoomStorageSafety.workspaceMarker,...RoomStorageSafety.workspaceKeys,'rd_import_committed',RoomConnections.resetKey];
+  const startupSource=new Map(sourceKeys.map(k=>[k,migrationStorage.getItem(k)]));
+  // Preserve the local recovery evidence even when model markers are current.
+  if(migrationRequired||pending)RoomStorageSafety.preserveMigration(migrationStorage,RoomEquipment.release,RoomConnections.version,pending);
   if(migrationRequired||pending){
    const db=await mirrorDb;
    if(db){
     if(!await preserveMirrorForMigration(undefined,pending?'startup-journal':'startup-migration'))throw Error('حفاظت نسخه آینه پیش از مهاجرت یا بازیابی ناموفق بود');
    }else if(startupHadProjectData&&typeof indexedDB!=='undefined')throw Error('نسخه آینه پیش از تغییر داده‌های قدیمی قابل بررسی نیست');
   }
-  RoomConnections.resetBrowserData(migrationStorage);
-  if(!pending)RoomEquipment.migrateStorage(migrationStorage);
+  const migrationDb=await mirrorDb;
+  if(migrationDb&&(await RoomStorageSafety.readWorkspaceControl(migrationDb)).intent!==null)throw Error('Journal فضای کاری پیش از مهاجرت تغییر کرد');
+  if([...startupSource].some(([key,value])=>migrationStorage.getItem(key)!==value)||migrationStorage.getItem(RoomStorageSafety.workspaceMarker)!==null)throw Error('داده محلی پیش از مهاجرت تغییر کرد');
+  if(!pending){RoomConnections.resetBrowserData(migrationStorage);RoomEquipment.migrateStorage(migrationStorage)}
  }
 }catch(error){
  const panel=document.createElement('section');panel.setAttribute('role','alert');panel.className='equipment-migration-block';
@@ -512,7 +518,7 @@ function showLocalDataWarnings(){
 const $=x=>document.getElementById(x),svg=$('canvas'),drawing=$('drawing');const NS='http://www.w3.org/2000/svg';const colors=RoomConnections.colors;
 const defaults=RoomConnections.types();
 let inspectorTab="general",inspectorDeviceId=null,liveEditSession=null,workspaceDock=null,dockPeek=null,dockLatched=null,dockHideTimer=null;
-let types=RoomConnections.normalizeTypes(readLocalJSON('rd_types',defaults,v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x.name==='string'&&typeof x.color==='string')));if(!recoveryWritesBlocked)safeStorage.setItem('rd_types',JSON.stringify(types));let catalog=readLocalJSON('rd_catalog',RoomEquipment.defaults(),v=>Array.isArray(v)&&v.every(x=>x&&typeof x.name==='string'&&typeof x.kind==='string'&&Array.isArray(x.ports)));
+let types=RoomConnections.normalizeTypes(readLocalJSON('rd_types',defaults,v=>v!==null&&typeof v==='object'&&!Array.isArray(v)&&Object.values(v).every(x=>x&&typeof x.name==='string'&&typeof x.color==='string')));if(!recoveryWritesBlocked&&!startupMigrationDeferred&&safeStorage.getItem('rd_connection_model')===RoomConnections.version)safeStorage.setItem('rd_types',JSON.stringify(types));let catalog=readLocalJSON('rd_catalog',RoomEquipment.defaults(),v=>Array.isArray(v)&&v.every(x=>x&&typeof x.name==='string'&&typeof x.kind==='string'&&Array.isArray(x.ports)));
 
 const fresh=()=>({schema:'room-designer/v0.3',connectionModel:RoomConnections.version,equipmentRelease:RoomEquipment.release,id:uid(),name:'نقشه جدید',date:new Date().toISOString().slice(0,10),devices:[],cables:[],walls:[]});let cableMode='direct',routePoints=[],quickCableConnection=false;const touches=new Map();let pinch=null,suppressTouch=new Set();let blankTap={ts:0,x:0,y:0},lastTap={id:null,ts:0},cableGesture=null,previewPoint=null;let multiSelection=null;const issuedIds=new Set();let fallbackIdSequence=0;
 let spacePan=false;let wireDrag=null,cableDraftShift=false,previewIsPort=false;
@@ -706,8 +712,9 @@ function saveAuto(){
  const revisionJournal=safeStorage.getItem('rd_pending_revision');
  // Reject a hidden or simultaneous durable intent before any primary write.
  const journalEntries=[['rd_pending_import',importJournal],['rd_pending_revision',revisionJournal]];
+ const workspacePending=safeStorage.getItem('rd_workspace_restore_pending_v406')!==null||(()=>{try{return window.localStorage.getItem('rd_workspace_restore_pending_v406')!==null}catch(_){return false}})();
  const hiddenJournal=journalEntries.some(([key,value])=>{if(value!==null)return false;try{return window.localStorage.getItem(key)!==null}catch(_){return false}});
- if(hiddenJournal||(importJournal!==null&&revisionJournal!==null)){
+ if(workspacePending||hiddenJournal||(importJournal!==null&&revisionJournal!==null)){
   recoveryWritesBlocked=true;manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);notify('⚠ Journalهای بازیابی پنهان یا هم‌زمان هستند؛ ذخیره متوقف شد');return false
  }
  if(revisionJournal!==null){
@@ -1210,7 +1217,9 @@ function schedulePdfImportMirror(payload,intentRaw,txId){
    const markerRaw=intent?.scope==='pdf'&&intent.txId===txId?durableImportCommit(intentRaw,intent,payload):null;
    if(markerRaw!==null){
     if(!clearRecoveryJournal('rd_pending_import')){manualSaveFailed=true;notify('⚠ پاک‌سازی Journal ورود PDF ناموفق بود؛ داده بازیابی محفوظ ماند')}
-    else if(importDurableValues([['rd_pending_import',null],['rd_pending_revision',null],['rd_last',payload],['rd_import_committed',markerRaw]])&&!safeStorage.removeItem('rd_import_committed'))notify('⚠ نشانگر ورود PDF پاک نشد؛ داده نقشه محفوظ است');
+    else if(!importDurableValues([['rd_pending_import',null],['rd_pending_revision',null],['rd_last',payload],['rd_import_committed',markerRaw]])||!safeStorage.removeItem('rd_import_committed')||!importDurableValues([['rd_pending_import',null],['rd_pending_revision',null],['rd_last',payload],['rd_import_committed',null]])){
+     recoveryWritesBlocked=true;manualSaveFailed=true;notify('⚠ پاک‌سازی پایدار نشانگر ورود PDF تأیید نشد؛ داده‌ها را بررسی کنید')
+    }
    }else{
     recoveryWritesBlocked=true;manualSaveFailed=true;notify('⚠ داده پایدار ورود PDF تأیید نشد؛ Journal و نشانگر Commit محفوظ هستند')
    }
@@ -1245,19 +1254,26 @@ function commitPdfPageRecords(records,expectedDoc,expectedEpoch){
   if(documentEpoch!==expectedEpoch||!importDurableValues([...priorStorage,['rd_pending_import',null],['rd_pending_revision',null]])||recoveryJournalPending())throw Error('وضعیت ذخیره هنگام آماده‌سازی PDF تغییر کرد؛ دوباره وارد کنید.');
   intentRaw=JSON.stringify({format:3,scope:'pdf',txId,previous:[['rd_last',previousRaw]],expected:[['rd_last',mirrorChecksum(payload)]]});
   journalAttempted=true;
-  if(!safeStorage.setItem('rd_pending_import',intentRaw))throw Error('ثبت Journal ورود PDF ممکن نشد؛ نقشه قبلی حفظ شد.');
+  if(!safeStorage.setItem('rd_pending_import',intentRaw)||!importDurableValues([['rd_pending_import',intentRaw],['rd_pending_revision',null]]))throw Error('ثبت Journal ورود PDF ممکن نشد؛ نقشه قبلی حفظ شد.');
   primaryAttempted=true;
-  if(!safeStorage.setItem('rd_last',payload))throw Error('ذخیره اصلی نقشه با صفحات PDF رد شد (سهمیه یا دسترسی مرورگر).');
+  if(!safeStorage.setItem('rd_last',payload)||!importDurableValues([['rd_pending_import',intentRaw],['rd_pending_revision',null],['rd_last',payload],['rd_import_committed',previousMarker]]))throw Error('ذخیره اصلی نقشه با صفحات PDF رد شد (سهمیه یا دسترسی مرورگر).');
   markerAttempted=true;
-  if(!safeStorage.setItem('rd_import_committed',JSON.stringify({format:1,txId,checksum:mirrorChecksum(payload)})))throw Error('ثبت نشانگر Commit ورود PDF ناموفق بود.');
+  if(!safeStorage.setItem('rd_import_committed',JSON.stringify({format:1,txId,checksum:mirrorChecksum(payload)}))||durableImportCommit(intentRaw,JSON.parse(intentRaw),payload)===null)throw Error('ثبت نشانگر Commit ورود PDF ناموفق بود.');
   history=nextHistory;redoHistory=[];updateHistoryControls();
  }catch(error){
   const failures=[];
   const restore=(key,old)=>old===null?safeStorage.removeItem(key):safeStorage.setItem(key,old);
-   const owned=!journalAttempted||importDurableValues([['rd_pending_import',intentRaw],['rd_pending_revision',null]]);
+   const ownership=[['rd_pending_import',intentRaw],['rd_pending_revision',null]];
+    const owned=!journalAttempted||importDurableValues(ownership);
    if(!owned&&(markerAttempted||primaryAttempted))failures.push('rd_pending_import');
-   if(owned&&markerAttempted&&!restore('rd_import_committed',previousMarker)){if(previousMarker===null)fallbackStore.delete('rd_import_committed');else fallbackStore.set('rd_import_committed',previousMarker);volatileStorageKeys.add('rd_import_committed');failures.push('rd_import_committed')}
-   if(owned&&primaryAttempted&&!restore('rd_last',previousRaw)){if(previousRaw===null)fallbackStore.delete('rd_last');else fallbackStore.set('rd_last',previousRaw);volatileStorageKeys.add('rd_last');failures.push('rd_last')}
+   if(owned&&markerAttempted){
+     if(!importRollbackKnown([['rd_import_committed',previousMarker,JSON.stringify({format:1,txId,checksum:mirrorChecksum(payload)})],['rd_last',previousRaw,payload]],ownership))failures.push('rd_import_committed');
+     else if(!restore('rd_import_committed',previousMarker)){if(previousMarker===null)fallbackStore.delete('rd_import_committed');else fallbackStore.set('rd_import_committed',previousMarker);volatileStorageKeys.add('rd_import_committed');failures.push('rd_import_committed')}
+    }
+   if(owned&&primaryAttempted){
+     if(!importRollbackKnown([['rd_last',previousRaw,payload],['rd_import_committed',previousMarker,JSON.stringify({format:1,txId,checksum:mirrorChecksum(payload)})]],ownership))failures.push('rd_last');
+     else if(!restore('rd_last',previousRaw)){if(previousRaw===null)fallbackStore.delete('rd_last');else fallbackStore.set('rd_last',previousRaw);volatileStorageKeys.add('rd_last');failures.push('rd_last')}
+    }
    if(journalAttempted&&failures.length===0){
     // A failed journal creation may have left no durable intent at all.
     const absent=!primaryAttempted&&!markerAttempted&&importDurableValues([...priorStorage,['rd_pending_import',null],['rd_pending_revision',null]]);
@@ -2761,7 +2777,7 @@ function saveDialog(copy=false){if(!activeUser){userPicker();return}sheet(copy?'
 // RD-007: bound embedded full snapshots; require an explicit archive before removing old history.
 const MAX_EMBEDDED_REVISIONS=20;
 function recoveryJournalPending(){
- return ['rd_pending_import','rd_pending_revision'].some(recoveryJournalObserved)
+ return ['rd_pending_import','rd_pending_revision','rd_workspace_restore_pending_v406'].some(recoveryJournalObserved)
 }
 function recoveryJournalObserved(key){
  if(safeStorage.getItem(key)!==null)return true;
@@ -2770,20 +2786,31 @@ function recoveryJournalObserved(key){
 }
 // Failed deletion must keep the raw recovery intent visible for export/retry.
 function clearRecoveryJournal(key){
- const raw=safeStorage.getItem(key);
- if(safeStorage.removeItem(key)){if(!recoveryJournalPending())recoveryWritesBlocked=false;return true}
- if(raw!==null)fallbackStore.set(key,raw);
- recoveryWritesBlocked=true;return false
+ if(!['rd_pending_import','rd_pending_revision'].includes(key)){recoveryWritesBlocked=true;return false}
+ const other=key==='rd_pending_import'?'rd_pending_revision':'rd_pending_import',raw=safeStorage.getItem(key),otherRaw=safeStorage.getItem(other);
+ if(typeof raw!=='string'||!importDurableValues([[key,raw],[other,otherRaw]])){recoveryWritesBlocked=true;return false}
+ if(safeStorage.removeItem(key)&&importDurableValues([[key,null],[other,otherRaw]])){
+  recoveryWritesBlocked=otherRaw!==null;return true
+ }
+ // A successful API return is not proof of durable absence. Retain the
+ // captured bytes for a failed read without replacing a readable foreign intent.
+ fallbackStore.set(key,raw);recoveryWritesBlocked=true;return false
 }
 // RD-AUD-04L: the read-through view is not proof of durable Import storage.
 function importDurableValues(entries){
- try{return entries.every(([key,value])=>safeStorage.getItem(key)===value&&window.localStorage.getItem(key)===value)}catch(_){return false}
+ try{return safeStorage.getItem('rd_workspace_restore_pending_v406')===null&&window.localStorage.getItem('rd_workspace_restore_pending_v406')===null&&entries.every(([key,value])=>safeStorage.getItem(key)===value&&window.localStorage.getItem(key)===value)}catch(_){return false}
 }
 function importDurableSnapshot(intentRaw,intent){
  if(typeof intentRaw!=='string'||!validRecoveryJournal(intent,'import'))return null;
+ try{if(JSON.stringify(JSON.parse(intentRaw))!==JSON.stringify(intent))return null}catch(_){return null}
  const keys=[...new Set([...intent.previous.map(([key])=>key),'rd_pending_import','rd_pending_revision','rd_import_committed'])];
  const rows=keys.map(key=>[key,safeStorage.getItem(key)]),state=new Map(rows);
  return state.get('rd_pending_import')===intentRaw&&state.get('rd_pending_revision')===null&&importDurableValues(rows)?state:null
+}
+// Rollback may recover a failed-write shadow but must not overwrite a third state.
+function importRollbackKnown(rows,ownership){
+ if(!importDurableValues(ownership))return false;
+ try{return rows.every(([key,prior,staged])=>{const current=window.localStorage.getItem(key);return current===prior||current===staged})}catch(_){return false}
 }
 function importCommitMarker(raw){
  try{const marker=JSON.parse(raw);return marker?.format===1&&typeof marker.checksum==='string'?marker:null}catch(_){return null}
@@ -3432,27 +3459,32 @@ function applyRoomImport(candidate){
  // Generic import transaction recovery; retired equipment archives are not created.
  const importIntent={format:3,txId:uid(),previous:[...originals],expected:writes.map(([key,value])=>[key,mirrorChecksum(value)])};
  const intentRaw=JSON.stringify(importIntent);
- if(!safeStorage.setItem('rd_pending_import',intentRaw)){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);throw Error('ثبت وضعیت ورود فایل ناموفق بود؛ نقشه جایگزین نشد')}
+ if(!safeStorage.setItem('rd_pending_import',intentRaw)||!importDurableValues([['rd_pending_import',intentRaw],['rd_pending_revision',null]])){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);throw Error('ثبت وضعیت ورود فایل ناموفق بود؛ نقشه جایگزین نشد')}
  // Commit marker participates in same-session rollback, not in the legacy
  // journal's allowed previous-key set.
  originals.set('rd_import_committed',priorMarker);
- const applied=[];
- const rollbackStorage=()=>{const failures=[];for(const key of [...applied].reverse()){const old=originals.get(key);try{const ok=old===null?safeStorage.removeItem(key):safeStorage.setItem(key,old);if(!ok)failures.push(key)}catch(_){failures.push(key)}}return failures};
+ const applied=[],stagedValues=new Map(writes),ownership=[['rd_pending_import',intentRaw],['rd_pending_revision',null]];
+ const rollbackRows=()=>[...originals].map(([key,value])=>[key,value,stagedValues.get(key)??value]);
+ const rollbackStorage=()=>{const failures=[];for(const key of [...applied].reverse()){
+  if(!importRollbackKnown(rollbackRows(),ownership)){failures.push(key);break}
+  const old=originals.get(key);try{const ok=old===null?safeStorage.removeItem(key):safeStorage.setItem(key,old);if(!ok){failures.push(key);break}}catch(_){failures.push(key);break}
+ }return failures};
  try{
-  for(const [key,value] of writes){applied.push(key);if(!safeStorage.setItem(key,value))throw Error('ذخیره پایدار '+key+' ناموفق بود')}
+  for(const [key,value] of writes){if(!importRollbackKnown(rollbackRows(),ownership))throw Error('وضعیت Journal یا داده پایدار تغییر کرد');applied.push(key);if(!safeStorage.setItem(key,value)||!importDurableValues([[key,value],...ownership]))throw Error('ذخیره پایدار '+key+' ناموفق بود')}
   doc=candidate.doc;types=RoomConnections.normalizeTypes(candidate.types);catalog=candidate.catalog;
   if(candidate.nextSvgDrafts){svgDrafts=candidate.nextSvgDrafts;svgReferenceCache.clear()}
   selection=null;multiSelection=null;history=[];redoHistory=[];
   drag=null;wallGesture=null;wallStart=null;polyPreview=null;start=null;routePoints=[];previewPoint=null;cableGesture=null;resizeMode=false;tool='select';
   populateDesktopToolbox();setTool('select',true);updateHistoryControls();
   if(fit){positionWorkspaceView(true,true);render(true)}
-  applied.push('rd_import_committed');
-  if(!safeStorage.setItem('rd_import_committed',JSON.stringify({format:1,txId:importIntent.txId,checksum:mirrorChecksum(JSON.stringify(doc))})))throw Error('ثبت تأیید ورود فایل ناموفق بود');
+  if(!importRollbackKnown(rollbackRows(),ownership))throw Error('وضعیت Journal یا داده پایدار تغییر کرد');
+  const markerRaw=JSON.stringify({format:1,txId:importIntent.txId,checksum:mirrorChecksum(JSON.stringify(doc))});
+  stagedValues.set('rd_import_committed',markerRaw);applied.push('rd_import_committed');
+  if(!safeStorage.setItem('rd_import_committed',markerRaw)||!importDurableValues([['rd_import_committed',markerRaw],...ownership]))throw Error('ثبت تأیید ورود فایل ناموفق بود');
   const importPrimarySaved=saveAuto(true);
   if(!importPrimarySaved)throw Error('ذخیره نهایی ورود فایل ناموفق بود');
  }catch(error){
-  const ownership=[['rd_pending_import',intentRaw],['rd_pending_revision',null]];
-   const failedKeys=importDurableValues(ownership)?rollbackStorage():['rd_pending_import'];
+  const failedKeys=importRollbackKnown(rollbackRows(),ownership)?rollbackStorage():['rd_pending_import'];
   if(!failedKeys.length&&(!importDurableValues([...originals,...ownership])||!clearRecoveryJournal('rd_pending_import')))failedKeys.push('rd_pending_import');
   ({doc,types,catalog,svgDrafts,selection,multiSelection,history,redoHistory,drag,wallGesture,wallStart,polyPreview,start,routePoints,previewPoint,cableGesture,tool,resizeMode,view}=previous);svgReferenceCache.clear();
   try{populateDesktopToolbox();render(true);updateHistoryControls()}catch(_){}
@@ -3686,10 +3718,11 @@ const pendingImport=readLocalJSON('rd_pending_import',null,v=>validRecoveryJourn
 if(pendingImport&&!conflictingRecoveryJournals){
  const pendingImportRaw=safeStorage.getItem('rd_pending_import');
  const durableImport=importDurableSnapshot(pendingImportRaw,pendingImport);
- const committed=readLocalJSON('rd_import_committed',null,v=>v?.format===1&&typeof v.checksum==='string');
- const rawImported=safeStorage.getItem('rd_last');
- const stagedMatches=pendingImport.format===3&&Array.isArray(pendingImport.expected)&&pendingImport.expected.length>0&&pendingImport.expected.every(([key,checksum])=>typeof key==='string'&&typeof checksum==='string'&&typeof safeStorage.getItem(key)==='string'&&mirrorChecksum(safeStorage.getItem(key))===checksum);
- const sideMatches=pendingImport.format!==3||pendingImport.expected.every(([key,checksum])=>key==='rd_last'||(typeof safeStorage.getItem(key)==='string'&&mirrorChecksum(safeStorage.getItem(key))===checksum));
+ const committed=importCommitMarker(durableImport?.get('rd_import_committed')??null);
+ const rawImported=durableImport?.get('rd_last')??null;
+ const stagedValueMatches=([key,checksum])=>typeof durableImport?.get(key)==='string'&&mirrorChecksum(durableImport.get(key))===checksum;
+ const stagedMatches=pendingImport.format===3&&pendingImport.expected.every(stagedValueMatches);
+ const sideMatches=pendingImport.format!==3||pendingImport.expected.every(row=>row[0]==='rd_last'||stagedValueMatches(row));
  const pdfIntent=pendingImport.format===3&&pendingImport.scope==='pdf'&&typeof pendingImport.txId==='string';
  const markerOwnsImport=typeof pendingImport.txId==='string'&&!!committed&&committed.txId===pendingImport.txId&&typeof rawImported==='string'&&mirrorChecksum(rawImported)===committed.checksum;
  const markerOwnsPdf=pdfIntent&&markerOwnsImport;
@@ -3719,8 +3752,14 @@ if(pendingImport&&!conflictingRecoveryJournals){
   // Preserve the two alternatives as a copyable recovery package; do not clear the journal.
   notify('⚠ اختلاف اسناد هنگام بازیابی ورود؛ نقشه جاری حفظ شد. ابتدا فایل فعلی را خروجی بگیرید، سپس بازیابی دستی انجام دهید')
  }else{
- let recoveredImport=importDurableValues([...durableImport]);
- if(recoveredImport)for(const [key,value] of pendingImport.previous){if(!(value===null?safeStorage.removeItem(key):safeStorage.setItem(key,value)))recoveredImport=false}
+ const expectedImport=new Map(pendingImport.expected),previousImport=new Map(pendingImport.previous);
+  const known=(key,current)=>current===previousImport.get(key)||(key==='rd_last'&&current===null)||(typeof current==='string'&&expectedImport.get(key)===mirrorChecksum(current));
+  const ownership=[['rd_pending_import',pendingImportRaw],['rd_pending_revision',null],['rd_import_committed',durableImport.get('rd_import_committed')]];
+  let recoveredImport=importDurableValues([...durableImport])&&pendingImport.previous.every(([key])=>known(key,durableImport.get(key)));
+  if(recoveredImport)for(const [key,value] of pendingImport.previous){
+   if(!importDurableValues(ownership)||!known(key,safeStorage.getItem(key))||!importDurableValues([[key,safeStorage.getItem(key)]])||!(value===null?safeStorage.removeItem(key):safeStorage.setItem(key,value))){recoveredImport=false;break}
+  }
+  recoveredImport=recoveredImport&&importDurableValues([...previousImport,...ownership]);
  if(recoveredImport){
    // The startup journal may have restored rd_svg_drafts after it was already
    // loaded into memory. Refresh the active resolver before rendering old data.
@@ -3759,7 +3798,7 @@ function offerPendingJournalReview(){
   const editorDocument=doc,editorEpoch=documentEpoch,editorRaw=JSON.stringify(doc),editorTypes=JSON.stringify(types),editorCatalog=JSON.stringify(catalog),editorDrafts=JSON.stringify(svgDrafts);
   const editorUnchanged=()=>doc===editorDocument&&documentEpoch===editorEpoch&&JSON.stringify(doc)===editorRaw&&JSON.stringify(types)===editorTypes&&JSON.stringify(catalog)===editorCatalog&&JSON.stringify(svgDrafts)===editorDrafts;
   const local=safeStorage.getItem('rd_last'),profilesRaw=safeStorage.getItem('rd_profiles');
-  const related=Object.fromEntries(['rd_types','rd_catalog','rd_svg_drafts','rd_shortcuts','rd_import_committed','rd_save_generation'].map(key=>[key,safeStorage.getItem(key)]));
+  const related=Object.fromEntries(['rd_types','rd_catalog','rd_svg_drafts','rd_shortcuts','rd_import_committed','rd_save_generation','rd_workspace_restore_pending_v406'].map(key=>[key,safeStorage.getItem(key)]));
   const reviewedValues=()=>[...Object.entries(captured),...Object.entries(related),['rd_last',local],['rd_profiles',profilesRaw]];
   const directEvidence=captureRecoveryDirectValues(reviewedValues().map(([key])=>key));
   const localProven=directEvidence.failedKeys.length===0&&reviewedValues().every(([key,value])=>directEvidence.values[key]===value);
@@ -3816,10 +3855,26 @@ function offerPendingJournalReview(){
  });
 }
 try{
- if(!recoveryJournalPending()){
+ if(recoveryIncomplete&&!recoveryJournalPending()){
+  safeStorage.crossStoreWriteBlocked=true;blockStartupForRawRecovery('وضعیت نهایی بازیابی قطعی نیست؛ پیش از ادامه داده‌ها را حفظ و صفحه را بازخوانی کنید.');return
+ }
+ if(startupMigrationDeferred&&!recoveryIncomplete&&!recoveryWritesBlocked&&!recoveryJournalPending()){
+  safeStorage.crossStoreWriteBlocked=true;blockStartupForRawRecovery('Journal بازیابی تعیین تکلیف شد؛ پیش از مهاجرت مدل و فعال شدن ویرایش صفحه را بازخوانی کنید.');return
+ }
+ if(!recoveryIncomplete&&!recoveryWritesBlocked&&!recoveryJournalPending()){
   // Equipment migration may have changed bytes since the first local archive.
-  if(startupHadProjectData&&migrationStorage&&safeStorage.getItem('rd_connection_model')!==RoomConnections.version)RoomStorageSafety.preserveMigration(migrationStorage,RoomEquipment.release,RoomConnections.version);
-  RoomConnections.migrateStorage(safeStorage);
+  if(migrationStorage&&migrationStorage.getItem('rd_connection_model')!==RoomConnections.version){
+   const migrationKeys=[...RoomStorageSafety.workspaceKeys,'rd_pending_import','rd_pending_revision',RoomStorageSafety.workspaceMarker,'rd_import_committed'];
+   const migrationValues=migrationKeys.map(k=>[k,migrationStorage.getItem(k)]);
+   if(!importDurableValues(migrationValues))throw Error('داده پایدار پیش از مهاجرت مدل تأیید نشد');
+   if(startupHadProjectData)RoomStorageSafety.preserveMigration(migrationStorage,RoomEquipment.release,RoomConnections.version);
+   const db=await mirrorDb;
+   if(db&&(await RoomStorageSafety.readWorkspaceControl(db)).intent!==null)throw Error('Journal فضای کاری پیش از مهاجرت مدل تغییر کرد');
+   if(!importDurableValues(migrationValues)||recoveryJournalPending())throw Error('داده یا Journal پیش از مهاجرت مدل تغییر کرد');
+   // Direct readback, not a volatile safeStorage fallback, verifies each migration write.
+   const migrationWritable=key=>{if(invalidLocalData.has(key)||recoveryJournalPending())throw Error('داده یا Journal قبل از ذخیره مهاجرت نامعتبر است: '+key)};
+   RoomConnections.migrateStorage({getItem:key=>migrationStorage.getItem(key),setItem(key,value){migrationWritable(key);return migrationStorage.setItem(key,value)},removeItem(key){migrationWritable(key);return migrationStorage.removeItem(key)}});
+  }
  }
  types=RoomConnections.normalizeTypes(readLocalJSON('rd_types',RoomConnections.types(),v=>v&&typeof v==='object'&&!Array.isArray(v)));
  catalog=RoomConnections.resetCatalog(readLocalJSON('rd_catalog',RoomEquipment.defaults(),Array.isArray));
@@ -4099,7 +4154,12 @@ async function restoreWorkspaceRecord(input){
   }finally{
    if(!staged){
     // A failed/uncertain begin may have persisted a prepare marker; never re-enable writes over it.
-    let marked=true;try{marked=window.localStorage.getItem(RoomStorageSafety.workspaceMarker)!==null}catch(_){}
+    let marked=true;try{
+      const current=await RoomStorageSafety.readWorkspaceAuthority(db);
+      // The intentional cross-store gate is active here; verify the captured
+      // state directly rather than invoking a readiness check that rejects it.
+      marked=window.localStorage.getItem(RoomStorageSafety.workspaceMarker)!==null||current.intent!==null||JSON.stringify(current)!==JSON.stringify(authority)||!RoomStorageSafety.workspaceEqual(capture.values,RoomStorageSafety.captureWorkspace(window.localStorage))||!importDurableValues(Object.entries(capture.state.local))||recoveryWritesBlocked||recoveryJournalPending()||doc!==capture.state.document||documentEpoch!==capture.state.epoch||mirrorQueue!==capture.state.queue;
+     }catch(_){}
     if(marked){
      panel.textContent='ثبت بازیابی قطعی نیست؛ ویرایش متوقف است. برای بررسی Journal صفحه را دوباره باز کنید.';
      const retry=document.createElement('button');retry.type='button';retry.textContent='بازخوانی و بررسی بازیابی';retry.onclick=()=>location.reload();panel.append(retry);
