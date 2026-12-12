@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V463",
-    "project_evolution_version": "V463",
+    "software_version": "V464",
+    "project_evolution_version": "V464",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V463",
+  "current_source_release": "V464",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2245,6 +2245,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04I: preserve independently published V462 Workspace Recovery correction; reject controlled archive identity collisions.",
       "evidence": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
+    },
+    {
+      "version": "V464",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04J: preserve structurally validated current-equipment mirror wiring when the per-document connection model marker is absent or null; leave explicit legacy and LocalStorage migration policies unchanged.",
+      "evidence": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
     }
   ],
   "records": [
@@ -9967,6 +9973,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "187_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD464-MIRROR-CONNECTION-MARKER",
+      "record_type": "professional-audit",
+      "module": "Startup Recovery / Connection Model / Cable Integrity",
+      "source": "RD-AUD-04J continuation (N); actual V463 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V464",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue Stage 4 recovery/legacy migration audit; preserve previous fixes and publish only valid corrections.",
+      "assistant_interpretation": "The validated mirror-only recovery path treated an absent or null per-document connection marker as an explicitly obsolete model even with current equipment release. Reuse existing inherited-current normalization only in that narrow case, after archival proof. Keep explicit obsolete connection/equipment and LocalStorage migration policy unchanged. Synthetic backupMap is not production evidence.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "204_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -14098,17 +14120,27 @@
       ],
       "description": "حفظ اصلاح V462 و جلوگیری از تداخل شناسه بازیابی آرشیو با نقشه فعال، منبع آرشیو یا Profile موجود.",
       "verification": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
+    },
+    {
+      "version": "V464",
+      "date": "2026-12-12",
+      "findings": [
+        "RD464-MIRROR-CONNECTION-MARKER"
+      ],
+      "description": "حفظ شناسه پورت‌ها، کابل‌ها و تاریخچه نقشه معتبر در بازیابی آینه با تجهیزات فعلی و نشانگر مدل غایب یا null؛ سیاست مهاجرت LocalStorage و مدل صراحتاً قدیمی بدون تغییر.",
+      "verification": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V463",
+    "release": "V464",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V464 RD-AUD-04J: 204/204 scoped V8 checks (187 inherited, 11 new, 6 mirror precedence); four baseline mirror connection-marker failures fixed. Actual backupMap/browser/IndexedDB, physical archive reopen, native full suite, large NRD, V409 and V449 runtime/owner acceptance NOT_RUN. LocalStorage and explicitly obsolete model migration policies unchanged.",
       "V463 RD-AUD-04I: 187/187 scoped V8 checks; independent V462 workspace identity fix preserved; archive identity collision guard. Full native/browser/real IndexedDB/quota/physical archive reopen/large NRD/old V409 fixture/owner runtime NOT_RUN.",
       "V462 RD-AUD-04H: 183/183 scoped V8 checks; new baseline 12/15 PASS, 3 FAIL, candidate 15/15 PASS; actual Chromium navigation blocked by administrator. Full native/real browser/IndexedDB/quota/archive/large NRD/old V409 fixture and owner acceptance NOT_RUN. Stage 3/4 full runtime acceptance pending.",
       "V461 RD-AUD-04G: 168/168 scoped V8 checks; actual V460 baseline verified, identity collision injection fails before fix and passes after. Full native/browser/quota/IndexedDB/archive/large NRD/old V409 fixture and owner runtime NOT_RUN.",

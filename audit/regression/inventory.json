@@ -4910,6 +4910,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04j-v464-mirror-connection-recovery-2026-12-12.md",
+      "blob_sha": "248549e38b08ce641a2a53096ee170f66d974513",
+      "mode": "100644",
+      "bytes": 4415,
+      "lines": 18,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5532,10 +5541,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "50813524a5b6c01151de57a67d61361b6fae54a9",
+      "blob_sha": "23800662314082835f9c88934258a7d600642cfa",
       "mode": "100644",
-      "bytes": 690537,
-      "lines": 4479,
+      "bytes": 690980,
+      "lines": 4487,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5550,7 +5559,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "51de42f57e468d5ae41b9b488e8db34d109d9657",
+      "blob_sha": "9a811e6f6c3cf8a9d4b82dfda0bae6dc3c5a4d84",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5559,7 +5568,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "6fc5ac2597422e810aee75dd928efc7cbdf5c7b3",
+      "blob_sha": "a4682954a708511bf326c361a1be10f90d16cdf7",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5577,10 +5586,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "4728c9dbbf5ebecee79894291f30fd11df370eec",
+      "blob_sha": "dda858b1d2fd2c69d4842dc82130ff63622aeb17",
       "mode": "100644",
-      "bytes": 974403,
-      "lines": 14263,
+      "bytes": 976961,
+      "lines": 14295,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -7030,6 +7039,15 @@
       "mode": "100644",
       "bytes": 2278,
       "lines": 20,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-mirror-connection-v464.test.cjs",
+      "blob_sha": "7d06b37f8413bfcab8a0b7909a95ed7e35853f89",
+      "mode": "100644",
+      "bytes": 5991,
+      "lines": 66,
       "category": "test_source_static_only",
       "binary": false
     },
