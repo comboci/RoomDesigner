@@ -16,7 +16,7 @@ function execute({old,current,committed,registry,oldRegistry,format=2,profileRaw
  const run=new Function('data','writes','notices',[
   'let recoveryWritesBlocked=false,manualSaveFailed=false;const fallbackStore=new Map();',
   "const safeStorage={getItem:k=>data.get(k)??null,setItem(k,v){writes.push([k,v]);data.set(k,String(v));return true},removeItem(k){writes.push([k,null]);data.delete(k);return true}};",
-  "const notify=m=>notices.push(m),readLocalJSON=(key,fallback,validate)=>{try{const v=JSON.parse(safeStorage.getItem(key));return validate(v)?v:fallback}catch(_){return fallback}};",
+  "const window={localStorage:safeStorage};const notify=m=>notices.push(m),readLocalJSON=(key,fallback,validate)=>{try{const v=JSON.parse(safeStorage.getItem(key));return validate(v)?v:fallback}catch(_){return fallback}};",
   "const validateRoomDocument=v=>{if(!v||typeof v.id!=='string'||!Array.isArray(v.devices)||!Array.isArray(v.cables))throw Error('invalid');return v};",
   checksumCode,validator,startup,'return {recoveryIncomplete,manualSaveFailed};'
  ].join('\n'));

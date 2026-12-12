@@ -4,6 +4,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 const range=(a,b,source=src)=>{const start=source.indexOf(a),end=source.indexOf(b,start+a.length);assert.ok(start>=0&&end>start);return source.slice(start,end)};
 const checksumCode=range('function mirrorChecksum(','// V404-R:');
 const mirrorChecksum=new Function(checksumCode+';return mirrorChecksum')();
+const durableProof=range('function importDurableValues(','function importDurableSnapshot(');
 const save=range('async function saveLocal(','function revisionMenu(');
 const failed=range(' const lastSaved=saveAuto(true);',' // A successful Save As',save);
 const rollbackStart=failed.indexOf('  doc=beforeRevisionSave;\n')+'  doc=beforeRevisionSave;\n'.length;
@@ -17,7 +18,8 @@ const fn=new Function('options','prior','newer','oldProfiles','mirrorChecksum',[
  'const previousCurrentStorage=missingLocal?null:prior,previousProfilesStorage=oldProfiles;',
  "const data=new Map([['rd_last',previousCurrentStorage],['rd_profiles',oldProfiles],['rd_pending_revision','journal']]);",
  'let mirror=initialMirror,mirrorGeneration=1,documentEpoch=3,mirrorSaveOk=false,mirrorPending=false,manualSaveFailed=true,mirrorWrites=0,reads=0,priorQueueCompleted=false;',
- 'const safeStorage={getItem:k=>data.get(k)??null};const notify=()=>{},persistenceStatus=()=>{},clearRecoveryJournal=k=>data.delete(k);',
+ 'const safeStorage={getItem:k=>data.get(k)??null},window={localStorage:safeStorage};let recoveryWritesBlocked=false;const revisionIntentRaw="journal";const notify=()=>{},persistenceStatus=()=>{},clearRecoveryJournal=k=>data.delete(k);',
+ durableProof,
  'const mirrorOperation=async(_mode,raw)=>{mirrorWrites++;mirror=raw;return true};',
  "const readMirrorSnapshot=async()=>{reads++;if(mutateDuringRead)data.set('rd_profiles','later-profiles');return readFailed?null:{mirror,mirrorMeta:mirror==null?null:{length:mirror.length,checksum:invalidMeta?'00000000':mirrorChecksum(mirror)}}};",
  'let mirrorQueue=Promise.resolve().then(()=>{if(queued){mirror=newer;priorQueueCompleted=true}});',
@@ -47,8 +49,8 @@ const integration=new Function('options','structuredClone',[
  "let doc=structuredClone(original),profiles={drawing:structuredClone(original)},catalog=[],svgDrafts={},svgLibrary={},activeUser='audit',history=[],redoHistory=[];let drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null,persistTimer=null;const clearTimeout=()=>{};",
  'let recoveryWritesBlocked=false,manualSaveFailed=false,rdLastBlocked=false,rdLastWarningShown=false,documentEpoch=0,mirrorGeneration=0,mirrorPending=false,mirrorSaveOk=false,primarySaveOk=true;',
  "const stored=new Map([['rd_last',before],['rd_profiles',previousProfiles]]),fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();",
- 'let lastAttempts=0,mirror=options.aligned?before:newer,mirrorWrites=[],notices=[];',
- "const window={localStorage:{getItem:k=>stored.get(k)??null,setItem(k,v){if(k==='rd_last'&&++lastAttempts&&options.fail&&(lastAttempts===1||options.failRestore))throw Error('simulated quota');stored.set(k,String(v))},removeItem:k=>stored.delete(k)}};",
+ 'let lastAttempts=0,mirror=options.aligned?before:newer,mirrorWrites=[],notices=[];if(options.shadowProfile){fallbackStore.set("rd_profiles",previousProfiles);volatileStorageKeys.add("rd_profiles");stored.set("rd_profiles","independent durable profile")}',
+ "const window={localStorage:{getItem:k=>stored.get(k)??null,setItem(k,v){if(options.foreignOnProfile&&k==='rd_profiles'){stored.set('rd_pending_revision','foreign durable intent');throw Error('simulated quota')}if(k==='rd_last'&&++lastAttempts&&options.fail&&(lastAttempts===1||options.failRestore)){if(options.foreignOnLast)stored.set('rd_pending_revision','foreign durable intent');throw Error('simulated quota')}stored.set(k,String(v))},removeItem:k=>stored.delete(k)}};",
  safe,checksumCode,helpers,
  "const $=id=>id==='saveName'?{value:'Revision candidate'}:id==='saveComment'?{value:'test'}:{};",
  "const uid=()=> 'xnew-revision-452',normalizeSvgReferences=()=>{},ensureMeta=()=>{},snapshot=d=>({devices:d.devices,walls:d.walls,cables:d.cables}),diffSummary=()=> 'test',MAX_EMBEDDED_REVISIONS=20;",
@@ -59,7 +61,7 @@ const integration=new Function('options','structuredClone',[
  'let mirrorQueue=Promise.resolve();',
  "if(options.unboundMarker){stored.set('rd_pending_import',JSON.stringify({format:3,previous:[['rd_last',before]],expected:[['rd_last',mirrorChecksum(before)]]}));stored.set('rd_import_committed',JSON.stringify({format:1,checksum:'00000000'}));doc=structuredClone(later)}",
  saveAuto,save,
- "return Promise.resolve(options.unboundMarker?saveAuto():saveLocal(false)).then(()=>mirrorQueue).then(()=>({before,newer,previousProfiles,mirror,mirrorWrites,notices,last:stored.get('rd_last'),profilesRaw:stored.get('rd_profiles'),doc,revisionJournal:stored.has('rd_pending_revision'),importJournal:stored.has('rd_pending_import'),marker:stored.get('rd_import_committed'),manualSaveFailed,recoveryWritesBlocked}));"
+ "return Promise.resolve(options.unboundMarker?saveAuto():saveLocal(false)).then(()=>mirrorQueue).then(()=>({before,newer,previousProfiles,mirror,mirrorWrites,notices,last:stored.get('rd_last'),profilesRaw:stored.get('rd_profiles'),doc,revisionJournal:stored.has('rd_pending_revision'),revisionRaw:stored.get('rd_pending_revision')??null,importJournal:stored.has('rd_pending_import'),marker:stored.get('rd_import_committed'),manualSaveFailed,recoveryWritesBlocked}));"
 ].join('\n'));
 const runSave=opts=>integration(opts,x=>JSON.parse(JSON.stringify(x)));
 test('strict quota failure in actual Revision save preserves newer independent mirror',async()=>{const r=await runSave({fail:true});assert.equal(r.last,r.before);assert.equal(r.profilesRaw,r.previousProfiles);assert.equal(r.doc.name,'Prior');assert.equal(r.mirror,r.newer);assert.equal(r.mirrorWrites.length,0);assert.equal(r.revisionJournal,true);assert.equal(r.manualSaveFailed,true)});
@@ -120,3 +122,7 @@ test('modern Revision journal exact checksums still prove commit',()=>{
  const r=startupRun({rd_last:laterDoc,rd_profiles:newProfile,rd_pending_revision:JSON.stringify(j)});
  assert.equal(r.data.has('rd_pending_revision'),false);assert.equal(r.data.get('rd_last'),laterDoc);assert.equal(r.state.recoveryIncomplete,false);
 });
+
+test('Revision preflight refuses a shadowed original Profile',async()=>{const r=await runSave({shadowProfile:true});assert.equal(r.last,r.before);assert.equal(r.profilesRaw,'independent durable profile');assert.equal(r.revisionJournal,false);assert.equal(r.mirrorWrites.length,0);assert.equal(r.manualSaveFailed,true)});
+test('Profile write failure cannot delete a replacement Revision Journal',async()=>{const r=await runSave({foreignOnProfile:true});assert.equal(r.revisionRaw,'foreign durable intent');assert.equal(r.last,r.before);assert.equal(r.profilesRaw,r.previousProfiles);assert.equal(r.recoveryWritesBlocked,true);assert.equal(r.mirrorWrites.length,0)});
+test('Strict primary failure cannot replay previous Profile over another transaction',async()=>{const r=await runSave({fail:true,aligned:true,foreignOnLast:true});assert.equal(r.revisionRaw,'foreign durable intent');assert.equal(r.last,r.before);assert.notEqual(r.profilesRaw,r.previousProfiles);assert.equal(r.recoveryWritesBlocked,true);assert.equal(r.mirrorWrites.length,0)});

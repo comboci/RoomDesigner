@@ -81,7 +81,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V466",
+  "current_source_release": "V467",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2272,6 +2272,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04L: require directly verified Import Journal, marker and dependent-store bytes before cleanup; protect preflight, marker refresh, startup and rollback.",
       "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "version": "V467",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04M: direct Revision startup and rollback proof; guard hidden/simultaneous journals, explicit manual recovery evidence and cross-store review.",
+      "evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
     }
   ],
   "records": [
@@ -10106,6 +10112,86 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "167_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "id": "RD467-01",
+      "record_type": "professional-audit",
+      "module": "Revision / Startup",
+      "source": "RD-AUD-04M continuation (N); actual V466 HEAD d0040887cecdc11b7759b63262ed5d0687975989",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V467",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04M: ممیزی اعتبار داده‌های پایدار Revision Journal در زمان Startup و Manual Recovery، بررسی Journalهای هم‌زمان یا جایگزین‌شده و تعیین مرجع معتبر میان LocalStorage و IndexedDB. مرحله چهارم همچنان باز است.",
+      "assistant_interpretation": "Require valid journal and exact direct durable drawing/Profile/journal pair before startup cleanup; retain denied, replaced or shadowed evidence.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "226_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
+    },
+    {
+      "id": "RD467-02",
+      "record_type": "professional-audit",
+      "module": "Revision preflight / rollback",
+      "source": "RD-AUD-04M continuation (N); actual V466 HEAD d0040887cecdc11b7759b63262ed5d0687975989",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V467",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04M: ممیزی اعتبار داده‌های پایدار Revision Journal در زمان Startup و Manual Recovery، بررسی Journalهای هم‌زمان یا جایگزین‌شده و تعیین مرجع معتبر میان LocalStorage و IndexedDB. مرحله چهارم همچنان باز است.",
+      "assistant_interpretation": "Do not replay rollback over independent or unknown third-state bytes. Bind same-session restoration and cleanup to originally staged intent and directly confirmed original/staged data.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "226_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
+    },
+    {
+      "id": "RD467-03",
+      "record_type": "professional-audit",
+      "module": "Recovery journal / Autosave",
+      "source": "RD-AUD-04M continuation (N); actual V466 HEAD d0040887cecdc11b7759b63262ed5d0687975989",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V467",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04M: ممیزی اعتبار داده‌های پایدار Revision Journal در زمان Startup و Manual Recovery، بررسی Journalهای هم‌زمان یا جایگزین‌شده و تعیین مرجع معتبر میان LocalStorage و IndexedDB. مرحله چهارم همچنان باز است.",
+      "assistant_interpretation": "Detect hidden and simultaneous durable journals and preserve recovery write block on uncertainty; verify directly observed absence before cleanup acceptance.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "226_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
+    },
+    {
+      "id": "RD467-04",
+      "record_type": "professional-audit",
+      "module": "Manual Recovery",
+      "source": "RD-AUD-04M continuation (N); actual V466 HEAD d0040887cecdc11b7759b63262ed5d0687975989",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V467",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04M: ممیزی اعتبار داده‌های پایدار Revision Journal در زمان Startup و Manual Recovery، بررسی Journalهای هم‌زمان یا جایگزین‌شده و تعیین مرجع معتبر میان LocalStorage و IndexedDB. مرحله چهارم همچنان باز است.",
+      "assistant_interpretation": "Capture both journal keys at click, export direct and read-through data with denied-read indicators, require supported file outcome and unchanged proof before per-journal removal; reload before enabling writes.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "226_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
+    },
+    {
+      "id": "RD467-05",
+      "record_type": "professional-audit",
+      "module": "Cross-store arbitration",
+      "source": "RD-AUD-04M continuation (N); actual V466 HEAD d0040887cecdc11b7759b63262ed5d0687975989",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V467",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04M: ممیزی اعتبار داده‌های پایدار Revision Journal در زمان Startup و Manual Recovery، بررسی Journalهای هم‌زمان یا جایگزین‌شده و تعیین مرجع معتبر میان LocalStorage و IndexedDB. مرحله چهارم همچنان باز است.",
+      "assistant_interpretation": "Verify direct LocalStorage drawing and absent journal pair before selecting available local/mirror evidence; verify complete local related bytes before accepting divergence backup. Do not choose newer authority automatically.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "226_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12382,6 +12468,18 @@
         "Native Node, browser, IndexedDB, quota, reload, physical archive/download, real NRD and owner acceptance NOT_RUN.",
         "Revision startup and explicit Revision review direct durability remain separate audit targets (RD-AUD-04M)."
       ]
+    },
+    {
+      "id": "RD467-REVISION-RECOVERY-PROOF-ANALYSIS",
+      "record_id": "RD467-01",
+      "created_at": "2026-12-12",
+      "module": "Revision Journal / Manual Recovery / Cross-store",
+      "problem": "Read-through view, incomplete captured journal set and unverified rollback state could permit destructive cleanup or replay against independent data.",
+      "decision": "Fail closed with direct local proof and both journal identities; retain unknown third states, provide direct and read-through recovery evidence, preserve existing schema/authority and require reload after manual cleanup.",
+      "remaining_risks": [
+        "Native Node, browser, IndexedDB, quota, writer lock/cross-tab, physical archives and owner acceptance NOT_RUN.",
+        "Import cleanup postconditions and workspace/legacy migration boundary uncertainties remain separate RD-AUD-04N scope."
+      ]
     }
   ],
   "deferred_scope": [
@@ -12489,6 +12587,20 @@
         "build": "NOT_RUN",
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+      }
+    },
+    {
+      "type": "RD_AUD_04M",
+      "version": "V467",
+      "date": "2026-12-12",
+      "result": {
+        "scoped_v8": "226/226 PASS; 52 new cases, V466 15/52 PASS, V467 52/52 PASS; 174 inherited targeted controls PASS",
+        "inline_scripts": "2 compile in V8",
+        "native_full_suite": "NOT_RUN",
+        "browser_indexeddb": "NOT_RUN",
+        "build": "NOT_RUN",
+        "owner_acceptance": "PENDING_USER",
+        "evidence": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
       }
     }
   ],
@@ -14294,17 +14406,31 @@
       ],
       "description": "اثبات مستقیم داده‌های پایدار Import Journal و وابستگی‌ها؛ جلوگیری از بازنویسی نشانگر نامعتبر، پاک‌سازی زودهنگام هنگام آینه PDF، Rollback و Startup؛ تکمیل آزمون‌های تزریق خطا.",
       "verification": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    },
+    {
+      "version": "V467",
+      "date": "2026-12-12",
+      "findings": [
+        "RD467-01",
+        "RD467-02",
+        "RD467-03",
+        "RD467-04",
+        "RD467-05"
+      ],
+      "description": "اثبات مستقیم داده‌های Revision در Startup و Rollback، جلوگیری از پاک‌سازی Journal جایگزین‌شده یا هم‌زمان، تکمیل بسته بازیابی دستی و کنترل مرجع LocalStorage/IndexedDB.",
+      "verification": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V466",
+    "release": "V467",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04l-v466-durable-import-journal-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04m-v467-durable-revision-startup-review-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V467 RD-AUD-04M: 226/226 scoped V8 checks; 52 new cases baseline 15/52, candidate 52/52; 174 inherited targeted controls. Direct Revision startup/rollback/cleanup proof, both journal identities, durable Manual Recovery and cross-store confirmation. Next RD-AUD-04N: remaining Import/workspace/migration cleanup and durable absence proof. Full native/browser/IDB/real archive/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",
       "V466 RD-AUD-04L: 167/167 scoped V8 checks; 43 new cases baseline 12/43, candidate 43/43, inherited 124/124. Direct Import Journal/marker/dependent store proof, preflight and rollback. Next RD-AUD-04M: Revision startup/manual-review direct durability and simultaneous/replaced journal/cross-store cases. Full native/browser/IndexedDB/archives/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",
       "V465 RD-AUD-04K: 229/229 scoped V8 checks (204 inherited, 10 new, 7 V409, 8 V405); exact and continued Revision durable cleanup proof unified, latest duplicate rejected, two obsolete fixtures fixed. V465 focused maintenance only. Native full suite, real browser/IndexedDB, physical archive/large NRD, original backupMap and V449 runtime/owner acceptance NOT_RUN. Import journal side-store durable proof remains a separate audit target.",
       "V464 RD-AUD-04J: 204/204 scoped V8 checks (187 inherited, 11 new, 6 mirror precedence); four baseline mirror connection-marker failures fixed. Actual backupMap/browser/IndexedDB, physical archive reopen, native full suite, large NRD, V409 and V449 runtime/owner acceptance NOT_RUN. LocalStorage and explicitly obsolete model migration policies unchanged.",

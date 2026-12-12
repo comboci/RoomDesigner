@@ -289,7 +289,7 @@ body.desktop-layout header .desktop-clipboard{order:2!important}
 body.desktop-layout header #mobileLockAll,
 body.desktop-layout header #mobileGroupAll{display:none!important}
 </style></head><body><header><button id="menuBtn" aria-label="منو">☰</button><div class="brand">ROOM DESIGNER<small>Powered by NSP · V449</small></div><div class="grow"><div class="project-title" id="title">نقشه بدون نام</div><button id="backupNow" title="ذخیره محلی ناموفق؛ خروجی فوری بگیرید" style="display:none;background:#963d43;color:white;padding:4px;font-size:11px;min-height:25px">⚠ ذخیره‌نشده · خروجی</button></div><button id="historyBtn" title="تاریخچه عملیات" aria-label="تاریخچه عملیات"><span class="mobile-glyph">☷</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 1 8M3 4v6h6M12 7v5l4 3"/></svg></span></button><span id="sharedViewTools" class="shared-view-tools" aria-label="نمایش و حساب کاربری"><button id="headerColorMode" class="shared-header-command" type="button" title="نمایش رنگی / سیاه‌وسفید" aria-label="نمایش رنگی / سیاه‌وسفید" aria-pressed="false">◐</button><button id="headerDetails" class="shared-header-command" type="button" title="نمایش جزئیات محصول" aria-label="نمایش جزئیات محصول" aria-pressed="false">▤</button><button id="headerPorts" class="shared-header-command" type="button" title="نمایش پورت‌ها" aria-label="نمایش پورت‌ها" aria-pressed="false">⦿</button><button id="mobileLockAll" class="shared-header-command" type="button" title="قفل همه آبجکت‌ها" aria-label="قفل همه آبجکت‌ها" aria-pressed="false">🔒</button><button id="mobileGroupAll" class="shared-header-command" type="button" title="گروه‌بندی همه آبجکت‌ها" aria-label="گروه‌بندی همه آبجکت‌ها">⊞</button></span><button id="redoBtn" title="انجام مجدد" aria-label="Redo"><span class="mobile-glyph">↷</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 5l5 5-5 5M21 10H10a6 6 0 0 0 0 12"/></svg></span></button><button id="undoBtn" title="بازگشت" aria-label="Undo"><span class="mobile-glyph">↶</span><span class="desktop-glyph"><svg class="ui-icon" viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5L3 10l5 5M3 10h11a6 6 0 0 1 0 12"/></svg></span></button><button id="zoomBtn" title="بازنشانی نمایش">⌗</button></header><aside class="desk-pane desk-left" id="deskLeft"><div class="desk-heading"><strong>Toolbox · ابزارها</strong><span class="desk-head-actions"><button data-desk-all="left" title="جمع یا بازکردن همه گروه‌ها">▤</button><button data-desk-pin="left" title="برداشتن پین؛ بازشدن با اشاره ماوس" aria-pressed="true">📌</button></span></div><div class="desk-body"><div class="tool-search"><input type="search" id="deskToolSearch" placeholder="جستجوی ابزار، مستطیل، کابل..." aria-label="جستجوی ابزار Toolbox"></div><button data-desk-act="select">↖ انتخاب</button><details open><summary>▱ معماری</summary><button data-desk-arch="line">╱ خط صاف</button><button data-desk-arch="rectangle">▭ مستطیل</button><button data-desk-arch="square">□ مربع</button><details><summary>نمادهای معماری</summary><div id="deskArchSymbols"></div></details></details><details open><summary>⌁ کابل‌کشی</summary><button data-desk-cable="direct">↗ کابل مستقیم</button><button data-desk-cable="broken">⌁ کابل شکسته آزاد</button><button data-desk-cable="orthogonal">└ کابل شکسته قائم</button></details><details open><summary>⊕ تجهیزات</summary><div id="deskDeviceItems"></div><button data-desk-act="create">＋ تعریف تجهیز جدید</button><div id="deskSymbolItems"></div></details><details open><summary>⌘ دستورات و History</summary><button data-desk-act="undo">↶ Undo</button><button data-desk-act="redo">↷ Redo</button><button data-desk-act="history">☷ تاریخچه عملیات</button><button data-desk-act="save">ذخیره نقشه</button><label class="checkbox"><input id="deskGridSnap" type="checkbox" checked> چسبندگی به گرید ۲۰ واحدی</label></details></div><div class="desk-grip" data-resize="left"></div></aside><aside class="desk-pane desk-right" id="deskRight"><div class="desk-heading"><strong>Properties · Project Explorer</strong><span class="desk-head-actions"><button data-desk-all="right" title="جمع یا بازکردن همه گروه‌ها">▤</button><button data-desk-pin="right" title="برداشتن پین؛ بازشدن با اشاره ماوس" aria-pressed="true">📌</button></span></div><div class="desk-body"><details open><summary>ویژگی‌های انتخاب</summary><div id="deskProperties" class="desk-muted">یک آبجکت را انتخاب کنید.</div><button data-desk-act="properties">بازکردن جزئیات و ویرایش</button></details><details open><summary>ساختار پروژه</summary><div id="deskExplorer" class="desk-muted"></div><button data-desk-act="history">تاریخچه عملیات</button></details></div><div class="desk-grip" data-resize="right"></div></aside><main><svg id="canvas" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 680"><defs><pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#bfcdd5" stroke-width=".7"/></pattern></defs><g id="pageBackground" pointer-events="none"><rect id="paperRect" fill="#fff"/><rect id="canvasGrid" fill="url(#grid)"/><path id="pageDividers" vector-effect="non-scaling-stroke" fill="none" stroke="#aeb8c2" stroke-width="1" stroke-dasharray="6 5"/><rect id="pageOutline" vector-effect="non-scaling-stroke" fill="none" stroke="#aeb8c2" stroke-width="1"/></g><g id="drawing"></g></svg><button type="button" id="zoomIndicator" aria-label="بازنشانی زوم به صد درصد" title="بازگشت به زوم ۱۰۰ درصد">100%</button><div id="hint">از «افزودن» یک تجهیز انتخاب کن؛ برای کابل روی پورت‌های رنگی بزن.</div></main><footer><button id="selectTool" class="active">↖<br>انتخاب</button><button id="addBtn">⊕<br>افزودن</button><button id="cableBtn">⌁<br>کابل</button><button id="resizeBtn" style="display:none">⤢<br>اندازه</button><button id="propsBtn">☷<br>ویژگی‌ها</button></footer><div id="quickDock" class="quickdock"><button id="quickToggle" class="quicktoggle" aria-label="دسترسی سریع"><svg class="dockface" viewBox="0 0 48 48" width="36" height="36" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="#f5d768" stroke="#c38933" stroke-width="1.8"/><ellipse cx="16.5" cy="20" rx="3.1" ry="4.4" fill="#243247"/><ellipse cx="31.5" cy="20" rx="3.1" ry="4.4" fill="#243247"/><path class="dockmouth" d="M13 29 Q24 39 35 29" fill="none" stroke="#243247" stroke-width="3.2" stroke-linecap="round"/><circle cx="11" cy="26" r="3" fill="#f0a68e" opacity=".7"/><circle cx="37" cy="26" r="3" fill="#f0a68e" opacity=".7"/></svg></button><div id="quickActions" class="quickactions"><button data-quick="undo" title="بازگشت (Undo)" aria-label="بازگشت">↶</button><button data-quick="redo" title="انجام مجدد (Redo)" aria-label="انجام مجدد">↷</button><button data-quick="left" title="چرخش ۹۰ درجه به چپ" aria-label="چرخش ۹۰ درجه به چپ"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><rect x="11" y="10" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M10 6 A15 15 0 0 0 5 24 M5 24l-1-7 M5 24l7-2" fill="none" stroke="#50d7b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-quick="right" title="چرخش ۹۰ درجه به راست" aria-label="چرخش ۹۰ درجه به راست"><svg viewBox="0 0 32 32" width="29" height="29" aria-hidden="true"><rect x="11" y="10" width="13" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="M22 6 A15 15 0 0 1 27 24 M27 24l1-7 M27 24l-7-2" fill="none" stroke="#50d7b6" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button><button data-quick="group" title="گروه‌بندی انتخاب‌ها" aria-label="گروه‌بندی">⊞</button><button data-quick="ungroup" title="لغو گروه" aria-label="لغو گروه">⊟</button><button data-quick="properties" title="ویژگی‌ها" aria-label="ویژگی‌ها"><svg viewBox="0 0 32 32" width="27" height="27" aria-hidden="true" fill="none" stroke="#e7f2ff" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"><path d="M5 7h22M5 16h22M5 25h22"/><circle cx="12" cy="7" r="3.2" fill="#152337"/><circle cx="22" cy="16" r="3.2" fill="#152337"/><circle cx="13" cy="25" r="3.2" fill="#152337"/></svg></button></div></div><div class="overlay" id="overlay"></div><div class="sheet" id="sheet"><div class="row"><h2 id="sheetTitle" style="margin:0;flex:1"></h2><button id="closeSheet">✕</button></div><div id="sheetContent"></div></div><div class="toast" id="toast"></div><input type="file" id="fileInput" accept=".nrd,.roomplan,.json,.dxf,application/json" hidden><script>
-const APP_VERSION='V466';document.title='Room Designer · NSP · '+APP_VERSION;
+const APP_VERSION='V467';document.title='Room Designer · NSP · '+APP_VERSION;
 window.__roomEarlyErrors=window.__roomEarlyErrors||[];
 window.addEventListener('error',function(e){
  const earlyMessage=e.target&&e.target!==window&&e.target.tagName==='SCRIPT'?'فایل برنامه بارگذاری نشد: '+(e.target.getAttribute('src')||''):'خطای اجرا: '+(e.message||'نامشخص');
@@ -433,7 +433,7 @@ const safeStorage = {
  removeItem(key) { if(key!=='rd_last'&&['rd_profiles','rd_catalog','rd_types','rd_shortcuts','rd_users','rd_svg_drafts'].includes(key)&&invalidLocalData.has(key))return false; if(safeStorage.crossStoreWriteBlocked&&key.startsWith('rd_'))return false; if(key==='rd_last'&&rdLastBlocked)return false; fallbackStore.delete(key); try { window.localStorage.removeItem(key); volatileStorageKeys.delete(key); return true; } catch (_) { volatileStorageKeys.add(key); return false; } }
 };
 
-recoveryWritesBlocked=['rd_pending_import','rd_pending_revision'].some(key=>safeStorage.getItem(key)!==null);
+recoveryWritesBlocked=recoveryJournalPending();
 // RD-006: parse and validate browser settings without deleting malformed originals.
 const invalidLocalData=new Set();
 function readLocalJSON(key,fallback,validate){
@@ -700,14 +700,21 @@ function persistenceStatus(ok){const backup=$('backupNow');if(!backup)return;con
  backup.setAttribute('aria-label',backup.title)}
 function saveAuto(){
  if(safeStorage.crossStoreWriteBlocked)return false;
- if(recoveryWritesBlocked&&recoveryJournalPending()){manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);return false}
+ if(recoveryWritesBlocked){manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);return false}
  if(rdLastBlocked){manualSaveFailed=true;persistenceStatus(false);if(!rdLastWarningShown){rdLastWarningShown=true;notify('⚠ داده محلی نامعتبر است؛ ذخیره خودکار تا انتخاب نسخه بازیابی متوقف است')}return false}
  const importJournal=safeStorage.getItem('rd_pending_import');
  const revisionJournal=safeStorage.getItem('rd_pending_revision');
- // A failed remove/read-through shadow can also hide a durable journal.
- if(importJournal===null){
-  let hidden=false;try{hidden=window.localStorage.getItem('rd_pending_import')!==null}catch(_){}
-  if(hidden){recoveryWritesBlocked=true;manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);notify('⚠ Journal پایدار ورود با وضعیت جاری مطابقت ندارد؛ ذخیره متوقف شد');return false}
+ // Reject a hidden or simultaneous durable intent before any primary write.
+ const journalEntries=[['rd_pending_import',importJournal],['rd_pending_revision',revisionJournal]];
+ const hiddenJournal=journalEntries.some(([key,value])=>{if(value!==null)return false;try{return window.localStorage.getItem(key)!==null}catch(_){return false}});
+ if(hiddenJournal||(importJournal!==null&&revisionJournal!==null)){
+  recoveryWritesBlocked=true;manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);notify('⚠ Journalهای بازیابی پنهان یا هم‌زمان هستند؛ ذخیره متوقف شد');return false
+ }
+ if(revisionJournal!==null){
+  let intent=null;try{intent=JSON.parse(revisionJournal)}catch(_){}
+  if(!revisionDurableSnapshot(revisionJournal,intent)){
+   recoveryWritesBlocked=true;manualSaveFailed=true;primarySaveOk=false;persistenceStatus(false);notify('⚠ داده پایدار Revision پیش از ذخیره تأیید نشد؛ Journal محفوظ است');return false
+  }
  }
  let importIntent=null;
  if(importJournal)try{importIntent=JSON.parse(importJournal)}catch(_){}
@@ -744,10 +751,14 @@ function saveAuto(){
  if(generation!==mirrorGeneration)return;
  mirrorSaveOk=!!saved;mirrorPending=false;persistenceStatus(primarySaveOk);
  // Keep Revision recovery intent until the same document and profiles are mirrored.
- if(saved&&primarySaveOk&&revisionJournal&&safeStorage.getItem('rd_pending_revision')===revisionJournal&&safeStorage.getItem('rd_last')===payload){
+ if(saved&&primarySaveOk&&revisionJournal!==null){
   let intent=null;try{intent=JSON.parse(revisionJournal)}catch(_){}
+  const revisionState=revisionDurableSnapshot(revisionJournal,intent);
+  if(!revisionState||revisionState.get('rd_last')!==payload){
+   recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ تطابق پایدار Revision و Journal تأیید نشد؛ بسته بازیابی را حفظ کنید')
+  }else{
   const expected=Array.isArray(intent?.expected)?new Map(intent.expected):null;
-  const profileBytes=safeStorage.getItem('rd_profiles');
+  const profileBytes=revisionState.get('rd_profiles');
   // A subsequent ordinary Autosave can supersede the Revision's mirror generation.
   // Prove continuation from the exact committed Profile and immutable ledger,
   // never from a matching Revision number alone or an unrelated Profile.
@@ -761,12 +772,11 @@ function saveAuto(){
    }catch(_){continuation=false}
   }
   if(intent?.format===2&&expected?.size===2&&typeof profileBytes==='string'&&expected.get('rd_profiles')===mirrorChecksum(profileBytes)&&(expected.get('rd_last')===mirrorChecksum(payload)||continuation)){
-   // Exact commit and continued-edit proofs both require durable bytes,
-   // not safeStorage's fallback shadow. Never delete an unrelated intent.
-   let durable=false;
-   try{durable=window.localStorage.getItem('rd_profiles')===profileBytes&&window.localStorage.getItem('rd_last')===payload&&window.localStorage.getItem('rd_pending_revision')===revisionJournal}catch(_){}
-   if(!durable){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ تطابق پایدار Revision و Journal تأیید نشد؛ بسته بازیابی را حفظ کنید')}
-   else if(!clearRecoveryJournal('rd_pending_revision')){manualSaveFailed=true;persistenceStatus(false);notify('⚠ نشانگر Revision پس از ذخیره آینه پاک نشد')}
+   if(!importDurableValues([...revisionState])){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ تطابق پایدار Revision و Journal تأیید نشد؛ بسته بازیابی را حفظ کنید')}
+   else if(!clearRecoveryJournal('rd_pending_revision')||!importDurableValues([['rd_pending_revision',null],['rd_pending_import',null]])){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ نشانگر Revision پس از ذخیره آینه پاک نشد')}
+  }else{
+   recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ اثبات Commit یا ادامه Revision کامل نیست؛ Journal محفوظ است')
+  }
   }
  }
  // Clear a committed import journal only after this exact generation reaches the mirror.
@@ -812,6 +822,9 @@ async function protectCrossStoreStartup(){
   if(!snapshot&&await mirrorDb)throw Error('خواندن نسخه آینه کامل نشد');
   if(!snapshot){manualSaveFailed=true;persistenceStatus(false);notify('⚠ نسخه آینه در این نشست در دسترس نیست؛ برای حفاظت از نقشه خروجی NRD تهیه کنید')}
   const localRaw=safeStorage.getItem('rd_last'),stored=snapshot?.mirror,meta=snapshot?.mirrorMeta;
+  const hasEvidence=localRaw!==null||stored!=null||meta!=null||recoveryJournalPending();
+  const localUnchanged=()=>importDurableValues([['rd_last',localRaw],['rd_pending_revision',null],['rd_pending_import',null]]);
+  if(hasEvidence&&!localUnchanged())throw Error('داده پایدار محلی یا Journal قبل از انتخاب مرجع قابل تأیید نیست');
   if(divergentValidSnapshots(localRaw,stored,meta)){
    const receipt=classifyStorageReceipt(localRaw,stored,meta);
    // Preserve the alternative in IDB even if the user later overwrites last.
@@ -830,6 +843,7 @@ async function protectCrossStoreStartup(){
     await offerDivergentSnapshotBackup(null,stored,meta,gate,'fresh');
    }
   }
+  if((hasEvidence&&!localUnchanged())||recoveryJournalPending())throw Error('وضعیت محلی در جریان بررسی مرجع تغییر کرد');
  }catch(error){
   status.textContent='بررسی حفاظت از نقشه کامل نشد؛ ویرایش متوقف است. داده‌ها را پاک نکنید. صفحه را بازخوانی کنید. '+String(error?.message||error);
   return false
@@ -857,12 +871,14 @@ function offerDivergentSnapshotBackup(localRaw,mirrorRaw,mirrorMeta,gate,selecti
     }
     const keys=['rd_profiles','rd_types','rd_catalog','rd_svg_drafts','rd_shortcuts','rd_save_generation','rd_import_committed','rd_pending_import','rd_pending_revision'];
     const related=Object.fromEntries(keys.map(key=>[key,safeStorage.getItem(key)]));
+    const verifiedLocal=()=>related.rd_pending_import===null&&related.rd_pending_revision===null&&importDurableValues([['rd_last',localRaw],...Object.entries(related)]);
+    if(!verifiedLocal()){message.textContent='تطابق مستقیم داده محلی یا نبود Journal تأیید نشد؛ ویرایش متوقف است.';return}
     const bundle={format:'roomdesigner-cross-store-review/v1',exportedAt:new Date().toISOString(),local:localRaw,mirror:mirrorRaw,mirrorMeta,storageReceipt:classifyStorageReceipt(localRaw,mirrorRaw,mirrorMeta),related,selectedForDisplay:selectionMode,autoReconciled:false};
     const outcome=await file(JSON.stringify(bundle,null,2),'roomdesigner-cross-store-review-'+Date.now()+'.json');
     if(outcome!==true&&outcome!=='requested'){message.textContent='ذخیره یا دانلود بسته تأیید نشد؛ ویرایش همچنان متوقف است.';return}
     if(!confirm(selectionMode==='fresh'?'آیا بسته داده خام آینه را واقعاً خارج از مرورگر ذخیره و بررسی کرده‌اید و می‌خواهید با نقشه تازه ادامه دهید؟ ذخیره بعدی ممکن است آینه را جایگزین کند.':'آیا فایل بسته هر دو نسخه را واقعاً خارج از مرورگر ذخیره و بررسی کرده‌اید و می‌خواهید با نسخه محلی ادامه دهید؟ ذخیره‌های بعدی ممکن است آینه فعلی را جایگزین کنند.')){message.textContent='ادامه کار تأیید نشد؛ هر دو نسخه محفوظ مانده‌اند.';return}
     const after=await mirrorQueue.catch(()=>{}).then(()=>readMirrorSnapshot());
-    if(!unchanged(after)||keys.some(key=>safeStorage.getItem(key)!==related[key])){message.textContent='داده‌ها تغییر کرده‌اند؛ برای بررسی دوباره صفحه را بازخوانی کنید.';return}
+    if(!unchanged(after)||!verifiedLocal()||keys.some(key=>safeStorage.getItem(key)!==related[key])){message.textContent='داده‌ها تغییر کرده‌اند؛ برای بررسی دوباره صفحه را بازخوانی کنید.';return}
     notice.remove();resolve();
    }catch(error){message.textContent='تهیه بسته بازیابی ناموفق بود؛ ویرایش متوقف است: '+String(error?.message||error)}
    finally{action.disabled=false}
@@ -2745,7 +2761,12 @@ function saveDialog(copy=false){if(!activeUser){userPicker();return}sheet(copy?'
 // RD-007: bound embedded full snapshots; require an explicit archive before removing old history.
 const MAX_EMBEDDED_REVISIONS=20;
 function recoveryJournalPending(){
- return ['rd_pending_import','rd_pending_revision'].some(key=>safeStorage.getItem(key)!==null)
+ return ['rd_pending_import','rd_pending_revision'].some(recoveryJournalObserved)
+}
+function recoveryJournalObserved(key){
+ if(safeStorage.getItem(key)!==null)return true;
+ // A failed remove may hide a still-present durable journal from read-through.
+ try{return window.localStorage.getItem(key)!==null}catch(_){return false}
 }
 // Failed deletion must keep the raw recovery intent visible for export/retry.
 function clearRecoveryJournal(key){
@@ -2774,6 +2795,17 @@ function durableImportCommit(intentRaw,intent,payload){
  if(!marker||marker.txId!==intent.txId||marker.checksum!==mirrorChecksum(payload))return null;
  if(!intent.expected.every(([key,checksum])=>key==='rd_last'||(typeof state.get(key)==='string'&&mirrorChecksum(state.get(key))===checksum)))return null;
  return markerRaw
+}
+// RD-AUD-04M: both journals and both Revision stores belong to the proof.
+function revisionDurableSnapshot(intentRaw,intent){
+ if(typeof intentRaw!=='string'||!validRecoveryJournal(intent,'revision'))return null;
+ const rows=['rd_pending_revision','rd_pending_import','rd_last','rd_profiles'].map(key=>[key,safeStorage.getItem(key)]),state=new Map(rows);
+ return state.get('rd_pending_revision')===intentRaw&&state.get('rd_pending_import')===null&&importDurableValues(rows)?state:null
+}
+function captureRecoveryDirectValues(keys){
+ const values={},failedKeys=[];
+ for(const key of keys)try{values[key]=window.localStorage.getItem(key)}catch(_){failedKeys.push(key)}
+ return {values,failedKeys}
 }
 function validRecoveryJournal(value,kind){
  if(!value||typeof value!=='object'||Array.isArray(value))return false;
@@ -2807,7 +2839,7 @@ function nextRoomRevisionNumber(d){
 }
 async function saveLocal(copy=false){
  if(safeStorage.crossStoreWriteBlocked){notify('ابتدا حفاظت از نسخه‌های متفاوت نقشه را تکمیل کنید');return}
- if(recoveryJournalPending()){notify('بازیابی معلق است؛ پیش از ذخیره Revision، خروجی بگیرید و پس از بازگشایی صفحه بازیابی را بررسی کنید');return}
+ if(recoveryWritesBlocked||recoveryJournalPending()){notify('بازیابی معلق است؛ پیش از ذخیره Revision، خروجی بگیرید و پس از بازگشایی صفحه بازیابی را بررسی کنید');return}
  if(copy)try{assertProjectReplacementAllowed()}catch(error){notify(error.message);return}
  // A regular Revision must not capture intermediate geometry of a drag either.
  if(drag||wireDrag||wallGesture||cableGesture||pinch){notify('ابتدا حرکت یا ترسیم فعال روی بوم را تمام کنید؛ Revision ذخیره نشد');return}
@@ -2823,6 +2855,9 @@ async function saveLocal(copy=false){
  const previousProfileRegistry=profiles;
  const previousProfilesStorage=safeStorage.getItem('rd_profiles');
  const previousCurrentStorage=safeStorage.getItem('rd_last');
+ const revisionOriginals=[['rd_profiles',previousProfilesStorage],['rd_last',previousCurrentStorage]];
+ const noJournal=[['rd_pending_revision',null],['rd_pending_import',null]];
+ if(!importDurableValues([...revisionOriginals,...noJournal])){manualSaveFailed=true;persistenceStatus(false);notify('داده پایدار قبل از ثبت Revision تأیید نشد؛ خروجی بگیرید');return}
  const beforeRaw=JSON.stringify(doc),beforeCatalog=JSON.stringify(catalog),beforeDrafts=JSON.stringify(svgDrafts),beforeLibrary=svgLibrary;
  const nameField=$('saveName'),commentField=$('saveComment'),saveName=nameField?.value,saveComment=commentField?.value,saveUser=activeUser;
  let archiveUnchanged=()=>true;
@@ -2865,24 +2900,34 @@ async function saveLocal(copy=false){
  const nextDocumentStorage=JSON.stringify(nextDoc);
  const nextProfiles={...profiles,[nextDoc.id]:JSON.parse(nextDocumentStorage)};
  const nextProfilesStorage=JSON.stringify(nextProfiles);
+ if(!importDurableValues([...revisionOriginals,...noJournal])){manualSaveFailed=true;persistenceStatus(false);notify('داده پایدار هنگام آماده‌سازی Revision تغییر کرد؛ ذخیره نشد');return}
  doc=nextDoc;
  const revisionIntent={format:2,previous:[['rd_profiles',previousProfilesStorage],['rd_last',previousCurrentStorage]],expected:[['rd_profiles',mirrorChecksum(nextProfilesStorage)],['rd_last',mirrorChecksum(nextDocumentStorage)]]};
+ const revisionIntentRaw=JSON.stringify(revisionIntent);
+ const ownership=[['rd_pending_revision',revisionIntentRaw],['rd_pending_import',null]];
+ const rollbackAllowed=()=>{
+  if(!importDurableValues(ownership))return false;
+  try{
+   const p=window.localStorage.getItem('rd_profiles'),d=window.localStorage.getItem('rd_last');
+   return (p===previousProfilesStorage||p===nextProfilesStorage)&&(d===previousCurrentStorage||d===nextDocumentStorage)
+  }catch(_){return false}
+ };
  const restoreJournalShadow=captureStorageShadow('rd_pending_revision');
- if(!safeStorage.setItem('rd_pending_revision',JSON.stringify(revisionIntent))){
+ if(!safeStorage.setItem('rd_pending_revision',revisionIntentRaw)){
   // LocalStorage rejects atomically. Do not retain a phantom in-memory
   // journal for a transaction that never began its durable writes.
-  restoreJournalShadow();doc=beforeRevisionSave;manualSaveFailed=true;persistenceStatus(false);notify('ثبت نسخه بازیابی Revision ناموفق بود؛ ذخیره انجام نشد');return
+  restoreJournalShadow();if(!importDurableValues([...revisionOriginals,...noJournal]))recoveryWritesBlocked=true;doc=beforeRevisionSave;manualSaveFailed=true;persistenceStatus(false);notify('ثبت نسخه بازیابی Revision ناموفق بود؛ ذخیره انجام نشد');return
  }
- const profilesSaved=safeStorage.setItem('rd_profiles',nextProfilesStorage);manualSaveFailed=!profilesSaved;
+ const profilesSaved=importDurableValues(ownership)&&safeStorage.setItem('rd_profiles',nextProfilesStorage);manualSaveFailed=!profilesSaved;
  if(!profilesSaved){
   recoveryWritesBlocked=true;
   profiles=previousProfileRegistry;
   doc=beforeRevisionSave;
   // Only dismiss recovery intent if the original profiles remain durable.
   // A failed write can leave an ambiguous state; keep its journal for recovery.
-  const profilesRestored=previousProfilesStorage===null?safeStorage.removeItem('rd_profiles'):safeStorage.setItem('rd_profiles',previousProfilesStorage);
-  if(profilesRestored&&safeStorage.getItem('rd_last')===previousCurrentStorage){
-   if(!clearRecoveryJournal('rd_pending_revision'))notify('⚠ پاک‌سازی نشانگر Revision ناموفق بود')
+  const profilesRestored=rollbackAllowed()&&(previousProfilesStorage===null?safeStorage.removeItem('rd_profiles'):safeStorage.setItem('rd_profiles',previousProfilesStorage));
+  if(profilesRestored&&importDurableValues([...revisionOriginals,...ownership])){
+   if(!clearRecoveryJournal('rd_pending_revision')||!importDurableValues(noJournal)){recoveryWritesBlocked=true;notify('⚠ پاک‌سازی نشانگر Revision ناموفق بود')}
   }else{manualSaveFailed=true;notify('⚠ وضعیت ذخیره Profile نامشخص است؛ Journal بازیابی محفوظ ماند')}
   persistenceStatus(false);notify('⚠ ذخیره Revision ناموفق بود؛ تاریخچه قبلی حفظ شد');return
  }
@@ -2890,11 +2935,11 @@ async function saveLocal(copy=false){
  const lastSaved=saveAuto(true);
  if(!lastSaved){
   recoveryWritesBlocked=true;
-  const restoredProfiles=previousProfilesStorage===null?safeStorage.removeItem('rd_profiles'):safeStorage.setItem('rd_profiles',previousProfilesStorage);
+  const restoredProfiles=rollbackAllowed()&&(previousProfilesStorage===null?safeStorage.removeItem('rd_profiles'):safeStorage.setItem('rd_profiles',previousProfilesStorage));
   // A failed safeStorage write shadows durable bytes with the rejected payload.
   // Restore both the durable snapshot and its read-through view before mirror repair.
-  const restoredLast=previousCurrentStorage===null?safeStorage.removeItem('rd_last'):safeStorage.setItem('rd_last',previousCurrentStorage);
-  const restored=restoredProfiles&&restoredLast;
+  const restoredLast=restoredProfiles&&rollbackAllowed()&&(previousCurrentStorage===null?safeStorage.removeItem('rd_last'):safeStorage.setItem('rd_last',previousCurrentStorage));
+  const restored=restoredProfiles&&restoredLast&&importDurableValues([...revisionOriginals,...ownership]);
   profiles=previousProfileRegistry;
   doc=beforeRevisionSave;
   // Strict saveAuto(true) never enqueues the rejected Revision. An older
@@ -2902,17 +2947,17 @@ async function saveLocal(copy=false){
   // Wait for earlier legitimate saves, then verify the rollback read-only.
   const rollbackGeneration=mirrorGeneration,rollbackEpoch=documentEpoch;
   const restoredPayload=previousCurrentStorage;
-  const revisionJournal=safeStorage.getItem('rd_pending_revision');
-  const rollbackUnchanged=()=>restored&&revisionJournal!==null&&rollbackGeneration===mirrorGeneration&&rollbackEpoch===documentEpoch&&safeStorage.getItem('rd_pending_revision')===revisionJournal&&safeStorage.getItem('rd_last')===restoredPayload&&safeStorage.getItem('rd_profiles')===previousProfilesStorage;
+  const revisionJournal=revisionIntentRaw;
+  const rollbackUnchanged=()=>restored&&rollbackGeneration===mirrorGeneration&&rollbackEpoch===documentEpoch&&importDurableValues([['rd_pending_revision',revisionJournal],['rd_pending_import',null],['rd_last',restoredPayload],['rd_profiles',previousProfilesStorage]]);
   mirrorQueue=mirrorQueue.catch(()=>{}).then(async()=>{
    if(!rollbackUnchanged())return false;
    const snapshot=await readMirrorSnapshot();
    if(!snapshot||!rollbackUnchanged())return false;
    const raw=snapshot.mirror??null,meta=snapshot.mirrorMeta;
    const matches=raw===restoredPayload&&(meta==null||(typeof raw==='string'&&meta.length===raw.length&&meta.checksum===mirrorChecksum(raw)));
-   return matches&&clearRecoveryJournal('rd_pending_revision');
+   return matches&&clearRecoveryJournal('rd_pending_revision')&&importDurableValues([['rd_pending_revision',null],['rd_pending_import',null]]);
   }).then(verified=>{
-   if(!verified){manualSaveFailed=true;notify('⚠ تطابق آینه و نسخه بازگردانده‌شده تأیید نشد؛ آینه و Journal برای بررسی حفظ شدند')}
+   if(!verified){recoveryWritesBlocked=true;manualSaveFailed=true;notify('⚠ تطابق آینه و نسخه بازگردانده‌شده تأیید نشد؛ آینه و Journal برای بررسی حفظ شدند')}
    persistenceStatus(false)
   }).catch(()=>{manualSaveFailed=true;persistenceStatus(false);notify('⚠ بررسی آینه ناموفق بود؛ Journal بازیابی محفوظ ماند')});
   // Never perform a destructive compensating mirror write for a rejected save.
@@ -3564,7 +3609,7 @@ $('fileInput').addEventListener('change',async e=>{
  finally{if(e.target.roomImportRequest===request){e.target.value='';delete e.target.dataset.importKind}}
 });
 let recoveryIncomplete=false;
-const conflictingRecoveryJournals=['rd_pending_revision','rd_pending_import'].every(key=>safeStorage.getItem(key)!==null);
+const conflictingRecoveryJournals=['rd_pending_revision','rd_pending_import'].every(recoveryJournalObserved);
 // N7: Profile persistence plus a valid rd_last alone does not prove
 // successful Revision commit. Later autosaves must preserve the full ledger.
 function committedRevisionContinuity(currentRaw,profilesRaw,expectedLast){
@@ -3585,31 +3630,49 @@ function committedRevisionContinuity(currentRaw,profilesRaw,expectedLast){
   return !!a&&!!b&&mirrorChecksum(JSON.stringify(profile))===expectedLast&&JSON.stringify(current.revisions)===JSON.stringify(profile.revisions);
  }catch(_){return false}
 }
+const revisionRaw=safeStorage.getItem('rd_pending_revision');
 const pendingRevision=readLocalJSON('rd_pending_revision',null,v=>validRecoveryJournal(v,'revision'));
 if(pendingRevision&&!conflictingRecoveryJournals){
- const revisionCommitted=pendingRevision.format===2&&Array.isArray(pendingRevision.expected)&&pendingRevision.expected.length===2&&pendingRevision.expected.every(p=>Array.isArray(p)&&p.length===2&&['rd_profiles','rd_last'].includes(p[0])&&typeof p[1]==='string'&&typeof safeStorage.getItem(p[0])==='string'&&mirrorChecksum(safeStorage.getItem(p[0]))===p[1]);
- const profileExpected=pendingRevision.format===2&&Array.isArray(pendingRevision.expected)&&pendingRevision.expected.some(([key,checksum])=>key==='rd_profiles'&&typeof safeStorage.getItem(key)==='string'&&mirrorChecksum(safeStorage.getItem(key))===checksum);
- const currentRaw=safeStorage.getItem('rd_last');
+ const revisionState=revisionDurableSnapshot(revisionRaw,pendingRevision);
+ const currentRaw=revisionState?.get('rd_last')??null,profileRaw=revisionState?.get('rd_profiles')??null;
+ const expected=pendingRevision.format===2?new Map(pendingRevision.expected):null;
+ const matches=(key,value)=>typeof value==='string'&&expected?.get(key)===mirrorChecksum(value);
  let currentValid=false;
  try{if(currentRaw){validateRoomDocument(JSON.parse(currentRaw));currentValid=true}}catch(_){}
+ const revisionCommitted=!!revisionState&&currentValid&&matches('rd_last',currentRaw)&&matches('rd_profiles',profileRaw);
+ const profileExpected=!!revisionState&&matches('rd_profiles',profileRaw);
  // A profile checksum plus any valid rd_last can mean a crash between
  // rd_profiles and rd_last. Bind continuation to the expected committed Profile.
- const continuedRevision=profileExpected&&currentValid&&committedRevisionContinuity(currentRaw,safeStorage.getItem('rd_profiles'),pendingRevision.expected.find(([key])=>key==='rd_last')?.[1]);
- if(pendingRevision.format===1){
+ const continuedRevision=profileExpected&&currentValid&&committedRevisionContinuity(currentRaw,profileRaw,expected?.get('rd_last'));
+ if(!revisionState){
+  recoveryIncomplete=true;recoveryWritesBlocked=true;manualSaveFailed=true;
+  notify('⚠ داده پایدار Revision در راه‌اندازی تأیید نشد؛ هیچ نسخه‌ای بازنویسی و هیچ Journal پاک نشد')
+ }else if(pendingRevision.format===1){
   // Legacy journals have no expected commit bytes. Never replay their undo
   // data over a possibly newer document or profile registry automatically.
   recoveryIncomplete=true;manualSaveFailed=true;
   notify('⚠ Journal قدیمی Revision فاقد مدرک Commit است؛ نسخه‌های فعلی و Journal برای بررسی حفظ شدند')
  }else if(revisionCommitted||continuedRevision){
-  if(!clearRecoveryJournal('rd_pending_revision'))recoveryIncomplete=true;
+  if(!importDurableValues([...revisionState])||!clearRecoveryJournal('rd_pending_revision')||!importDurableValues([['rd_pending_revision',null],['rd_pending_import',null]])){recoveryIncomplete=true;recoveryWritesBlocked=true;manualSaveFailed=true}
  }else if(pendingRevision.format===2&&currentValid){
   // Keep an unproven valid document and the recovery journal intact;
   // discarding either might lose later edits.
   recoveryIncomplete=true;manualSaveFailed=true;
   notify('⚠ اختلاف Revision و نقشه جاری؛ نقشه فعلی حفظ شد. ابتدا فایل فعلی را خروجی بگیرید و سپس بازیابی دستی انجام دهید')
  }else{
- let revisionRecovered=true;
- for(const [key,value] of pendingRevision.previous){if(!(value===null?safeStorage.removeItem(key):safeStorage.setItem(key,value)))revisionRecovered=false}
+ const previous=new Map(pendingRevision.previous);
+  // A third-state Profile or malformed independent drawing is not authority
+  // to replay old bytes. Restore only an absent/known transaction state.
+  let revisionRecovered=importDurableValues([...revisionState])&&
+   (currentRaw===null||currentRaw===previous.get('rd_last')||matches('rd_last',currentRaw))&&
+   (profileRaw===previous.get('rd_profiles')||matches('rd_profiles',profileRaw));
+  if(revisionRecovered){
+   const ownership=[['rd_pending_revision',revisionRaw],['rd_pending_import',null]];
+   for(const [key,value] of pendingRevision.previous){
+    if(!importDurableValues(ownership)||!(value===null?safeStorage.removeItem(key):safeStorage.setItem(key,value))){revisionRecovered=false;break}
+   }
+   revisionRecovered=revisionRecovered&&importDurableValues([...previous,...ownership]);
+  }
  if(revisionRecovered){
   // Local rollback does not repair a possibly committed failed mirror.
   // Keep the intent across reloads until explicit export/review resolves it.
@@ -3682,8 +3745,8 @@ if(recoveryJournalPending()){
 }
 // Explicit, non-destructive recovery acknowledgement for ambiguous journals.
 function offerPendingJournalReview(){
- const keys=['rd_pending_import','rd_pending_revision'].filter(key=>safeStorage.getItem(key)!==null);
- if(!keys.length)return;
+ const journalKeys=['rd_pending_import','rd_pending_revision'];
+ if(!journalKeys.some(recoveryJournalObserved))return;
  const btn=document.createElement('button');
  btn.type='button';btn.textContent='بررسی بازیابی‌های معلق';
  btn.style.cssText='position:fixed;bottom:130px;right:12px;z-index:10001;padding:12px;background:#723b38;color:white;border:1px solid white;border-radius:8px';
@@ -3691,44 +3754,51 @@ function offerPendingJournalReview(){
  btn.addEventListener('click',async()=>{
   if(btn.disabled)return;btn.disabled=true;
   try{
-  const captured=Object.fromEntries(keys.map(key=>[key,safeStorage.getItem(key)]));
+  const captured=Object.fromEntries(journalKeys.map(key=>[key,safeStorage.getItem(key)]));
+  const keys=journalKeys.filter(key=>captured[key]!==null);
   const editorDocument=doc,editorEpoch=documentEpoch,editorRaw=JSON.stringify(doc),editorTypes=JSON.stringify(types),editorCatalog=JSON.stringify(catalog),editorDrafts=JSON.stringify(svgDrafts);
   const editorUnchanged=()=>doc===editorDocument&&documentEpoch===editorEpoch&&JSON.stringify(doc)===editorRaw&&JSON.stringify(types)===editorTypes&&JSON.stringify(catalog)===editorCatalog&&JSON.stringify(svgDrafts)===editorDrafts;
   const local=safeStorage.getItem('rd_last'),profilesRaw=safeStorage.getItem('rd_profiles');
-  const related=Object.fromEntries(['rd_types','rd_catalog','rd_svg_drafts','rd_shortcuts','rd_import_committed'].map(key=>[key,safeStorage.getItem(key)]));
+  const related=Object.fromEntries(['rd_types','rd_catalog','rd_svg_drafts','rd_shortcuts','rd_import_committed','rd_save_generation'].map(key=>[key,safeStorage.getItem(key)]));
+  const reviewedValues=()=>[...Object.entries(captured),...Object.entries(related),['rd_last',local],['rd_profiles',profilesRaw]];
+  const directEvidence=captureRecoveryDirectValues(reviewedValues().map(([key])=>key));
+  const localProven=directEvidence.failedKeys.length===0&&reviewedValues().every(([key,value])=>directEvidence.values[key]===value);
+  const directUnchanged=()=>importDurableValues(reviewedValues());
   const mirrorSnapshot=await mirrorQueue.catch(()=>{}).then(()=>readMirrorSnapshot());
   if(!mirrorSnapshot&&!confirm('خواندن نسخه آینه ممکن نشد؛ بسته فقط شامل اطلاعات در دسترس خواهد بود. پاک‌سازی Journal تا خواندن آینه مجاز نیست. خروجی ناقص تهیه شود؟'))return;
   const {mirror,mirrorMeta}=mirrorSnapshot||{};
   // Abort stale reviews before presenting a bundle or clearing any journal.
-  const unchanged=()=>editorUnchanged()&&keys.every(key=>safeStorage.getItem(key)===captured[key])&&safeStorage.getItem('rd_last')===local&&safeStorage.getItem('rd_profiles')===profilesRaw&&Object.entries(related).every(([key,value])=>safeStorage.getItem(key)===value);
+  const unchanged=()=>editorUnchanged()&&journalKeys.every(key=>safeStorage.getItem(key)===captured[key])&&safeStorage.getItem('rd_last')===local&&safeStorage.getItem('rd_profiles')===profilesRaw&&Object.entries(related).every(([key,value])=>safeStorage.getItem(key)===value);
   if(!unchanged()){notify('اطلاعات در حین بررسی تغییر کردند؛ دوباره بررسی کنید');return}
   const inspect=raw=>{if(typeof raw!=='string')return {present:false};try{const parsed=validateRoomDocument(JSON.parse(raw));return {present:true,valid:!!parsed,id:parsed?.id??null,revision:parsed?.revision??null,checksum:mirrorChecksum(raw)}}catch(_){return {present:true,valid:false,checksum:mirrorChecksum(raw)}}};
   const localInfo=inspect(local),mirrorInfo=inspect(mirror);
   const metaMatches=mirrorMeta==null||(mirrorInfo.present&&mirrorMeta.length===mirror.length&&mirrorMeta.checksum===mirrorInfo.checksum);
   const same=localInfo.present&&mirrorInfo.present&&local===mirror;
-  const summary='LocalStorage: '+JSON.stringify(localInfo)+'\nIndexedDB: '+JSON.stringify({...mirrorInfo,metadataValid:!!mirrorSnapshot&&metaMatches,readFailed:!mirrorSnapshot})+'\nیکسان: '+same+'\nهیچ نسخه‌ای خودکار انتخاب یا جایگزین نمی‌شود.';
+  const summary='LocalStorage (نمای خواندن): '+JSON.stringify(localInfo)+'\nIndexedDB: '+JSON.stringify({...mirrorInfo,metadataValid:!!mirrorSnapshot&&metaMatches,readFailed:!mirrorSnapshot})+'\nیکسان: '+same+'\nتطابق مستقیم داده محلی: '+localProven+'\nهیچ نسخه‌ای خودکار انتخاب یا جایگزین نمی‌شود.';
   if(!confirm(summary+'\n\nبسته بازیابیِ اطلاعات در دسترس را صادر می‌کنید؟'))return;
   if(!unchanged()){notify('اطلاعات تغییر کردند؛ دوباره بررسی کنید');return}
   const preservedMirror=await mirrorOperation('readonly',undefined,'preserved-before-v325');
-  const bundle={preservedMirror,format:3,exportedAt:new Date().toISOString(),local,profiles:profilesRaw,related,mirror,mirrorMeta,mirrorReadFailed:!mirrorSnapshot,journals:captured,currentEditor:{doc:JSON.parse(editorRaw),types:JSON.parse(editorTypes),catalog:JSON.parse(editorCatalog),svgDrafts:JSON.parse(editorDrafts)}};
-  if(!await file(JSON.stringify(bundle,null,2),'roomdesigner-pending-recovery.json'))return;
+  const bundle={preservedMirror,format:3,exportedAt:new Date().toISOString(),local,profiles:profilesRaw,related,mirror,mirrorMeta,mirrorReadFailed:!mirrorSnapshot,journals:captured,durableLocal:directEvidence.values,localReadFailedKeys:directEvidence.failedKeys,localProven,currentEditor:{doc:JSON.parse(editorRaw),types:JSON.parse(editorTypes),catalog:JSON.parse(editorCatalog),svgDrafts:JSON.parse(editorDrafts)}};
+  const outcome=await file(JSON.stringify(bundle,null,2),'roomdesigner-pending-recovery.json');
+  if(outcome!==true&&outcome!=='requested')return;
   if(!mirrorSnapshot){notify('بسته اطلاعات در دسترس صادر شد؛ Journal تا خواندن موفق آینه حفظ می‌شود');return}
+  if(!localProven||!directUnchanged()){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('بسته اطلاعات موجود صادر شد؛ تطابق مستقیم داده‌های محلی تأیید نشد و هیچ Journal پاک نمی‌شود');return}
   if(!confirm('آیا اطلاعات و Journalها را در فایل بازیابی بررسی و ذخیره کرده‌اید؟ بدون تأیید، هیچ نشانگری پاک نخواهد شد.'))return;
   const reviewedMirror=await mirrorQueue.catch(()=>{}).then(()=>readMirrorSnapshot());
   if(!reviewedMirror||!sameMirrorPair(mirrorSnapshot,reviewedMirror)){notify('نسخه آینه پس از بررسی تغییر کرده است؛ Journal حفظ شد');return}
-  if(!unchanged()){notify('وضعیت ذخیره‌سازی تغییر کرده؛ دوباره خروجی بگیرید');return}
+  if(!unchanged()||!directUnchanged()){notify('وضعیت ذخیره‌سازی تغییر کرده؛ دوباره خروجی بگیرید');return}
   for(const key of keys){
    if(safeStorage.getItem(key)!==captured[key]){notify('وضعیت '+key+' تغییر کرده است؛ دوباره بررسی کنید');continue}
    if(!unchanged()){notify('اطلاعات جاری تغییر کرده‌اند؛ بررسی جدید لازم است');break}
    if(!confirm('فقط نشانگر '+key+' پاک شود؟ داده‌های فعلی و نسخه آینه تغییر نمی‌کنند؛ بازیابی خودکار این Journal متوقف می‌شود.'))continue;
    if(!unchanged()){notify('اطلاعات پس از تأیید تغییر کردند؛ عملیات متوقف شد');break}
    const latestMirror=await mirrorQueue.catch(()=>{}).then(()=>readMirrorSnapshot());
-   if(!latestMirror||!sameMirrorPair(mirrorSnapshot,latestMirror)||!unchanged()){notify('اطلاعات یا آینه تغییر کرده‌اند؛ Journal حفظ شد');break}
-   if(key==='rd_pending_import'&&!importDurableValues([...Object.entries(captured),...Object.entries(related),['rd_last',local],['rd_profiles',profilesRaw],['rd_pending_revision',captured.rd_pending_revision??null]])){notify('داده پایدار بسته بازیابی تأیید نشد؛ Journal ورود محفوظ ماند');continue}
-    if(!clearRecoveryJournal(key)){notify('پاک‌سازی '+key+' ناموفق بود');continue}
+   if(!latestMirror||!sameMirrorPair(mirrorSnapshot,latestMirror)||!unchanged()||!directUnchanged()){notify('اطلاعات یا آینه تغییر کرده‌اند؛ Journal حفظ شد');break}
+   if(!clearRecoveryJournal(key)){notify('پاک‌سازی '+key+' ناموفق بود');break}
    captured[key]=null;
+   if(!directUnchanged()){recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('پاک‌سازی پایدار Journal تأیید نشد؛ وضعیت دوباره بررسی شود');break}
   }
-  if(!keys.some(key=>safeStorage.getItem(key)!==null)){
+  if(!recoveryJournalPending()&&importDurableValues(journalKeys.map(key=>[key,null]))){
    // This session skipped startup conflict protection. Re-run it before enabling any writes.
    recoveryWritesBlocked=true;safeStorage.crossStoreWriteBlocked=true;manualSaveFailed=true;persistenceStatus(false);
    btn.remove();

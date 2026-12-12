@@ -4,7 +4,7 @@ const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 function range(a,b){const i=src.indexOf(a),j=src.indexOf(b,i+a.length);assert.ok(i>=0&&j>i,a);return src.slice(i,j)}
 const safe=range('const safeStorage = {','\n\nrecoveryWritesBlocked=');
 const checksumSource=range('function mirrorChecksum(','// V404-R:');
-const helpers=range('function recoveryJournalPending()','function validRecoveryJournal(');
+const helpers=range('function recoveryJournalPending()','async function saveLocal(');
 const save=range('function saveAuto(){','// Read-only detection:');
 const checksum=new Function(checksumSource+';return mirrorChecksum')();
 function harness(options={}){
