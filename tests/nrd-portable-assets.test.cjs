@@ -20,7 +20,7 @@ function harness({local={},published={},current=drawing('current','stock-svg'),f
  storage.set('rd_svg_drafts',JSON.stringify(drafts));
  storage.set('rd_last',JSON.stringify(current));
  ctx=vm.createContext({
-  Map,Set,JSON,Array,Math,Number,Object,Error,String,structuredClone,
+  Map,Set,JSON,Array,Math,Number,Object,Error,String,structuredClone,uid:()=> 'xportable-fixture-001',
   doc:current,types:{ethernet:{name:'Ethernet',color:'#123456'}},catalog:[{name:'Device',kind:'custom',ports:[]}],
   svgDrafts:drafts,svgLibrary:{assets:{...published}},SvgLibraryBuiltin:{assets:{...published},manifest:{symbols:[]}},
   EquipmentCatalogBuiltin:{iconAliases:{}},svgReferenceCache:new Map(),

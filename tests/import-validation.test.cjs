@@ -16,7 +16,7 @@ function harness(){
  const state={writes:[],messages:[],fitCalls:[],failRender:false,failStorage:false,cancelled:[],confirmations:[],reads:0,handler:null,stored:new Map()};
  const nodes={fileInput:{addEventListener:(_event,handler)=>state.handler=handler}};
  const context=vm.createContext({
-  console,JSON,Map,Set,Number,Object,Array,Error,Math,structuredClone,
+  console,JSON,Map,Set,Number,Object,Array,Error,Math,structuredClone,uid:()=> 'ximport-fixture-001',
   RoomConnections:{normalizeTypes:x=>x,resetDocument:x=>x,resetCatalog:x=>x,version:undefined},RoomEquipment:{cleanDocument:x=>x,cleanCatalog:x=>x,release:'test',isArchitecture:()=>false},LightingModel:{isSwitch:()=>false},normalizeSvgReferences:()=>{},configurablePorts:()=>false,
   $:id=>nodes[id],defaults:{ethernet:{name:'Ethernet',color:'#17b77f'}},
   safeStorage:{getItem:key=>state.stored.get(key)??null,setItem:(key,value)=>{state.writes.push([key,value]);if(state.failStorage)return false;state.stored.set(key,value);return true},removeItem:key=>{state.stored.delete(key);return true}},

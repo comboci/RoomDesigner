@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V449",
+  "current_source_release": "V450",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2161,6 +2161,12 @@
       "date": "2026-12-12",
       "summary": "ممیزی تصویری ۱۳ مدل دارای عکس و اصلاح هشت مدل با SVG نسخه‌دار.",
       "evidence": "audit/designer-handoff-v449-visual-2026-12-12.md"
+    },
+    {
+      "version": "V450",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-03: import transaction ownership, dependent-store verification, strict primary save, canonical imported types.",
+      "evidence": "audit/designer-handoff-v450-nrd-recovery-2026-12-12.md"
     }
   ],
   "records": [
@@ -13553,14 +13559,15 @@
     }
   ],
   "current_release_gate": {
-    "release": "V449",
-    "source_status": "SOURCE_FIXED_PARTIAL_REFERENCE_PENDING",
-    "runtime_status": "ISOLATED_MODEL_CHECKS_PASS; BROWSER_CORELDRAW_OWNER_PENDING",
-    "audit": "audit/designer-handoff-v449-visual-2026-12-12.md"
+    "release": "V450",
+    "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
+    "runtime_status": "FULL_NODE_BROWSER_INDEXEDDB_OWNER_PENDING",
+    "audit": "audit/designer-handoff-v450-nrd-recovery-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V450: full Node/browser tests, real IndexedDB failure/reload and actual designer NRD cross-browser portable SVG round-trip remain pending; preserve V449 visuals.",
       "V449 stage 2: 13 reference-photo faces inspected; corrected 8 models. Owner visual comparison in Runtime; CR4R-AL-L.jpg, 9R-AL-L.jpg still required. Stage 3: actual Save/Open NRD, legacy import, fresh profile and storage guards.",
       "V448: test actual designer NRD containing CAD geometry and fresh browser/device transfer, native picker, legacy revisions and invalid file rollback; V447 product reference acceptance and CorelDRAW remain pending.",
       "V424-R: verify slow NRD import following New, actual edit protection, and unchanged inherited portable SVG/import assertions independently.",
