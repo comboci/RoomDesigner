@@ -1,0 +1,16 @@
+# V451 — RD-AUD-03B: emergency portable NRD export independence
+
+Baseline: 800207706dab4b67d897a21e8ad23dde3da3fb25 (V450). Source fix with scoped native Node and Chromium DOM validation; full runtime acceptance pending.
+
+## RD451-01 — Emergency export depended on the failed storage it was intended to rescue
+V450 buildPortableRoomEnvelope() normalized live doc/types/catalog with persist=true. A new inline SVG or pending registry required a successful rd_svg_drafts write, so an unavailable/full/blocked store prevented emergency NRD export. Even a successful export mutated the live drawing and catalog; a missing resource discovered later could leave earlier normalization committed despite failed export.
+
+V451 clones the payload, stages SVG references in a temporary registry (persist:false), and resolves those staged resources into the same portable/v1 asset package. No LocalStorage write or editor mutation is needed. The staged registry is discarded after export; missing/unsafe resources still fail closed, historical inline SVG is retained, and destination collision handling is unchanged. Normal save/import/recovery/IndexedDB behavior, all V450 transaction changes, V449 vector assets and rendering code are untouched.
+
+## Executed evidence
+- Node v22.16.0, native node --test on the committed seven-case test file against extracted source functions. V450: 1 pass / 6 fail. V451: 7 pass / 0 fail. Source extracts matched GitHub UTF-16 FNV-1a checksum and length: V450 portable block 7129 / 311f3007; V451 7583 / c3116719; mirrorChecksum 200 / 7f21d7c0; safeStorage 1305 / 70abf07b. Node harness uses synthetic storage and SVG parser. Covers write denial, no mutation on success/failure, pending registry, detached payload, clean destination staging, collision remapping, stock references and retained historical SVG. The locally executed test bytes match the committed file (5567 / a820d970).
+- System Chromium 144.0.7559.96 via Python Playwright, actual DOMParser/XMLSerializer and extracted production SVG sanitizer (3879 / ff4da405 with original CRLF), actual safeStorage wrapper, simulated 5 MiB storage / write gate. V450: simulated quota and blocked storage both failed with SVG registry persistence error. V451: both passed with zero export writes; a separate blank browser context staged both exported assets and retained historical inline SVG (3/3 scoped scenarios). The scenario function is from the committed browser test (5506 / a72ed430). This is NOT a native LocalStorage quota or full app/browser result.
+- 2 nonempty inline scripts and both new test files compiled as JavaScript. No deploy and no intentional Actions run.
+
+## Blockers / pending acceptance
+Direct GitHub clone failed with DNS resolution error; project npm dependencies (acorn, jsdom, fake-indexeddb, Node Playwright) were unavailable locally. Chromium navigation returned ERR_BLOCKED_BY_ADMINISTRATOR for test HTTP, loopback and local-file pages. Therefore full npm test, native browser test runner, real quota exhaustion, IndexedDB mirror and crash/reload, actual designer NRD, end-to-end file picker/Save/Open and transfer across real browser profiles/devices are NOT_RUN. The browser test is added for a runner with origin access; no production/browser data was used. No assertion of complete data-loss prevention or production acceptance.
