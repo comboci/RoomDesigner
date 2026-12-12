@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V446",
-    "project_evolution_version": "V446",
+    "software_version": "V458",
+    "project_evolution_version": "V458",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V457",
+  "current_source_release": "V458",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2209,6 +2209,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04C: numeric Revision retention, archive context guards, atomic rejected-journal shadow rollback and subsumed timer cleanup.",
       "evidence": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
+    },
+    {
+      "version": "V458",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04D: prove Revision journal continuation after later Autosave/Save As mirror; scoped Stage 4 closure, runtime pending.",
+      "evidence": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
     }
   ],
   "records": [
@@ -9835,6 +9841,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
+    },
+    {
+      "id": "RD458-REVISION-AUTOSAVE-CONTINUITY",
+      "record_type": "professional-audit",
+      "module": "Revision / Undo / Redo / History / Archive / Autosave",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; RD-AUD-04D; V457",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V458",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "مأموریت RD-AUD-04D را از HEAD واقعی V457 اجرا کن؛ ممیزی نهایی و یکپارچه مرحله چهارم Revision/Undo/Redo/History/Archive، Restore/Edit/Save، مدیریت حافظه، Retention، Save As، Quota، حفظ منابع تاریخی و تداخل Autosave و Recovery؛ Regression V450–V457 و فقط با اصلاح معتبر V458 روی main؛ گزارش PASS/FAIL/NOT_RUN؛ حفظ V449 و Closure مرحله سوم؛ بدون Deploy یا اجرای عمدی Actions.",
+      "assistant_interpretation": "Fix the reproduced superseded Revision journal only after anchored durable continuation is proven. Preserve graphics, prior closure and runtime gates.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "135_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12039,6 +12061,18 @@
       "remaining_risks": [
         "Native full suite, actual archive file integrity/reopen, real browser quota, IndexedDB/crash and actual large NRD acceptance pending. Stage 3 runtime gate stays open."
       ]
+    },
+    {
+      "id": "RD458-REVISION-AUTOSAVE-CONTINUITY-ANALYSIS",
+      "record_id": "RD458-REVISION-AUTOSAVE-CONTINUITY",
+      "created_at": "2026-12-12",
+      "module": "Revision / Autosave / Recovery",
+      "problem": "Later Autosave supersedes the exact Revision mirror generation; the old journal remains even after successful continued save.",
+      "decision": "Accept continuation only when the committed Profile matches original expected checksum, identity and full ledger are unchanged, actual durable bytes match and latest mirror succeeds. Preserve all rejection paths and historical data.",
+      "remaining_risks": [
+        "Native suite, real browser quota, actual IndexedDB abort/crash/reload, archive picker and real NRD reopen, browser heap, visual and owner runtime acceptance remain NOT_RUN.",
+        "Stage 3 runtime remains pending; Stage 4 closure is source-scoped only."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13850,17 +13884,27 @@
       ],
       "description": "حفاظت ترتیب Revision و آرشیو، کنترل زمینه تأیید، حذف Journal موقت نامعتبر و کاهش کپی حافظه.",
       "verification": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
+    },
+    {
+      "version": "V458",
+      "date": "2026-12-12",
+      "findings": [
+        "RD458-REVISION-AUTOSAVE-CONTINUITY"
+      ],
+      "description": "رفع تداخل Autosave بعد از Revision و Save As با Journal، با اثبات تطابق کامل Profile و تاریخچه و آینه؛ Closure محدود به سورس.",
+      "verification": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V457",
+    "release": "V458",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
-    "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
+    "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
+    "audit": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V458 RD-AUD-04D: source-scoped closure, 135/135 V8 checks; actual native suite/browser/quota/IndexedDB/reopen of archives, large NRD, V449 visual runtime and owner acceptance NOT_RUN. Stage 3 runtime remains pending.",
       "V457 RD-AUD-04C: complete stage 4 integration/closure; native suite, actual archive reopen and retention under quota/IndexedDB crash, real browser large NRD and stage 3 runtime remain pending.",
       "V456 RD-AUD-04B: validate actual archive/retention and restore-save cycle under quota/IndexedDB failure; native/browser/large designer NRD and stage 3 runtime remain pending.",
       "V455 RD-AUD-04 checkpoint: continue Revision restore UI, archive/retention, history resource budget and full runtime validation. Stage 3 closure stays scoped; real Node/browser/IndexedDB and designer NRD remain pending.",

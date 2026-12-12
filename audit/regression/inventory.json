@@ -2417,6 +2417,195 @@
       "binary": false
     },
     {
+      "path": "assets/svg/equipment/rd447-al-nine-socket-fixed.svg",
+      "blob_sha": "1ef9d6251eddf0238d33927eb6a201797813c710",
+      "mode": "100644",
+      "bytes": 338,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd447-al-nine-socket-real.svg",
+      "blob_sha": "4a8f13584254419fb0645406988e692907f9b69c",
+      "mode": "100644",
+      "bytes": 1117,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd447-command-unconfirmed.svg",
+      "blob_sha": "85dfb94eead8308bf754e7d1bca17773d3725877",
+      "mode": "100644",
+      "bytes": 145,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-8r-almas-landscape.svg",
+      "blob_sha": "bb762bd3ec77e2450666bd5948ee636af6940aa1",
+      "mode": "100644",
+      "bytes": 2562,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-8r-at-socket-atlas.svg",
+      "blob_sha": "f3c62e20c775abb0932cfde84d6eef051b55797a",
+      "mode": "100644",
+      "bytes": 2991,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-al-four-socket-almas.svg",
+      "blob_sha": "0123d64b1c572fc1e46138d90318ce22d32465cf",
+      "mode": "100644",
+      "bytes": 1390,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-al-four-socket-fixed.svg",
+      "blob_sha": "f5fb145f5f83dc0f481d7cce00c4b5dce11215b3",
+      "mode": "100644",
+      "bytes": 351,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-bsp12tl-almas.svg",
+      "blob_sha": "b108ea3339cb0ca50913fc3b7f1109250d3c2164",
+      "mode": "100644",
+      "bytes": 2975,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-bsp12tl-fixed.svg",
+      "blob_sha": "9ec1c7b930b47ecb6460b3236623ec14b516037e",
+      "mode": "100644",
+      "bytes": 167,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-bsp9tl-almas.svg",
+      "blob_sha": "e471f2b8b33fd7e9f4353d624bf6a979af9feb15",
+      "mode": "100644",
+      "bytes": 2278,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-bsp9tl-fixed.svg",
+      "blob_sha": "ff95b22142121e437a5033bf0f6c4631ed61b5a8",
+      "mode": "100644",
+      "bytes": 167,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-curtain-full-outward.svg",
+      "blob_sha": "93fa3f3e24d86596063e100ea1f6d944fa561245",
+      "mode": "100644",
+      "bytes": 310,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-curtain-split-inward.svg",
+      "blob_sha": "fe1a17c1c95e1569da6e2f8a68e908878f18a780",
+      "mode": "100644",
+      "bytes": 300,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-doorbell-fi-bp-firoozeh.svg",
+      "blob_sha": "12153562c771613bd5f36b1d09d1bb379bccb8a1",
+      "mode": "100644",
+      "bytes": 4844,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-doorbell-fi-bp-fixed.svg",
+      "blob_sha": "46c09a90e71303867713b8fe7015dc3f12496d4b",
+      "mode": "100644",
+      "bytes": 3590,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-lit-bulb.svg",
+      "blob_sha": "76d03670793c6d645dac17b76bcfbb95087901ff",
+      "mode": "100644",
+      "bytes": 346,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-power-outline.svg",
+      "blob_sha": "456acf6462633f94f3dfb14965ce8ac09c827ea2",
+      "mode": "100644",
+      "bytes": 277,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-tmp7sec-3r-almas.svg",
+      "blob_sha": "b51cbedcd0a20cce1e1c78718fffdcd08dfe581b",
+      "mode": "100644",
+      "bytes": 4348,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-tmp7sec-3r-fixed.svg",
+      "blob_sha": "5c8c0ff6a50648278cc7b168f6b3c83df546b12f",
+      "mode": "100644",
+      "bytes": 2977,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-tmp7sec-4l-almas.svg",
+      "blob_sha": "da448e06f6d7eccbd96642fdf472efd93614298d",
+      "mode": "100644",
+      "bytes": 3955,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "assets/svg/equipment/rd449-tmp7sec-4l-fixed.svg",
+      "blob_sha": "5c8c0ff6a50648278cc7b168f6b3c83df546b12f",
+      "mode": "100644",
+      "bytes": 2977,
+      "lines": 1,
+      "category": "source_or_configuration",
+      "binary": false
+    },
+    {
       "path": "assets/svg/lighting/bulb.svg",
       "blob_sha": "81e8dcce7205b021f26272d64d550e82b14294b3",
       "mode": "100644",
@@ -4379,6 +4568,51 @@
       "binary": false
     },
     {
+      "path": "audit/designer-handoff-v447-2026-12-12.md",
+      "blob_sha": "0a802e6550fe1e2ab153e62636a5566064f372fc",
+      "mode": "100644",
+      "bytes": 2653,
+      "lines": 20,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/designer-handoff-v448-nrd-2026-12-12.md",
+      "blob_sha": "28979bca0943c41e1d3618f37b270e20eeb4935c",
+      "mode": "100644",
+      "bytes": 1915,
+      "lines": 13,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/designer-handoff-v449-visual-2026-12-12.md",
+      "blob_sha": "19548b6c03e86892f6ce24048c652c9c2fdb9c71",
+      "mode": "100644",
+      "bytes": 3309,
+      "lines": 24,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/designer-handoff-v450-nrd-recovery-2026-12-12.md",
+      "blob_sha": "35bdd39a46f3e11644bbe2d5908deb50d100d08d",
+      "mode": "100644",
+      "bytes": 3340,
+      "lines": 22,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/designer-handoff-v451-nrd-export-2026-12-12.md",
+      "blob_sha": "b325ce3343a7d7e1e280f17e38c76f20cadaeacd",
+      "mode": "100644",
+      "bytes": 3345,
+      "lines": 16,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/export-status-v400-2026-11-20.md",
       "blob_sha": "d11289118684fa458bb498ad2923a2e5505ed8e5",
       "mode": "100644",
@@ -4591,6 +4825,42 @@
       "mode": "100644",
       "bytes": 1443,
       "lines": 6,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04-v455-history-transaction-2026-12-12.md",
+      "blob_sha": "f7b1408d2e72fd774d8ab292a61acc457a483af4",
+      "mode": "100644",
+      "bytes": 6472,
+      "lines": 38,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04b-v456-revision-restore-memory-2026-12-12.md",
+      "blob_sha": "79ab8f1393f3d6156cf804b9f54c932275557636",
+      "mode": "100644",
+      "bytes": 4608,
+      "lines": 19,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md",
+      "blob_sha": "5bb48b8a198f53ef79148fda6880724d0be3192d",
+      "mode": "100644",
+      "bytes": 4880,
+      "lines": 21,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md",
+      "blob_sha": "bb33f6d5027c99eb0ad436fdd02399b1a3d39837",
+      "mode": "100644",
+      "bytes": 4763,
+      "lines": 34,
       "category": "reference_or_binary",
       "binary": false
     },
@@ -5036,6 +5306,33 @@
       "binary": false
     },
     {
+      "path": "audit/rd-aud-03c-v452-mirror-rollback-2026-12-12.md",
+      "blob_sha": "8d603bb89de8f5df94d0e71d2613953811db05af",
+      "mode": "100644",
+      "bytes": 6468,
+      "lines": 31,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/rd-aud-03d-v453-project-transition-2026-12-12.md",
+      "blob_sha": "6db5d1abc1e13a582233476b177c5888396d21c6",
+      "mode": "100644",
+      "bytes": 6505,
+      "lines": 37,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/rd-aud-03e-v454-save-open-closure-2026-12-12.md",
+      "blob_sha": "81f5a77e7325f67f9c802c7cb96b3bc691487741",
+      "mode": "100644",
+      "bytes": 5985,
+      "lines": 46,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/regression/POLICY.md",
       "blob_sha": "bfa6b65204edaf5ff9588ebf6d8f359bcd0e437d",
       "mode": "100644",
@@ -5082,28 +5379,28 @@
     },
     {
       "path": "data/equipment-catalog-builtin.js",
-      "blob_sha": "8c282bf2d704a7bea567f859056ce58eb8a8e1d5",
+      "blob_sha": "cf8d29228cdeb7bd64496483891a450a528ee675",
       "mode": "100644",
-      "bytes": 77916,
+      "bytes": 80984,
       "lines": 1,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/equipment-catalog.json",
-      "blob_sha": "d7dc446a244fade29719878e5daa65d40a798ca9",
+      "blob_sha": "71806ca15b3e6282d5ee50627503c6666fbf048d",
       "mode": "100644",
-      "bytes": 143906,
-      "lines": 6124,
+      "bytes": 148779,
+      "lines": 6314,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/equipment-svg-map.json",
-      "blob_sha": "1c0c234b14fcb44bd8b4b56a4d02ac1c10125cb9",
+      "blob_sha": "2941a374e65ea5414200c9d2c816d86ea28422b3",
       "mode": "100644",
-      "bytes": 2744,
-      "lines": 79,
+      "bytes": 3252,
+      "lines": 88,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5118,19 +5415,19 @@
     },
     {
       "path": "data/svg-library-builtin.js",
-      "blob_sha": "00d51a86fbd7a3f6ac067a69291b76645dd88eee",
+      "blob_sha": "0eac5681ae0f74219e20aa9fe8cf79c72682f562",
       "mode": "100644",
-      "bytes": 2161426,
+      "bytes": 2210476,
       "lines": 2,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "data/svg-library.json",
-      "blob_sha": "c47be27a1b9507dc0f2ab14875f2ad1631b641bf",
+      "blob_sha": "dc958445211d458709d58ffc49c97d69d5bcbf85",
       "mode": "100644",
-      "bytes": 88475,
-      "lines": 2958,
+      "bytes": 97473,
+      "lines": 3228,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5172,10 +5469,10 @@
     },
     {
       "path": "equipment-release.js",
-      "blob_sha": "d49f51e5fef4b77b3dce8ea897657e5981d6d46c",
+      "blob_sha": "5af2a049d330dc241d58d41763e4934ec573eb7f",
       "mode": "100644",
-      "bytes": 23628,
-      "lines": 119,
+      "bytes": 24298,
+      "lines": 121,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5190,25 +5487,25 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "c3d00ab579f7c2951a56163767bee98d4352da67",
+      "blob_sha": "8c31801d50eb753769d69463ac1fe59d1650a426",
       "mode": "100644",
-      "bytes": 672888,
-      "lines": 4265,
+      "bytes": 688466,
+      "lines": 4453,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "lighting-model.js",
-      "blob_sha": "b6c6a76dda1be49787509208841f3ee45e302421",
+      "blob_sha": "ec6b12ecb5051edd44499d053c94d94beb1048e2",
       "mode": "100644",
-      "bytes": 12817,
+      "bytes": 12872,
       "lines": 67,
       "category": "source_or_configuration",
       "binary": false
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "24f04d79ac081eff3eea0fe6bf7499e60cc7e84a",
+      "blob_sha": "634562ad9f048a8d778895c540eb04d1fbae30c6",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5217,7 +5514,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "f62f15326e0645f1a011a42e2b6ece01060ff135",
+      "blob_sha": "1c1c5b4220974e48f2eed915c91118aaa597ce0d",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5235,10 +5532,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "969bae3a5ac63963ba3f1785208cd939869d2da1",
+      "blob_sha": "02a15111b457fdc2a46e04b362bb32f6b12c1249",
       "mode": "100644",
-      "bytes": 928715,
-      "lines": 13514,
+      "bytes": 960295,
+      "lines": 14053,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5576,6 +5873,15 @@
       "binary": false
     },
     {
+      "path": "tests/designer-handoff-v447.test.cjs",
+      "blob_sha": "b39a3187b43e37ecf9d082254e7383e9e293769a",
+      "mode": "100644",
+      "bytes": 3632,
+      "lines": 34,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
       "path": "tests/desktop-wheel-pan.browser.test.cjs",
       "blob_sha": "c1902724083b780887780e0b243d9d7a3b68074b",
       "mode": "100644",
@@ -5766,9 +6072,9 @@
     },
     {
       "path": "tests/dxf-import-transaction.test.cjs",
-      "blob_sha": "d0976834c41b654875102e39f2dabeb3073d80d5",
+      "blob_sha": "6948cc72945f0487d71bfe8c492a06a5ec276c0c",
       "mode": "100644",
-      "bytes": 5122,
+      "bytes": 5167,
       "lines": 105,
       "category": "test_source_static_only",
       "binary": false
@@ -5999,6 +6305,15 @@
       "binary": false
     },
     {
+      "path": "tests/history-transaction-v455.test.cjs",
+      "blob_sha": "b42e635ac7d734c708b1e39b866a67747a1a26d1",
+      "mode": "100644",
+      "bytes": 7642,
+      "lines": 51,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
       "path": "tests/hotel-svg.browser.test.cjs",
       "blob_sha": "b6036da19cc5a4222759d2ba6385cf9cbdc4adc3",
       "mode": "100644",
@@ -6009,10 +6324,10 @@
     },
     {
       "path": "tests/import-validation.test.cjs",
-      "blob_sha": "e1cd60c8e6fd65350e2da719c7e654665a890476",
+      "blob_sha": "2e814c2f43cd1ca74f870113c632cdb5b403fa25",
       "mode": "100644",
-      "bytes": 8890,
-      "lines": 111,
+      "bytes": 11139,
+      "lines": 140,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6153,10 +6468,10 @@
     },
     {
       "path": "tests/migration-revision-v408.test.cjs",
-      "blob_sha": "76f2332b0d90a6e7aa5f5dbc429c5061f31c1e8c",
+      "blob_sha": "2b1bfac0b74bdc5df2bbca0a982c8a925cd6a755",
       "mode": "100644",
-      "bytes": 3975,
-      "lines": 51,
+      "bytes": 4079,
+      "lines": 52,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6171,9 +6486,9 @@
     },
     {
       "path": "tests/mobile-catalog-variant-labels.browser.test.cjs",
-      "blob_sha": "96a4184c6b239fc6f4a07238bfa718ebd2e3e1c9",
+      "blob_sha": "58f07d1a53c85b5265351f294e5312534bbc78de",
       "mode": "100644",
-      "bytes": 4173,
+      "bytes": 4198,
       "lines": 50,
       "category": "test_source_static_only",
       "binary": false
@@ -6207,19 +6522,46 @@
     },
     {
       "path": "tests/nrd-import-autosave.browser.test.cjs",
-      "blob_sha": "19367cb36f589fe4c9b86484af155d092ec2b4d3",
+      "blob_sha": "7300c904db5c064ad48cc3e242d02d6f1717b381",
       "mode": "100644",
-      "bytes": 5741,
-      "lines": 56,
+      "bytes": 5942,
+      "lines": 58,
       "category": "test_source_static_only",
       "binary": false
     },
     {
       "path": "tests/nrd-portable-assets.test.cjs",
-      "blob_sha": "daa9d5ca8a82da06b72d1b8820f726dd27064dd9",
+      "blob_sha": "5120a62d6e981f2a89f5e4bf94efb4670d68f337",
       "mode": "100644",
-      "bytes": 11816,
+      "bytes": 11951,
       "lines": 173,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/nrd-portable-export-v451.browser.test.cjs",
+      "blob_sha": "ab05cb1b237358a007a4cf228ce51226813d3e7c",
+      "mode": "100644",
+      "bytes": 5506,
+      "lines": 55,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/nrd-portable-export-v451.test.cjs",
+      "blob_sha": "1e73d262d8176a19c3720266d03ed6fe7dce3fd6",
+      "mode": "100644",
+      "bytes": 5574,
+      "lines": 49,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/nrd-recovery-v450.test.cjs",
+      "blob_sha": "ba092c09ff7b71396d95198821e92dee5ffe06f4",
+      "mode": "100644",
+      "bytes": 8399,
+      "lines": 94,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6306,9 +6648,9 @@
     },
     {
       "path": "tests/pdf-resource-budget.test.cjs",
-      "blob_sha": "1dc2251b5b797638acbb30479603ce593201bae0",
+      "blob_sha": "d7d66254a1e9029c9db0db06e96fccfd90411e99",
       "mode": "100644",
-      "bytes": 8038,
+      "bytes": 8061,
       "lines": 118,
       "category": "test_source_static_only",
       "binary": false
@@ -6369,9 +6711,9 @@
     },
     {
       "path": "tests/power-switch-additions.browser.test.cjs",
-      "blob_sha": "2f923336c9945aa05f3ec6e5a9287d98717d7ddb",
+      "blob_sha": "91ad3855eca2f6537b92ea4ca52803089060cb0f",
       "mode": "100644",
-      "bytes": 6151,
+      "bytes": 6199,
       "lines": 40,
       "category": "test_source_static_only",
       "binary": false
@@ -6396,9 +6738,9 @@
     },
     {
       "path": "tests/power-switch.browser.test.cjs",
-      "blob_sha": "5b51493cc3235f2df3f26e3e0e0488a37a26f947",
+      "blob_sha": "16d5f1b983904c3bc73c2dd4a0e12dcc56d041c7",
       "mode": "100644",
-      "bytes": 6214,
+      "bytes": 6244,
       "lines": 19,
       "category": "test_source_static_only",
       "binary": false
@@ -6477,10 +6819,37 @@
     },
     {
       "path": "tests/products-reference-v415.test.cjs",
-      "blob_sha": "a4f33e2587a58810bcf0d0655d47883d79d7cf9b",
+      "blob_sha": "5ef9916fa203d0e174bf389ae5edc812fe7b2c3a",
       "mode": "100644",
-      "bytes": 3283,
+      "bytes": 3288,
       "lines": 34,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/products-visual-v449.test.cjs",
+      "blob_sha": "1d9660e72a4a1756934e5c5cfc567e957d299a8d",
+      "mode": "100644",
+      "bytes": 4223,
+      "lines": 36,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/project-closure-v454.test.cjs",
+      "blob_sha": "e653438d32a18284d4408309802f4d9f3c141251",
+      "mode": "100644",
+      "bytes": 11265,
+      "lines": 73,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/project-transition-v453.test.cjs",
+      "blob_sha": "5c7c42bf88e57030e6ae4cef2c0b7e2ea1c54287",
+      "mode": "100644",
+      "bytes": 10694,
+      "lines": 53,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6531,9 +6900,9 @@
     },
     {
       "path": "tests/regression.test.mjs",
-      "blob_sha": "275636ea21963e1ba02905892e5d6da528075297",
+      "blob_sha": "f3481005e4f40b534c249b8548a4e4ade02264f9",
       "mode": "100644",
-      "bytes": 15996,
+      "bytes": 16655,
       "lines": 256,
       "category": "test_source_static_only",
       "binary": false
@@ -6575,11 +6944,29 @@
       "binary": false
     },
     {
+      "path": "tests/revision-archive-retention-v457.test.cjs",
+      "blob_sha": "22495697f19477ca2c04180194fbe435cac354ba",
+      "mode": "100644",
+      "bytes": 11247,
+      "lines": 74,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
       "path": "tests/revision-artwork-startup-recovery-v411.test.cjs",
       "blob_sha": "bcb08ebdd277a6a0be0e66df47092b5353df6b69",
       "mode": "100644",
       "bytes": 7954,
       "lines": 77,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-autosave-continuity-v458.test.cjs",
+      "blob_sha": "885ddd1c016cc71f3296bf623ec1da57b5b3d570",
+      "mode": "100644",
+      "bytes": 9288,
+      "lines": 47,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6598,6 +6985,24 @@
       "mode": "100644",
       "bytes": 9127,
       "lines": 84,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-restore-memory-v456.test.cjs",
+      "blob_sha": "7e2cc3db9b1e9cfabc6a8395456a37e7ea4bc0d4",
+      "mode": "100644",
+      "bytes": 9037,
+      "lines": 50,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-rollback-v452.test.cjs",
+      "blob_sha": "3ebf54fcd0dbe8d2d3f96bf4434f709285d02700",
+      "mode": "100644",
+      "bytes": 14281,
+      "lines": 122,
       "category": "test_source_static_only",
       "binary": false
     },
