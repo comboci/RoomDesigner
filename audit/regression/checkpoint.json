@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04F",
+  "execution_source": "RD-AUD-04G",
   "execution_timestamp": "2026-12-12",
-  "source_head": "a00c68537818aee9769758600177e7f90af54e3e",
+  "source_head": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V460",
+  "product_release": "V461",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "fc212babe2b58ec666e3ab68d504f33b6975b06c",
+  "inventory_blob_sha": "67c3dea0248d9de81c95d6cfa62200d470e5e75a",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "V460 mandatory multiple-of-five scoped audit: exact manifest refreshed; historical segments retained, stale coverage invalidated. No broad sequential review credit.",
+  "coverage_note": "Verified actual V460 tree and exact V461 candidate blobs; prior coverage retained, no broad sequential review credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1761,6 +1761,12 @@
       "severity": "P3",
       "status": "FIXTURE_FIXED_SCOPED_PASS_FULL_NATIVE_PENDING",
       "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD461-01",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1776,7 +1782,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04F."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04G."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1802,12 +1808,12 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git tree and exact candidate blob bytes/line counts; unchanged entries verified against baseline tree; equivalent metadata to regression-inventory.py",
-    "baseline_head": "a00c68537818aee9769758600177e7f90af54e3e",
-    "entries": 817,
-    "candidate_files": 7,
+    "method": "Pinned Git recursive tree verified against baseline inventory; exact fetched candidate blob metadata.",
+    "baseline_head": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
+    "entries": 819,
+    "candidate_files": 6,
     "no_product_execution": true,
-    "notes": "No new broad sequential static review credit."
+    "notes": "No new broad sequential source coverage credit."
   },
   "branch_review": {
     "branches": [
@@ -2038,6 +2044,15 @@
       "findings": 3,
       "validation": "161/161 scoped V8 checks; 6 new baseline failures and one legacy fixture baseline failure; full native/browser NOT_RUN",
       "scope": "RD-AUD-04F_V460_MAINTENANCE"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md",
+      "source_head": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
+      "release": "V461",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 1,
+      "validation": "168/168 scoped V8 checks; new baseline 5/7 PASS, 2/7 FAIL; fixed 7/7 PASS; full runtime NOT_RUN",
+      "scope": "RD-AUD-04G"
     }
   ],
   "rd_full_professional_audit": {
@@ -2490,6 +2505,27 @@
       "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
     },
     "multiple_of_five_maintenance": "SCOPED_REVIEW_COMPLETED_FULL_SOURCE_REVIEW_PENDING",
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04g": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+    "baseline": "d77ae7aa56fc5a84757859ab6ba381f710ce793d",
+    "report": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md",
+    "validation": {
+      "inherited_scoped_pass": 161,
+      "new_baseline_pass": 5,
+      "new_baseline_fail": 2,
+      "new_candidate_pass": 7,
+      "candidate_total_pass": 168,
+      "candidate_fail": 0,
+      "native_node": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "collision_injection_not_observed_production_collision": true,
+    "concurrent_v460_preserved": true,
     "new_sequential_coverage_credited": false
   }
 }

@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V460",
-    "project_evolution_version": "V460",
+    "software_version": "V461",
+    "project_evolution_version": "V461",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V460",
+  "current_source_release": "V461",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2227,6 +2227,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04F: protect Profile registry and legacy project identity at Revision save boundary; update N7 fixture; mandatory V460 scoped maintenance.",
       "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "version": "V461",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04G: reject Save As identity collision, validate additional Profile rollback controls after main advanced to V460.",
+      "evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
     }
   ],
   "records": [
@@ -9901,6 +9907,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "161_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD461-SAVEAS-IDENTITY-COLLISION",
+      "record_type": "professional-audit",
+      "module": "Revision / Save As / Profile Identity",
+      "source": "RD-AUD-04F continuation (N); actual V460 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V461",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — ادامه ممیزی و اعتبارسنجی اصلاحات باقی‌مانده مرحله چهارم؛ فقط اصلاح معتبر روی HEAD واقعی منتشر شود، بدون Deploy یا اجرای عمدی Actions.",
+      "assistant_interpretation": "Main advanced to V460 during preparation; do not overwrite or duplicate. Reproduce remaining injected Save As identity collision on actual V460, preserve existing valid fixes and add a fail-closed guard.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "168_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12141,6 +12163,18 @@
         "Native full suite, actual browser/IndexedDB/quota/crash/reload, real archives and large NRD, owner runtime acceptance remain NOT_RUN.",
         "Old V409 source-contract fixture remains unverified; full sequential source coverage remains open. V460 mandatory maintenance scoped only."
       ]
+    },
+    {
+      "id": "RD461-SAVEAS-IDENTITY-COLLISION-ANALYSIS",
+      "record_id": "RD461-SAVEAS-IDENTITY-COLLISION",
+      "created_at": "2026-12-12",
+      "module": "Save As / Profile identity",
+      "problem": "uid() output is not checked against the active identity or an existing Profile registry key before Save As. Deterministic collision injection can overwrite identity.",
+      "decision": "Reject a colliding copy ID before Revision staging/writes; user can explicitly retry Save As. Do not silently overwrite, change ID algorithm or retry indefinitely. Preserve current main's V460 changes and test coverage.",
+      "remaining_risks": [
+        "No observed production random UUID collision; test uses injected output.",
+        "Native full suite, actual DOM/browser/IndexedDB/quota/crash/reload, real archive reopen, large NRD and owner acceptance NOT_RUN. Stage 3/4 full runtime gates remain open."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13981,17 +14015,27 @@
       ],
       "description": "ثبت تراکنشی Profile با کلید مستقل، حفاظت شناسه پروژه‌های قدیمی، اصلاح Fixture بازیابی و ثبت ممیزی الزامی V460.",
       "verification": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "version": "V461",
+      "date": "2026-12-12",
+      "findings": [
+        "RD461-SAVEAS-IDENTITY-COLLISION"
+      ],
+      "description": "جلوگیری از تداخل شناسه Save As با نقشه فعال یا Profile موجود؛ پوشش تکمیلی شکست ذخیره Profile و حفظ V460 منتشرشده.",
+      "verification": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V460",
+    "release": "V461",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04g-v461-saveas-collision-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V461 RD-AUD-04G: 168/168 scoped V8 checks; actual V460 baseline verified, identity collision injection fails before fix and passes after. Full native/browser/quota/IndexedDB/archive/large NRD/old V409 fixture and owner runtime NOT_RUN.",
       "V460 RD-AUD-04F: 161/161 scoped V8 checks; mandatory multiple-of-five checkpoint recorded without claiming full source audit; real browser, native full suite, archives, storage faults, real large NRD and owner acceptance NOT_RUN. Older V409 fixture still unverified.",
       "V459 RD-AUD-04E: native targeted 12/12 PASS and inherited 135/135 V8 checks. Chromium navigation blocked by administrator; actual runtime/archives/large NRD and owner acceptance still NOT_RUN.",
       "V458 RD-AUD-04D: source-scoped closure, 135/135 V8 checks; actual native suite/browser/quota/IndexedDB/reopen of archives, large NRD, V449 visual runtime and owner acceptance NOT_RUN. Stage 3 runtime remains pending.",
