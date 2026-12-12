@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V462",
-    "project_evolution_version": "V462",
+    "software_version": "V463",
+    "project_evolution_version": "V463",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V462",
+  "current_source_release": "V463",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2239,6 +2239,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04H: align Workspace Recovery Profile identity preflight with V460/V461 Revision Save without weakening nested unsafe-key guards.",
       "evidence": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
+    },
+    {
+      "version": "V463",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04I: preserve independently published V462 Workspace Recovery correction; reject controlled archive identity collisions.",
+      "evidence": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
     }
   ],
   "records": [
@@ -9945,6 +9951,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "183_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD463-ARCHIVE-IDENTITY-COLLISION",
+      "record_type": "professional-audit",
+      "module": "Archive Recovery / Project Identity",
+      "source": "RD-AUD-04H continuation (N); actual V462 HEAD",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V463",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue Stage 4 on actual HEAD; preserve previous fixes and publish only valid corrections.",
+      "assistant_interpretation": "Main advanced to V462; preserve its Workspace Recovery parser. Reject generated archive recovery ID matching active, archived source or saved Profile before applyRoomImport. Collision is injected, not observed in production.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "187_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -14067,17 +14089,27 @@
       ],
       "description": "رفع ناسازگاری شناسه‌های مستقل Profile در بازیابی Workspace، حفظ کنترل امنیتی کلیدهای تو‌در‌تو و اجرای Regression محدود.",
       "verification": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
+    },
+    {
+      "version": "V463",
+      "date": "2026-12-12",
+      "findings": [
+        "RD463-ARCHIVE-IDENTITY-COLLISION"
+      ],
+      "description": "حفظ اصلاح V462 و جلوگیری از تداخل شناسه بازیابی آرشیو با نقشه فعال، منبع آرشیو یا Profile موجود.",
+      "verification": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V462",
+    "release": "V463",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04h-v462-workspace-profile-recovery-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V463 RD-AUD-04I: 187/187 scoped V8 checks; independent V462 workspace identity fix preserved; archive identity collision guard. Full native/browser/real IndexedDB/quota/physical archive reopen/large NRD/old V409 fixture/owner runtime NOT_RUN.",
       "V462 RD-AUD-04H: 183/183 scoped V8 checks; new baseline 12/15 PASS, 3 FAIL, candidate 15/15 PASS; actual Chromium navigation blocked by administrator. Full native/real browser/IndexedDB/quota/archive/large NRD/old V409 fixture and owner acceptance NOT_RUN. Stage 3/4 full runtime acceptance pending.",
       "V461 RD-AUD-04G: 168/168 scoped V8 checks; actual V460 baseline verified, identity collision injection fails before fix and passes after. Full native/browser/quota/IndexedDB/archive/large NRD/old V409 fixture and owner runtime NOT_RUN.",
       "V460 RD-AUD-04F: 161/161 scoped V8 checks; mandatory multiple-of-five checkpoint recorded without claiming full source audit; real browser, native full suite, archives, storage faults, real large NRD and owner acceptance NOT_RUN. Older V409 fixture still unverified.",

@@ -4901,6 +4901,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04i-v463-archive-identity-2026-12-12.md",
+      "blob_sha": "5dfa503fb72eae278e19f4e5d34dc298f0f1014e",
+      "mode": "100644",
+      "bytes": 2935,
+      "lines": 16,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5523,10 +5532,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "5b1086c8c4f1bf050d2eb7976ad8bf88ba6e61bc",
+      "blob_sha": "50813524a5b6c01151de57a67d61361b6fae54a9",
       "mode": "100644",
-      "bytes": 690274,
-      "lines": 4477,
+      "bytes": 690537,
+      "lines": 4479,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5541,7 +5550,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "ac7558b8daf0a80c84271b85203c2c88a0f6ee95",
+      "blob_sha": "51de42f57e468d5ae41b9b488e8db34d109d9657",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5550,7 +5559,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "6f903592dd258fc562bbcf844ea97dca90f82b24",
+      "blob_sha": "6fc5ac2597422e810aee75dd928efc7cbdf5c7b3",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5568,10 +5577,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "15461f4a5309c3e1241461eafbe0c8a2e5b7f125",
+      "blob_sha": "4728c9dbbf5ebecee79894291f30fd11df370eec",
       "mode": "100644",
-      "bytes": 972415,
-      "lines": 14231,
+      "bytes": 974403,
+      "lines": 14263,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -6976,6 +6985,15 @@
       "mode": "100644",
       "bytes": 5853,
       "lines": 29,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-archive-identity-v463.test.cjs",
+      "blob_sha": "e1a6c133483903d92f268966571ce667f7b2f1af",
+      "mode": "100644",
+      "bytes": 1786,
+      "lines": 20,
       "category": "test_source_static_only",
       "binary": false
     },
