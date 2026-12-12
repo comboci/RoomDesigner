@@ -13,7 +13,7 @@ function drawing(name='Current'){
  return {schema:'room-designer/v0.3',id:name,name,date:'2026-10-11',devices:[{id:'d1',name:'A',kind:'custom',x:100,y:100,w:120,h:65,ports:[{id:'p1',name:'LAN',type:'ethernet',side:'right'}]}],cables:[],walls:[],layers:[{id:'main',name:'Main',visible:true}],activeLayer:'main'};
 }
 function harness(){
- const state={writes:[],messages:[],failRender:false,failStorage:false,cancelled:[],confirmations:[],reads:0,handler:null,stored:new Map()};
+ const state={writes:[],messages:[],fitCalls:[],failRender:false,failStorage:false,cancelled:[],confirmations:[],reads:0,handler:null,stored:new Map()};
  const nodes={fileInput:{addEventListener:(_event,handler)=>state.handler=handler}};
  const context=vm.createContext({
   console,JSON,Map,Set,Number,Object,Array,Error,Math,structuredClone,
@@ -26,7 +26,7 @@ function harness(){
   SvgEngine:{parse:()=>({documentElement:{getAttribute:()=> '0 0 100 100'}})},
   notify:m=>state.messages.push(m),persistenceStatus:ok=>state.saved=ok,confirm:m=>{state.confirmations.push(m);return false},
   clearTimeout:id=>state.cancelled.push(id),close:()=>{},
-  clearPointerState:()=>{},updateHistoryControls:()=>{},
+  clearPointerState:()=>{},updateHistoryControls:()=>{},positionWorkspaceView:(...args)=>state.fitCalls.push(args),
   populateDesktopToolbox:()=>{context.catalog.map(x=>x.name)},
   render:()=>{if(state.failRender){state.failRender=false;throw Error('render failed')}},
   saveAuto:()=>{state.writes.push(['rd_last',JSON.stringify(context.doc)]);state.saved=!state.failStorage;return state.saved},
@@ -44,8 +44,8 @@ function harness(){
  });
  vm.runInContext(source,context);
  const before=()=>JSON.stringify({doc:context.doc,types:context.types,catalog:context.catalog,selection:context.selection,multiSelection:context.multiSelection,history:context.history,redoHistory:context.redoHistory});
- async function importFile(input,size=100){
-  const target={dataset:{importKind:'all'},files:[{name:'fixture.nrd',size,text:async()=>{state.reads++;return typeof input==='string'?input:JSON.stringify(input)}}],value:'selected'};
+ async function importFile(input,size=100,kind='all',name='fixture.nrd'){
+  const target={dataset:{importKind:kind},files:[{name,size,text:async()=>{state.reads++;return typeof input==='string'?input:JSON.stringify(input)}}],value:'selected'};
   await state.handler({target});assert.equal(target.value,'');assert.equal(target.dataset.importKind,undefined);
  }
  return {state,context,before,importFile};
@@ -108,4 +108,33 @@ test('declining documented large-file confirmation preserves the current drawing
 test('storage failure preserves current drawing and reports unsuccessful persistence',async()=>{
  const h=harness(),before=h.before();h.state.failStorage=true;await h.importFile({doc:drawing('Imported')});
  assert.equal(h.before(),before);assert.match(h.state.messages.at(-1),/ناموفق/);
+});
+
+test('V448 opens a project with actual DXF segments and fits its drawing',async()=>{
+ const h=harness(),candidate=drawing('DXF project');
+ candidate.devices[0].dxfGeometry=[[0,0,10,20],[10,20,30,40]];
+ await h.importFile(candidate,100,'project');
+ assert.equal(h.context.doc.name,'DXF project');
+ assert.deepEqual(JSON.parse(JSON.stringify(h.context.doc.devices[0].dxfGeometry)),candidate.devices[0].dxfGeometry);
+ assert.deepEqual(h.state.fitCalls,[[true,true]]);
+ assert.doesNotMatch(h.state.messages.at(-1),/خطا در بازکردن/);
+});
+test('V448 rejects nonnumeric and out-of-bounds DXF segment data before writes',async()=>{
+ for(const bad of [['0',0,10,20],[0,0,1000001,20],[0,0,null,20]]){
+  const h=harness(),before=h.before(),candidate=drawing('Bad DXF');candidate.devices[0].dxfGeometry=[bad];
+  await h.importFile(candidate,100,'project');assert.equal(h.before(),before);assert.equal(h.state.writes.length,0);assert.match(h.state.messages.at(-1),/DXF/);
+ }
+});
+test('V448 Open Project rejects PDF and CAD before reading any file',async()=>{
+ for(const name of ['file.pdf','file.dxf','file.dwg']){
+  const h=harness(),before=h.before();await h.importFile(drawing('Not a project'),100,'project',name);
+  assert.equal(h.before(),before);assert.equal(h.state.reads,0);assert.equal(h.state.writes.length,0);assert.match(h.state.messages.at(-1),/NRD/);
+ }
+});
+test('V448 native picker supports unregistered NRD extensions on desktop and iOS',()=>{
+ const source=extractFunction('pickRoomDocumentFile');
+ for(const [kind,userAgent,platform,expected] of [['project','Windows','Win32',''],['project','iPhone','iPhone',''],['dxf','Windows','Win32','.dxf'],['dwg','Windows','Win32','.dwg']]){
+  const input={dataset:{},click(){this.clicked=true}};vm.runInNewContext(source+';pickRoomDocumentFile(kind)',{kind,$:()=>input,navigator:{userAgent,platform,maxTouchPoints:0}});
+  assert.equal(input.dataset.importKind,kind);assert.equal(input.accept,expected);assert.equal(input.clicked,true);
+ }
 });

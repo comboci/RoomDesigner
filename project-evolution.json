@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V447",
+  "current_source_release": "V448",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2149,6 +2149,12 @@
       "date": "2026-12-12",
       "summary": "اصلاح انتخاب مستقیم محصولات هندآف طراح، افزودن نمونه موقت 9R، و تنظیم نما هنگام بازکردن NRD.",
       "evidence": "audit/designer-handoff-v447-2026-12-12.md"
+    },
+    {
+      "version": "V448",
+      "date": "2026-12-12",
+      "summary": "رفع خطای قطعی اعتبارسنجی هندسه DXF در NRD و جداسازی انتخاب فایل پروژه.",
+      "evidence": "audit/designer-handoff-v448-nrd-2026-12-12.md"
     }
   ],
   "records": [
@@ -9631,6 +9637,22 @@
       "implementation_status": "PREEXISTING_SOURCE_REVIEWED",
       "runtime_status": "PENDING_DESIGNER_ACCEPTANCE",
       "verification_evidence": "audit/designer-handoff-v447-2026-12-12.md"
+    },
+    {
+      "id": "RD448-NRD-DXF-OPEN",
+      "record_type": "designer-runtime-report",
+      "module": "Save / Open NRD",
+      "source": "Designer Runtime Review 2026-12-12; RoomDesigner_Save_Open_Handoff.md; source review of V447",
+      "source_actor": "owner / designer",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V448",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "نقشه‌های ذخیره‌شده باز نمی‌شوند؛ فقط PDF باز می‌شود.",
+      "assistant_interpretation": "Correct confirmed scope error for imported CAD geometry and isolate project file selection; preserve V447 design catalog and storage guards.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "ISOLATED_SOURCE_CHECKS_PASS; REAL_RUNTIME_PENDING",
+      "verification_evidence": "audit/designer-handoff-v448-nrd-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -11734,6 +11756,18 @@
       "remaining_risks": [
         "Actual DXF output and CorelDRAW runtime absent; full grouping/fidelity acceptance pending."
       ]
+    },
+    {
+      "id": "RD448-NRD-DXF-OPEN-ANALYSIS",
+      "record_id": "RD448-NRD-DXF-OPEN",
+      "created_at": "2026-12-12",
+      "module": "Save / Open NRD",
+      "problem": "Out-of-scope num in nested DXF segment validation and private extension native selection ambiguity.",
+      "decision": "Use Number.isFinite, strict project extension checks after unrestricted project picker, preserve separate CAD/PDF and V447 content fit.",
+      "remaining_risks": [
+        "Actual designer NRD not supplied; exact runtime failure not yet established.",
+        "Missing 9R and CR4R reference imagery; real DXF/PDF/CorelDRAW acceptance pending."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13464,17 +13498,27 @@
       ],
       "description": "اصلاح کاتالوگ، انتخاب مدل افقی و نمای پروژه بازشده؛ حفظ سوابق و قرارداد ذخیره‌سازی.",
       "verification": "audit/designer-handoff-v447-2026-12-12.md"
+    },
+    {
+      "version": "V448",
+      "date": "2026-12-12",
+      "findings": [
+        "RD448-NRD-DXF-OPEN"
+      ],
+      "description": "رفع ReferenceError در بازکردن پروژه حاوی DXF و انتخاب مستقل فایل NRD.",
+      "verification": "audit/designer-handoff-v448-nrd-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V447",
+    "release": "V448",
     "source_status": "SOURCE_FIXED_PARTIAL_REFERENCE_PENDING",
-    "runtime_status": "ISOLATED_MODEL_AND_VIEWPORT_CHECKS_PASS; NODE_SUITE_BROWSER_CORELDRAW_OWNER_PENDING",
-    "audit": "audit/designer-handoff-v447-2026-12-12.md"
+    "runtime_status": "ISOLATED_SOURCE_CHECKS_PASS; FULL_NODE_BROWSER_CORELDRAW_OWNER_PENDING",
+    "audit": "audit/designer-handoff-v448-nrd-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V448: test actual designer NRD containing CAD geometry and fresh browser/device transfer, native picker, legacy revisions and invalid file rollback; V447 product reference acceptance and CorelDRAW remain pending.",
       "V424-R: verify slow NRD import following New, actual edit protection, and unchanged inherited portable SVG/import assertions independently.",
       "V423-R: verify immediate PDF import after New, rejection of real edits during preview, busy modal close guard and persistent geometry; Safari, native and full acceptance remain open.",
       "V422-R: verify immediate DXF preview after New, rejection of real edits during preview, busy modal close guard, and exact geometry in CorelDRAW separately.",
