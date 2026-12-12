@@ -38,13 +38,13 @@ test('both stores absent with no metadata can clear journal',async()=>{const r=a
 // Execute the real saveLocal, strict saveAuto, safeStorage and journal helper together.
 const saveAuto=range('function saveAuto(){','// Read-only detection:');
 const safe=range('const safeStorage = {','\n\nrecoveryWritesBlocked=');
-const helpers=range('function recoveryJournalPending()','async function saveLocal(');
+const helpers=range('function recoveryJournalPending()','async function saveLocal(')+range('function captureStorageShadow(','function commitSharedRoomState(');
 const startup=range('let recoveryIncomplete=false;','// Explicit, non-destructive recovery acknowledgement');
 const integration=new Function('options','structuredClone',[
  "const original={id:'drawing',name:'Prior',date:'2026-12-12',devices:[],walls:[],cables:[],revisions:[],revision:0};",
  "const later={...original,name:'Later',devices:[{id:'newer'}]};",
  'const before=JSON.stringify(original),newer=JSON.stringify(later),previousProfiles=JSON.stringify({drawing:original});',
- "let doc=structuredClone(original),profiles={drawing:structuredClone(original)},catalog=[],svgDrafts={},svgLibrary={},activeUser='audit',history=[],redoHistory=[];let drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null;",
+ "let doc=structuredClone(original),profiles={drawing:structuredClone(original)},catalog=[],svgDrafts={},svgLibrary={},activeUser='audit',history=[],redoHistory=[];let drag=null,wireDrag=null,wallGesture=null,cableGesture=null,pinch=null,persistTimer=null;const clearTimeout=()=>{};",
  'let recoveryWritesBlocked=false,manualSaveFailed=false,rdLastBlocked=false,rdLastWarningShown=false,documentEpoch=0,mirrorGeneration=0,mirrorPending=false,mirrorSaveOk=false,primarySaveOk=true;',
  "const stored=new Map([['rd_last',before],['rd_profiles',previousProfiles]]),fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();",
  'let lastAttempts=0,mirror=options.aligned?before:newer,mirrorWrites=[],notices=[];',

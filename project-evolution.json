@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V456",
+  "current_source_release": "V457",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2203,6 +2203,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04B: staged Revision restore, compact operation history and safe Revision numbering; scoped regression evidence.",
       "evidence": "audit/professional-audit/rd-aud-04b-v456-revision-restore-memory-2026-12-12.md"
+    },
+    {
+      "version": "V457",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04C: numeric Revision retention, archive context guards, atomic rejected-journal shadow rollback and subsumed timer cleanup.",
+      "evidence": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
     }
   ],
   "records": [
@@ -9813,6 +9819,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04b-v456-revision-restore-memory-2026-12-12.md"
+    },
+    {
+      "id": "RD457-REVISION-ARCHIVE-RETENTION",
+      "record_type": "professional-audit",
+      "module": "Revision Archive / Retention / Storage",
+      "source": "RD-FULL-PROFESSIONAL-AUDIT-01; RD-AUD-04C; V456",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V457",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "از V456 مرحله RD-AUD-04C را اجرا کن؛ آرشیو و Retention، چرخه Restore/Edit/Save، SVG و تصاویر تاریخی، Quota و حافظه History بررسی شود.",
+      "assistant_interpretation": "Prune oldest numeric Revision only after verified archive context; preserve original editor and reject phantom journal on quota failure.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12006,6 +12028,17 @@
       "remaining_risks": [
         "Native full suite, actual Revision archive picker/retention, real browser quota, IndexedDB/crash and actual large NRD acceptance pending. Stage 3 runtime gate stays open."
       ]
+    },
+    {
+      "id": "RD457-REVISION-ARCHIVE-RETENTION-ANALYSIS",
+      "record_id": "RD457-REVISION-ARCHIVE-RETENTION",
+      "created_at": "2026-12-12",
+      "module": "Revision Archive / Retention / Storage",
+      "problem": "Array-position retention could drop the latest; stale archive contexts and phantom rejected journal could change or block active state.",
+      "decision": "Validate unique safe numbers and sort detached candidate, bind archive to save form/user/resources, preserve old identity and shadow, cancel subsumed timer only after strict commit.",
+      "remaining_risks": [
+        "Native full suite, actual archive file integrity/reopen, real browser quota, IndexedDB/crash and actual large NRD acceptance pending. Stage 3 runtime gate stays open."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13808,17 +13841,27 @@
       ],
       "description": "بازیابی تراکنشی Revision، کاهش تکرار داده تاریخی در Undo/Redo و حفاظت شماره نسخه.",
       "verification": "audit/professional-audit/rd-aud-04b-v456-revision-restore-memory-2026-12-12.md"
+    },
+    {
+      "version": "V457",
+      "date": "2026-12-12",
+      "findings": [
+        "RD457-REVISION-ARCHIVE-RETENTION"
+      ],
+      "description": "حفاظت ترتیب Revision و آرشیو، کنترل زمینه تأیید، حذف Journal موقت نامعتبر و کاهش کپی حافظه.",
+      "verification": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V456",
+    "release": "V457",
     "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04b-v456-revision-restore-memory-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04c-v457-revision-archive-retention-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V457 RD-AUD-04C: complete stage 4 integration/closure; native suite, actual archive reopen and retention under quota/IndexedDB crash, real browser large NRD and stage 3 runtime remain pending.",
       "V456 RD-AUD-04B: validate actual archive/retention and restore-save cycle under quota/IndexedDB failure; native/browser/large designer NRD and stage 3 runtime remain pending.",
       "V455 RD-AUD-04 checkpoint: continue Revision restore UI, archive/retention, history resource budget and full runtime validation. Stage 3 closure stays scoped; real Node/browser/IndexedDB and designer NRD remain pending.",
       "V454 stage 3 scoped source closure only: full native suite, real browser/IndexedDB/quota/crash, actual designer NRD and repeated renderer failure acceptance remain mandatory.",
