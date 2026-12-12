@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04D",
+  "execution_source": "RD-AUD-04E",
   "execution_timestamp": "2026-12-12",
-  "source_head": "84097c9a82996b5a7503f2ea3faa6cb05c18be31",
+  "source_head": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V458",
+  "product_release": "V459",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "1f1c92eae4dad8723d959afa75649e477c95508b",
+  "inventory_blob_sha": "80989fc85fe9b22a32c2577f8825e9ee9eb5e2b1",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Exact candidate manifest refreshed from pinned Git blobs; prior segments retained, stale coverage invalidated. Focused RD-AUD-04D runtime-adapter scenarios do not grant broad sequential static review credit.",
+  "coverage_note": "Exact candidate manifest refreshed using the verified V458 manifest and six changed/new blobs. No broad sequential review credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1737,6 +1737,12 @@
       "severity": "P2",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "evidence": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
+    },
+    {
+      "id": "RD459-01",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1752,7 +1758,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04D."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04E."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1778,10 +1784,9 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git recursive tree; reused identical prior blob entries and counted changed/new blob bytes/lines from exact base64; candidate blobs independently fetched. Equivalent metadata to regression-inventory.py; native Git unavailable.",
-    "baseline_head": "84097c9a82996b5a7503f2ea3faa6cb05c18be31",
-    "entries": 813,
-    "refreshed_baseline_entries": 61,
+    "method": "Pinned V458 Git recursive tree verified against inventory; candidate blobs independently fetched.",
+    "baseline_head": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
+    "entries": 815,
     "candidate_files": 6,
     "no_product_execution": true,
     "notes": "No new sequential static review credit."
@@ -1997,6 +2002,15 @@
       "findings": 1,
       "validation": "135/135 scoped V8 checks; baseline 2 new failures; native/browser/IDB NOT_RUN",
       "scope": "RD-AUD-04D_SCOPED_CLOSURE"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md",
+      "source_head": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
+      "release": "V459",
+      "status": "SOURCE_FIXED_NATIVE_TARGETED_AND_SCOPED_V8_PASS_FULL_RUNTIME_PENDING",
+      "findings": 1,
+      "validation": "12/12 native targeted extracted-source checks; 147/147 distinct V8 checks; full runtime NOT_RUN",
+      "scope": "RD-AUD-04E"
     }
   ],
   "rd_full_professional_audit": {
@@ -2403,6 +2417,25 @@
       "candidate_fail": 0,
       "native_node": "NOT_RUN",
       "actual_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04e": {
+    "status": "SOURCE_FIXED_NATIVE_TARGETED_AND_SCOPED_V8_PASS_FULL_RUNTIME_PENDING",
+    "baseline": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
+    "report": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md",
+    "validation": {
+      "inherited_scoped_pass": 135,
+      "new_baseline_pass": 6,
+      "new_baseline_fail": 6,
+      "new_native_candidate_pass": 12,
+      "total_distinct_candidate_pass": 147,
+      "candidate_fail": 0,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN_BLOCKED_BY_ADMINISTRATOR",
       "real_indexeddb_quota_archive": "NOT_RUN",
       "owner_acceptance": "NOT_RUN",
       "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"

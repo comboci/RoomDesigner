@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V458",
-    "project_evolution_version": "V458",
+    "software_version": "V459",
+    "project_evolution_version": "V459",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V458",
+  "current_source_release": "V459",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2215,6 +2215,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04D: prove Revision journal continuation after later Autosave/Save As mirror; scoped Stage 4 closure, runtime pending.",
       "evidence": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
+    },
+    {
+      "version": "V459",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04E: bind startup Revision recovery to exact committed Profile and full historical ledger; native targeted and inherited scoped regression.",
+      "evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
     }
   ],
   "records": [
@@ -9857,6 +9863,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "135_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
+    },
+    {
+      "id": "RD459-STARTUP-REVISION-IDENTITY",
+      "record_type": "professional-audit",
+      "module": "Revision / Startup Recovery / Save As",
+      "source": "RD-AUD-04D continuation (N); V458",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V459",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue Stage 4 from V458; execute outstanding runtime checks where available and correct verified defects, preserving earlier closure and graphics; no deploy or intentional Actions.",
+      "assistant_interpretation": "Resolve startup journal false continuity; retain ambiguous journals, run native extracted-source tests and inherited scoped suites; disclose browser policy block.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "12_NATIVE_TARGETED_PASS; 147_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12073,6 +12095,18 @@
         "Native suite, real browser quota, actual IndexedDB abort/crash/reload, archive picker and real NRD reopen, browser heap, visual and owner runtime acceptance remain NOT_RUN.",
         "Stage 3 runtime remains pending; Stage 4 closure is source-scoped only."
       ]
+    },
+    {
+      "id": "RD459-STARTUP-REVISION-IDENTITY-ANALYSIS",
+      "record_id": "RD459-STARTUP-REVISION-IDENTITY",
+      "created_at": "2026-12-12",
+      "module": "Revision / Startup Recovery",
+      "problem": "Startup could use an unrelated Profile or unchanged newest record as evidence for pending commit despite changed historical ledger.",
+      "decision": "Anchor the current Profile to the journal expected rd_last checksum; require full ledger equality and existing identity/unique current revision. Preserve unresolved recovery intent.",
+      "remaining_risks": [
+        "Native full suite, actual browser/IndexedDB/quota/crash/reload, real archive reopening, large NRD, physical device, V449 visual and owner acceptance NOT_RUN.",
+        "Local browser navigation blocked by policy; direct GitHub clone failed DNS."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13893,17 +13927,27 @@
       ],
       "description": "رفع تداخل Autosave بعد از Revision و Save As با Journal، با اثبات تطابق کامل Profile و تاریخچه و آینه؛ Closure محدود به سورس.",
       "verification": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
+    },
+    {
+      "version": "V459",
+      "date": "2026-12-12",
+      "findings": [
+        "RD459-STARTUP-REVISION-IDENTITY"
+      ],
+      "description": "رفع اثبات نادرست Commit در Startup Recovery؛ اتصال Profile به checksum مورد انتظار Journal و تطبیق تمام تاریخچه Revision.",
+      "verification": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V458",
-    "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
+    "release": "V459",
+    "source_status": "SOURCE_FIXED_NATIVE_TARGETED_AND_SCOPED_V8_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04d-v458-stage4-closure-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V459 RD-AUD-04E: native targeted 12/12 PASS and inherited 135/135 V8 checks. Chromium navigation blocked by administrator; actual runtime/archives/large NRD and owner acceptance still NOT_RUN.",
       "V458 RD-AUD-04D: source-scoped closure, 135/135 V8 checks; actual native suite/browser/quota/IndexedDB/reopen of archives, large NRD, V449 visual runtime and owner acceptance NOT_RUN. Stage 3 runtime remains pending.",
       "V457 RD-AUD-04C: complete stage 4 integration/closure; native suite, actual archive reopen and retention under quota/IndexedDB crash, real browser large NRD and stage 3 runtime remain pending.",
       "V456 RD-AUD-04B: validate actual archive/retention and restore-save cycle under quota/IndexedDB failure; native/browser/large designer NRD and stage 3 runtime remain pending.",

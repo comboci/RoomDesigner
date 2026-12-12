@@ -4865,6 +4865,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md",
+      "blob_sha": "e1cf6141fe3141f9061ee92cd1dd9a6b165f60e4",
+      "mode": "100644",
+      "bytes": 4276,
+      "lines": 34,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5487,10 +5496,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "8c31801d50eb753769d69463ac1fe59d1650a426",
+      "blob_sha": "84c933dc1f6f866b7927ad4930c6acb2a0475aa9",
       "mode": "100644",
-      "bytes": 688466,
-      "lines": 4453,
+      "bytes": 688821,
+      "lines": 4455,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5505,7 +5514,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "634562ad9f048a8d778895c540eb04d1fbae30c6",
+      "blob_sha": "4712e6ecbdcec51df8099aa10b0a144e38658a0d",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5514,7 +5523,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "1c1c5b4220974e48f2eed915c91118aaa597ce0d",
+      "blob_sha": "447d99ddfab457a871bbc1d6f3e8d3786caeefd4",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5532,10 +5541,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "02a15111b457fdc2a46e04b362bb32f6b12c1249",
+      "blob_sha": "d6ce0f393fb2f021a7e9c090251931b29d461f97",
       "mode": "100644",
-      "bytes": 960295,
-      "lines": 14053,
+      "bytes": 963213,
+      "lines": 14097,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -7003,6 +7012,15 @@
       "mode": "100644",
       "bytes": 14281,
       "lines": 122,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-startup-identity-v459.test.cjs",
+      "blob_sha": "ea9f44f737f98efb1dd2412e7deba291963a606e",
+      "mode": "100644",
+      "bytes": 5453,
+      "lines": 40,
       "category": "test_source_static_only",
       "binary": false
     },
