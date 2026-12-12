@@ -4874,6 +4874,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md",
+      "blob_sha": "052752d6c37732939490d7a52c3e73c160c8e1a4",
+      "mode": "100644",
+      "bytes": 5114,
+      "lines": 21,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5496,10 +5505,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "84c933dc1f6f866b7927ad4930c6acb2a0475aa9",
+      "blob_sha": "74c0bbe7aec4b58319800243933993ca9f1225e6",
       "mode": "100644",
-      "bytes": 688821,
-      "lines": 4455,
+      "bytes": 689376,
+      "lines": 4462,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5514,7 +5523,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "4712e6ecbdcec51df8099aa10b0a144e38658a0d",
+      "blob_sha": "944383837a935e5afed35a725527f30f7d117809",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5523,7 +5532,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "447d99ddfab457a871bbc1d6f3e8d3786caeefd4",
+      "blob_sha": "3d5933bf8a4c2dbb2c33ce955eee8f69932f6d21",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5541,10 +5550,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "d6ce0f393fb2f021a7e9c090251931b29d461f97",
+      "blob_sha": "21c66ddd7f69f741b6f84cf856f60651004aafe3",
       "mode": "100644",
-      "bytes": 963213,
-      "lines": 14097,
+      "bytes": 966441,
+      "lines": 14143,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -6981,10 +6990,10 @@
     },
     {
       "path": "tests/revision-journal-startup.test.cjs",
-      "blob_sha": "3e34e5c05ce8b418b0113c8a970dfce18e8d5fd8",
+      "blob_sha": "540f8093c254cf319795da41440fde751be246c2",
       "mode": "100644",
-      "bytes": 1906,
-      "lines": 17,
+      "bytes": 2278,
+      "lines": 20,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6994,6 +7003,15 @@
       "mode": "100644",
       "bytes": 9127,
       "lines": 84,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/revision-profile-identity-v460.test.cjs",
+      "blob_sha": "6a24c59f5a9b0acc23a5e36ccd83d127e914894b",
+      "mode": "100644",
+      "bytes": 9155,
+      "lines": 47,
       "category": "test_source_static_only",
       "binary": false
     },

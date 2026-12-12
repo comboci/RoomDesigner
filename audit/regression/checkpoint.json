@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04E",
+  "execution_source": "RD-AUD-04F",
   "execution_timestamp": "2026-12-12",
-  "source_head": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
+  "source_head": "a00c68537818aee9769758600177e7f90af54e3e",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V459",
+  "product_release": "V460",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "80989fc85fe9b22a32c2577f8825e9ee9eb5e2b1",
+  "inventory_blob_sha": "fc212babe2b58ec666e3ab68d504f33b6975b06c",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Exact candidate manifest refreshed using the verified V458 manifest and six changed/new blobs. No broad sequential review credit.",
+  "coverage_note": "V460 mandatory multiple-of-five scoped audit: exact manifest refreshed; historical segments retained, stale coverage invalidated. No broad sequential review credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1743,6 +1743,24 @@
       "severity": "P2",
       "status": "SOURCE_FIXED_RUNTIME_PENDING",
       "evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD460-01",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD460-02",
+      "severity": "P2",
+      "status": "SOURCE_FIXED_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD460-T01",
+      "severity": "P3",
+      "status": "FIXTURE_FIXED_SCOPED_PASS_FULL_NATIVE_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1758,7 +1776,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04E."
+    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04F."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -1784,12 +1802,12 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned V458 Git recursive tree verified against inventory; candidate blobs independently fetched.",
-    "baseline_head": "eb268f28df6b88748e91f5a7ad0afb50c5bdad43",
-    "entries": 815,
-    "candidate_files": 6,
+    "method": "Pinned Git tree and exact candidate blob bytes/line counts; unchanged entries verified against baseline tree; equivalent metadata to regression-inventory.py",
+    "baseline_head": "a00c68537818aee9769758600177e7f90af54e3e",
+    "entries": 817,
+    "candidate_files": 7,
     "no_product_execution": true,
-    "notes": "No new sequential static review credit."
+    "notes": "No new broad sequential static review credit."
   },
   "branch_review": {
     "branches": [
@@ -2011,6 +2029,15 @@
       "findings": 1,
       "validation": "12/12 native targeted extracted-source checks; 147/147 distinct V8 checks; full runtime NOT_RUN",
       "scope": "RD-AUD-04E"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md",
+      "source_head": "a00c68537818aee9769758600177e7f90af54e3e",
+      "release": "V460",
+      "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+      "findings": 3,
+      "validation": "161/161 scoped V8 checks; 6 new baseline failures and one legacy fixture baseline failure; full native/browser NOT_RUN",
+      "scope": "RD-AUD-04F_V460_MAINTENANCE"
     }
   ],
   "rd_full_professional_audit": {
@@ -2440,6 +2467,29 @@
       "owner_acceptance": "NOT_RUN",
       "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
     },
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04f": {
+    "status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS_FULL_RUNTIME_PENDING",
+    "baseline": "a00c68537818aee9769758600177e7f90af54e3e",
+    "report": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md",
+    "validation": {
+      "inherited_scoped_pass": 147,
+      "new_baseline_pass": 2,
+      "new_baseline_fail": 6,
+      "new_candidate_pass": 8,
+      "legacy_fixture_baseline_pass": 5,
+      "legacy_fixture_baseline_fail": 1,
+      "legacy_fixture_candidate_pass": 6,
+      "total_distinct_candidate_pass": 161,
+      "candidate_fail": 0,
+      "native_full_suite": "NOT_RUN",
+      "actual_browser": "NOT_RUN_BLOCKED_BY_ADMINISTRATOR_PREVIOUS_ATTEMPT",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "stage3": "FULL_RUNTIME_ACCEPTANCE_PENDING_UNCHANGED"
+    },
+    "multiple_of_five_maintenance": "SCOPED_REVIEW_COMPLETED_FULL_SOURCE_REVIEW_PENDING",
     "new_sequential_coverage_credited": false
   }
 }

@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V459",
-    "project_evolution_version": "V459",
+    "software_version": "V460",
+    "project_evolution_version": "V460",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -72,7 +72,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V459",
+  "current_source_release": "V460",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2221,6 +2221,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04E: bind startup Revision recovery to exact committed Profile and full historical ledger; native targeted and inherited scoped regression.",
       "evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
+    },
+    {
+      "version": "V460",
+      "date": "2026-12-12",
+      "summary": "RD-AUD-04F: protect Profile registry and legacy project identity at Revision save boundary; update N7 fixture; mandatory V460 scoped maintenance.",
+      "evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
     }
   ],
   "records": [
@@ -9879,6 +9885,22 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "12_NATIVE_TARGETED_PASS; 147_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
+    },
+    {
+      "id": "RD460-REVISION-PROFILE-IDENTITY",
+      "record_type": "professional-audit",
+      "module": "Revision / Profile Registry / Save As / Recovery",
+      "source": "RD-AUD-04E continuation (N); V459",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V460",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue the Stage 4 follow-up from the actual main HEAD, validate outstanding regressions, correct verified defects, and preserve previous closure and graphics; no deploy or intentional Actions.",
+      "assistant_interpretation": "V459 already on main; correct actual Profile registry and unidentified legacy save defects plus stale N7 fixture; validate full targeted suite. Keep full runtime and broad source audit open.",
+      "implementation_status": "SOURCE_FIXED",
+      "runtime_status": "161_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
+      "verification_evidence": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12107,6 +12129,18 @@
         "Native full suite, actual browser/IndexedDB/quota/crash/reload, real archive reopening, large NRD, physical device, V449 visual and owner acceptance NOT_RUN.",
         "Local browser navigation blocked by policy; direct GitHub clone failed DNS."
       ]
+    },
+    {
+      "id": "RD460-REVISION-PROFILE-IDENTITY-ANALYSIS",
+      "record_id": "RD460-REVISION-PROFILE-IDENTITY",
+      "created_at": "2026-12-12",
+      "module": "Revision / Profile Registry / Save As",
+      "problem": "Prototype-key assignment and inherited rollback properties violate Profile registry identity; missing legacy IDs share an implicit key. Older N7 fixture uses the pre-V459 proof signature.",
+      "decision": "Construct a detached own-property registry, derive journal checksum and durable write from the same bytes, publish only after successful Profile write and roll back exact previous reference. For unidentified legacy drawings require existing explicit Save As, not automatic ID migration. Adapt N7 fixture to actual checksum proof.",
+      "remaining_risks": [
+        "Native full suite, actual browser/IndexedDB/quota/crash/reload, real archives and large NRD, owner runtime acceptance remain NOT_RUN.",
+        "Old V409 source-contract fixture remains unverified; full sequential source coverage remains open. V460 mandatory maintenance scoped only."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13936,17 +13970,29 @@
       ],
       "description": "رفع اثبات نادرست Commit در Startup Recovery؛ اتصال Profile به checksum مورد انتظار Journal و تطبیق تمام تاریخچه Revision.",
       "verification": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
+    },
+    {
+      "version": "V460",
+      "date": "2026-12-12",
+      "findings": [
+        "RD460-01",
+        "RD460-02",
+        "RD460-T01"
+      ],
+      "description": "ثبت تراکنشی Profile با کلید مستقل، حفاظت شناسه پروژه‌های قدیمی، اصلاح Fixture بازیابی و ثبت ممیزی الزامی V460.",
+      "verification": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V459",
-    "source_status": "SOURCE_FIXED_NATIVE_TARGETED_AND_SCOPED_V8_PASS",
+    "release": "V460",
+    "source_status": "SOURCE_FIXED_SCOPED_V8_CHECKS_PASS",
     "runtime_status": "FULL_NODE_REAL_BROWSER_STORAGE_INDEXEDDB_OWNER_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_SCOPED_SOURCE_CLOSURE_FULL_RUNTIME_PENDING",
-    "audit": "audit/professional-audit/rd-aud-04e-v459-startup-revision-identity-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04f-v460-profile-identity-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V460 RD-AUD-04F: 161/161 scoped V8 checks; mandatory multiple-of-five checkpoint recorded without claiming full source audit; real browser, native full suite, archives, storage faults, real large NRD and owner acceptance NOT_RUN. Older V409 fixture still unverified.",
       "V459 RD-AUD-04E: native targeted 12/12 PASS and inherited 135/135 V8 checks. Chromium navigation blocked by administrator; actual runtime/archives/large NRD and owner acceptance still NOT_RUN.",
       "V458 RD-AUD-04D: source-scoped closure, 135/135 V8 checks; actual native suite/browser/quota/IndexedDB/reopen of archives, large NRD, V449 visual runtime and owner acceptance NOT_RUN. Stage 3 runtime remains pending.",
       "V457 RD-AUD-04C: complete stage 4 integration/closure; native suite, actual archive reopen and retention under quota/IndexedDB crash, real browser large NRD and stage 3 runtime remain pending.",
