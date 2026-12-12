@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04N",
+  "execution_source": "RD-AUD-04O",
   "execution_timestamp": "2026-12-12",
-  "source_head": "5d549a65093a4a0965f0edea8e17738b03885999",
+  "source_head": "c70405020a271263d037c023faf2414c9aa6537a",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
   "product_release": "V468",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "b3e715fdf023caf5eb3de61ad805225e7574a751",
+  "inventory_blob_sha": "4439e66370d0d03f850a8ab8db91bd6d23763820",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V467 tree against pinned inventory; exact changed V468 candidate blobs inventoried. Focused Import/Workspace Restore/Startup Migration boundaries only; no broad sequential source coverage credit.",
+  "coverage_note": "Pinned V468 actual tree verified against inventory (833 entries, zero mismatches). Focused static integrated storage/recovery audit; audit-only, no product source changes, no broad sequential source coverage credit.",
   "segments": [
     {
       "path": "index.html",
@@ -1911,6 +1911,42 @@
       "severity": "P3",
       "status": "FIXTURE_FIXED_SCOPED_PASS",
       "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O01",
+      "severity": "P1",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O02",
+      "severity": "P2",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O03",
+      "severity": "P2",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O04",
+      "severity": "P1",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O05",
+      "severity": "P1",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O06",
+      "severity": "P2",
+      "status": "OPEN_STATIC_FINDING_REPAIR_RUNTIME_PENDING",
+      "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
     }
   ],
   "last_completed_segment": {
@@ -1938,7 +1974,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "V468_RD_AUD_04N_320_PASS_0_FAIL_V8_ADAPTERS; NATIVE_FULL_SUITE_NOT_RUN"
+    "latest_scoped_checks": "RD_AUD_04O_STATIC_ONLY; V468_320_PASS_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -1953,12 +1989,12 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git recursive tree verified against baseline inventory; exact changed candidate blob metadata calculated with Git inventory rules.",
-    "baseline_head": "5d549a65093a4a0965f0edea8e17738b03885999",
-    "entries": 833,
-    "candidate_files": 13,
+    "method": "Verified pinned recursive Git tree against existing inventory path/SHA/mode/bytes (833/833). Created exact report and Project Evolution ledger blobs; updated deterministic manifest. State files excluded.",
+    "baseline_head": "c70405020a271263d037c023faf2414c9aa6537a",
+    "entries": 834,
+    "candidate_files": 2,
     "no_product_execution": true,
-    "notes": "No new broad sequential source coverage credit; scoped V8 extraction only; inventory excludes its own and checkpoint blobs."
+    "notes": "No product source modifications or sequential review credit."
   },
   "branch_review": {
     "branches": [
@@ -2903,6 +2939,56 @@
     "workspace_restore_authority_projection": "SCOPED_SOURCE_FIXED_NO_CROSS_STORE_ATOMICITY_CLAIM",
     "startup_migration_gate": "SCOPED_SOURCE_FIXED_FORCED_ARCHIVE_QUOTA_RISK_RUNTIME_PENDING",
     "next_mission": "RD-AUD-04O — integrated queue, receipt, write-block and recovery boundary reconciliation",
+    "new_sequential_coverage_credited": false,
+    "next_prospective_boundary": "V470"
+  },
+  "rd_aud_04o": {
+    "status": "FOCUSED_STATIC_AUDIT_RECORDED_SOURCE_REPAIR_PENDING_STAGE4_OPEN",
+    "baseline": "c70405020a271263d037c023faf2414c9aa6537a",
+    "report": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+    "findings": [
+      {
+        "id": "RD468-O01",
+        "severity": "P1",
+        "status": "OPEN"
+      },
+      {
+        "id": "RD468-O02",
+        "severity": "P2",
+        "status": "OPEN"
+      },
+      {
+        "id": "RD468-O03",
+        "severity": "P2",
+        "status": "OPEN"
+      },
+      {
+        "id": "RD468-O04",
+        "severity": "P1",
+        "status": "OPEN"
+      },
+      {
+        "id": "RD468-O05",
+        "severity": "P1",
+        "status": "OPEN"
+      },
+      {
+        "id": "RD468-O06",
+        "severity": "P2",
+        "status": "OPEN"
+      }
+    ],
+    "validation": {
+      "inventory_matches": 833,
+      "inventory_mismatches": 0,
+      "tests": "NOT_RUN",
+      "build": "NOT_RUN",
+      "browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "owner_acceptance": "NOT_RUN",
+      "prior_320_rerun": false
+    },
+    "next_mission": "RD-AUD-04P — targeted O01-O06 repair, prospective V469",
     "new_sequential_coverage_credited": false,
     "next_prospective_boundary": "V470"
   }

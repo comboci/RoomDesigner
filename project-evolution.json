@@ -10278,6 +10278,102 @@
       "implementation_status": "SOURCE_FIXED",
       "runtime_status": "320_SCOPED_V8_CHECKS_PASS; FULL_RUNTIME_PENDING",
       "verification_evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O01",
+      "record_type": "professional-audit",
+      "module": "Asynchronous Mirror Queue / Import",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "A queued mirror write can cross a newly asserted recovery barrier; saveAuto detects a failed or unproven Import marker update, sets recoveryWritesBlocked=true, but still increments the mirror queue and attempts the same generation. mirrorOperation only checks crossStoreWriteBlocked for last writes, not the recovery barrier or direct journal ownership. A queued write accepted earlier also has no transaction-start recovery-ownership recheck. An independent mirror can therefore be replaced after the source has declared journal uncertainty. This is a reachable source path with a conditional failure trigger, not evidence of production data loss.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O02",
+      "record_type": "professional-audit",
+      "module": "Mirror Queue / status",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "Import completion failure can be reported as safe; persistenceStatus treats durable primary success as safe unless manualSaveFailed or a pending Revision mirror is unconfirmed. A pending Import is not included in that condition. saveAuto's completion catch sets mirrorSaveOk=false and mirrorPending=false but neither marks manualSaveFailed nor holds the recovery gate; it only notifies when primarySaveOk is false. The detached NRD callback can warn but is not a common queue-completion contract, and its catch has no generation guard. The PDF catch sets manualSaveFailed but does not independently latch recovery uncertainty. Distinguish an ordinary rejected mirror from a thrown/uncertain journal-retirement operation.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O03",
+      "record_type": "professional-audit",
+      "module": "Generation / Commit Receipt",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "Generation sidecar and receipt generation do not have canonical durable proof; Both ordinary Autosave and PDF mirror scheduling coerce the sidecar with Number(value)||0, then add one; negative, fractional, exponent and Infinity representations and overflow beyond MAX_SAFE_INTEGER are not rejected. A safeStorage.setItem success is accepted without direct readback. A receipt can contain an invalid/unproven generation (Infinity serializes to null in JSON, although IDB structured clone can retain it). classifyStorageReceipt does not use generation to choose an authority, which is an important existing safeguard; this is a receipt integrity/diagnostic defect, not proof of automatic overwrite based on generation.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O04",
+      "record_type": "professional-audit",
+      "module": "Storage protection latch",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "Recovery uncertainty is not a single durable write barrier; recoveryWritesBlocked is a volatile boolean reconstructed from observable journal presence; read denial is collapsed to false in recoveryJournalObserved. clearRecoveryJournal assigns the flag from otherRaw alone after cleanup, with no separate independent-uncertainty latch. safeStorage guards crossStoreWriteBlocked but not recoveryWritesBlocked for general managed writes; applyHistoryStep checks the recovery latch only while a journal is observable. A failed cleanup that physically removed a journal but left uncertain readback can leave no durable marker for the next startup. A journal-owned recovery operation requires a narrow authorized write path, not an unconditional global setItem rejection.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O05",
+      "record_type": "professional-audit",
+      "module": "Workspace Restore / startup",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "Unavailable IndexedDB is not distinguished from proven absence of pending workspace intent; resumeWorkspaceRestore returns false when db is unavailable and the local marker is absent. Startup stops for missing mirror only on selected migration/pending-journal paths; with current model markers and ordinary local drawing data, protectCrossStoreStartup warns on unavailable mirror then can release the editor. If a durable IDB intent exists but the local marker is absent or not readable, the intent is not proven absent. This is a conditional cross-store authority gap, not evidence that a specific user's marker was lost. Existing projection-before-authority fixes and explicit primary-only/degraded-storage policy must not be silently reverted.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+    },
+    {
+      "id": "RD468-O06",
+      "record_type": "professional-audit",
+      "module": "Archive retention / quota",
+      "source": "RD-AUD-04O continuation (N); actual V468 HEAD c70405020a271263d037c023faf2414c9aa6537a",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V469 (prospective; V468 unchanged)",
+      "status": "OPEN_STATIC_FINDING",
+      "user_statement": "N — continue RD-AUD-04O: asynchronous Mirror Queue errors, Generation/Commit Receipt, persistent storage protection, Workspace Restore/Migration and archive quota safety.",
+      "assistant_interpretation": "Quota failure can strand recovery; archive-prune guards do not include the local uncertainty latch; Existing protections are real: migration archives append without overwriting; IDB final restore writes history, receipt and authority atomically; latest receipt history and all pending-intent history pruning are protected; the UI requires a confirmed file-write outcome and a second confirmation. No automatic archive deletion was found in the inspected paths. However, LocalStorage projection precedes archive/receipt writes inside IDB; a quota-aborted transaction cannot undo local writes. The durable intent remains, but retry may continue failing under quota and ordinary prune refuses all history while an intent exists. Further, removeExportedWorkspaceHistory does not receive local marker or recovery latch evidence; an asynchronous export callback can reach pruning without revalidating them. This is a liveness and guard-gap risk, not an observed archive deletion.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
     }
   ],
   "analyses": [
@@ -12580,6 +12676,22 @@
         "Forced pending-journal archive can increase storage pressure; failure blocks startup until safe recovery.",
         "Integrated stage-4 queue, receipt and recovery boundary reconciliation remains RD-AUD-04O."
       ]
+    },
+    {
+      "id": "RD468-O-INTEGRATED-RECOVERY-AUDIT",
+      "record_id": "RD468-O01",
+      "created_at": "2026-12-12",
+      "module": "Mirror / Recovery / Workspace / Archives",
+      "problem": "Six static findings in the V468 integrated recovery boundaries.",
+      "decision": "Audit-only checkpoint; retain all source bytes and existing acceptance gates. Implement scoped V469 repairs only after defining ownership and failure tests.",
+      "remaining_risks": [
+        "RD468-O01: A queued mirror write can cross a newly asserted recovery barrier",
+        "RD468-O02: Import completion failure can be reported as safe",
+        "RD468-O03: Generation sidecar and receipt generation do not have canonical durable proof",
+        "RD468-O04: Recovery uncertainty is not a single durable write barrier",
+        "RD468-O05: Unavailable IndexedDB is not distinguished from proven absence of pending workspace intent",
+        "RD468-O06: Quota failure can strand recovery; archive-prune guards do not include the local uncertainty latch"
+      ]
     }
   ],
   "deferred_scope": [
@@ -12716,6 +12828,22 @@
         "build": "NOT_RUN",
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04n-v468-durable-cleanup-workspace-migration-2026-12-12.md"
+      }
+    },
+    {
+      "type": "RD_AUD_04O",
+      "version": "V468",
+      "date": "2026-12-12",
+      "result": {
+        "static": "Focused pinned-source findings; 833/833 inventory entries verified against Git tree.",
+        "new_findings": 6,
+        "source_changes": "NONE",
+        "previous_scoped_v8": "320 historical passes; not rerun",
+        "tests": "NOT_RUN",
+        "build": "NOT_RUN",
+        "runtime": "NOT_RUN",
+        "owner_acceptance": "PENDING_USER",
+        "evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
       }
     }
   ],
@@ -14558,6 +14686,7 @@
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V468 RD-AUD-04O static audit: RD468-O01..O06 OPEN (3 P1, 3 P2). No product source change; native/browser/IDB/quota and owner acceptance NOT_RUN. Next RD-AUD-04P, prospective V469 repair and focused fault verification. Stage 4 OPEN; no Autosave authority cutover.",
       "V468 RD-AUD-04N: 320/320 scoped V8 checks; 44 new cases baseline 8/44, candidate 44/44; 276 inherited controls. Durable journal removal proof, Import rollback protection, workspace authority/receipt before projection, startup preservation/migration gate. Next RD-AUD-04O: integrated stage-4 queue, receipt and recovery boundary reconciliation. Native/browser/real IDB/quota/archives/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",
       "V467 RD-AUD-04M: 226/226 scoped V8 checks; 52 new cases baseline 15/52, candidate 52/52; 174 inherited targeted controls. Direct Revision startup/rollback/cleanup proof, both journal identities, durable Manual Recovery and cross-store confirmation. Next RD-AUD-04N: remaining Import/workspace/migration cleanup and durable absence proof. Full native/browser/IDB/real archive/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",
       "V466 RD-AUD-04L: 167/167 scoped V8 checks; 43 new cases baseline 12/43, candidate 43/43, inherited 124/124. Direct Import Journal/marker/dependent store proof, preflight and rollback. Next RD-AUD-04M: Revision startup/manual-review direct durability and simultaneous/replaced journal/cross-store cases. Full native/browser/IndexedDB/archives/large NRD and owner acceptance NOT_RUN; Stage 4 OPEN, Stage 3 runtime pending.",

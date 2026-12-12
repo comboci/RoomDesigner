@@ -4955,6 +4955,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "blob_sha": "22092d224ae15da8aaeaa58ba8371abab73a7e94",
+      "mode": "100644",
+      "bytes": 10489,
+      "lines": 47,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5622,10 +5631,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "1716898ba87844276b56926e9d3362f532492dba",
+      "blob_sha": "afdce65e31f5b6cc10158d76cc330e4b58f6f503",
       "mode": "100644",
-      "bytes": 1006823,
-      "lines": 14717,
+      "bytes": 1018532,
+      "lines": 14846,
       "category": "source_or_configuration",
       "binary": false
     },
