@@ -75,28 +75,30 @@
  }
  function route(source,target,walls,devices=[]){
   const key=JSON.stringify([source,target,walls,devices]);if(cache.has(key))return cache.get(key);
-  const wallRects=walls.map((w,i)=>({id:'wall-'+i,minX:Math.min(w.a.x,w.b.x)-2,maxX:Math.max(w.a.x,w.b.x)+2,minY:Math.min(w.a.y,w.b.y)-2,maxY:Math.max(w.a.y,w.b.y)+2}));
-  const deviceRects=devices.map(rect),lead=18,starts=points(source),ends=points(target);
-  let best=null,bestScore=Infinity,bestDeviceHits=Infinity;
+  const wallRects=walls.map((w,i)=>{
+   const pad=Math.max(2,(Number(w.width)||0)/2);
+   return {id:'wall-'+i,minX:Math.min(w.a.x,w.b.x)-pad,maxX:Math.max(w.a.x,w.b.x)+pad,minY:Math.min(w.a.y,w.b.y)-pad,maxY:Math.max(w.a.y,w.b.y)+pad};
+  });
+  const deviceRects=devices.map((d,i)=>({...rect(d),id:'device-'+i}));
+  const endpointRect=(d,id)=>({...rect(d),id});
+  const rects=[...wallRects,...deviceRects,endpointRect(source,'source'),endpointRect(target,'target')];
+  const lead=18,starts=points(source),ends=points(target);
+  let best=null,bestScore=Infinity;
+  function consider(path,side,a,endSide,b,routed){
+   // Test complete, simplified paths — including merged straight segments and endpoint leads.
+   if(path.length<2||hits(path,rects)>0)return;
+   const score=bends(path)*(routed?150:110)+shortPenalty(path)*(routed?2:1)+length(path)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
+   if(score<bestScore){bestScore=score;best=path}
+  }
   for(const [side,a] of starts)for(const [endSide,b] of ends){
    const s=step(a,side,lead),t=step(b,endSide,lead);
-   const candidates=[
-    simplify([a,s,{x:t.x,y:s.y},t,b]),
-    simplify([a,s,{x:s.x,y:t.y},t,b])
-   ];
-   for(const path of candidates){
-    const deviceHits=hits(path.slice(1,-1),deviceRects,2);
-    const wallHits=hits(path.slice(1,-1),wallRects,0);
-    const score=deviceHits*10000+wallHits*90+bends(path)*110+shortPenalty(path)+length(path)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
-    if(deviceHits<bestDeviceHits||(deviceHits===bestDeviceHits&&score<bestScore)){bestDeviceHits=deviceHits;bestScore=score;best=path}
-   }
+   consider(simplify([a,s,{x:t.x,y:s.y},t,b]),side,a,endSide,b,false);
+   consider(simplify([a,s,{x:s.x,y:t.y},t,b]),side,a,endSide,b,false);
   }
-  if(bestDeviceHits>0){
+  if(!best&&rects.length<=1000){
    for(const [side,a] of starts)for(const [endSide,b] of ends){
-    const path=g.CableRouting.safeRoute({a,b,sourceSide:side,targetSide:endSide,sourceId:'source',targetId:'target',rects:[...wallRects,...deviceRects,{id:'source',minX:source.x,maxX:source.x+source.w,minY:source.y,maxY:source.y+source.h},{id:'target',minX:target.x,maxX:target.x+target.w,minY:target.y,maxY:target.y+target.h}]});
-    if(!path)continue;
-    const clean=simplify(path),deviceHits=hits(clean.slice(1,-1),deviceRects,2),wallHits=hits(clean.slice(1,-1),wallRects,0),score=deviceHits*10000+wallHits*90+bends(clean)*150+shortPenalty(clean)*2+length(clean)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
-    if(deviceHits<bestDeviceHits||(deviceHits===bestDeviceHits&&score<bestScore)){bestDeviceHits=deviceHits;bestScore=score;best=clean}
+    const path=g.CableRouting.safeRoute({a,b,sourceSide:side,targetSide:endSide,sourceId:'source',targetId:'target',rects});
+    if(path)consider(simplify(path),side,a,endSide,b,true);
    }
   }
   if(cache.size>100)cache.clear();cache.set(key,best);return best;

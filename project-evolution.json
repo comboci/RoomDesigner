@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V470",
-    "project_evolution_version": "V470",
+    "software_version": "V471",
+    "project_evolution_version": "V471",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -90,7 +90,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V470",
+  "current_source_release": "V471",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2305,6 +2305,12 @@
       "date": "2026-12-12",
       "summary": "RD-AUD-04Q — focused V470 maintenance: guarded database open/archive separation, external reopened hold proof, read-only capacity diagnostics and historical fixture adaptation.",
       "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    },
+    {
+      "version": "V471",
+      "date": "2026-12-12",
+      "summary": "اصلاح مسیر فلش جزئیات، سبک‌تر شدن انتخاب DXF سنگین و بازیابی آزمون‌های معتبر.",
+      "evidence": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
     }
   ],
   "records": [
@@ -10565,6 +10571,63 @@
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
       "remaining_limitation": "No tests were executed. Wider historical fixture coverage, any remaining adapter differences and all inherited assertions must be independently reconciled in an owner-authorized regression cycle. No prior pass-count transfer."
+    },
+    {
+      "id": "RD471-01",
+      "record_type": "corrective_qa",
+      "module": "Product details / canvas",
+      "source": "Owner Dot QA follow-up; pinned V470",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V471",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تمام موارد تأییدشدهٔ تست را اصلاح کن و روی main کامیت کن.",
+      "assistant_interpretation": "فلش خودکار از مانع عبور می‌کرد یا پس از رد شدن مسیر به خط مستقیم برمی‌گشت.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+      ],
+      "remaining_limitation": "انتظار تأیید نهایی مالک و iPhone."
+    },
+    {
+      "id": "RD471-02",
+      "record_type": "corrective_qa",
+      "module": "DXF / Explorer / selection",
+      "source": "Owner Dot QA follow-up; pinned V470",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V471",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تمام موارد تأییدشدهٔ تست را اصلاح کن و روی main کامیت کن.",
+      "assistant_interpretation": "انتخاب نقشه سنگین بارها همهٔ دیوارها را طبقه‌بندی می‌کرد و شاخه‌های لایه را دوباره می‌ساخت.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+      ],
+      "remaining_limitation": "زمان‌ها اندازه‌گیری مشاهده‌ای لینوکس هستند."
+    },
+    {
+      "id": "RD471-03",
+      "record_type": "corrective_qa",
+      "module": "Regression tests",
+      "source": "Owner Dot QA follow-up; pinned V470",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-12",
+      "target_version": "V471",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تمام موارد تأییدشدهٔ تست را اصلاح کن و روی main کامیت کن.",
+      "assistant_interpretation": "فیکسچر VM کمک‌تابع تاریخچه را نمی‌شناخت و برخی فیکسچرهای مرورگر کنترل یا هندسه قدیمی داشتند.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+      ],
+      "remaining_limitation": "شکست‌های قبلی جداگانه باقی می‌مانند."
     }
   ],
   "analyses": [
@@ -12913,6 +12976,33 @@
         "RD470-03: Origin estimates do not prove LocalStorage quota or IDB transaction success. Freeing external disk space may not relieve an origin quota. A complete capacity-relief procedure for a pending restore, without compromising archives, remains OPEN. Separate explicit policy/owner acceptance and real quota validation required.",
         "RD470-04: No tests were executed. Wider historical fixture coverage, any remaining adapter differences and all inherited assertions must be independently reconciled in an owner-authorized regression cycle. No prior pass-count transfer."
       ]
+    },
+    {
+      "id": "RD471-01-ANALYSIS",
+      "record_id": "RD471-01",
+      "created_at": "2026-12-12",
+      "module": "Product details / canvas",
+      "problem": "فلش خودکار از مانع عبور می‌کرد یا پس از رد شدن مسیر به خط مستقیم برمی‌گشت.",
+      "decision": "بررسی تمام قطعه‌ها و حذف خط جایگزین؛ نگهداری کارت و نمایش وضعیت انسداد.",
+      "remaining_risks": "انتظار تأیید نهایی مالک و iPhone."
+    },
+    {
+      "id": "RD471-02-ANALYSIS",
+      "record_id": "RD471-02",
+      "created_at": "2026-12-12",
+      "module": "DXF / Explorer / selection",
+      "problem": "انتخاب نقشه سنگین بارها همهٔ دیوارها را طبقه‌بندی می‌کرد و شاخه‌های لایه را دوباره می‌ساخت.",
+      "decision": "گروه‌بندی یک‌باره قطعه‌ها و به‌روزکردن انتخاب در همان ردیف‌ها.",
+      "remaining_risks": "زمان‌ها اندازه‌گیری مشاهده‌ای لینوکس هستند."
+    },
+    {
+      "id": "RD471-03-ANALYSIS",
+      "record_id": "RD471-03",
+      "created_at": "2026-12-12",
+      "module": "Regression tests",
+      "problem": "فیکسچر VM کمک‌تابع تاریخچه را نمی‌شناخت و برخی فیکسچرهای مرورگر کنترل یا هندسه قدیمی داشتند.",
+      "decision": "تطبیق فیکسچر با تابع واقعی و UI جاری؛ بدون حذف الزام رفتاری.",
+      "remaining_risks": "شکست‌های قبلی جداگانه باقی می‌مانند."
     }
   ],
   "deferred_scope": [
@@ -13097,6 +13187,18 @@
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
       }
+    },
+    {
+      "type": "RD_QA_CONFIRMED_FIXES",
+      "version": "V471",
+      "date": "2026-12-12",
+      "result": {
+        "baseline_node": "628 pass, 51 fail, 1 skip",
+        "candidate_node": "644 pass, 38 preexisting failures, 1 skip",
+        "scoped_browser": "PASS",
+        "full_acceptance": "PENDING"
+      },
+      "evidence": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
     }
   ],
   "change_log": [
@@ -14953,13 +15055,25 @@
       ],
       "description": "تفکیک بازکردن پایگاه از ایجاد آرشیو، اثبات بازخوانی فایل قفل بازیابی، بررسی فقط‌خواندنی ظرفیت و تطبیق هدفمند فیکسچرهای قدیمی؛ آزادسازی ظرفیت بازیابی معلق همچنان باز.",
       "verification": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    },
+    {
+      "version": "V471",
+      "date": "2026-12-12",
+      "findings": [
+        "RD471-01",
+        "RD471-02",
+        "RD471-03"
+      ],
+      "description": "رفع موارد بازتولیدشدهٔ QA بدون تغییر ذخیره‌سازی یا پذیرش اجرایی مالک.",
+      "verification": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
     }
   ],
   "current_release_gate": {
-    "release": "V470",
-    "source_status": "FOCUSED_MAINTENANCE_SOURCE_MITIGATIONS_SYNTAX_PARSED_TESTS_NOT_RUN",
+    "release": "V471",
+    "source_status": "CONFIRMED_QA_FIXES_SCOPED_EXECUTION",
     "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md",
+    "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",

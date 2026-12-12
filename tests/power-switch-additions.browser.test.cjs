@@ -24,7 +24,7 @@ for(const [code,count] of [['CR3R-AL',3],['CR4R-AL',4],['CR-NE',0],['CR-AZ',0]])
  else assert.equal(await root.locator('.lighting-bulk-color').count(),0);
  await root.locator('[data-inspector-tab="general"]').click();
  for(const mode of ['code','iconic','real']){
-  await root.locator('[data-desk-prop="displayMode"]').selectOption(mode);
+  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();
   const dirs=code==='CR4R-AL'&&mode!=='code'?['landscape','portrait']:[null];
   for(const dir of dirs){if(dir)await root.locator('[data-desk-prop="installationDirection"]').selectOption(dir);
    const a=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),v=RoomEquipment.variantFor(d);audit.validateRoomDocument(audit.doc);return {code:d.code,count:d.gangCount,icons:d.gangIcons,ratio:d.w/d.h,expected:v.realAspectRatio,svg:!!SvgEngine.sanitize(audit.effectiveArtwork(d))}});
