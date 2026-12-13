@@ -123,10 +123,10 @@
     },
     {
       "path": "README.md",
-      "blob_sha": "04480f16b62e16a4a0d142c201dd007c372c3e4d",
+      "blob_sha": "0d606f2f67510bab5be2972d45a488e07479dda8",
       "mode": "100644",
-      "bytes": 24528,
-      "lines": 227,
+      "bytes": 24919,
+      "lines": 229,
       "category": "reference_or_binary",
       "binary": false
     },
@@ -4991,6 +4991,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+      "blob_sha": "7e4fb7d2fab2c90e68e762e6f501904ab4984201",
+      "mode": "100644",
+      "bytes": 8035,
+      "lines": 30,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5640,7 +5649,7 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "d775826bb792860faee2a36f535cdd472a745dd3",
+      "blob_sha": "bb47b4aa95d377dc1332d62899e1d49603276c63",
       "mode": "100644",
       "bytes": 723371,
       "lines": 4844,
@@ -5658,7 +5667,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "85704d11f061832aa51685a692f132e581066edd",
+      "blob_sha": "c382b81f86e6fe43a5313e0ac0093192576bb332",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5667,7 +5676,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "83e106b68fbbb1e55307b9e3c09c39b850be0b5c",
+      "blob_sha": "34bc461c30d87e6623f09038be4930959d4d77a1",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5685,10 +5694,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "81afa6014305ad4db6138a50059cefc7a25cf8d4",
+      "blob_sha": "0b32081fe4f4f58243608ba8d2d4ea716079d6c5",
       "mode": "100644",
-      "bytes": 1065927,
-      "lines": 15523,
+      "bytes": 1073366,
+      "lines": 15657,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5703,10 +5712,10 @@
     },
     {
       "path": "storage-safety.js",
-      "blob_sha": "e9c350fff800c7ebf3ef0814436934ba48d704a9",
+      "blob_sha": "78f663b32d30fdf6c4b08b340559e6d3f49b041d",
       "mode": "100644",
-      "bytes": 37142,
-      "lines": 475,
+      "bytes": 39805,
+      "lines": 503,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -7588,6 +7597,15 @@
       "mode": "100644",
       "bytes": 12435,
       "lines": 153,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/workspace-review-v475.test.cjs",
+      "blob_sha": "7c170d7ed9aa272d5908a5accffa55092f643774",
+      "mode": "100644",
+      "bytes": 9118,
+      "lines": 113,
       "category": "test_source_static_only",
       "binary": false
     },

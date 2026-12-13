@@ -1,5 +1,7 @@
 # RoomDesigner
 
+V475 (2026-12-13): reserve the workspace intent budget for rollback before preparing, retain a valid legacy intent on a rollback size refusal, and reduce duplicated rollback review evidence losslessly. Focused static maintenance; full validation and capacity resolution remain open. See [the V475 audit](audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md).
+
 V474 (2026-12-13): stage final workspace IDB requests before local projection, reduce transient capacity demand, require exact reopened rollback evidence, and reconcile the stale audit inventory. Static source maintenance; runtime and capacity acceptance remain open. See [the V474 storage audit](audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md).
 
 V473 (2026-12-13): preserve source bytes during legacy NRD and archived-drawing recovery, and commit normalized cable geometry after the staged copy is verified. See [the V473 QA audit](audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md).

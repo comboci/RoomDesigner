@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V474",
-    "project_evolution_version": "V474",
+    "software_version": "V475",
+    "project_evolution_version": "V475",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -38,24 +38,33 @@
     "status": "adopted_for_future_releases",
     "multiple_of_five_release_gate": true,
     "rule": "At V10, V15, V20... record applicable source maintenance and audit evidence; no claim of successful runtime test without user confirmation.",
-    "next_due_boundary": "V475",
-    "historical_reconciliation_status": "OPEN; V470 prospective focused boundary recorded, full-source and runtime audit not accepted.",
+    "next_due_boundary": "V480",
+    "historical_reconciliation_status": "OPEN; V475 prospective focused boundary recorded, full-source and runtime audit not accepted.",
     "last_boundary": {
-      "release": "V470",
+      "release": "V475",
       "source_audit": "FOCUSED_STATIC_SOURCE_MAINTENANCE_SYNTAX_ONLY",
       "full_source_audit": "OPEN",
       "runtime": "PENDING_USER",
-      "test_and_build": "11_AUTHORED_NOT_RUN; V469_28_NOT_RUN; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
-      "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+      "test_and_build": "7_AUTHORED_NOT_RUN; V473_37_HISTORICAL_FAILURES_OPEN; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
       "prior_full_boundaries": "OPEN; no historical full-audit credit",
       "preceding_boundary": {
-        "release": "V465",
-        "source_audit": "FOCUSED_STATIC_AND_SCOPED_V8_CHECKS",
+        "release": "V470",
+        "source_audit": "FOCUSED_STATIC_SOURCE_MAINTENANCE_SYNTAX_ONLY",
         "full_source_audit": "OPEN",
         "runtime": "PENDING_USER",
-        "test_and_build": "229_SCOPED_V8_PASS; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
-        "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
-        "prior_full_boundaries": "OPEN; no historical full-audit credit"
+        "test_and_build": "11_AUTHORED_NOT_RUN; V469_28_NOT_RUN; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+        "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md",
+        "prior_full_boundaries": "OPEN; no historical full-audit credit",
+        "preceding_boundary": {
+          "release": "V465",
+          "source_audit": "FOCUSED_STATIC_AND_SCOPED_V8_CHECKS",
+          "full_source_audit": "OPEN",
+          "runtime": "PENDING_USER",
+          "test_and_build": "229_SCOPED_V8_PASS; NATIVE_FULL_SUITE_AND_BUILD_NOT_RUN",
+          "evidence": "audit/professional-audit/rd-aud-04k-v465-durable-revision-journal-2026-12-12.md",
+          "prior_full_boundaries": "OPEN; no historical full-audit credit"
+        }
       }
     },
     "previous_recorded_boundary": {
@@ -90,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V474",
+  "current_source_release": "V475",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2329,6 +2338,12 @@
       "date": "2026-12-13",
       "summary": "RD-AUD-04R — ترتیب کم‌مصرف بازیابی، کنترل درخواست‌های IndexedDB، برگشت با فایل بازخوانی‌شده و تطبیق Inventory نسخه‌های V471 تا V473.",
       "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "version": "V475",
+      "date": "2026-12-13",
+      "summary": "RD-AUD-04S — بودجه دوطرفه Journal، شواهد فشرده و بدون اتلاف برگشت و ثبت مرز نگهداری V475؛ رفع ظرفیت و ۳۷ شکست تاریخی باز.",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
     }
   ],
   "records": [
@@ -10802,6 +10817,86 @@
       "implementation_status": "METADATA_RECONCILED_STATIC",
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD475-01",
+      "record_type": "professional-audit",
+      "module": "Lossless compact rollback review evidence",
+      "source": "RD-AUD-04S / exact V474 main d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V475",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
+      "assistant_interpretation": "Lossless compact rollback review evidence",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-02",
+      "record_type": "professional-audit",
+      "module": "Intent direction budget and known evidence preflight",
+      "source": "RD-AUD-04S / exact V474 main d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V475",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
+      "assistant_interpretation": "Intent direction budget and known evidence preflight",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-03",
+      "record_type": "professional-audit",
+      "module": "Non-destructive capacity resolution and transaction boundary",
+      "source": "RD-AUD-04S / exact V474 main d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V475",
+      "status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
+      "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
+      "assistant_interpretation": "Non-destructive capacity resolution and transaction boundary",
+      "implementation_status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-04",
+      "record_type": "professional-audit",
+      "module": "37 historical regression failures",
+      "source": "RD-AUD-04S / exact V474 main d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V475",
+      "status": "HISTORICAL_FAILURES_OPEN_EVIDENCE_INCOMPLETE",
+      "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
+      "assistant_interpretation": "37 historical regression failures",
+      "implementation_status": "HISTORICAL_FAILURES_OPEN_EVIDENCE_INCOMPLETE",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-05",
+      "record_type": "professional-audit",
+      "module": "V475 focused maintenance checkpoint",
+      "source": "RD-AUD-04S / exact V474 main d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V475",
+      "status": "METADATA_RECONCILED_STATIC",
+      "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
+      "assistant_interpretation": "V475 focused maintenance checkpoint",
+      "implementation_status": "METADATA_RECONCILED_STATIC",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
     }
   ],
   "analyses": [
@@ -13441,6 +13536,25 @@
         "owner_acceptance": "PENDING_USER",
         "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
       }
+    },
+    {
+      "type": "RD_AUD_04S",
+      "version": "V475",
+      "date": "2026-12-13",
+      "result": {
+        "syntax_inline_scripts": 2,
+        "syntax_storage_module": true,
+        "fixture_sources_syntax_parsed": 1,
+        "new_cases_authored": 7,
+        "tests": "NOT_RUN",
+        "build": "NOT_RUN",
+        "actual_browser": "NOT_RUN",
+        "real_indexeddb_quota_archive": "NOT_RUN",
+        "v473_report_full_node": "648_PASS_37_FAIL_1_OPTIONAL_SKIP_HISTORICAL_NOT_RERUN",
+        "historical_failure_names": "NOT_AVAILABLE_IN_RETRIEVED_REPORTS",
+        "owner_acceptance": "NOT_RUN",
+        "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+      }
     }
   ],
   "change_log": [
@@ -15341,25 +15455,45 @@
       ],
       "description": "کنترل درخواست‌های نهایی IndexedDB پیش از تغییر LocalStorage، کاهش فشار ظرفیت، برگشت با اثبات فایل، مقایسه سخت‌گیرانه شواهد و تطبیق Inventory؛ رفع کامل کمبود ظرفیت باز است.",
       "verification": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "version": "V475",
+      "date": "2026-12-13",
+      "findings": [
+        "RD475-01",
+        "RD475-02",
+        "RD475-03",
+        "RD475-04",
+        "RD475-05"
+      ],
+      "description": "شواهد بازخوانی‌شده Rollback بدون تکرار داده، کنترل بودجه هر دو جهت قبل از نشانگر، حفاظت Journal معتبر قدیمی، طراحی ظرفیت بدون حذف آرشیو؛ ۳۷ شکست تاریخی باز.",
+      "verification": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
     }
   ],
   "current_release_gate": {
-    "release": "V474",
-    "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
+    "release": "V475",
+    "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
     "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+    "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
     "prior_release_gate": {
-      "release": "V472",
-      "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+      "release": "V474",
+      "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
       "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-      "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
-      "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
-    },
-    "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+      "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+      "prior_release_gate": {
+        "release": "V472",
+        "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+        "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+        "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+        "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+      },
+      "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+    }
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V475 RD-AUD-04S: compact lossless rollback evidence v2, both-direction intent budget before marker and safe legacy refusal; 7 authored NOT_RUN; 37 historical failures remain open without exact names/logs; capacity and full audit OPEN. Next RD-AUD-04T; next prospective multiple-of-five boundary V480.",
       "V474 RD-AUD-04R: V473 baseline 845 inventory entries reconciled from stale V470 (34 paths); request-level IDB-before-projection, shrink-first, no redundant rollback writes, reopened evidence and strict equality; 14 authored NOT_RUN, V406 fixture adapted. Capacity/full-runtime/full-source OPEN. Next RD-AUD-04S / V475 maintenance; V473 reported 37 full Node failures remain open.",
       "V470 RD-AUD-04Q prospective maintenance: guarded DB open/archive, exact external re-open hold review, read-only capacity diagnostics, six adapted fixtures, 11 authored tests NOT_RUN. No automatic archive prune, pending-prune exception or authority cutover. Full source/runtime and capacity resolution OPEN; next RD-AUD-04R, V475 prospective maintenance boundary.",
       "V469 RD-AUD-04P: six findings source-mitigated (O06 capacity resolution partial/open), 28 cases authored NOT_RUN, seven adapted fixtures syntax-only. Previous 320 historical NOT_RERUN. No Autosave authority cutover, archive auto-prune or runtime acceptance. Next RD-AUD-04Q / prospective V470 maintenance boundary; Stage 4 OPEN.",

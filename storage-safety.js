@@ -131,14 +131,24 @@
    store.put(next,workspaceCommitKey);return next
   })
  }
+ // A new restore must leave room for both permitted directions. Preflight
+ // known evidence before writing prepare:ID; repeat with the actual IDB
+ // snapshot in the staging transaction. This is a text budget, not quota.
+ function makeNewWorkspaceIntent(before,target,authority,id){
+  if(!authority||!['checkpoint','mirror','mirrorMeta','receipt'].every(k=>Object.hasOwn(authority,k))||authority.receipt?.id===id)throw Error('مرجع پیشین یا شناسه بازیابی نامعتبر است');
+  serializeRawRecoveryRecord(authority.receipt);
+  const intent={format:1,id,direction:'restore',before,target,priorCheckpoint:authority.checkpoint,priorMirror:authority.mirror,priorMirrorMeta:authority.mirrorMeta};
+  const rollbackGrowth='rollback'.length-'restore'.length;
+  if(serializeRawRecoveryRecord(intent).length+rollbackGrowth>workspaceIntentLimit)throw Error('حجم عملیات بازیابی و امکان برگشت بیش از بودجه امن است؛ از فایل‌های مستقل استفاده کنید');
+  return intent
+ }
  function stageWorkspaceRestore(db,beforeRecord,targetRecord,expected,id,storage=null){
   const before=validateWorkspaceRecord(beforeRecord),target=validateWorkspaceRecord(targetRecord);
   if(target.values.rd_last===null||typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(id))return Promise.reject(Error('هدف بازیابی یا شناسه نامعتبر است'));
   return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta','workspace-restore-history-v406:'+id],(d,store)=>{
    if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceReceiptKey],expected.receipt)||d[workspaceReceiptKey]?.id===id||d['workspace-restore-history-v406:'+id]!==null||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta))throw Error('وضعیت IndexedDB یا شناسه بازیابی هنگام آماده‌سازی تغییر کرد');
    if(storage){assertWorkspaceMarker(storage,workspacePrepareMarker(id));if(!workspaceKeys.every(k=>storage.getItem(k)===before.values[k]))throw Error('داده محلی هنگام ثبت Journal تغییر کرد')}
-   const intent={format:1,id,direction:'restore',before,target,priorCheckpoint:d[workspaceCommitKey],priorMirror:d.last,priorMirrorMeta:d['last-meta']};
-   if(serializeRawRecoveryRecord(intent).length>workspaceIntentLimit)throw Error('حجم عملیات بازیابی بیش از بودجه امن است؛ از فایل‌های مستقل استفاده کنید');
+   const intent=makeNewWorkspaceIntent(before,target,{checkpoint:d[workspaceCommitKey],mirror:d.last,mirrorMeta:d['last-meta'],receipt:d[workspaceReceiptKey]},id);
    store.add(intent,workspaceIntentKey);return intent
   })
  }
@@ -149,6 +159,7 @@
   const before=validateWorkspaceRecord(beforeRecord),target=validateWorkspaceRecord(targetRecord);
   if(!db||!storage||target.values.rd_last===null||typeof id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(id))throw Error('آماده‌سازی بازیابی ممکن نیست');
   if(!workspaceEqual(captureWorkspace(storage),before.values))throw Error('داده محلی قبل از آماده‌سازی تغییر کرد');
+  makeNewWorkspaceIntent(before,target,expected,id);
   const marker=workspacePrepareMarker(id);
   if(storage.setItem(workspaceMarker,marker)===false||storage.getItem(workspaceMarker)!==marker)throw Error('نشانگر اولیه بازیابی ثبت نشد');
   // On any uncertain failure retain the marker; startup will inspect the durable IDB intent.
@@ -288,9 +299,24 @@
   if(!workspaceKeys.every(k=>storage.getItem(k)===values[k]))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
   return {format:'roomdesigner-workspace-rollback-review/v1',marker,values,authority}
  }
+ // v2 external evidence is losslessly reconstructible: the current prior
+ // authority equals the full intent's prior fields; each observed local
+ // value is exactly one of its before/target values. Avoid duplicating
+ // these potentially large strings. No digest-only proof or archive write.
  function makeWorkspaceRollbackReviewBundle(review){
-  if(review?.format!=='roomdesigner-workspace-rollback-review/v1'||!review.authority?.intent)throw Error('شواهد برگشت کامل نیست');
-  const raw=serializeRawRecoveryRecord(review);
+  const hasFields=(v,keys)=>object(v)&&Reflect.ownKeys(v).length===keys.length&&Object.keys(v).length===keys.length&&keys.every(k=>Object.hasOwn(v,k));
+  if(!hasFields(review,['format','marker','values','authority'])||review.format!=='roomdesigner-workspace-rollback-review/v1'||!hasFields(review.authority,['checkpoint','intent','receipt','mirror','mirrorMeta'])||!hasFields(review.values,workspaceKeys))throw Error('شواهد برگشت کامل نیست');
+  const authority=review.authority,intent=validateWorkspaceIntent(authority.intent);
+  if(authority.receipt?.id===intent.id||!exactJson(authority.checkpoint,intent.priorCheckpoint)||!exactJson(authority.mirror,intent.priorMirror)||!exactJson(authority.mirrorMeta,intent.priorMirrorMeta))throw Error('مرجع پیشین شواهد برگشت یکسان نیست');
+  const marker=review.marker;
+  if(marker!==null&&marker!==intent.id&&marker!==workspacePrepareMarker(intent.id))throw Error('نشانگر شواهد برگشت نامعتبر است');
+  const localValueSources=Object.fromEntries(workspaceKeys.map(key=>{
+   const value=review.values[key];
+   if(value===intent.before.values[key])return [key,'before'];
+   if(value===intent.target.values[key])return [key,'target'];
+   throw Error('داده محلی خارج از شواهد برگشت است: '+key)
+  }));
+  const raw=serializeRawRecoveryRecord({format:'roomdesigner-workspace-rollback-review/v2',marker,intent,receipt:authority.receipt,localValueSources});
   if(raw.length>64000000)throw Error('حجم بررسی برگشت از سقف امن بیشتر است؛ رکوردها را جداگانه صادر کنید');
   return raw
  }
@@ -306,7 +332,9 @@
    const current={checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']};
    if(makeWorkspaceRollbackReviewBundle(captureWorkspaceRollbackReview(storage,current))!==reopenedRaw)throw Error('مرجع یا داده محلی پس از خروجی تغییر کرده است');
    if(expected.direction==='rollback')return expected;
-   const next={...expected,direction:'rollback'};store.put(next,workspaceIntentKey);return next
+   // A legacy intent may fit restore but not the one-character-longer
+   // rollback direction. Never replace a valid intent with an invalid one.
+   const next={...expected,direction:'rollback'};validateWorkspaceIntent(next);store.put(next,workspaceIntentKey);return next
   })
  }
  function workspaceHistoryKey(key){return typeof key==='string'&&/^workspace-(checkpoint|restore)-history-v406:[a-zA-Z0-9_-]{1,128}$/.test(key)}

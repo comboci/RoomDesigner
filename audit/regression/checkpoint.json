@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04R",
+  "execution_source": "RD-AUD-04S",
   "execution_timestamp": "2026-12-13",
-  "source_head": "b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+  "source_head": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V474",
+  "product_release": "V475",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "f61d177aae091d2ac326ed8c52397c20798b2fd2",
+  "inventory_blob_sha": "52af99060be5317aebd621166e6b27c5964a6470",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Actual V473 tree reconciled against stale V470 inventory: 34 changed/new entries, 845 baseline entries, zero residual mismatch after exact-blob refresh. Focused V474 recovery source mitigation and syntax-only review, no new broad sequential coverage.",
+  "coverage_note": "Pinned V474 actual 847/847 inventory path/blob/mode/byte matches. Focused V475 source changes and static syntax parsing only; changed blobs stale, no new broad sequential coverage.",
   "segments": [
     {
       "path": "index.html",
@@ -2057,6 +2057,36 @@
       "severity": "P2",
       "status": "METADATA_RECONCILED_STATIC",
       "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD475-01",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-02",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-03",
+      "severity": "P2",
+      "status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-04",
+      "severity": "P2",
+      "status": "HISTORICAL_FAILURES_OPEN_EVIDENCE_INCOMPLETE",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD475-05",
+      "severity": "P2",
+      "status": "METADATA_RECONCILED_STATIC",
+      "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
     }
   ],
   "last_completed_segment": {
@@ -2072,7 +2102,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest previously uncovered eligible line, unchanged exact blob; reconciled V471–V474 inventory, no new sequential coverage credit."
+    "reason": "Earliest previously uncovered eligible line, unchanged exact blob; V475 focused source maintenance, no new sequential coverage credit."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -2084,7 +2114,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "V474_RD_AUD_04R_SYNTAX_ONLY; 14_AUTHORED_NOT_RUN; V473_REPORT_648_PASS_37_FAIL_1_SKIP_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
+    "latest_scoped_checks": "V475_RD_AUD_04S_SYNTAX_ONLY; 7_AUTHORED_NOT_RUN; V473_REPORT_648_PASS_37_FAIL_1_SKIP_HISTORICAL_NOT_RERUN; EXACT_FAILURE_NAMES_UNAVAILABLE; NATIVE_BROWSER_BUILD_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -2099,14 +2129,14 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Verified actual pinned V473 recursive tree; refreshed 34 stale/new paths using exact blobs; updated candidate manifest and excluded the two state files.",
-    "baseline_head": "b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
-    "baseline_entries": 845,
-    "stale_prior_entries": 34,
-    "added_prior_paths": 7,
-    "modified_prior_paths": 27,
-    "entries": 847,
-    "candidate_files": 9,
+    "method": "Verified actual pinned V474 recursive tree path/blob/mode/byte metadata; updated only candidate changes and excluded two state files.",
+    "baseline_head": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+    "baseline_entries": 847,
+    "baseline_mismatches": 0,
+    "added_paths": 2,
+    "modified_paths": 6,
+    "entries": 849,
+    "candidate_files": 8,
     "no_product_execution": true,
     "notes": "No new sequential coverage credit."
   },
@@ -2411,6 +2441,15 @@
       "findings": 6,
       "validation": "320/320 scoped V8 checks; 44 new baseline 8 PASS/36 FAIL, candidate 44 PASS; 276 inherited targeted controls PASS; full runtime NOT_RUN",
       "scope": "RD-AUD-04N"
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+      "source_head": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+      "release": "V475",
+      "status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
+      "findings": 5,
+      "validation": "2 inline scripts, storage module and 1 fixture syntax parsed; 7 authored NOT_RUN; 37 historical failures OPEN",
+      "scope": "RD-AUD-04S"
     }
   ],
   "rd_full_professional_audit": {
@@ -3256,5 +3295,65 @@
     "next_mission": "RD-AUD-04S / V475 maintenance",
     "next_prospective_boundary": "V475",
     "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04s": {
+    "status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
+    "baseline": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+    "report": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+    "findings": [
+      {
+        "id": "RD475-01",
+        "severity": "P1",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+        "title": "Lossless compact rollback review evidence"
+      },
+      {
+        "id": "RD475-02",
+        "severity": "P1",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+        "title": "Intent direction budget and known evidence preflight"
+      },
+      {
+        "id": "RD475-03",
+        "severity": "P2",
+        "status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
+        "title": "Non-destructive capacity resolution and transaction boundary"
+      },
+      {
+        "id": "RD475-04",
+        "severity": "P2",
+        "status": "HISTORICAL_FAILURES_OPEN_EVIDENCE_INCOMPLETE",
+        "title": "37 historical regression failures"
+      },
+      {
+        "id": "RD475-05",
+        "severity": "P2",
+        "status": "METADATA_RECONCILED_STATIC",
+        "title": "V475 focused maintenance checkpoint"
+      }
+    ],
+    "validation": {
+      "syntax_inline_scripts": 2,
+      "syntax_storage_module": true,
+      "fixture_sources_syntax_parsed": 1,
+      "new_cases_authored": 7,
+      "tests": "NOT_RUN",
+      "build": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "v473_report_full_node": "648_PASS_37_FAIL_1_OPTIONAL_SKIP_HISTORICAL_NOT_RERUN",
+      "historical_failure_names": "NOT_AVAILABLE_IN_RETRIEVED_REPORTS",
+      "owner_acceptance": "NOT_RUN"
+    },
+    "capacity_resolution": "OPEN",
+    "maintenance_boundary": "V475_FOCUSED_ONLY_FULL_AUDIT_OPEN",
+    "next_mission": "RD-AUD-04T — remaining hold/large raw evidence and full failure identity reconciliation; owner-authorized isolated quota and abort validation",
+    "next_prospective_boundary": "V480",
+    "new_sequential_coverage_credited": false,
+    "inventory": {
+      "baseline_entries": 847,
+      "candidate_entries": 849,
+      "baseline_mismatches": 0
+    }
   }
 }
