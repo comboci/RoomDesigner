@@ -1,5 +1,7 @@
 # RoomDesigner
 
+V473 (2026-12-13): preserve source bytes during legacy NRD and archived-drawing recovery, and commit normalized cable geometry after the staged copy is verified. See [the V473 QA audit](audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md).
+
 V472 (2026-12-13): an interrupted active-layer-only save no longer blocks reopen when both canonical drawings are otherwise identical and the mirror is verified; substantive conflicts remain protected. The early header reflects the current release. See [the V472 QA audit](audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md).
 
 V471 (2026-12-12): route complete detail leaders around obstacles and omit blocked arrows; avoid repeated redraw of the layer tree and full wall rescans for large DXF selection. Correct legacy QA harnesses; scoped Node/Chromium results and remaining gates are in [the V471 audit](audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md).

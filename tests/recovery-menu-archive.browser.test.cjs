@@ -57,20 +57,46 @@ await p.locator('#rdArchiveRestoreApply').click();
 const bkp=JSON.parse(fs.readFileSync(await (await dl2).path(),'utf8'));
 assert.equal(bkp.format,'roomdesigner-portable/v1');assert.equal(bkp.doc.id,legacy.id);
 await p.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last'))?.name.endsWith(' — بازیابی'),null,{timeout:10000});
+const renderedRestored=p.locator('#drawing [data-kind=cable][data-id=original-cable] path').first();await renderedRestored.waitFor({state:'attached'});assert.match(await renderedRestored.getAttribute('d'),/^M.+L/);
+async function waitForImportedProof(p){
+ await p.waitForFunction(()=>localStorage.getItem('rd_pending_import')===null&&localStorage.getItem('rd_recovery_hold_v469')===null);
+ const durable=await p.evaluate(async()=>{
+  const db=await RoomStorageSafety.openExistingRecoveryDb(indexedDB);
+  if(!db)throw Error('Missing recovery DB');
+  try{return await new Promise((resolve,reject)=>{
+   const tx=db.transaction('backups','readonly'),store=tx.objectStore('backups');
+   const last=store.get('last'),meta=store.get('last-meta');
+   tx.oncomplete=()=>resolve({local:localStorage.getItem('rd_last'),mirror:last.result,meta:meta.result,hold:localStorage.getItem('rd_recovery_hold_v469'),journal:localStorage.getItem('rd_pending_import')});
+   tx.onerror=tx.onabort=()=>reject(tx.error||Error('Cannot read imported evidence'));
+  })}finally{db.close()}
+ });
+ assert.equal(durable.journal,null);assert.equal(durable.hold,null);assert.equal(durable.local,durable.mirror);
+ assert.equal(durable.meta.length,durable.local.length);
+ let hash=2166136261;for(let i=0;i<durable.local.length;i++){hash^=durable.local.charCodeAt(i);hash=Math.imul(hash,16777619)}
+ assert.equal(durable.meta.checksum,(hash>>>0).toString(16).padStart(8,'0'));
+ return JSON.parse(durable.local);
+}
+const durableRestored=await waitForImportedProof(p);
 const restored=await p.evaluate(()=>({doc:JSON.parse(localStorage.getItem('rd_last')),archives:RoomStorageSafety.migrationArchiveEntries(localStorage)}));
-assert.notEqual(restored.doc.id,legacy.id);assert.deepEqual(restored.doc.cables,legacy.cables.map(c=>({...c,waypoints:[],cableGeometryVersion:1})));assert.deepEqual(restored.doc.revisions,legacy.revisions);
+assert.notEqual(restored.doc.id,legacy.id);assert.deepEqual(restored.doc.cables,legacy.cables.map(c=>({...c,waypoints:[],cableGeometryVersion:1})));assert.deepEqual(restored.doc,durableRestored);assert.deepEqual(restored.doc.revisions,legacy.revisions);
 assert.equal(restored.archives.find(e=>e.key===of.key).raw,of.raw);assert.equal(confirm.length,2);
 assert.deepEqual(errors,[]);
 await p.reload();await p.waitForFunction(()=>window.__roomStartupReady&&!document.querySelector('#roomWriterBlocked'));
 assert.equal(await p.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).cables[0].id),'original-cable');
-console.log(JSON.stringify({scenario:'archive-restore-original-cable',status:'PASS',head,independentId:true,oldWireRestored:true,revisionAndRawUnchanged:true,reloadPreservesWire:true,confirm}));
+console.log(JSON.stringify({scenario:'archive-restore-original-cable',status:'PASS',head,independentId:true,oldWireRestored:true,revisionAndRawUnchanged:true,matchingDurableStoresAndMetadata:true,reloadPreservesWire:true,confirm}));
 
 const fresh=await b.newContext({viewport:{width:1440,height:1000}});
 await fresh.addInitScript(()=>{localStorage.setItem('rd_storage_reset_physical_v1','done');localStorage.setItem('rd_active_user','Synthetic Audit');localStorage.setItem('rd_equipment_release','lighting-equipment-1');localStorage.setItem('rd_connection_model','physical-connections-1')});
 const q=await fresh.newPage(),issues=[];q.on('pageerror',e=>issues.push(e.message));await q.goto(url);await q.waitForFunction(()=>window.__roomStartupReady&&!document.querySelector('#roomWriterBlocked'));
-await q.locator('#fileInput').setInputFiles({name:'legacy-wired.nrd',mimeType:'application/json',buffer:Buffer.from(raw)});
+// A published SVG library swap is intentionally a concurrent context change
+// and invalidates a file read. This independent import starts after it settles.
+await q.waitForLoadState('networkidle');
+await q.getByText('فایل',{exact:true}).first().click();
+const [nrdf]=await Promise.all([q.waitForEvent('filechooser'),q.locator('[data-desk-command="import"]').click()]);
+await nrdf.setFiles({name:'legacy-wired.nrd',mimeType:'application/json',buffer:Buffer.from(raw)});
 await q.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last')||'{}').id==='legacy-rd-wired');
-const opened=await q.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')));
+const renderedDirect=q.locator('#drawing [data-kind=cable][data-id=original-cable] path').first();await renderedDirect.waitFor({state:'attached'});assert.match(await renderedDirect.getAttribute('d'),/^M.+L/);
+const opened=await waitForImportedProof(q);
 assert.deepEqual(opened.cables,legacy.cables.map(c=>({...c,waypoints:[],cableGeometryVersion:1})));assert.deepEqual(opened.revisions,legacy.revisions);assert.deepEqual(issues,[]);
-console.log(JSON.stringify({scenario:'direct-nrd-open-legacy-wired',status:'PASS',head,legacyMarkersMissing:true,currentMarkersWritten:true,cableAndEndpointsPreserved:true,revisionExact:true}));
+console.log(JSON.stringify({scenario:'direct-nrd-open-legacy-wired',status:'PASS',head,legacyMarkersMissing:true,currentMarkersWritten:true,cableAndEndpointsPreserved:true,matchingDurableStoresAndMetadata:true,revisionExact:true}));
 }finally{if(b)await b.close();server.close()}})().catch(e=>{console.error(e);process.exitCode=1;server.close()});

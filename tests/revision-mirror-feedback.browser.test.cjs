@@ -52,7 +52,8 @@ assert.deepEqual(JSON.parse(saved.profiles)[original],firstProfile);
 const ui=await p.evaluate(()=>({warning:document.querySelector('#backupNow').title,status:document.querySelector('#toast').textContent,backupVisible:document.querySelector('#backupNow').style.display!=='none',count:window.auditMirror.aborts}));
 
 assert.equal(ui.backupVisible,true,'a retained revision with failed IndexedDB mirror needs visible recovery feedback');
-assert.match(ui.warning,/Revision محلی ذخیره شد؛ نسخه آینه تأیید نشد/);
+assert.match(ui.warning,/Journal بازیابی.*فایل نقشه را صادر کنید/);
+await p.waitForFunction(()=>document.querySelector('#toast').textContent.includes('آینه تأیید نشد'));
 if(i===1){
  await add('CR3R-NE-L');await p.waitForFunction(()=>JSON.parse(localStorage.getItem('rd_last')).devices.length===3&&window.auditMirror.aborts===2);
 }

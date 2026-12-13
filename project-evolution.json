@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V472",
-    "project_evolution_version": "V472",
+    "software_version": "V473",
+    "project_evolution_version": "V473",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -90,7 +90,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V472",
+  "current_source_release": "V473",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2317,6 +2317,12 @@
       "date": "2026-12-13",
       "summary": "بازخوانی بی‌خطر اختلاف لایهٔ فعال، هماهنگی نسخهٔ سربرگ و اصلاح فیکسچرهای CAD/NRD.",
       "evidence": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+    },
+    {
+      "version": "V473",
+      "date": "2026-12-13",
+      "summary": "اصلاح بازیابی فایل NRD و نقشهٔ آرشیوی دارای کابل قدیمی؛ بازآزمایی Revision و کابل‌کشی.",
+      "evidence": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
     }
   ],
   "records": [
@@ -10691,6 +10697,25 @@
         "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
       ],
       "remaining_limitation": "تست‌های جاوااسکریپت باقی‌مانده پذیرش اجرایی سراسری نیستند."
+    },
+    {
+      "id": "RD473-01",
+      "record_type": "corrective_qa",
+      "module": "Legacy NRD / archive recovery",
+      "source": "Owner QA continuation; pinned V472 9444735",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V473",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "موارد باقی‌مانده را عملی تست و ایرادهای تأییدشده را اصلاح کن.",
+      "assistant_interpretation": "پس از نرمال‌سازی کابل قدیمی، نشانگر ورود با دادهٔ مرحله‌بندی‌شده تطابق نداشت و بازیابی متوقف می‌شد.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+      ],
+      "remaining_limitation": "Chromium دسکتاپ و نمای موبایل؛ Safari روی iPhone و پذیرش کاربر تأیید نشده."
     }
   ],
   "analyses": [
@@ -15179,6 +15204,15 @@
       ],
       "description": "اصلاح محدود اختلاف لایهٔ فعال بدون تغییر فرمت ذخیره یا محافظت اختلاف واقعی.",
       "verification": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+    },
+    {
+      "version": "V473",
+      "date": "2026-12-13",
+      "findings": [
+        "RD473-01"
+      ],
+      "description": "نشانگر اولیهٔ Import به بایت‌های مرحله‌بندی‌شده متصل شد. نرمال‌سازی بعدی فقط از مسیر ذخیرهٔ دارای محافظ انجام می‌شود.",
+      "verification": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
     }
   ],
   "current_release_gate": {
