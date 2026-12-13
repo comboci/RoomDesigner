@@ -16,7 +16,7 @@ function browserScenario({code,mode,bundle,simulated=false}){
  const doc={id:'RD451',devices:[{id:'d',svg:original,svgOriginal:second}],cables:[],walls:[],revisions:[{number:1,snapshot:{devices:[{id:'historic',svg:second}],cables:[],walls:[]}}]};
  const types={},catalog=[{name:'Custom',ports:[],svg:original}],svgDrafts={assets:{},symbols:[],map:{}};
  const svgLibrary={assets:{}},SvgLibraryBuiltin={assets:{}},EquipmentCatalogBuiltin={iconAliases:{}};
- const fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();let rdLastBlocked=false;
+ const fallbackStore=new Map(),volatileStorageKeys=new Set(),invalidLocalData=new Set();let rdLastBlocked=false,recoveryWritesBlocked=false;
  const svgArtwork=raw=>SvgEngine.sanitize(raw),libraryEntries=()=>svgDrafts.symbols,libraryAsset=id=>svgDrafts.assets[id],notify=()=>{};
  `+code+`
  const check=(v,m)=>{if(!v)throw Error(m)};
@@ -33,7 +33,10 @@ function browserScenario({code,mode,bundle,simulated=false}){
  if(mode==='quota'){
   let n=0;for(const size of [1048576,65536,1024,16]){for(let i=0;i<100;i++){try{localStorage.setItem('fill-'+n++,'Z'.repeat(size))}catch(e){if(e.name!=='QuotaExceededError')throw e;quota=true;break}}}
   check(quota,'real quota was not reached');check(safeStorage.setItem('rd_svg_drafts',raw+'X'.repeat(100000))===false,'real SVG registry write did not fail');
- }else if(mode==='blocked')safeStorage.crossStoreWriteBlocked=true;
+ }else if(mode==='blocked'){
+  safeStorage.crossStoreWriteBlocked=true;
+  check(safeStorage.canMutate('rd_svg_drafts')===false,'storage guard was not active');
+ }
  let writes=0;const actualSet=safeStorage.setItem.bind(safeStorage);safeStorage.setItem=(...args)=>{writes++;return actualSet(...args)};
  const envelope=buildPortableRoomEnvelope();
  check(writes===0,'export tried to write storage');check(before===JSON.stringify({doc,catalog,types,svgDrafts}),'export changed live state');check(localStorage.getItem('rd_svg_drafts')===raw,'export modified durable registry');
@@ -43,7 +46,7 @@ function browserScenario({code,mode,bundle,simulated=false}){
 }
 module.exports={sources,browserScenario};
 async function main(){
- const {chromium}=require('playwright'),src=sources(path.join(__dirname,'..')),browser=await chromium.launch({headless:true});
+ const {chromium}=require('playwright'),src=sources(path.join(__dirname,'..')),browser=await chromium.launch({headless:true,...(process.env.TEST_BROWSER_PATH?{executablePath:process.env.TEST_BROWSER_PATH}:{})});
  try{
   async function scenario(mode,bundle){const context=await browser.newContext();try{const page=await context.newPage();await page.route('https://roomdesigner.test/**',r=>r.fulfill({contentType:'text/html',body:'<!doctype html><title>Scoped NRD test</title>'}));await page.goto('https://roomdesigner.test/');await page.addScriptTag({content:src.engine});return await page.evaluate(browserScenario,{code:src.code,mode,bundle})}finally{await context.close()}}
   const quota=await scenario('quota');assert.equal(quota.ok,true);assert.equal(quota.quota,true);assert.equal(quota.writes,0);

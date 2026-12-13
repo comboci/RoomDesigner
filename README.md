@@ -1,5 +1,7 @@
 # RoomDesigner
 
+V472 (2026-12-13): an interrupted active-layer-only save no longer blocks reopen when both canonical drawings are otherwise identical and the mirror is verified; substantive conflicts remain protected. The early header reflects the current release. See [the V472 QA audit](audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md).
+
 V471 (2026-12-12): route complete detail leaders around obstacles and omit blocked arrows; avoid repeated redraw of the layer tree and full wall rescans for large DXF selection. Correct legacy QA harnesses; scoped Node/Chromium results and remaining gates are in [the V471 audit](audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md).
 
 V411-R (2026-11-27): capture and deduplicate effective generated/catalog SVG faces and requested product-detail views in new Revision records; independent historical preview/export, immutable import validation; read-only single-record recovery in blocked startup; exact backup acknowledgment, primary-only gate for damaged rd_last replacement and preservation of malformed managed records. Eight new scenarios authored, two existing contracts/harnesses updated; Test/Build/Browser NOT_RUN. Ordinary Autosave cutover, full-source audit and runtime acceptance remain open.

@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V471",
-    "project_evolution_version": "V471",
+    "software_version": "V472",
+    "project_evolution_version": "V472",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -90,7 +90,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V471",
+  "current_source_release": "V472",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2311,6 +2311,12 @@
       "date": "2026-12-12",
       "summary": "اصلاح مسیر فلش جزئیات، سبک‌تر شدن انتخاب DXF سنگین و بازیابی آزمون‌های معتبر.",
       "evidence": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+    },
+    {
+      "version": "V472",
+      "date": "2026-12-13",
+      "summary": "بازخوانی بی‌خطر اختلاف لایهٔ فعال، هماهنگی نسخهٔ سربرگ و اصلاح فیکسچرهای CAD/NRD.",
+      "evidence": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
     }
   ],
   "records": [
@@ -10628,6 +10634,63 @@
         "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
       ],
       "remaining_limitation": "شکست‌های قبلی جداگانه باقی می‌مانند."
+    },
+    {
+      "id": "RD472-01",
+      "record_type": "corrective_qa",
+      "module": "Storage / CAD reopen",
+      "source": "Owner Dot QA follow-up; pinned V471 ee400225",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V472",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تست‌های عملی و واقعی ادامه یابد؛ موارد تأییدشده اصلاح و روی main ثبت شوند.",
+      "assistant_interpretation": "بازخوانی بین ذخیره محلی و آینه، حتی وقتی فقط لایهٔ فعال فرق داشت، نقشه را بی‌دلیل وارد بررسی بازیابی می‌کرد.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+      ],
+      "remaining_limitation": "اختلاف هندسه یا هر محتوای دیگر همچنان در مسیر تأیید مالک می‌ماند."
+    },
+    {
+      "id": "RD472-02",
+      "record_type": "corrective_qa",
+      "module": "Version diagnostics",
+      "source": "Owner Dot QA follow-up; pinned V471 ee400225",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V472",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تست‌های عملی و واقعی ادامه یابد؛ موارد تأییدشده اصلاح و روی main ثبت شوند.",
+      "assistant_interpretation": "در وضعیت توقف بازیابی عنوان V471 و سربرگ V449 بود.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+      ],
+      "remaining_limitation": "Chromium در عرض موبایل؛ دستگاه iPhone واقعی تأیید نشده."
+    },
+    {
+      "id": "RD472-03",
+      "record_type": "corrective_qa",
+      "module": "CAD / NRD regression",
+      "source": "Owner Dot QA follow-up; pinned V471 ee400225",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V472",
+      "status": "IMPLEMENTED_PENDING_OWNER_ACCEPTANCE",
+      "user_statement": "تست‌های عملی و واقعی ادامه یابد؛ موارد تأییدشده اصلاح و روی main ثبت شوند.",
+      "assistant_interpretation": "فیکسچر DXF مسیر قدیمی کلید میانبر و فیکسچر NRD وابستگی قدیمی داشت.",
+      "implementation_status": "IMPLEMENTED",
+      "runtime_status": "SCOPED_LINUX_CHROMIUM_VALIDATED_OWNER_ACCEPTANCE_PENDING",
+      "verification_evidence": [
+        "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+      ],
+      "remaining_limitation": "تست‌های جاوااسکریپت باقی‌مانده پذیرش اجرایی سراسری نیستند."
     }
   ],
   "analyses": [
@@ -13003,6 +13066,33 @@
       "problem": "فیکسچر VM کمک‌تابع تاریخچه را نمی‌شناخت و برخی فیکسچرهای مرورگر کنترل یا هندسه قدیمی داشتند.",
       "decision": "تطبیق فیکسچر با تابع واقعی و UI جاری؛ بدون حذف الزام رفتاری.",
       "remaining_risks": "شکست‌های قبلی جداگانه باقی می‌مانند."
+    },
+    {
+      "id": "RD472-01-ANALYSIS",
+      "record_id": "RD472-01",
+      "created_at": "2026-12-13",
+      "module": "Storage / CAD reopen",
+      "problem": "بازخوانی بین ذخیره محلی و آینه، حتی وقتی فقط لایهٔ فعال فرق داشت، نقشه را بی‌دلیل وارد بررسی بازیابی می‌کرد.",
+      "decision": "تنها تفاوت لایهٔ فعال با اسناد معتبر همسان به‌جز همین فیلد و متادیتای معتبر آینه پذیرفته شود؛ نه بازنویسی و نه حذف در راه‌اندازی.",
+      "remaining_risks": "اختلاف هندسه یا هر محتوای دیگر همچنان در مسیر تأیید مالک می‌ماند."
+    },
+    {
+      "id": "RD472-02-ANALYSIS",
+      "record_id": "RD472-02",
+      "created_at": "2026-12-13",
+      "module": "Version diagnostics",
+      "problem": "در وضعیت توقف بازیابی عنوان V471 و سربرگ V449 بود.",
+      "decision": "نمایش اولیه از همان نسخهٔ مرجع عنوان تغذیه شود.",
+      "remaining_risks": "Chromium در عرض موبایل؛ دستگاه iPhone واقعی تأیید نشده."
+    },
+    {
+      "id": "RD472-03-ANALYSIS",
+      "record_id": "RD472-03",
+      "created_at": "2026-12-13",
+      "module": "CAD / NRD regression",
+      "problem": "فیکسچر DXF مسیر قدیمی کلید میانبر و فیکسچر NRD وابستگی قدیمی داشت.",
+      "decision": "تست مسیر واقعی انتخاب DXF، کنترل مستقل Ctrl+O و فیکسچر واقعی سهمیه/قفل NRD.",
+      "remaining_risks": "تست‌های جاوااسکریپت باقی‌مانده پذیرش اجرایی سراسری نیستند."
     }
   ],
   "deferred_scope": [
@@ -13199,6 +13289,18 @@
         "full_acceptance": "PENDING"
       },
       "evidence": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+    },
+    {
+      "type": "RD_QA_REOPEN_CAD",
+      "version": "V472",
+      "date": "2026-12-13",
+      "result": {
+        "baseline_node": "644 pass, 38 fail, 1 skip",
+        "candidate_node": "648 pass, 37 preexisting failures, 1 skip",
+        "scoped_browser": "PASS",
+        "full_acceptance": "PENDING"
+      },
+      "evidence": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
     }
   ],
   "change_log": [
@@ -15066,13 +15168,24 @@
       ],
       "description": "رفع موارد بازتولیدشدهٔ QA بدون تغییر ذخیره‌سازی یا پذیرش اجرایی مالک.",
       "verification": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md"
+    },
+    {
+      "version": "V472",
+      "date": "2026-12-13",
+      "findings": [
+        "RD472-01",
+        "RD472-02",
+        "RD472-03"
+      ],
+      "description": "اصلاح محدود اختلاف لایهٔ فعال بدون تغییر فرمت ذخیره یا محافظت اختلاف واقعی.",
+      "verification": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
     }
   ],
   "current_release_gate": {
-    "release": "V471",
-    "source_status": "CONFIRMED_QA_FIXES_SCOPED_EXECUTION",
+    "release": "V472",
+    "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
     "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-    "audit": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md",
+    "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
     "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
   },
   "handoff": {

@@ -410,5 +410,19 @@
    throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست')
   })
  }
- global.RoomStorageSafety=Object.freeze({openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ // The caller must validate both drawing schemas and bind the mirror metadata first.
+ // Compare canonical full records with exactly one known UI preference normalized.
+ function sameCanonicalDrawingExceptActiveLayer(localRaw,mirrorRaw){
+  if(typeof localRaw!=='string'||typeof mirrorRaw!=='string'||localRaw===mirrorRaw)return false;
+  try{
+   const a=JSON.parse(localRaw),b=JSON.parse(mirrorRaw);
+   const sound=(d,raw)=>object(d)&&JSON.stringify(d)===raw&&
+     Object.hasOwn(d,'activeLayer')&&typeof d.activeLayer==='string'&&d.activeLayer!==''&&
+     Array.isArray(d.layers)&&d.layers.filter(layer=>object(layer)&&layer.id===d.activeLayer).length===1;
+   if(!sound(a,localRaw)||!sound(b,mirrorRaw)||a.activeLayer===b.activeLayer)return false;
+   a.activeLayer=b.activeLayer;
+   return JSON.stringify(a)===mirrorRaw;
+  }catch(_){return false}
+ }
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
