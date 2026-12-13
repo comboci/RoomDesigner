@@ -25,7 +25,17 @@ function execute({old,current,committed,registry,oldRegistry,format=2,profileRaw
 function ordinary(){const old=drawing('room',2),committed=drawing('room',3);return {old,committed,current:structuredClone(committed),registry:{room:committed},oldRegistry:{room:old}}}
 function copy(){const old=drawing('room',3),committed=drawing('copy',1);return {old,committed,current:structuredClone(old),registry:{room:old,copy:committed},oldRegistry:{room:old}}}
 function retain(r){assert.equal(r.data.get('rd_pending_revision'),r.intent);assert.equal(r.data.get('rd_last'),r.raw);assert.equal(r.data.get('rd_profiles'),r.profiles);assert.deepEqual(r.writes,[]);assert.equal(r.state.recoveryIncomplete,true)}
-function clear(r){assert.equal(r.data.has('rd_pending_revision'),false);assert.equal(r.data.get('rd_last'),r.raw);assert.equal(r.data.get('rd_profiles'),r.profiles);assert.deepEqual(r.writes,[['rd_pending_revision',null]]);assert.equal(r.state.recoveryIncomplete,false)}
+function clear(r){
+ assert.equal(r.data.has('rd_pending_revision'),false);assert.equal(r.data.has('rd_recovery_hold_v469'),false);
+ assert.equal(r.data.get('rd_last'),r.raw);assert.equal(r.data.get('rd_profiles'),r.profiles);
+ assert.equal(r.writes.length,3,'stage recovery evidence before retiring the exact journal');
+ const [stage,retire,release]=r.writes;
+ assert.equal(stage[0],'rd_recovery_hold_v469');
+ const hold=JSON.parse(stage[1]);assert.equal(hold.format,1);assert.equal(hold.reason,'journal-retirement');
+ assert.equal(hold.key,'rd_pending_revision');assert.equal(hold.raw,r.intent);
+ assert.deepEqual(retire,['rd_pending_revision',null]);assert.deepEqual(release,['rd_recovery_hold_v469',null]);
+ assert.equal(r.state.recoveryIncomplete,false)
+}
 test('Save As interrupted after Profile write cannot use old project record as commit proof',()=>retain(execute(copy())));
 test('unrelated saved project cannot prove pending ordinary Revision commit',()=>{const f=ordinary(),other=drawing('other',3);f.current=structuredClone(other);f.registry.other=other;f.oldRegistry.other=other;retain(execute(f))});
 test('modified older historical SVG cannot be hidden behind unchanged latest revision',()=>{const f=ordinary();f.current.name='Later';f.current.revisions[0].snapshot.devices[0].svg='<svg>changed</svg>';retain(execute(f))});

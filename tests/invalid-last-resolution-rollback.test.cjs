@@ -39,7 +39,7 @@ async function harness() {
     persistenceStatus:()=>{},
     notify:message=>notifications.push(message)
   });
-  vm.runInContext(['recoveryJournalPending','invalidLastLocalEvidence','captureInvalidLastEvidence','sameInvalidLastEvidence','resolveInvalidLast'].map(extractFunction).join('\n'),scope);
+  vm.runInContext(['recoveryJournalObserved','recoveryJournalPending','invalidLastLocalEvidence','captureInvalidLastEvidence','sameInvalidLastEvidence','resolveInvalidLast'].map(extractFunction).join('\n'),scope);
   scope.rdLastBackupEvidence=await scope.captureInvalidLastEvidence();
   return {scope,durable,fallbackStore,volatileStorageKeys,notifications,originalDoc,get saveCalls(){return saveCalls}};
 }

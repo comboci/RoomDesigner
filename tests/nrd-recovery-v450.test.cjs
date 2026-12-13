@@ -5,7 +5,7 @@ const range=(start,end)=>{const a=src.indexOf(start),b=src.indexOf(end,a+start.l
 const checksumSource=range('function mirrorChecksum(', '// V404-R:');
 const checksum=new Function(checksumSource+';return mirrorChecksum')();
 const startup=range("const pendingImport=readLocalJSON('rd_pending_import'",'// Invalid, future-schema');
-const validator=range(src.includes('function importDurableValues(')?'function importDurableValues(':'function validRecoveryJournal(', 'async function saveLocal(');
+const validator=range('function recoveryJournalPending()','async function saveLocal(');
 const saveSource=range('function saveAuto(){','// Read-only detection:');
 const makeDoc=name=>JSON.stringify({id:'doc-1',name,date:'2026-12-12',devices:[],walls:[],cables:[]});
 const catalog='[{"name":"imported"}]',types='{"knx":{"name":"KNX","color":"#123"}}',staged=makeDoc('Imported'),later=makeDoc('Later edit'),previous=makeDoc('Previous');
@@ -24,16 +24,16 @@ function storage(data,fail=false){return {getItem:k=>data.get(k)??null,setItem(k
 function readLocalJSON(s,k,fallback,validate){try{const v=JSON.parse(s.getItem(k));return validate(v)?v:fallback}catch(_){return fallback}}
 function startupRun(data){
  const safeStorage=storage(data),notices=[];
- const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','validateRoomDocument','clearRecoveryJournal','notify',
- 'let conflictingRecoveryJournals=false,recoveryIncomplete=false,recoveryWritesBlocked=false,manualSaveFailed=false,svgDrafts={},svgReferenceCache=new Map();'+validator+startup+';return {recoveryIncomplete,manualSaveFailed}');
- const result=run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),v=>{if(!v||!Array.isArray(v.devices))throw Error('invalid');return v},k=>safeStorage.removeItem(k),m=>notices.push(m));
+ const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','validateRoomDocument','notify',
+ 'let conflictingRecoveryJournals=false,recoveryIncomplete=false,recoveryWritesBlocked=false,manualSaveFailed=false,svgDrafts={},svgReferenceCache=new Map(),fallbackStore=new Map();'+validator+startup+';return {recoveryIncomplete,manualSaveFailed}');
+ const result=run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),v=>{if(!v||!Array.isArray(v.devices))throw Error('invalid');return v},m=>notices.push(m));
  return {result,notices};
 }
 async function saveRun(data,{fail=false,strict=false}={}){
  const safeStorage=storage(data,fail),mirrors=[],notices=[];
- const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','mirrorOperation','notify','clearRecoveryJournal','initial','strict',
- "let doc=JSON.parse(initial),documentEpoch=0,mirrorGeneration=0,mirrorQueue=Promise.resolve(),mirrorSaveOk=false,mirrorPending=false,manualSaveFailed=false,primarySaveOk=true,rdLastBlocked=false,rdLastWarningShown=false,recoveryWritesBlocked=false;const recoveryJournalPending=()=>safeStorage.getItem('rd_pending_import')!==null;const normalizeSvgReferences=()=>{},persistenceStatus=()=>{},$=()=>({});"+validator+saveSource+";const saved=saveAuto(strict);return mirrorQueue.then(()=>({saved,manualSaveFailed,recoveryWritesBlocked}));");
- const result=await run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),async(_mode,v)=>{mirrors.push(v);return true},m=>notices.push(m),k=>safeStorage.removeItem(k),later,strict);
+ const run=new Function('safeStorage','window','mirrorChecksum','readLocalJSON','mirrorOperation','notify','initial','strict',
+ "let doc=JSON.parse(initial),documentEpoch=0,mirrorGeneration=0,mirrorQueue=Promise.resolve(),mirrorSaveOk=false,mirrorPending=false,manualSaveFailed=false,primarySaveOk=true,rdLastBlocked=false,rdLastWarningShown=false,recoveryWritesBlocked=false;const fallbackStore=new Map();const normalizeSvgReferences=()=>{},persistenceStatus=()=>{},$=()=>({});"+validator+saveSource+";const saved=saveAuto(strict);return mirrorQueue.then(()=>({saved,manualSaveFailed,recoveryWritesBlocked}));");
+ const result=await run(safeStorage,{localStorage:safeStorage},checksum,(...a)=>readLocalJSON(safeStorage,...a),async(_mode,v)=>{mirrors.push(v);return true},m=>notices.push(m),later,strict);
  return {result,mirrors,notices};
 }
 test('startup retains valid later drawing and journal when catalog does not match',()=>{
@@ -59,9 +59,9 @@ test('PDF without its own marker retains rollback semantics',()=>{
  const data=storeOf({current:staged,kind:'pdf',marker:oldTransaction});startupRun(data);
  assert.equal(data.get('rd_last'),previous);assert.ok(data.has('rd_pending_import'));
 });
-test('mirror completion retains journal when dependent catalog differs',async()=>{
+test('mirror write refuses divergent dependent catalog and retains journal',async()=>{
  const data=storeOf({cat:'[{"name":"uncommitted"}]'});const r=await saveRun(data);
- assert.equal(r.result.saved,true);assert.equal(r.mirrors.length,1);assert.ok(data.has('rd_pending_import'));assert.equal(r.result.manualSaveFailed,true);
+ assert.equal(r.result.saved,true);assert.equal(r.mirrors.length,0);assert.ok(data.has('rd_pending_import'));assert.ok(data.has('rd_recovery_hold_v469'));assert.equal(r.result.manualSaveFailed,true);
 });
 test('autosave does not refresh or consume stale marker from prior import',async()=>{
  const data=storeOf({marker:oldTransaction,current:staged});const original=data.get('rd_import_committed');await saveRun(data);

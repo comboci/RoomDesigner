@@ -4,7 +4,8 @@ const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
 function range(a,b){const i=src.indexOf(a),j=src.indexOf(b,i+a.length);assert.ok(i>=0&&j>i,a);return src.slice(i,j)}
 const safe=range('const safeStorage = {','\n\nrecoveryWritesBlocked='),checksumSource=range('function mirrorChecksum(','// V404-R:'),helpers=range('function recoveryJournalPending()','async function saveLocal(');
 const startup=range('let recoveryIncomplete=false;','// Explicit, non-destructive recovery acknowledgement');
-const review=range('function offerPendingJournalReview(){',src.includes('\ntry{\n if(recoveryIncomplete&&!recoveryJournalPending())')?'\ntry{\n if(recoveryIncomplete&&!recoveryJournalPending())':'\ntry{\n if(!recoveryJournalPending())');
+const {extractFunction}=require('./source-harness.cjs');
+const review=['captureRecoveryDirectValues','offerPendingJournalReview'].map(extractFunction).join('\n');
 const save=range('function saveAuto(){','// Read-only detection:'),cross=range('function divergentValidSnapshots(','async function recoverMirrorOnStartup(');
 const checksum=new Function(checksumSource+';return mirrorChecksum')();
 const old={id:'drawing',name:'Old',date:'2026-12-12',devices:[],walls:[],cables:[],revision:1,revisions:[{number:1,snapshot:{devices:[]}}]};

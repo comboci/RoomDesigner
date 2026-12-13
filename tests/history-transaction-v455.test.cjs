@@ -38,7 +38,7 @@ test('invalid selected index is ignored',()=>{const h=harness(),b=h.state();h.ju
 async function revisionProbe(opts){
  const run=new Function('opts',[
  "let doc={id:'room',revisions:[]},catalog=[],drag=null,wireDrag=opts.gesture?{}:null,wallGesture=null,cableGesture=null,pinch=null,rdLastBlocked=!!opts.invalid,documentEpoch=0,notices=[],normalizations=0;",
- "const safeStorage={crossStoreWriteBlocked:false},recoveryJournalPending=()=>false,notify=m=>notices.push(m),persistenceStatus=()=>{};let manualSaveFailed=false;",
+ "const safeStorage={crossStoreWriteBlocked:false},recoveryJournalPending=()=>false,notify=m=>notices.push(m),persistenceStatus=()=>{};let manualSaveFailed=false,recoveryWritesBlocked=!!opts.recovery;",
  "const normalizeSvgReferences=()=>{normalizations++;throw Error('normalization boundary')};",
  revisionSource,
  "return saveLocal(false).then(()=>({normalizations,notices}));"
@@ -48,4 +48,5 @@ async function revisionProbe(opts){
 test('regular Revision rejects active gesture before normalization or writes',async()=>{const r=await revisionProbe({gesture:true});assert.equal(r.normalizations,0);assert.ok(r.notices.some(x=>x.includes('ترسیم')))});
 test('regular Revision rejects invalid primary before normalization or writes',async()=>{const r=await revisionProbe({invalid:true});assert.equal(r.normalizations,0);assert.ok(r.notices.some(x=>x.includes('بازیابی')))});
 test('normal Revision reaches its existing normalization path',async()=>{const r=await revisionProbe({});assert.equal(r.normalizations,1)});
+test('a latched recovery stops ordinary Revision before normalization',async()=>{const r=await revisionProbe({recovery:true});assert.equal(r.normalizations,0);assert.ok(r.notices.some(x=>x.includes('بازیابی')))});
 test('asynchronous Revision archive revalidates recovery and gesture gates before commit',()=>{const guard=revisionSource.slice(revisionSource.indexOf('if(doc!==revisionDocument'),revisionSource.indexOf('// Prepare the complete new Revision'));for(const name of ['safeStorage.crossStoreWriteBlocked','rdLastBlocked','wireDrag','pinch'])assert.ok(guard.includes(name),name)});

@@ -3,12 +3,11 @@
 const test=require('node:test'),assert=require('node:assert/strict');
 const fs=require('node:fs'),path=require('node:path');
 const src=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
-const start=src.indexOf('function committedRevisionContinuity('),end=src.indexOf('\nconst pendingRevision=',start);
-assert.ok(start>=0&&end>start);
+const {extractFunction}=require('./source-harness.cjs');
 const checksumStart=src.indexOf('function mirrorChecksum('),checksumEnd=src.indexOf('// V404-R:',checksumStart);
 assert.ok(checksumStart>=0&&checksumEnd>checksumStart);
 const checksumCode=src.slice(checksumStart,checksumEnd),checksum=new Function(checksumCode+'\nreturn mirrorChecksum;')();
-const proof=new Function(checksumCode+src.slice(start,end)+'\nreturn committedRevisionContinuity;')();
+const proof=new Function(checksumCode+extractFunction('committedRevisionContinuity')+'\nreturn committedRevisionContinuity;')();
 const record=(n,note='same')=>({number:n,at:'2026-11-20',by:'owner',summary:note,snapshot:{ok:true}});
 const doc=(id,n,entry=record(n))=>({id,revision:n,revisions:[entry],name:'room'});
 const verify=(local,profile)=>proof(JSON.stringify(local),JSON.stringify({[profile.id]:profile}),checksum(JSON.stringify(profile)));

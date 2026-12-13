@@ -29,6 +29,11 @@ test('opening a far-away drawing fits its content rather than retaining old view
  const src=extractFunction('positionWorkspaceView'),bounds={x:90000,y:-11000,w:4000,h:6000};
  const fit=new Function('bounds',`const svg={getBoundingClientRect:()=>({width:1000,height:700})};let view;const workspacePages=()=>{throw Error('wrong mode')},workspaceContentBounds=()=>bounds;${src};positionWorkspaceView(true,true);return view`);
  const v=fit(bounds);assert(v.x<=bounds.x&&v.y<=bounds.y&&v.x+v.w>=bounds.x+bounds.w&&v.y+v.h>=bounds.y+bounds.h);
- const html=fs.readFileSync('index.html','utf8');assert.match(html,/if\(doc===candidate\.doc\)\{positionWorkspaceView\(true,true\);render\(\)\}/);
- assert.match(html,/if\(b\.dataset\.open\)\{[^}]*positionWorkspaceView\(true,true\);render\(\);return\}/);
+ const html=fs.readFileSync('index.html','utf8');
+ assert.match(html,/const candidate=prepareRoomImport\(JSON\.parse[^;]+;applyRoomImport\(candidate,true\);/);
+ assert.match(html,/switchLocalRoomProject\(profiles\[b\.dataset\.open\],true\)/);
+ for(const name of ['applyRoomImport','switchLocalRoomProject']){
+  const transition=extractFunction(name);
+  assert.match(transition,/if\(fit\)\{positionWorkspaceView\(true,true\);render\(true\)\}[\s\S]*saveAuto\(true\)/);
+ }
 });
