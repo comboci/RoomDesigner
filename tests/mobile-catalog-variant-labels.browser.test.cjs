@@ -33,7 +33,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   }
   await pickTab('combined-products');
   assert.ok(await sheet.getByText('کد تأیید نشده',{exact:true}).count()>0,'unknown codes remain visibly unknown');
-  for(const [tab,sku] of [['requests','SOS-AZ'],['power-switches','CR3R-AZ']]){
+  for(const [tab,sku] of [['requests','SOS-AZ'],['power-switches','CR3R-AZ'],['combined-products','9R-AL-L']]){
    if(!await page.locator('#sheet.show').count())await add();
    await pickTab(tab);
    const card=sheet.locator('.tile[data-add]').filter({has:page.getByText(sku,{exact:true})});
@@ -42,9 +42,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   }
   const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).devices.map(d=>[d.id,d.code,d.lightingModel,d.paletteVariantId]));
   const before=await state();
-  assert.equal(new Set(before.map(x=>x[0])).size,2);assert.deepEqual(before.map(x=>x.slice(1,3)),[['SOS-AZ','azin'],['CR3R-AZ','azin']]);assert.ok(before.every(x=>x[3]?.includes('/azin/')));
+  assert.equal(new Set(before.map(x=>x[0])).size,3);assert.deepEqual(before.map(x=>x.slice(1,3)),[['SOS-AZ','azin'],['CR3R-AZ','azin'],['9R-AL-L','almas']]);assert.ok(before.slice(0,2).every(x=>x[3]?.includes('/azin/')));assert.equal(before[2][3],'rd447-al-nine-socket/almas/landscape');
   await page.reload();await ready();assert.deepEqual(await state(),before);
   await add();await pickTab('requests');assert.equal(await sheet.getByText('SOS-AZ',{exact:true}).count(),1);
-  assert.deepEqual(errors,[]);console.log('PASS: differentiated mobile categories; exact non-first SOS/CR3R Azin insertion and persisted variant identity.');
+  assert.deepEqual(errors,[]);console.log('PASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});

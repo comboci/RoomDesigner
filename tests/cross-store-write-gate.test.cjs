@@ -1,5 +1,5 @@
 'use strict';
-// RD-A02 V402-R source regression contracts; authored, NOT_RUN.
+// RD-A02 V402-R source regression contracts; current guards exercise durable evidence.
 const {test}=require('node:test'),assert=require('node:assert/strict');
 const {html,extractFunction}=require('./source-harness.cjs');
 test('startup waits for conflict protection and absent-local recovery before first drawing render',()=>{
@@ -10,8 +10,8 @@ test('startup waits for conflict protection and absent-local recovery before fir
  assert.ok(gate.indexOf('await offerDivergentSnapshotBackup')<gate.indexOf('crossStoreWriteBlocked=false'));
  assert.match(gate,/return false/);
 });
-test('blocked storage cannot schedule a save or write the current mirror',()=>{
- for(const name of ['saveAuto','scheduleSave','saveLocal','applyRoomImport','commitPdfPageRecords','mirrorOperation'])assert.match(extractFunction(name),/safeStorage\.crossStoreWriteBlocked/,name);
+test('blocked storage cannot schedule a save or write the current mirror',async()=>{
+ for(const name of ['saveAuto','scheduleSave','saveLocal','applyRoomImport','commitPdfPageRecords','captureMirrorWritePermit'])assert.match(extractFunction(name),/safeStorage\.crossStoreWriteBlocked/,name);
  const vm=require('node:vm');
  const start=html.indexOf('let rdLastBlocked=false');
  const end=html.indexOf('function readLocalJSON(',start);
@@ -22,7 +22,12 @@ test('blocked storage cannot schedule a save or write the current mirror',()=>{
   setItem:(key,value)=>{writes.push(['set',key]);values.set(key,value)},
   removeItem:(key)=>{writes.push(['remove',key]);values.delete(key)}
  }}});
- vm.runInContext(html.slice(start,end),context);
+ vm.runInContext(['recoveryJournalObserved','recoveryJournalPending'].map(extractFunction).join('\n')+'\n'+html.slice(start,end),context);
+ const mirror=vm.runInNewContext(extractFunction('mirrorOperation')+';mirrorOperation',{
+  mirrorDb:Promise.resolve({transaction(){assert.fail('write without current permission must not even open a transaction')}})
+ });
+ assert.equal(await mirror('readwrite','new'),'blocked');
+ assert.equal(await mirror('readwrite','new','last',1,()=>false),'blocked');
  assert.equal(vm.runInContext("safeStorage.crossStoreWriteBlocked=true;safeStorage.setItem('rd_last','new')",context),false);
  assert.equal(vm.runInContext("safeStorage.setItem('rd_profiles','new')",context),false);
  assert.equal(vm.runInContext("safeStorage.removeItem('rd_last')",context),false);
@@ -37,7 +42,7 @@ test('conflict review only resolves after confirmed export and fresh recheck',()
  const review=extractFunction('offerDivergentSnapshotBackup');
  assert.match(review,/outcome!==true&&outcome!=='requested'/);
  assert.match(review,/if\(!confirm\(/);
- assert.match(review,/if\(!unchanged\(after\)\|\|keys\.some/);
+ assert.match(review,/if\(!unchanged\(after\)\|\|!verifiedLocal\(\)\|\|keys\.some/);
  assert.ok(review.indexOf('const after=await')<review.indexOf('notice.remove();resolve()'));
  assert.doesNotMatch(review,/safeStorage\.(?:setItem|removeItem)\(/);
 });
@@ -62,10 +67,16 @@ test('migration and journal preflight protects mirror bytes before startup mutat
  const marker=html.indexOf("if(migrationRequired||pending)");
  assert.ok(marker>=0&&html.indexOf("await preserveMirrorForMigration(undefined,pending?",marker)<html.indexOf("RoomEquipment.migrateStorage(migrationStorage)",marker));
  assert.match(html,/else if\(startupHadProjectData&&typeof indexedDB!=='undefined'\)throw Error/);
- assert.match(html,/if\(startupHadProjectData&&migrationStorage&&safeStorage\.getItem\('rd_connection_model'\)!==RoomConnections.version\)RoomStorageSafety.preserveMigration/);
+ const connection=html.indexOf("if(migrationStorage&&migrationStorage.getItem('rd_connection_model')!==RoomConnections.version)");
+ const preserve=html.indexOf('if(startupHadProjectData)RoomStorageSafety.preserveMigration',connection);
+ const direct=html.indexOf('!importDurableValues(migrationValues)||recoveryJournalPending()',connection);
+ const write=html.indexOf('RoomConnections.migrateStorage({',connection);
+ assert.ok(connection>=0&&connection<preserve&&preserve<direct&&direct<write,'retain archive and verify durable state before migration');
  const recovery=extractFunction('recoverMirrorOnStartup');
- assert.ok(recovery.indexOf("await preserveMirrorForMigration(snapshot,'mirror-document-migration')")<recovery.indexOf('RoomConnections.resetDocument(recovered)'));
- assert.ok(recovery.indexOf("await preserveMirrorForMigration(snapshot,'mirror-document-migration')")<recovery.indexOf('RoomEquipment.cleanDocument(recovered,catalog)'));
+ const archived=recovery.indexOf("await preserveMirrorForMigration(snapshot,'mirror-document-migration')");
+ const connections=recovery.indexOf('RoomConnections.resetDocument(recovered,inheritCurrent)');
+ const catalog=recovery.indexOf('RoomEquipment.cleanDocument(recovered,catalog)');
+ assert.ok(archived>=0&&archived<connections&&archived<catalog,'preserve prior mirror before either migration');
  assert.match(extractFunction('protectCrossStoreStartup'),/await preserveMirrorForMigration\(snapshot,'unclassified-startup-mirror'\)/);
 });
 test('mirror-only migration archives can be exported and incomplete reads are disclosed',()=>{

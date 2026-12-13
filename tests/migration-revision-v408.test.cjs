@@ -23,7 +23,10 @@ test('Undo/Redo and selected history use the same helper; Save As isolates stack
 });
 function model(file){
  const ctx=vm.createContext({EquipmentCatalogBuiltin:{entries:[]},RoomEquipment:{defaults:()=>[],isArchitecture:()=>false}});
- vm.runInContext(fs.readFileSync(path.join(__dirname,'..',file),'utf8'),ctx);
+ const sources=file==='equipment-release.js'
+  ? ['data/svg-library-builtin.js','data/equipment-catalog-builtin.js','cable-routing.js','connection-model.js',file]
+  : [file];
+ for(const source of sources)vm.runInContext(fs.readFileSync(path.join(__dirname,'..',source),'utf8'),ctx);
  return ctx[file==='equipment-release.js'?'RoomEquipment':'RoomConnections'];
 }
 function store(initial,fail){

@@ -8,6 +8,8 @@ import {randomUUID} from 'node:crypto';
 const source=readFileSync(new URL('../index.html',import.meta.url),'utf8');
 import harness from './source-harness.cjs';
 const {extractFunction}=harness;
+const extract=(...names)=>names.map(extractFunction).join('\n');
+const journalGuards=extract('recoveryJournalObserved','recoveryJournalPending','latchRecoveryHold','recoveryOwnedWrite','clearRecoveryJournal','importDurableValues','importRollbackKnown');
 function context(code,globals={}){const sandbox={trimHistory:()=>{},normalizeSvgReferences:()=>{},mirrorChecksum:value=>String(value),RoomConnections:{normalizeTypes:x=>x},...globals};vm.createContext(sandbox);vm.runInContext(code,sandbox);return sandbox}
 test('source includes stable project export/import and undo APIs',()=>{
  for(const name of ['snapshot','validateRoomDocument','prepareRoomImport','applyRoomImport','performUndo','performRedo','groupAllSelected','ungroupSelected'])assert.ok(source.includes('function '+name+'('),name);
@@ -85,7 +87,7 @@ test('failed import write is tracked for rollback, including the failing key',()
  const j=source.indexOf("$('fileInput').addEventListener",i);
  assert.ok(i>=0&&j>i);
  const impl=source.slice(i,j);
- assert.match(impl,/applied\.push\(key\);if\(!safeStorage\.setItem\(key,value\)\)/);
+ assert.match(impl,/applied\.push\(key\);if\(!safeStorage\.setItem\(key,value\)\|\|!importDurableValues\(\[\[key,value\],\.\.\.ownership\]\)\)/);
  assert.match(impl,/rollbackStorage\(\)/);
  assert.match(impl,/old===null\?safeStorage\.removeItem\(key\):safeStorage\.setItem\(key,old\)/);
 });
@@ -105,9 +107,9 @@ function importHarness(failKey=null){
  let selection=null,multiSelection=null,history=['previous'],redoHistory=[],drag=null,wallGesture=null,wallStart=null,polyPreview=null,start=null,routePoints=[],previewPoint=null,cableGesture=null,tool='select',resizeMode=false;
  let documentEpoch=0,drawingChangedSinceStartup=false,persistTimer=null,manualSaveFailed=false,recoveryWritesBlocked=false;
  let svgDrafts=[],svgReferenceCache=new Map(),fallbackStore=new Map(),mirrorGeneration=1,mirrorSaveOk=true,wireDrag=null,pinch=null,rdLastBlocked=false,volatileStorageKeys=new Set(),view={x:0,y:0,w:960,h:680};
- `+['mirrorChecksum','recoveryJournalPending','clearRecoveryJournal','applyRoomImport'].map(extractFunction).join('\n')+`
+ `+extract('mirrorChecksum','applyRoomImport')+journalGuards+`
  function state(){return {id:doc.id,history:[...history],epoch:documentEpoch}}
- `,{safeStorage,uid:()=> 'xlegacy-fixture-454',populateDesktopToolbox:()=>{},setTool:()=>{},updateHistoryControls:()=>{},render:()=>{},clearPointerState:()=>{},clearTimeout:()=>{},mirrorQueue:Promise.resolve(),saveAuto:()=>{ops.push('saved');return true},persistenceStatus:()=>{},close:()=>{},notify:()=>{},ops});
+ `,{safeStorage,window:{localStorage:safeStorage},uid:()=> 'xlegacy-fixture-454',populateDesktopToolbox:()=>{},setTool:()=>{},updateHistoryControls:()=>{},render:()=>{},clearPointerState:()=>{},clearTimeout:()=>{},mirrorQueue:Promise.resolve(),saveAuto:()=>{ops.push('saved');return true},persistenceStatus:()=>{},close:()=>{},notify:()=>{},ops});
  return {sandbox,persisted,ops,initial,safeStorage};
 }
 test('injected import write failure restores document, history and stored keys',()=>{
@@ -133,18 +135,19 @@ test('successful import clears history and queues mirror save after replacing th
 });
 
 function mirrorHarness(){
- const writes=[],status=[];
+ const writes=[],status=[],local=new Map();
+ const safeStorage={getItem:k=>local.get(k)??null,setItem(k,v){local.set(k,String(v));return true},removeItem(k){local.delete(k);return true}};
  let release,notifyStarted;
  const started=new Promise(resolve=>{notifyStarted=resolve});
  const gate=new Promise(resolve=>{release=resolve});
  const ctx=context(`
  let doc={id:'a',name:'A',date:'today'},documentEpoch=0,mirrorGeneration=0,mirrorPending=false,mirrorSaveOk=false,primarySaveOk=true,mirrorQueue=Promise.resolve();
- `+extractFunction('saveAuto')+`
+ `+extract('mirrorChecksum','saveAuto','nextDurableSaveGeneration','captureMirrorWritePermit','queueDrawingMirror')+journalGuards+`
  function change(next){doc=next}
  function state(){return {mirrorPending,mirrorSaveOk,documentEpoch,mirrorGeneration}}
  function done(){return mirrorQueue}
  `,{
-  rdLastBlocked:false,recoveryWritesBlocked:false,normalizeSvgReferences:()=>{},manualSaveFailed:false,readLocalJSON:()=>null,safeStorage:{setItem:()=>true,getItem:()=>null},mirrorOperation:async (_mode,value)=>{writes.push(JSON.parse(value).id);if(writes.length===1){notifyStarted();await gate}return true},
+  rdLastBlocked:false,recoveryWritesBlocked:false,normalizeSvgReferences:()=>{},manualSaveFailed:false,readLocalJSON:()=>null,safeStorage,window:{localStorage:safeStorage},mirrorOperation:async (_mode,value)=>{writes.push(JSON.parse(value).id);if(writes.length===1){notifyStarted();await gate}return true},
   persistenceStatus:()=>status.push('updated'),
   $:()=>({textContent:''}),notify:()=>{}
  });
@@ -195,6 +198,8 @@ test('rollback failure identifies damaged storage keys and prevents success noti
  assert.equal(h.sandbox.state().id,'before');
  assert.equal(h.ops.length,0);
  assert.equal(h.persisted.has('rd_pending_import'),true);
+ const hold=JSON.parse(h.persisted.get('rd_recovery_hold_v469'));
+ assert.equal(hold.reason,'import-rollback-uncertain');assert.ok(hold.evidence.failedKeys.includes('rd_last'));
  assert.equal(h.persisted.has('rd_import_committed'),false);
 });
 
@@ -223,10 +228,10 @@ test('undo and redo round-trip a valid snapshot',()=>{
 test('backup status does not treat stale IndexedDB success as current while a new save is pending',()=>{
  const backup={style:{},setAttribute(name,value){this[name]=value}};
  const c=context(
-  'let mirrorSaveOk=true,mirrorPending=true,manualSaveFailed=false;'+
-  extractFunction('persistenceStatus')+
+  'let mirrorSaveOk=true,mirrorPending=true,manualSaveFailed=false,recoveryWritesBlocked=false;'+
+  extract('persistenceStatus','recoveryJournalPending','recoveryJournalObserved')+
   'function setState(saved,pending){mirrorSaveOk=saved;mirrorPending=pending}',
-  {$:()=>backup,safeStorage:{getItem:()=>null}}
+  {$:()=>backup,safeStorage:{getItem:()=>null},window:{localStorage:{getItem:()=>null}}}
  );
  c.persistenceStatus(false);
  assert.notEqual(backup.style.display,'none','stale mirror success must not hide backup warning');
