@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V473",
-    "project_evolution_version": "V473",
+    "software_version": "V474",
+    "project_evolution_version": "V474",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -90,7 +90,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V473",
+  "current_source_release": "V474",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2323,6 +2323,12 @@
       "date": "2026-12-13",
       "summary": "اصلاح بازیابی فایل NRD و نقشهٔ آرشیوی دارای کابل قدیمی؛ بازآزمایی Revision و کابل‌کشی.",
       "evidence": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+    },
+    {
+      "version": "V474",
+      "date": "2026-12-13",
+      "summary": "RD-AUD-04R — ترتیب کم‌مصرف بازیابی، کنترل درخواست‌های IndexedDB، برگشت با فایل بازخوانی‌شده و تطبیق Inventory نسخه‌های V471 تا V473.",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
     }
   ],
   "records": [
@@ -10716,6 +10722,86 @@
         "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
       ],
       "remaining_limitation": "Chromium دسکتاپ و نمای موبایل؛ Safari روی iPhone و پذیرش کاربر تأیید نشده."
+    },
+    {
+      "id": "RD474-01",
+      "record_type": "professional-audit",
+      "module": "Workspace transaction",
+      "source": "RD-AUD-04R continuation (N); actual V473 baseline b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V474",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04R; workspace recovery, capacity safety, interrupted rollback and regression reconciliation.",
+      "assistant_interpretation": "Final IDB request sequence is staged before guarded local projection. Request-level failure does not begin a new projection; transaction-level commit failure can still leave partial local projection with retained intent and marker.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-02",
+      "record_type": "professional-audit",
+      "module": "Capacity / rollback",
+      "source": "RD-AUD-04R continuation (N); actual V473 baseline b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V474",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04R; workspace recovery, capacity safety, interrupted rollback and regression reconciliation.",
+      "assistant_interpretation": "Shrink/removal before growth, exact per-key plan rechecks, avoid redundant marker and proven prior authority writes, preserve all archive evidence. Quota success and safe relief for still-blocked origin remain open.",
+      "implementation_status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-03",
+      "record_type": "professional-audit",
+      "module": "Verified rollback",
+      "source": "RD-AUD-04R continuation (N); actual V473 baseline b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V474",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04R; workspace recovery, capacity safety, interrupted rollback and regression reconciliation.",
+      "assistant_interpretation": "Export/reopen exact pending-workspace evidence and obtain explicit confirmation; verify current local, prior IDB authority, receipt and history collision in the direction-change transaction. Only direction changes; repeated rollback request is no-op.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-04",
+      "record_type": "professional-audit",
+      "module": "Evidence comparison",
+      "source": "RD-AUD-04R continuation (N); actual V473 baseline b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V474",
+      "status": "IMPLEMENTED_PENDING_VALIDATION",
+      "user_statement": "N — continue RD-AUD-04R; workspace recovery, capacity safety, interrupted rollback and regression reconciliation.",
+      "assistant_interpretation": "Fail closed on unsupported JSON evidence and missing prior fields; strict serialized comparisons protect authority and archive prune. No general structured-clone identity claim.",
+      "implementation_status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-05",
+      "record_type": "professional-audit",
+      "module": "Audit inventory",
+      "source": "RD-AUD-04R continuation (N); actual V473 baseline b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+      "source_actor": "owner",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-13",
+      "target_version": "V474",
+      "status": "RECORDED_STATIC",
+      "user_statement": "N — continue RD-AUD-04R; workspace recovery, capacity safety, interrupted rollback and regression reconciliation.",
+      "assistant_interpretation": "Reconciled 34 V471–V473 stale/new inventory paths with exact pinned blobs, preserve history and mark changed segments stale, align V474 release metadata. No broad sequential audit credit.",
+      "implementation_status": "METADATA_RECONCILED_STATIC",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
     }
   ],
   "analyses": [
@@ -13118,6 +13204,20 @@
       "problem": "فیکسچر DXF مسیر قدیمی کلید میانبر و فیکسچر NRD وابستگی قدیمی داشت.",
       "decision": "تست مسیر واقعی انتخاب DXF، کنترل مستقل Ctrl+O و فیکسچر واقعی سهمیه/قفل NRD.",
       "remaining_risks": "تست‌های جاوااسکریپت باقی‌مانده پذیرش اجرایی سراسری نیستند."
+    },
+    {
+      "id": "RD474-WORKSPACE-CAPACITY-ROLLBACK-ANALYSIS",
+      "record_id": "RD474-01",
+      "created_at": "2026-12-13",
+      "module": "Storage / Workspace / Recovery",
+      "problem": "V473 request-level IDB quota faults could occur after local projection; rollback rewrote proven authority; previous rollback UI lacked reopened evidence; audit inventory lagged V470.",
+      "decision": "Stage final IDB requests first, shrink before growth, no redundant rollback authority writes, strict reopen proof and equality, preserve archives and actual intervening releases.",
+      "remaining_risks": [
+        "IDB commit after local projection is still non-atomic.",
+        "Quota relief under a blocked origin and large review bundle remain open.",
+        "Historical V473 report 648 pass/37 fail/1 optional skip; no V474 test pass claim.",
+        "Full sequential audit, native/browser/physical storage and owner acceptance remain open."
+      ]
     }
   ],
   "deferred_scope": [
@@ -13326,6 +13426,21 @@
         "full_acceptance": "PENDING"
       },
       "evidence": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md"
+    },
+    {
+      "type": "RD_AUD_04R",
+      "version": "V474",
+      "date": "2026-12-13",
+      "result": {
+        "syntax": "2 inline scripts, storage module and 2 fixture sources parsed without execution",
+        "new_case_definitions": 14,
+        "prior_v473_report": "109 focused Node pass; full 648 pass / 37 fail / 1 optional DWG skip; scoped Chromium; historical only",
+        "tests": "NOT_RUN",
+        "build": "NOT_RUN",
+        "browser_indexeddb": "NOT_RUN",
+        "owner_acceptance": "PENDING_USER",
+        "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+      }
     }
   ],
   "change_log": [
@@ -15213,18 +15328,39 @@
       ],
       "description": "نشانگر اولیهٔ Import به بایت‌های مرحله‌بندی‌شده متصل شد. نرمال‌سازی بعدی فقط از مسیر ذخیرهٔ دارای محافظ انجام می‌شود.",
       "verification": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+    },
+    {
+      "version": "V474",
+      "date": "2026-12-13",
+      "findings": [
+        "RD474-01",
+        "RD474-02",
+        "RD474-03",
+        "RD474-04",
+        "RD474-05"
+      ],
+      "description": "کنترل درخواست‌های نهایی IndexedDB پیش از تغییر LocalStorage، کاهش فشار ظرفیت، برگشت با اثبات فایل، مقایسه سخت‌گیرانه شواهد و تطبیق Inventory؛ رفع کامل کمبود ظرفیت باز است.",
+      "verification": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
     }
   ],
   "current_release_gate": {
-    "release": "V472",
-    "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+    "release": "V474",
+    "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
     "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-    "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
-    "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+    "prior_release_gate": {
+      "release": "V472",
+      "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+      "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+      "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+      "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    },
+    "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V474 RD-AUD-04R: V473 baseline 845 inventory entries reconciled from stale V470 (34 paths); request-level IDB-before-projection, shrink-first, no redundant rollback writes, reopened evidence and strict equality; 14 authored NOT_RUN, V406 fixture adapted. Capacity/full-runtime/full-source OPEN. Next RD-AUD-04S / V475 maintenance; V473 reported 37 full Node failures remain open.",
       "V470 RD-AUD-04Q prospective maintenance: guarded DB open/archive, exact external re-open hold review, read-only capacity diagnostics, six adapted fixtures, 11 authored tests NOT_RUN. No automatic archive prune, pending-prune exception or authority cutover. Full source/runtime and capacity resolution OPEN; next RD-AUD-04R, V475 prospective maintenance boundary.",
       "V469 RD-AUD-04P: six findings source-mitigated (O06 capacity resolution partial/open), 28 cases authored NOT_RUN, seven adapted fixtures syntax-only. Previous 320 historical NOT_RERUN. No Autosave authority cutover, archive auto-prune or runtime acceptance. Next RD-AUD-04Q / prospective V470 maintenance boundary; Stage 4 OPEN.",
       "V468 RD-AUD-04O static audit: RD468-O01..O06 OPEN (3 P1, 3 P2). No product source change; native/browser/IDB/quota and owner acceptance NOT_RUN. Next RD-AUD-04P, prospective V469 repair and focused fault verification. Stage 4 OPEN; no Autosave authority cutover.",

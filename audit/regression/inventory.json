@@ -123,10 +123,10 @@
     },
     {
       "path": "README.md",
-      "blob_sha": "a9918cd79e543ae371faccf1ab5be24bc11cc2ff",
+      "blob_sha": "04480f16b62e16a4a0d142c201dd007c372c3e4d",
       "mode": "100644",
-      "bytes": 23179,
-      "lines": 219,
+      "bytes": 24528,
+      "lines": 227,
       "category": "reference_or_binary",
       "binary": false
     },
@@ -4982,6 +4982,15 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+      "blob_sha": "45f135241b53d6c5d95a5d216fc3bbb5f2911d84",
+      "mode": "100644",
+      "bytes": 8231,
+      "lines": 47,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-aud-05-11-18-v418-selection-2026-12-10.md",
       "blob_sha": "996068584bcaeb15f06c4def5a8c1df9f73d3cad",
       "mode": "100644",
@@ -5369,6 +5378,33 @@
       "binary": false
     },
     {
+      "path": "audit/professional-audit/rd-aud-v471-qa-confirmed-fixes-2026-12-12.md",
+      "blob_sha": "87b1c2f9f4c6439f5a25f10dcfa1fe3ecfe2c20b",
+      "mode": "100644",
+      "bytes": 2920,
+      "lines": 19,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+      "blob_sha": "d0c62fe2fa17db1a099ec3680c201bedee2e1be5",
+      "mode": "100644",
+      "bytes": 3989,
+      "lines": 29,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
+      "path": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md",
+      "blob_sha": "b09412530307355e9b161cd7f0881a327664a28d",
+      "mode": "100644",
+      "bytes": 3504,
+      "lines": 23,
+      "category": "reference_or_binary",
+      "binary": false
+    },
+    {
       "path": "audit/professional-audit/rd-designer-handoff-v416-2026-12-10.md",
       "blob_sha": "ca7aa140edcfe728e239ba6d81ec9b7fb30d1744",
       "mode": "100644",
@@ -5550,10 +5586,10 @@
     },
     {
       "path": "detail-routing.js",
-      "blob_sha": "8309da72100d722e4d36501299e8fb36ae972f3e",
+      "blob_sha": "bca2d69f9b6e92aed03de31f7d9553c84e2ecd04",
       "mode": "100644",
-      "bytes": 4655,
-      "lines": 105,
+      "bytes": 4321,
+      "lines": 107,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5604,10 +5640,10 @@
     },
     {
       "path": "index.html",
-      "blob_sha": "2f2cc878fa2d15ff0e12549a629628fef4721977",
+      "blob_sha": "d775826bb792860faee2a36f535cdd472a745dd3",
       "mode": "100644",
-      "bytes": 719512,
-      "lines": 4775,
+      "bytes": 723371,
+      "lines": 4844,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5622,7 +5658,7 @@
     },
     {
       "path": "package-lock.json",
-      "blob_sha": "fa1da35ecd9c959cf618f3e6645abe01aee7b8f2",
+      "blob_sha": "85704d11f061832aa51685a692f132e581066edd",
       "mode": "100644",
       "bytes": 21009,
       "lines": 621,
@@ -5631,7 +5667,7 @@
     },
     {
       "path": "package.json",
-      "blob_sha": "c240bc3bbdc27e879c43aaaa7b9cd5d7d2e308d3",
+      "blob_sha": "83e106b68fbbb1e55307b9e3c09c39b850be0b5c",
       "mode": "100644",
       "bytes": 424,
       "lines": 19,
@@ -5649,10 +5685,10 @@
     },
     {
       "path": "project-evolution.json",
-      "blob_sha": "9115bfc5e237f14fa00972929b45affbaaa78921",
+      "blob_sha": "81afa6014305ad4db6138a50059cefc7a25cf8d4",
       "mode": "100644",
-      "bytes": 1043198,
-      "lines": 15126,
+      "bytes": 1065927,
+      "lines": 15523,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5667,10 +5703,10 @@
     },
     {
       "path": "storage-safety.js",
-      "blob_sha": "06ca1c677fc479634feaa54f92bc089d68951e10",
+      "blob_sha": "e9c350fff800c7ebf3ef0814436934ba48d704a9",
       "mode": "100644",
-      "bytes": 32054,
-      "lines": 414,
+      "bytes": 37142,
+      "lines": 475,
       "category": "source_or_configuration",
       "binary": false
     },
@@ -5681,6 +5717,24 @@
       "bytes": 9994,
       "lines": 112,
       "category": "source_or_configuration",
+      "binary": false
+    },
+    {
+      "path": "tests/active-layer-reopen-v472.browser.test.cjs",
+      "blob_sha": "5762016eda21725be9df75c5d6bbfd0b7617faf3",
+      "mode": "100644",
+      "bytes": 7567,
+      "lines": 114,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/active-layer-reopen-v472.test.cjs",
+      "blob_sha": "1a3616d04791247be9354acf3dec9c0c98652220",
+      "mode": "100644",
+      "bytes": 1509,
+      "lines": 27,
+      "category": "test_source_static_only",
       "binary": false
     },
     {
@@ -5721,9 +5775,9 @@
     },
     {
       "path": "tests/appearance-applicability.browser.test.cjs",
-      "blob_sha": "74c3932486ed5d5a66a96a27cfeb8ac691d251e2",
+      "blob_sha": "5e4b06a7e8e2261b6ef0546d47f75c154fbbfa21",
       "mode": "100644",
-      "bytes": 6435,
+      "bytes": 6717,
       "lines": 34,
       "category": "test_source_static_only",
       "binary": false
@@ -5757,9 +5811,9 @@
     },
     {
       "path": "tests/border-cursors.browser.test.cjs",
-      "blob_sha": "2f19f6293badb00c3aabe907615215fc0d4865c2",
+      "blob_sha": "c1e95b5e478e8ba18f751bc7b1dc4646c9ae86d5",
       "mode": "100644",
-      "bytes": 6664,
+      "bytes": 6744,
       "lines": 29,
       "category": "test_source_static_only",
       "binary": false
@@ -5910,9 +5964,9 @@
     },
     {
       "path": "tests/code-font-wheel.browser.test.cjs",
-      "blob_sha": "0890cea26e8730a2f2cf52fee1adf5a37f6bfdee",
+      "blob_sha": "be03e8be51b1f4364a0c160240861db564dd1d86",
       "mode": "100644",
-      "bytes": 5284,
+      "bytes": 5339,
       "lines": 22,
       "category": "test_source_static_only",
       "binary": false
@@ -5928,9 +5982,9 @@
     },
     {
       "path": "tests/compact-properties.browser.test.cjs",
-      "blob_sha": "1abfb332cad8ca8d2075da966f43558f15ccb266",
+      "blob_sha": "028f28c5facf3dff7eba9ae728f3041dd7a28656",
       "mode": "100644",
-      "bytes": 8902,
+      "bytes": 8922,
       "lines": 29,
       "category": "test_source_static_only",
       "binary": false
@@ -6008,11 +6062,20 @@
       "binary": false
     },
     {
-      "path": "tests/detail-routing.test.cjs",
-      "blob_sha": "f6784a780d9f268ecd725d30b58b0025fbaae5ac",
+      "path": "tests/detail-routing-v471.browser.test.cjs",
+      "blob_sha": "dcd3a7a35613442dc964f9666216cf6aaaac53cb",
       "mode": "100644",
-      "bytes": 792,
-      "lines": 3,
+      "bytes": 3762,
+      "lines": 51,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
+      "path": "tests/detail-routing.test.cjs",
+      "blob_sha": "7a4c77cbf42c521c99782c296b0d829b8576f2be",
+      "mode": "100644",
+      "bytes": 1592,
+      "lines": 17,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6090,9 +6153,9 @@
     },
     {
       "path": "tests/doorbell-models.browser.test.cjs",
-      "blob_sha": "1f91c4dea95306154a851c1d862562f09a05ea40",
+      "blob_sha": "cc6b8275528984b3ad5516a5339523454c618d19",
       "mode": "100644",
-      "bytes": 7935,
+      "bytes": 7995,
       "lines": 36,
       "category": "test_source_static_only",
       "binary": false
@@ -6207,9 +6270,9 @@
     },
     {
       "path": "tests/dxf-import.test.cjs",
-      "blob_sha": "2600a21e8258129348fa98dbe300ec9debaeaba5",
+      "blob_sha": "6809be27663ca3e5610564ced6c5537cc2f3ba57",
       "mode": "100644",
-      "bytes": 6012,
+      "bytes": 6035,
       "lines": 15,
       "category": "test_source_static_only",
       "binary": false
@@ -6252,10 +6315,10 @@
     },
     {
       "path": "tests/dxf-objects.browser.test.cjs",
-      "blob_sha": "cb002344fcac5f4a9ec952d109e0dd3ee266a3cd",
+      "blob_sha": "b238a28ab4d1e526191e1ca32fd49c8871d4cbe7",
       "mode": "100644",
-      "bytes": 10154,
-      "lines": 41,
+      "bytes": 10688,
+      "lines": 45,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6512,6 +6575,15 @@
       "binary": false
     },
     {
+      "path": "tests/large-dxf-selection-v471.browser.test.cjs",
+      "blob_sha": "de4ff062f53c466a3fcb7131111073f47c62cf2b",
+      "mode": "100644",
+      "bytes": 5730,
+      "lines": 33,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
       "path": "tests/layers-group.browser.test.cjs",
       "blob_sha": "45a424d0d80a82e71f6b803cc0615c780f667aaf",
       "mode": "100644",
@@ -6567,19 +6639,19 @@
     },
     {
       "path": "tests/line-length-integer-font.browser.test.cjs",
-      "blob_sha": "46f25066a08e3474f5e89f35108be6049a6e0a99",
+      "blob_sha": "3ecea699d5f16f74114df6ea94af7382b9964f00",
       "mode": "100644",
-      "bytes": 4842,
+      "bytes": 4862,
       "lines": 18,
       "category": "test_source_static_only",
       "binary": false
     },
     {
       "path": "tests/live-workspace.browser.test.cjs",
-      "blob_sha": "d2d92469945e7226a76bcd57f43c8ca6a1b07865",
+      "blob_sha": "f5e20682429340262e8b45b2b7a369f607ed0359",
       "mode": "100644",
-      "bytes": 12718,
-      "lines": 51,
+      "bytes": 13029,
+      "lines": 56,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6675,10 +6747,10 @@
     },
     {
       "path": "tests/nrd-portable-export-v451.browser.test.cjs",
-      "blob_sha": "ab05cb1b237358a007a4cf228ce51226813d3e7c",
+      "blob_sha": "57cd87701b87e0f403dadabf7662ca5a34f96c72",
       "mode": "100644",
-      "bytes": 5506,
-      "lines": 55,
+      "bytes": 5714,
+      "lines": 58,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -6846,18 +6918,18 @@
     },
     {
       "path": "tests/power-switch-additions.browser.test.cjs",
-      "blob_sha": "91ad3855eca2f6537b92ea4ca52803089060cb0f",
+      "blob_sha": "d5dcdbd423eabd030ed4a2e237d3c54635d5b00e",
       "mode": "100644",
-      "bytes": 6199,
+      "bytes": 6225,
       "lines": 40,
       "category": "test_source_static_only",
       "binary": false
     },
     {
       "path": "tests/power-switch-atlas.browser.test.cjs",
-      "blob_sha": "01d8ecc9f9d8de632bdcdd23fcdf3bdd215a0d23",
+      "blob_sha": "20325566e178062e4b61e05cdc603ad982f6ee5a",
       "mode": "100644",
-      "bytes": 4914,
+      "bytes": 4940,
       "lines": 20,
       "category": "test_source_static_only",
       "binary": false
@@ -6873,9 +6945,9 @@
     },
     {
       "path": "tests/power-switch.browser.test.cjs",
-      "blob_sha": "16d5f1b983904c3bc73c2dd4a0e12dcc56d041c7",
+      "blob_sha": "abaedad0ace50487d8a1e0016594d32c48d2934d",
       "mode": "100644",
-      "bytes": 6244,
+      "bytes": 6284,
       "lines": 19,
       "category": "test_source_static_only",
       "binary": false
@@ -6927,18 +6999,18 @@
     },
     {
       "path": "tests/product-detail-crop.browser.test.cjs",
-      "blob_sha": "7763cc96515577906eeac47e49d9aabf7475b74d",
+      "blob_sha": "b0f3855f63a757262fe54f4b7fbb4eafe7397f12",
       "mode": "100644",
-      "bytes": 7023,
+      "bytes": 7043,
       "lines": 23,
       "category": "test_source_static_only",
       "binary": false
     },
     {
       "path": "tests/product-detail.browser.test.cjs",
-      "blob_sha": "51ee99d5b2fb4c41bef4f57ee53d1bf398b62a37",
+      "blob_sha": "4fdd596df720086e79c604ababf2bb6ab55055d3",
       "mode": "100644",
-      "bytes": 8524,
+      "bytes": 8682,
       "lines": 39,
       "category": "test_source_static_only",
       "binary": false
@@ -6999,10 +7071,10 @@
     },
     {
       "path": "tests/quick-connect-routing.browser.test.cjs",
-      "blob_sha": "4c3ef4a7d0a9b1e60aac8c5c2e27d8440067416c",
+      "blob_sha": "1fc81e042c9e743de0fd213e8b85686f34c6f911",
       "mode": "100644",
-      "bytes": 5223,
-      "lines": 27,
+      "bytes": 7031,
+      "lines": 103,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -7035,10 +7107,10 @@
     },
     {
       "path": "tests/recovery-menu-archive.browser.test.cjs",
-      "blob_sha": "0d183586ae04aa4e22457216dd58f39e6b45abd1",
+      "blob_sha": "34a902ea399bec8ae9447d0e3cf77225be1386c0",
       "mode": "100644",
-      "bytes": 8023,
-      "lines": 76,
+      "bytes": 10198,
+      "lines": 102,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -7152,10 +7224,10 @@
     },
     {
       "path": "tests/revision-mirror-feedback.browser.test.cjs",
-      "blob_sha": "0ca0a2db52d879b433779f5617e9eefcfd71bced",
+      "blob_sha": "40577dca426dc34069678918d7db705f536c21ad",
       "mode": "100644",
-      "bytes": 9127,
-      "lines": 84,
+      "bytes": 9234,
+      "lines": 85,
       "category": "test_source_static_only",
       "binary": false
     },
@@ -7484,6 +7556,15 @@
       "binary": false
     },
     {
+      "path": "tests/workspace-capacity-rollback-v474.test.cjs",
+      "blob_sha": "6ef3b77ecb6d9bedd7415d1d11525e22226472d4",
+      "mode": "100644",
+      "bytes": 9336,
+      "lines": 123,
+      "category": "test_source_static_only",
+      "binary": false
+    },
+    {
       "path": "tests/workspace-migration-boundary-v468.test.cjs",
       "blob_sha": "b2022e5fdc5e123cf39ae67ab269e2e881f98b64",
       "mode": "100644",
@@ -7494,19 +7575,19 @@
     },
     {
       "path": "tests/workspace-navigation.browser.test.cjs",
-      "blob_sha": "357cda7a9a18663a334e7b672584720e615ad6ae",
+      "blob_sha": "bf5a0367f2faf7a4e102bae6f5239dbbd59962d0",
       "mode": "100644",
-      "bytes": 8713,
-      "lines": 55,
+      "bytes": 9164,
+      "lines": 63,
       "category": "test_source_static_only",
       "binary": false
     },
     {
       "path": "tests/workspace-recovery-v406.test.cjs",
-      "blob_sha": "ec0d3fff3a75544e3389aa2c8d97cb4d39e8a329",
+      "blob_sha": "f6578697359add9de68302a40b065c3b61ad1f64",
       "mode": "100644",
-      "bytes": 12246,
-      "lines": 152,
+      "bytes": 12435,
+      "lines": 153,
       "category": "test_source_static_only",
       "binary": false
     },

@@ -64,7 +64,8 @@ test('quota failure leaves durable intent; explicit rollback restores prior loca
  await assert.rejects(api.resumeWorkspaceRestore(db,s));assert.equal(s.getItem('rd_last'),'B');
  const pending=(await api.readWorkspaceControl(db)).intent;
  assert.ok(pending);assert.equal(s.getItem(api.workspaceMarker),'restore3');
- s.setItem=set;await api.requestWorkspaceRollback(db,pending);
+ s.setItem=set;const review=api.captureWorkspaceRollbackReview(s,await api.readWorkspaceAuthority(db));
+ assert.equal(review.authority.intent.id,pending.id);await api.requestWorkspaceRollback(db,s,review,api.makeWorkspaceRollbackReviewBundle(review));
  assert.equal(await api.resumeWorkspaceRestore(db,s),true);
  assert.equal(s.getItem('rd_last'),'A');assert.equal(s.getItem('rd_profiles'),'old');assert.equal((await api.readWorkspaceAuthority(db)).mirror,'A');db.close()
 });

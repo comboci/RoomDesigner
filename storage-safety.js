@@ -75,7 +75,7 @@
   return checked
  }
  function workspaceEqual(a,b){return !!a&&!!b&&workspaceKeys.every(k=>Object.prototype.hasOwnProperty.call(a,k)&&Object.prototype.hasOwnProperty.call(b,k)&&a[k]===b[k])}
- function exactJson(a,b){return JSON.stringify(a??null)===JSON.stringify(b??null)}
+ function exactJson(a,b){try{return serializeRawRecoveryRecord(a)===serializeRawRecoveryRecord(b)}catch(_){return false}}
  // A normal open may create the schema, but must not write recovery payloads.
  function openRecoveryDb(idb){
   if(!idb)return Promise.resolve(null);
@@ -107,11 +107,11 @@
     tx=db.transaction('backups',mode);const store=tx.objectStore('backups'),data={};
     tx.oncomplete=()=>resolve(result);tx.onabort=()=>reject(failed||tx.error||Error('تراکنش بازیابی لغو شد'));tx.onerror=()=>{};
     const abort=error=>{failed=error;try{tx.abort()}catch(_){reject(error)}};
-    if(!keys.length){try{result=action(data,store)}catch(error){abort(error)}return}
+    if(!keys.length){try{result=action(data,store,abort)}catch(error){abort(error)}return}
     let remaining=keys.length;
     for(const key of keys){
      const req=store.get(key);
-     req.onsuccess=()=>{data[key]=req.result??null;if(--remaining===0){try{result=action(data,store)}catch(error){abort(error)}}};
+     req.onsuccess=()=>{data[key]=req.result??null;if(--remaining===0){try{result=action(data,store,abort)}catch(error){abort(error)}}};
     }
    }catch(error){try{tx?.abort()}catch(_){}reject(error)}
   })
@@ -138,7 +138,7 @@
    if(d[workspaceIntentKey]!==null||!exactJson(d[workspaceReceiptKey],expected.receipt)||d[workspaceReceiptKey]?.id===id||d['workspace-restore-history-v406:'+id]!==null||!exactJson(d[workspaceCommitKey],expected.checkpoint)||!exactJson(d.last,expected.mirror)||!exactJson(d['last-meta'],expected.mirrorMeta))throw Error('وضعیت IndexedDB یا شناسه بازیابی هنگام آماده‌سازی تغییر کرد');
    if(storage){assertWorkspaceMarker(storage,workspacePrepareMarker(id));if(!workspaceKeys.every(k=>storage.getItem(k)===before.values[k]))throw Error('داده محلی هنگام ثبت Journal تغییر کرد')}
    const intent={format:1,id,direction:'restore',before,target,priorCheckpoint:d[workspaceCommitKey],priorMirror:d.last,priorMirrorMeta:d['last-meta']};
-   if(JSON.stringify(intent).length>workspaceIntentLimit)throw Error('حجم عملیات بازیابی بیش از بودجه امن است؛ از فایل‌های مستقل استفاده کنید');
+   if(serializeRawRecoveryRecord(intent).length>workspaceIntentLimit)throw Error('حجم عملیات بازیابی بیش از بودجه امن است؛ از فایل‌های مستقل استفاده کنید');
    store.add(intent,workspaceIntentKey);return intent
   })
  }
@@ -157,7 +157,8 @@
  function validateWorkspaceIntent(intent){
   if(!object(intent)||intent.format!==1||typeof intent.id!=='string'||!/^[a-zA-Z0-9_-]{1,128}$/.test(intent.id)||!['restore','rollback'].includes(intent.direction))throw Error('Journal فضای کاری معتبر نیست');
   validateWorkspaceRecord(intent.before);const target=validateWorkspaceRecord(intent.target);
-  if(target.values.rd_last===null||JSON.stringify(intent).length>workspaceIntentLimit)throw Error('Journal فضای کاری خارج از محدوده است');
+  if(!['priorCheckpoint','priorMirror','priorMirrorMeta'].every(k=>Object.hasOwn(intent,k)))throw Error('مرجع پیشین Journal ناقص است');
+  if(target.values.rd_last===null||serializeRawRecoveryRecord(intent).length>workspaceIntentLimit)throw Error('Journal فضای کاری خارج از محدوده است');
   return intent
  }
  function applyWorkspaceProjection(storage,intent){
@@ -165,16 +166,21 @@
   if(workspaceLegacyPending(storage))throw Error('Journal قدیمی یا قفل بررسی با بازیابی فضای کاری تداخل دارد');
   const marker=storage.getItem(workspaceMarker);
   if(marker!==null&&marker!==intent.id&&marker!==workspacePrepareMarker(intent.id))throw Error('شناسه بازیابی محلی متفاوت است');
-  for(const key of workspaceKeys){const value=storage.getItem(key);if(value!==intent.before.values[key]&&value!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key)}
-  if(storage.setItem(workspaceMarker,intent.id)===false||storage.getItem(workspaceMarker)!==intent.id)throw Error('ثبت نشانگر بازیابی محلی ناموفق بود');
+  const observed=Object.fromEntries(workspaceKeys.map(k=>[k,storage.getItem(k)]));
+  for(const key of workspaceKeys){const value=observed[key];if(value!==intent.before.values[key]&&value!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key)}
+  if(marker!==intent.id&&(storage.setItem(workspaceMarker,intent.id)===false||storage.getItem(workspaceMarker)!==intent.id))throw Error('ثبت نشانگر بازیابی محلی ناموفق بود');
   assertWorkspaceMarker(storage,intent.id);
   const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
-  // Only the explicit allowlist is projected. Null means explicitly absent in the selected backup.
-  const order=[...workspaceKeys.filter(k=>chosen[k]===null),...workspaceKeys.filter(k=>chosen[k]!==null)];
+  // With the full durable before/target intent retained, apply removals and
+  // non-growing replacements before growth. This minimizes logical text peak;
+  // it cannot predict browser quota accounting or guarantee capacity.
+  const textSize=(k,v)=>v===null?0:k.length+v.length;
+  const delta=k=>textSize(k,chosen[k])-textSize(k,observed[k]);
+  const order=[...workspaceKeys.filter(k=>delta(k)<0),...workspaceKeys.filter(k=>delta(k)===0),...workspaceKeys.filter(k=>delta(k)>0)];
   for(const key of order){
    assertWorkspaceMarker(storage,intent.id);
    const current=storage.getItem(key);
-   if(current!==intent.before.values[key]&&current!==intent.target.values[key])throw Error('داده خارج از عملیات بازیابی تغییر کرده: '+key);
+   if(current!==observed[key])throw Error('داده هنگام برنامه‌ریزی بازیابی تغییر کرده: '+key);
    if(current===chosen[key])continue;
    if((chosen[key]===null?storage.removeItem(key):storage.setItem(key,chosen[key]))===false||storage.getItem(key)!==chosen[key])throw Error('ذخیره بازیابی ناموفق بود: '+key)
   }
@@ -185,27 +191,33 @@
  function finishWorkspaceRestore(db,intent,storage,marker,receipt){
   validateWorkspaceIntent(intent);
   const historyKey='workspace-restore-history-v406:'+intent.id;
-  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store)=>{
-   // The authority and intent must be checked before the first local projection,
-   // under the same IDB transaction that publishes the final receipt.
+  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store,abort)=>{
+   // The existing authority must still exactly match the durable intent.
    if(!exactJson(d[workspaceIntentKey],intent)||!exactJson(d[workspaceReceiptKey],receipt)||d[workspaceReceiptKey]?.id===intent.id||d[historyKey]!==null||!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('Journal یا آینه هم‌زمان تغییر کرده؛ عملیات متوقف شد');
    assertWorkspaceMarker(storage,marker);
-   const chosen=applyWorkspaceProjection(storage,intent);
-   assertWorkspaceMarker(storage,intent.id);
-   if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد');
-   // Retain both original and target bytes before clearing the only pending intent.
+   if(!workspaceKeys.every(k=>{const v=storage.getItem(k);return v===intent.before.values[k]||v===intent.target.values[k]}))throw Error('داده خارج از عملیات بازیابی تغییر کرده است');
+   // Stage all final IDB requests first. A failed request must not begin a
+   // new local projection. Transaction-level commit failure can still occur
+   // after projection; the pending intent/marker then remain the recovery proof.
    store.delete(workspaceIntentKey);
-   store.add(intent,'workspace-restore-history-v406:'+intent.id);
-   if(intent.direction==='rollback'){
-    if(intent.priorCheckpoint===null)store.delete(workspaceCommitKey);else store.put(intent.priorCheckpoint,workspaceCommitKey);
-    if(intent.priorMirror===null)store.delete('last');else store.put(intent.priorMirror,'last');
-    if(intent.priorMirrorMeta===null)store.delete('last-meta');else store.put(intent.priorMirrorMeta,'last-meta');
-   }else{
+   store.add(intent,historyKey);
+   if(intent.direction==='restore'){
     const raw=intent.target.values.rd_last;
-    store.put(intent.target,workspaceCommitKey);store.put(raw,'last');
+    if(!exactJson(d[workspaceCommitKey],intent.target))store.put(intent.target,workspaceCommitKey);
+    if(d.last!==raw)store.put(raw,'last');
     store.put({format:2,length:raw.length,checksum:workspaceChecksum(raw),savedAt:Date.now(),generation:null,receiptVersion:1,primaryObservation:'matched',workspaceRestoreId:intent.id},'last-meta')
    }
-   store.put({format:1,id:intent.id,direction:intent.direction,completedAt:new Date().toISOString()},workspaceReceiptKey);
+   // For rollback the prior checkpoint/mirror/meta have already been proven
+   // equal. Never rewrite or delete those unchanged records just to roll back.
+   const lastRequest=store.put({format:1,id:intent.id,direction:intent.direction,completedAt:new Date().toISOString()},workspaceReceiptKey);
+   lastRequest.onsuccess=()=>{
+    try{
+     assertWorkspaceMarker(storage,marker);
+     const chosen=applyWorkspaceProjection(storage,intent);
+     assertWorkspaceMarker(storage,intent.id);
+     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد')
+    }catch(error){abort(error)}
+   };
    return true
   })
  }
@@ -260,10 +272,40 @@
   await verifyCompletedWorkspaceRestore(db,storage,intent.id,true);
   return true
  }
- function requestWorkspaceRollback(db,expected){
-  validateWorkspaceIntent(expected);
-  return workspaceTransaction(db,'readwrite',[workspaceIntentKey],(d,store)=>{
-   if(!exactJson(d[workspaceIntentKey],expected))throw Error('Journal تغییر کرده است');
+ // Review only the pending transaction and directly observed managed values;
+ // all existing archives remain untouched. Re-open the exact external file
+ // before changing the requested direction of an interrupted operation.
+ function captureWorkspaceRollbackReview(storage,authority){
+  if(!storage||!authority||!authority.intent)throw Error('Journal یا مرجع بازیابی معلق موجود نیست');
+  const intent=validateWorkspaceIntent(authority.intent);
+  if(!Object.hasOwn(authority,'receipt')||authority.receipt?.id===intent.id||!exactJson(authority.checkpoint,intent.priorCheckpoint)||!exactJson(authority.mirror,intent.priorMirror)||!exactJson(authority.mirrorMeta,intent.priorMirrorMeta))throw Error('مرجع پیشین بازیابی تغییر کرده است');
+  if(workspaceLegacyPending(storage))throw Error('Journal یا قفل بررسی مستقل فعال است');
+  const marker=storage.getItem(workspaceMarker);
+  if(marker!==null&&marker!==intent.id&&marker!==workspacePrepareMarker(intent.id))throw Error('نشانگر محلی با Journal یکسان نیست');
+  const values=Object.fromEntries(workspaceKeys.map(k=>[k,storage.getItem(k)]));
+  if(!workspaceKeys.every(k=>values[k]===intent.before.values[k]||values[k]===intent.target.values[k]))throw Error('داده مستقل خارج از Journal وجود دارد');
+  assertWorkspaceMarker(storage,marker);
+  if(!workspaceKeys.every(k=>storage.getItem(k)===values[k]))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+  return {format:'roomdesigner-workspace-rollback-review/v1',marker,values,authority}
+ }
+ function makeWorkspaceRollbackReviewBundle(review){
+  if(review?.format!=='roomdesigner-workspace-rollback-review/v1'||!review.authority?.intent)throw Error('شواهد برگشت کامل نیست');
+  const raw=serializeRawRecoveryRecord(review);
+  if(raw.length>64000000)throw Error('حجم بررسی برگشت از سقف امن بیشتر است؛ رکوردها را جداگانه صادر کنید');
+  return raw
+ }
+ function requestWorkspaceRollback(db,storage,review,reopenedRaw){
+  let expected;
+  try{
+   if(typeof reopenedRaw!=='string'||reopenedRaw!==makeWorkspaceRollbackReviewBundle(review))throw Error('فایل بازخوانی‌شده با شواهد برگشت یکسان نیست');
+   expected=validateWorkspaceIntent(review.authority.intent)
+  }catch(error){return Promise.reject(error)}
+  const historyKey='workspace-restore-history-v406:'+expected.id;
+  return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store)=>{
+   if(d[historyKey]!==null)throw Error('آرشیو همین عملیات از پیش وجود دارد');
+   const current={checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']};
+   if(makeWorkspaceRollbackReviewBundle(captureWorkspaceRollbackReview(storage,current))!==reopenedRaw)throw Error('مرجع یا داده محلی پس از خروجی تغییر کرده است');
+   if(expected.direction==='rollback')return expected;
    const next={...expected,direction:'rollback'};store.put(next,workspaceIntentKey);return next
   })
  }
@@ -406,7 +448,12 @@
   return JSON.stringify(record,function(key,value){
    const original=this[key],kind=typeof original;
    if(original===null||kind==='string'||kind==='boolean'||kind==='number'&&Number.isFinite(original)&&!Object.is(original,-0))return value;
-   if(kind==='object'&&(Array.isArray(original)||Object.prototype.toString.call(original)==='[object Object]'))return value;
+   if(kind==='object'&&value===original){
+    const keys=Object.keys(original);
+    if(Reflect.ownKeys(original).length!==keys.length+(Array.isArray(original)?1:0))throw Error('ویژگی غیرقابل نمایش در JSON');
+    if(Array.isArray(original)){if(keys.length!==original.length||keys.some((k,i)=>k!==String(i)))throw Error('آرایه غیرقابل نمایش بدون اتلاف در JSON');return value}
+    if(Object.prototype.toString.call(original)==='[object Object]')return value
+   }
    throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست')
   })
  }
@@ -424,5 +471,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);

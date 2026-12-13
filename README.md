@@ -1,5 +1,7 @@
 # RoomDesigner
 
+V474 (2026-12-13): stage final workspace IDB requests before local projection, reduce transient capacity demand, require exact reopened rollback evidence, and reconcile the stale audit inventory. Static source maintenance; runtime and capacity acceptance remain open. See [the V474 storage audit](audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md).
+
 V473 (2026-12-13): preserve source bytes during legacy NRD and archived-drawing recovery, and commit normalized cable geometry after the staged copy is verified. See [the V473 QA audit](audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md).
 
 V472 (2026-12-13): an interrupted active-layer-only save no longer blocks reopen when both canonical drawings are otherwise identical and the mirror is verified; substantive conflicts remain protected. The early header reflects the current release. See [the V472 QA audit](audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md).

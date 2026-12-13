@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04Q",
-  "execution_timestamp": "2026-12-12",
-  "source_head": "8a7b655137a32cfacb7d69194daf8d65bb3ef224",
+  "execution_source": "RD-AUD-04R",
+  "execution_timestamp": "2026-12-13",
+  "source_head": "b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V470",
+  "product_release": "V474",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "dbf169488fe1d712eb5d18eef1582d2014f3e0e1",
+  "inventory_blob_sha": "f61d177aae091d2ac326ed8c52397c20798b2fd2",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Verified actual V469 tree against 836-entry inventory; exact changed V470 candidate metadata. Focused prospective maintenance boundary only; no broad sequential source coverage credit.",
+  "coverage_note": "Actual V473 tree reconciled against stale V470 inventory: 34 changed/new entries, 845 baseline entries, zero residual mismatch after exact-blob refresh. Focused V474 recovery source mitigation and syntax-only review, no new broad sequential coverage.",
   "segments": [
     {
       "path": "index.html",
@@ -30,7 +30,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -48,7 +48,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -70,7 +70,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -90,7 +90,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -108,7 +108,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -142,7 +142,7 @@
       "truncated": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -160,7 +160,7 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "historical_status": "STALE_BLOB"
     },
     {
@@ -180,7 +180,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -202,7 +202,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -224,7 +224,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -247,7 +247,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -267,7 +267,7 @@
       "truncated": false,
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "stale": true
     },
     {
@@ -301,7 +301,7 @@
       "coverage_valid": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "stale": true,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/pdf-import.css",
@@ -319,7 +319,7 @@
       "coverage_valid": false,
       "historical_status": "REVIEWED_NO_FINDING",
       "stale": true,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/pdf-import.js",
@@ -339,7 +339,7 @@
       "coverage_valid": false,
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dwg-import.js",
@@ -356,7 +356,7 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V396-R source blob updated, prior coverage is historical.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "historical_status": "STALE_BLOB"
     },
     {
@@ -374,7 +374,7 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V396-R source blob updated, prior coverage is historical.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "historical_status": "STALE_BLOB"
     },
     {
@@ -394,7 +394,7 @@
       "truncated": false,
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD.",
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD.",
       "historical_status": "STALE_BLOB"
     },
     {
@@ -412,7 +412,7 @@
       "historical_status": "REVIEWED_NO_FINDING",
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -432,7 +432,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dxf-import.js",
@@ -452,7 +452,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -472,7 +472,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -492,7 +492,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -512,7 +512,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -532,7 +532,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -552,7 +552,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -572,7 +572,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -592,7 +592,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -612,7 +612,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/pdf-import.js",
@@ -632,7 +632,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -652,7 +652,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -672,7 +672,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "tests/pdf-resource-budget.test.cjs",
@@ -692,7 +692,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V469 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dwg-import.js",
@@ -744,7 +744,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V398-R changed exact file blob; old focused review retained as history."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -764,7 +764,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -784,7 +784,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -804,7 +804,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "index.html",
@@ -824,7 +824,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "stale": true,
       "coverage_valid": false,
-      "invalidation_reason": "V470 changed exact blob; current sequential coverage UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dxf-encoding.js",
@@ -844,7 +844,7 @@
       "historical_status": "REVIEWED_WITH_FINDING",
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V458 pinned inventory differs; current blob UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/dxf-import.js",
@@ -864,7 +864,7 @@
       "historical_status": "STALE_HISTORICAL_AFTER_V422",
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V458 pinned inventory differs; current blob UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     },
     {
       "path": "assets/pdf-import.js",
@@ -884,7 +884,7 @@
       "historical_status": "STALE_HISTORICAL_AFTER_V423",
       "coverage_valid": false,
       "stale": true,
-      "invalidation_reason": "V458 pinned inventory differs; current blob UNREAD."
+      "invalidation_reason": "Exact blob changed in V471–V474; current sequential coverage UNREAD."
     }
   ],
   "findings": [
@@ -2027,6 +2027,36 @@
       "severity": "P2",
       "status": "STATIC_FIXTURE_ADAPTATION_PENDING_EXECUTION",
       "evidence": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+    },
+    {
+      "id": "RD474-01",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-02",
+      "severity": "P2",
+      "status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-03",
+      "severity": "P1",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-04",
+      "severity": "P2",
+      "status": "SOURCE_MITIGATED_PENDING_VALIDATION",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
+    },
+    {
+      "id": "RD474-05",
+      "severity": "P2",
+      "status": "METADATA_RECONCILED_STATIC",
+      "evidence": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md"
     }
   ],
   "last_completed_segment": {
@@ -2042,7 +2072,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest uncovered eligible line under exact candidate manifest; no broad sequential coverage credited by RD-AUD-04N."
+    "reason": "Earliest previously uncovered eligible line, unchanged exact blob; reconciled V471–V474 inventory, no new sequential coverage credit."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -2054,7 +2084,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "V470_RD_AUD_04Q_SYNTAX_ONLY; 11_AUTHORED_NOT_RUN; V469_28_NOT_RUN; V468_320_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
+    "latest_scoped_checks": "V474_RD_AUD_04R_SYNTAX_ONLY; 14_AUTHORED_NOT_RUN; V473_REPORT_648_PASS_37_FAIL_1_SKIP_HISTORICAL_NOT_RERUN; NATIVE_BROWSER_BUILD_NOT_RUN"
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -2069,12 +2099,16 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Pinned Git recursive tree verified against inventory (836/836); exact candidate blob metadata calculated using inventory rules.",
-    "baseline_head": "8a7b655137a32cfacb7d69194daf8d65bb3ef224",
-    "entries": 838,
-    "candidate_files": 13,
+    "method": "Verified actual pinned V473 recursive tree; refreshed 34 stale/new paths using exact blobs; updated candidate manifest and excluded the two state files.",
+    "baseline_head": "b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+    "baseline_entries": 845,
+    "stale_prior_entries": 34,
+    "added_prior_paths": 7,
+    "modified_prior_paths": 27,
+    "entries": 847,
+    "candidate_files": 9,
     "no_product_execution": true,
-    "notes": "Focused static maintenance, syntax parse only; no broad sequential review credit."
+    "notes": "No new sequential coverage credit."
   },
   "branch_review": {
     "branches": [
@@ -3166,6 +3200,61 @@
     "next_prospective_boundary": "V475",
     "capacity_resolution": "OPEN",
     "next_mission": "RD-AUD-04R",
+    "new_sequential_coverage_credited": false
+  },
+  "rd_aud_04r": {
+    "status": "SOURCE_MITIGATIONS_RECORDED_TESTS_NOT_RUN_STAGE4_OPEN",
+    "baseline": "b14fc82fc31689c843aa98e3ac56f9d92ead6e08",
+    "report": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+    "findings": [
+      {
+        "id": "RD474-01",
+        "severity": "P1",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD474-02",
+        "severity": "P2",
+        "status": "PARTIAL_SOURCE_MITIGATION_CAPACITY_RESOLUTION_OPEN"
+      },
+      {
+        "id": "RD474-03",
+        "severity": "P1",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD474-04",
+        "severity": "P2",
+        "status": "SOURCE_MITIGATED_PENDING_VALIDATION"
+      },
+      {
+        "id": "RD474-05",
+        "severity": "P2",
+        "status": "METADATA_RECONCILED_STATIC"
+      }
+    ],
+    "validation": {
+      "syntax_inline_scripts": 2,
+      "syntax_storage_module": true,
+      "fixture_sources_syntax_parsed": 2,
+      "new_cases_authored": 14,
+      "tests": "NOT_RUN",
+      "build": "NOT_RUN",
+      "actual_browser": "NOT_RUN",
+      "real_indexeddb_quota_archive": "NOT_RUN",
+      "v473_report_full_node": "648_PASS_37_FAIL_1_OPTIONAL_SKIP_HISTORICAL_NOT_RERUN",
+      "owner_acceptance": "NOT_RUN"
+    },
+    "inventory": {
+      "prior_checkpoint": "V470",
+      "actual_baseline": "V473",
+      "refreshed": 34,
+      "baseline_entries": 845,
+      "candidate_entries": 847
+    },
+    "capacity_resolution": "OPEN",
+    "next_mission": "RD-AUD-04S / V475 maintenance",
+    "next_prospective_boundary": "V475",
     "new_sequential_coverage_credited": false
   }
 }
