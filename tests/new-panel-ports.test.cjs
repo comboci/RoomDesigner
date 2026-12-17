@@ -57,7 +57,7 @@ test('all ten confirmed controller families and eleven palette variants expose o
  }
  const passive=disk.entries.find(e=>e.catalogId==='rd413-socket-combination');
  assert.deepEqual(passive.ports.map(p=>[p.id,p.type]),[
-  ['socket-power-1','power'],['socket-power-2','power'],['socket-network','ethernet']
+  ['socket-power-1','power'],['socket-power-2','power'],['socket-network','ethernet'],['socket-telephone','telephone']
  ],'a passive socket assembly must not acquire an invented RS-485 bus');
  assert.deepEqual(disk.entries.find(e=>e.catalogId==='electrical-panel').ports,[]);
 });
@@ -148,7 +148,7 @@ test('one unidentified legacy power port cannot represent both independent socke
  const d=placed(c,'rd413-socket-combination',{ports:[{...old}],portsVisible:true}),before=JSON.stringify(d);
  const output=c.portsForDisplay(d);
  assert.equal(JSON.stringify(d),before);
- assert.equal(output.length,4,'keep legacy feed plus two distinct catalog power ports and Ethernet');
+ assert.equal(output.length,5,'keep legacy feed plus two distinct catalog power ports, Ethernet and telephone');
  assert.deepEqual(plain(output[0]),old);
  const first=output.find(p=>p.catalogPortId==='socket-power-1'),second=output.find(p=>p.catalogPortId==='socket-power-2');
  assert.ok(first&&second);assert.notEqual(first.id,second.id);

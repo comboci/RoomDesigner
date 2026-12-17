@@ -21,13 +21,13 @@ test('existing mounting families are not duplicated; exact handoff part numbers 
  assert.equal(a.code,'8R-AL-L');assert.equal(eq.toolboxSectionFor(a),'combined-products');assert.equal(eq.variantFor({...a,installationDirection:'portrait'}).assetId,'nsp-8r-almas-portrait');
  assert.equal(eq.defaults().filter(t=>t.catalogId==='request-8r').length,3);
 });
-test('pending codes and passive socket identities do not imply unconfirmed telephone pinouts',()=>{
+test('pending codes and confirmed socket roles leave physical pinouts unspecified',()=>{
  const pending=added.filter(e=>e.partNumberPending);assert.equal(pending.length,3);
  for(const e of pending){assert.equal(e.partNumber,undefined);assert.equal(eq.variantFor(e).code,'کد تأیید نشده')}
- const socket=added.find(e=>e.catalogId==='rd413-socket-combination');assert.deepEqual(Array.from(socket.ports,p=>p.type),['power','power','ethernet']);assert.ok(socket.ports.every(p=>p.enabled===false));
+ const socket=added.find(e=>e.catalogId==='rd413-socket-combination');assert.deepEqual(Array.from(socket.ports,p=>p.type),['power','power','ethernet','telephone']);assert.ok(socket.ports.every(p=>p.enabled===false));
  assert.ok(added.every(e=>e.physicalDimensionsStatus==='UNCONFIRMED'));
 });
-test('owner-confirmed NSP control families expose one stable bus while passive socket products stay unchanged',()=>{
+test('owner-confirmed NSP control families expose one stable bus and passive sockets keep separate connection roles',()=>{
  const plain=value=>JSON.parse(JSON.stringify(value));
  const bus={id:'bus',name:'RS-485',type:'rs485',side:'top',enabled:false};
  const controlOnly=['rd413-sos','rd413-curtain','rd413-bsp12tl','rd413-bsp9tl','rd413-tmp7sec-4l','rd413-tmp7sec-3r','rd413-doorbell-fi-bp'];
@@ -42,7 +42,7 @@ test('owner-confirmed NSP control families expose one stable bus while passive s
   assert.deepEqual(plain(entry.ports),[socketPower,bus],id);
  }
  const passive=catalog.entries.find(e=>e.catalogId==='rd413-socket-combination');
- assert.deepEqual(plain(passive.ports),[socketPower,{id:'socket-power-2',name:'برق پریز 2',type:'power',side:'bottom',enabled:false},{id:'socket-network',name:'شبکه',type:'ethernet',side:'bottom',enabled:false}]);
+ assert.deepEqual(plain(passive.ports),[socketPower,{id:'socket-power-2',name:'برق پریز 2',type:'power',side:'bottom',enabled:false},{id:'socket-network',name:'شبکه',type:'ethernet',side:'bottom',enabled:false},{id:'socket-telephone',name:'تلفن',type:'telephone',side:'bottom',enabled:false}]);
  for(const id of ['power-switch-3r','power-switch-4r','request-8r'])assert.deepEqual(plain(catalog.entries.find(e=>e.catalogId===id).ports),[bus],id);
  for(const entry of catalog.entries)assert.equal(new Set(entry.ports.map(p=>p.id)).size,entry.ports.length,entry.catalogId);
  for(const item of eq.defaults().filter(e=>[...controlOnly,...mixed].includes(e.catalogId))){

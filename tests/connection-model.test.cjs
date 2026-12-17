@@ -14,9 +14,9 @@ test('initialization marker preserves existing drawings, users and archives and 
 
 function storage(seed={},fail=()=>false){const data=new Map(Object.entries(seed));return {data,getItem:k=>data.get(k)??null,setItem(k,v){if(fail(k))throw Error('quota');data.set(k,String(v))},removeItem:k=>data.delete(k)}}
 function legacy(){const device={id:'main',kind:'custom',equipmentRelease:context.RoomEquipment.release,assetId:'nsp-ac12ch',name:'Edited main',x:150,y:220,w:120,h:85,ports:[{id:'power',name:'Power',type:'power',side:'top'},{id:'r1',name:'R1',type:'rs485',side:'bottom'}]};return {schema:'room-designer/v0.3',name:'Existing drawing',devices:[device,{id:'bed',kind:'bed',x:10,y:10,w:20,h:30,ports:[]}],walls:[{id:'wall',a:{x:0,y:0},b:{x:5,y:5}}],layers:[{id:'main',name:'Main'}],cables:[{id:'old-wire',a:{dev:'main',port:'power'},b:{dev:'main',port:'r1'},type:'rs485'}],revisions:[{number:1,snapshot:{devices:[device],cables:[],walls:[]}}]}}
-test('five separate physical connection types; published catalog equals offline data',()=>{
- assert.deepEqual(plain(model.colors),{power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB'});
- assert.equal(Object.keys(model.types()).length,5);
+test('six separate physical connection types; published catalog equals offline data',()=>{
+ assert.deepEqual(plain(model.colors),{power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB',telephone:'#9333EA'});
+ assert.equal(Object.keys(model.types()).length,6);
  const json=JSON.parse(fs.readFileSync(path.join(root,'data/equipment-catalog.json')));assert.deepEqual(plain(context.EquipmentCatalogBuiltin),json);
  const ids=json.entries.map(e=>e.catalogId);assert.equal(new Set(ids).size,ids.length);
  assert.equal(ids.filter(id=>!id.startsWith('rd413-')&&id!=='rd447-al-nine-socket').length,31);

@@ -12,8 +12,8 @@
   return true;
  }
 
- const colors={power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB'};
- function types(){return Object.fromEntries(Object.entries({power:'Power',rs485:'RS-485',do:'DO',di:'DI',ethernet:'Ethernet'}).map(([id,name])=>[id,{name,color:colors[id]}]))}
+ const colors={power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB',telephone:'#9333EA'};
+ function types(){return Object.fromEntries(Object.entries({power:'Power',rs485:'RS-485',do:'DO',di:'DI',ethernet:'Ethernet',telephone:'Telephone'}).map(([id,name])=>[id,{name,color:colors[id]}]))}
  const equipmentPorts=()=>[{id:'rs485',name:'RS-485',type:'rs485',side:'top'}];
  function ensureRelayPorts(d){
   let changed=false;

@@ -99,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V476",
+  "current_source_release": "V477",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2350,6 +2350,12 @@
       "date": "2026-12-17",
       "summary": "افزودن RS-485 به ده خانواده شیشه جدید، حفظ اتصال و هویت پورت قدیمی، اصلاح شناسایی پنل‌های همراه پریز؛ ۶۷ آزمون Node و شش مجموعه مرورگر موفق، CorelDRAW و پذیرش کاربر باز.",
       "evidence": "audit/new-panels-ports-v476-2026-12-17.md"
+    },
+    {
+      "version": "V477",
+      "date": "2026-12-17",
+      "summary": "تکمیل یک پورت تلفن مستقل در پنل دوپریز/شبکه، حفظ شناسه و کابل‌های قبلی، ۷۶ آزمون مرتبط و هفت مجموعه مرورگر موفق؛ پذیرش CorelDRAW به محیط واقعی نیاز دارد.",
+      "evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md"
     }
   ],
   "records": [
@@ -10952,6 +10958,56 @@
       "verification_evidence": "audit/new-panels-ports-v476-2026-12-17.md",
       "user_statement": "محصولات جدیدی که قبلاً در نقشه قرار گرفته‌اند بدون حذف اطلاعات یا نیاز به جانمایی مجدد، در صورت امکان با تعریف صحیح پورت به‌روزرسانی شوند.",
       "assistant_interpretation": "ترمیم نمونه صریحاً visible با پورت خالی؛ حفظ شناسه پورت قدیمی و جلوگیری از ساخت باس تکراری؛ شناسایی یکتای خانواده قدیمی و شمار صحیح پورت در منوی محصولات."
+    },
+    {
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V477",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "76_RELEVANT_NODE_PASS; 7_CHROMIUM_SUITES_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING",
+      "verification_evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+      "id": "RD477-PORTS-01",
+      "record_type": "user-follow-up",
+      "module": "Remaining new-panel port work",
+      "source": "Current conversation",
+      "status": "IMPLEMENTED_SCOPED_TESTS_PASSED_PENDING_COREL_AND_USER",
+      "user_statement": "موارد باقی مانده را انجام بده",
+      "assistant_interpretation": "تکمیل پورت تلفن از سند اصلی، آزمون حفظ اتصالات و خروجی‌ها، آماده‌سازی ادغام کامل V476/V477 روی main و بررسی مسیر واقعی CorelDRAW؛ نبود محیط Corel موجب توقف کارهای قابل اجرا نمی‌شود."
+    },
+    {
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V477",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "76_RELEVANT_NODE_PASS; 7_CHROMIUM_SUITES_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING",
+      "verification_evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+      "id": "RD477-PORTS-02",
+      "record_type": "source-evidence-correction",
+      "module": "Passive socket combination / Telephone",
+      "source": "RoomDesigner_Products_Handoff_V3(2).md section 13; original reference image-1796889642961.jpg; Library retrieval",
+      "status": "LOGICAL_PORT_TYPES_AND_COUNTS_RESOLVED_PHYSICAL_ORDER_PENDING",
+      "user_statement": "طبق توضیح کاربر، ترکیب شامل پریز برق معمولی، پریز یونیورسال، سوکت تلفن و سوکت شبکه است.",
+      "assistant_interpretation": "شرح اصلی دو برق، یک تلفن و یک شبکه را مشخص می‌کند. فقط ترتیب فیزیکی جک‌ها و استاندارد دقیق مکانیکی نامشخص است. socket-telephone بدون تبدیل شبکه یا تغییر IDهای قبلی اضافه می‌شود.",
+      "source_sha256": "7ea84404745b39a6d9ed1abd1bb7b9197c5140a94587163d89f02bfc1783ccb8",
+      "supersedes_scope": "Corrects V476 and earlier uncertainty about passive telephone/network type and count only; historical records retained."
+    },
+    {
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V477",
+      "implementation_status": "ACCEPTANCE_FIXTURE_AND_PROCEDURE_PREPARED",
+      "runtime_status": "COREL_DRAW_NOT_RUN_NO_USABLE_RUNTIME",
+      "verification_evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+      "id": "RD477-COREL-03",
+      "record_type": "execution-capability-result",
+      "module": "CorelDRAW acceptance",
+      "source": "Local executable inventory, connector directory and live official CorelDRAW Web entry",
+      "status": "BLOCKED_NO_USABLE_COREL_RUNTIME",
+      "user_statement": "موارد باقی مانده را انجام بده",
+      "assistant_interpretation": "اجرای داخل Corel بررسی شد؛ میزبان Linux، نبود Corel/Windows/native-control، نبود connector نصب‌شده و صفحه ورودی وب فاقد editor قابل استفاده مانع اجراست. فایل DXF، مرجع PDF و معیار پذیرش آماده‌اند. نتیجه NOT_RUN باقی می‌ماند."
     }
   ],
   "analyses": [
@@ -13401,6 +13457,38 @@
         "Full historical test suite and prior V475 storage/audit work were not closed by this task."
       ],
       "evidence": "audit/new-panels-ports-v476-2026-12-17.md"
+    },
+    {
+      "id": "RD477-SOCKET-PORTS-ANALYSIS",
+      "record_id": "RD477-PORTS-01",
+      "created_at": "2026-12-17",
+      "module": "Connection types / Passive product evidence / Export",
+      "baseline_commit": "472f087c4663f31eeb779633ee6994053a01acbc",
+      "problem": "Original source established one telephone and one network socket, but software exposed only two power ports and one Ethernet port. V476 overstated uncertainty about logical types and count.",
+      "decision": "Append socket-telephone with a distinct type; preserve three prior IDs/order and physical-connections-1; use existing safe materialization and compatibility confirmation. Do not infer physical jack order.",
+      "verification": {
+        "node_pass": 76,
+        "node_fail": 0,
+        "browser_suites_pass": 7,
+        "socket_ports": 8,
+        "actual_pointer_cables": 4,
+        "dxf_marker_edges": 32,
+        "telephone_dxf_segments": 6,
+        "pdf_samples": 26,
+        "corel_draw": "NOT_RUN"
+      },
+      "historical_failure": {
+        "fixture": "tests/lighting-model.test.cjs",
+        "assertion": "42 !== 41",
+        "same_on_v476": true,
+        "not_closed": true
+      },
+      "remaining_risks": [
+        "No usable CorelDRAW runtime; native import acceptance pending.",
+        "Physical phone/network jack order and exact socket standard remain unconfirmed.",
+        "User environment acceptance and historical storage/full audit remain open."
+      ],
+      "evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md"
     }
   ],
   "deferred_scope": [
@@ -13653,6 +13741,17 @@
       "browser_result": "6 scoped suites PASS; Chromium 152.0.7977.0",
       "export_result": "Actual PDF and DXF downloads independently checked; PDF reopened/rendered; CorelDRAW NOT_RUN",
       "report": "audit/new-panels-ports-v476-2026-12-17.md"
+    },
+    {
+      "id": "RD477-PORTS-VERIFICATION",
+      "date": "2026-12-17",
+      "release": "V477",
+      "scope": "Passive socket telephone and V476 controller regression",
+      "node_result": "76 PASS / 0 FAIL / 0 SKIP across 12 relevant files; combined final 67 + 9 execution results",
+      "browser_result": "7 scoped suites PASS; Chromium 152.0.7977.0",
+      "historical_fixture_result": "lighting-model FAIL at 42 !== 41 on both V476 and V477; not counted as passed",
+      "export_result": "Actual socket PDF/DXF/NRD downloads checked; PDF reopened/rendered; CorelDRAW NOT_RUN",
+      "report": "audit/socket-ports-and-corel-v477-2026-12-17.md"
     }
   ],
   "change_log": [
@@ -15577,37 +15676,55 @@
       ],
       "description": "پورت باس ۱۱ مدل جدید با تأیید کاربر، ترمیم نمونه فعال بدون حذف یا جانمایی مجدد، حفظ شناسه کابل، شناسایی صحیح خانواده قدیمی و شمار پورت در منو.",
       "verification": "audit/new-panels-ports-v476-2026-12-17.md"
+    },
+    {
+      "version": "V477",
+      "date": "2026-12-17",
+      "findings": [
+        "RD477-PORTS-01",
+        "RD477-PORTS-02",
+        "RD477-COREL-03"
+      ],
+      "description": "پشتیبانی مستقل تلفن، تکمیل چهار پورت منطقی پنل سوکت با مدرک اصلی، حفظ مدل اتصال و شناسه‌ها، آزمون مرورگر و خروجی و ثبت مانع واقعی CorelDRAW.",
+      "verification": "audit/socket-ports-and-corel-v477-2026-12-17.md"
     }
   ],
   "current_release_gate": {
-    "release": "V476",
-    "source_status": "NEW_PANEL_PORTS_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
-    "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
-    "audit": "audit/new-panels-ports-v476-2026-12-17.md",
+    "release": "V477",
+    "source_status": "SOCKET_TELEPHONE_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
+    "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; PHYSICAL_JACK_ORDER_UNCONFIRMED; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
+    "audit": "audit/socket-ports-and-corel-v477-2026-12-17.md",
     "prior_release_gate": {
-      "release": "V475",
-      "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
-      "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-      "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+      "release": "V476",
+      "source_status": "NEW_PANEL_PORTS_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
+      "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
+      "audit": "audit/new-panels-ports-v476-2026-12-17.md",
       "prior_release_gate": {
-        "release": "V474",
-        "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
+        "release": "V475",
+        "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
         "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-        "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+        "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
         "prior_release_gate": {
-          "release": "V472",
-          "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+          "release": "V474",
+          "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
           "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-          "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
-          "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
-        },
-        "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+          "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+          "prior_release_gate": {
+            "release": "V472",
+            "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+            "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+            "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+            "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+          },
+          "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+        }
       }
     }
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V477 resolves passive socket logical types/count from original handoff: two power, one Ethernet, one telephone. 76 relevant Node tests and seven Chromium suites passed. CorelDRAW has no usable runtime here and remains NOT_RUN; physical jack order and user acceptance remain pending. A historical lighting fixture fails identically on V476/V477. See audit/socket-ports-and-corel-v477-2026-12-17.md.",
       "V476 new-panel ports: ten confirmed controller families / eleven variants; 67 Node tests and six Chromium suites passed. User/CorelDRAW acceptance and passive socket telephone/network topology remain pending. Prior storage audit is unchanged; do not infer its closure from this patch. See audit/new-panels-ports-v476-2026-12-17.md.",
       "V475 RD-AUD-04S: compact lossless rollback evidence v2, both-direction intent budget before marker and safe legacy refusal; 7 authored NOT_RUN; 37 historical failures remain open without exact names/logs; capacity and full audit OPEN. Next RD-AUD-04T; next prospective multiple-of-five boundary V480.",
       "V474 RD-AUD-04R: V473 baseline 845 inventory entries reconciled from stale V470 (34 paths); request-level IDB-before-projection, shrink-first, no redundant rollback writes, reopened evidence and strict equality; 14 authored NOT_RUN, V406 fixture adapted. Capacity/full-runtime/full-source OPEN. Next RD-AUD-04S / V475 maintenance; V473 reported 37 full Node failures remain open.",

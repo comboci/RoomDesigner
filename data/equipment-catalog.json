@@ -5065,6 +5065,13 @@
           "type": "ethernet",
           "side": "bottom",
           "enabled": false
+        },
+        {
+          "id": "socket-telephone",
+          "name": "تلفن",
+          "type": "telephone",
+          "side": "bottom",
+          "enabled": false
         }
       ],
       "gangCount": 0,
