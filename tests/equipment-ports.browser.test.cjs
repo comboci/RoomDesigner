@@ -18,13 +18,13 @@ await page.goto('https://roomdesigner.test/',{timeout:30000});await page.waitFor
 
 const root=page.locator('#deskProperties');assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(audit.types).map(([id,v])=>[id,v.color]))),{power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB'});
 const requirements=await page.evaluate(()=>RoomEquipment.defaults().map(t=>({id:t.catalogId,ports:t.ports.length,definitions:RoomEquipment.definitionFor(t).ports})));assert.ok(requirements.every(d=>d.ports===0));
-const v413Pending=['rd413-sos','rd413-curtain','rd413-bsp12tl','rd413-bsp9tl','rd413-tmp7sec-4l','rd413-tmp7sec-3r','rd413-doorbell-fi-bp'];
-const v413Logical={'rd413-8r-at-socket':['power'],'rd413-al-four-socket':['power'],'rd413-socket-combination':['power','power','ethernet']};
-for(const id of [...v413Pending,...Object.keys(v413Logical)])assert.ok(requirements.some(d=>d.id===id),id);
+const confirmedControllers=['rd413-sos','rd413-curtain','rd413-bsp12tl','rd413-bsp9tl','rd413-tmp7sec-4l','rd413-tmp7sec-3r','rd413-doorbell-fi-bp'];
+const socketConnections={'rd413-8r-at-socket':['power','rs485'],'rd413-al-four-socket':['power','rs485'],'rd447-al-nine-socket':['power','rs485'],'rd413-socket-combination':['power','power','ethernet']};
+for(const id of [...confirmedControllers,...Object.keys(socketConnections)])assert.ok(requirements.some(d=>d.id===id),id);
 for(const d of requirements){
  assert.ok(d.definitions.every(p=>p.enabled===false),d.id);
- if(Object.hasOwn(v413Logical,d.id)){assert.deepEqual(d.definitions.map(p=>p.type),v413Logical[d.id],d.id);continue}
- const expected=d.id==='actuator-12ch'?13:d.id==='power-terminal'?7:d.id==='electrical-panel'||v413Pending.includes(d.id)?0:1;
+ if(Object.hasOwn(socketConnections,d.id)){assert.deepEqual(d.definitions.map(p=>p.type),socketConnections[d.id],d.id);continue}
+ const expected=d.id==='actuator-12ch'?13:d.id==='power-terminal'?7:d.id==='electrical-panel'?0:1;
  assert.equal(d.definitions.length,expected,d.id)
 }
 const ids={};for(const [catalogId,count]of [['lighting-1l',1],['request-2r',1],['thermostat-o',1],['doorbell-bp',1],['power-switch-3r',1],['bedside-6r',1],['actuator-12ch',13],['power-terminal',7]]){await page.evaluate(()=>audit.doc.devices.forEach(d=>d.portsVisible=false));await page.evaluate(id=>audit.addDevice(audit.catalog.findIndex(d=>d.catalogId===id)),catalogId);ids[catalogId]=await page.evaluate(()=>audit.doc.devices.at(-1).id);await root.locator('[data-inspector-tab="ports"]').click();assert.equal(await root.locator('[data-desk-prop="portsVisible"]').count(),1);assert.equal(await root.locator('[data-desk-prop="portEnabled"]').count(),0);assert.equal(await root.locator('[data-desk-prop="portsVisible"]').isChecked(),false);await root.locator('[data-desk-prop="portsVisible"]').check();assert.equal(await page.locator('[data-id="'+ids[catalogId]+'"] [data-port]').count(),count);await root.locator('[data-desk-prop="portsVisible"]').uncheck();assert.equal(await page.locator('[data-id="'+ids[catalogId]+'"] [data-port]').count(),0);await root.locator('[data-desk-prop="portsVisible"]').check()}

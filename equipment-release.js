@@ -75,7 +75,35 @@
  }
  validateCatalog(global.EquipmentCatalogBuiltin,global.SvgLibraryBuiltin?.assets);
  // Generic catalog relations: availability belongs to each product, never to image filenames.
- function definitionFor(d){const entries=global.EquipmentCatalogBuiltin.entries;return entries.find(t=>t.catalogId===d.catalogId&&t.kind===d.kind&&(d.gangCount==null||t.gangCount===d.gangCount))||entries.find(t=>t.kind===d.kind&&t.gangCount===d.gangCount)}
+ function definitionFor(d){
+  if(!d||typeof d!=='object')return;
+  const catalog=global.EquipmentCatalogBuiltin,entries=catalog.entries;
+  const exact=entries.find(t=>t.catalogId===d.catalogId&&t.kind===d.kind&&(d.gangCount==null||t.gangCount===d.gangCount));if(exact)return exact;
+  const candidates=entries.filter(t=>t.kind===d.kind&&t.gangCount===d.gangCount),only=items=>items.length===1?items[0]:undefined;
+  // Retain established count edits, but never choose the first of several families.
+  if(d.catalogId)return only(candidates);
+  const compatible=entries.filter(t=>t.kind===d.kind&&(d.gangCount==null||t.gangCount===d.gangCount));if(!compatible.length)return;
+  const palette=typeof d.paletteVariantId==='string'?d.paletteVariantId.split('/'):[];
+  if(palette.length===3){
+   const entry=compatible.find(t=>t.catalogId===palette[0]),variant=entry?.variants.find(v=>v.modelId===palette[1]);
+   if(variant&&[...(variant.orientationIds||[entry.orientation]),...(variant.installationDirectionIds||[])].includes(palette[2]))return entry;
+  }
+  const codes=new Set([d.code,d.partNumber].filter(v=>typeof v==='string'&&/^[-A-Za-z0-9]{1,100}$/.test(v)));
+  const assetFields=p=>[p?.realAssetId,p?.assetId,p?.svgAssetId,p?.svgType,p?.fixedArtworkAssetId,p?.iconicAssetId];
+  const assets=new Set(assetFields(d).filter(v=>typeof v==='string'&&v));
+  const matches=compatible.filter(entry=>{
+   const records=[entry,...entry.variants.flatMap(v=>[v,...Object.values(v.orientationProperties||{}),...Object.values(v.installationProperties||{})])];
+   const artwork=records.flatMap(assetFields).concat(entry.variants.flatMap(v=>[...Object.values(v.orientationAssets||{}),...Object.values(v.installationAssets||{})]));
+   if(assets.size&&artwork.some(id=>assets.has(id)))return true;
+   if(!codes.size||entry.partNumberPending)return false;
+   if(codes.has(entry.code)||codes.has(entry.partNumber))return true;
+   const type=catalog.equipmentTypes.find(t=>t.id===entry.typeId);if(!type)return false;
+   // Resolve codes from explicit entries so this lookup cannot recurse through a missing identity.
+   return entry.variants.some(v=>(v.orientationIds||[entry.orientation]).some(orientation=>(v.installationDirectionIds||[null]).some(installationDirection=>codes.has(variantFor({...entry,[type.modelField]:v.modelId,orientation,installationDirection})?.code))));
+  });
+  // Conflicting known artwork/codes remain unresolved; the saved object is never rewritten here.
+  return matches.length?only(matches):only(candidates);
+ }
  function typeFor(d){const entry=definitionFor(d);return global.EquipmentCatalogBuiltin.equipmentTypes.find(t=>t.id===entry?.typeId)}
  function familyFor(d){const entry=definitionFor(d),type=typeFor(d);return type?.subtypes?.find(s=>s.id===entry?.subtypeId)||null}
  function toolboxSectionFor(d){return variantFor(d)?.toolboxSection||typeFor(d)?.toolboxSection||null}
@@ -90,7 +118,7 @@
   return {modelId:model.id,modelName:model.name,paletteTitle:mounted.paletteTitle||variant.paletteTitle,directPalette:mounted.directPalette===true,orientation,installationDirection,installationRotation:mount?.rotation||0,code:entry.partNumberPending?'کد تأیید نشده':mounted.partNumber||variant.partNumber||entry.partNumber||(entry.code+'-'+(allowed.length>1?direction.codeSuffix+'-':'')+model.codeSuffix),assetId:variant.installationAssets?.[installationDirection]||variant.orientationAssets?.[orientation]||variant.realAssetId,iconicAssetId:variant.iconicAssetId||entry.iconicAssetId,fixedArtworkAssetId:mounted.fixedArtworkAssetId||variant.fixedArtworkAssetId||entry.fixedArtworkAssetId,defaultValues:{...(variant.defaultValues||{}),...(mounted.defaultValues||{})},toolboxSection:mounted.toolboxSection||variant.toolboxSection,dynamicRoomNumber:variant.dynamicRoomNumber===true,paletteOrder:variant.paletteOrder??entry.paletteOrder,realAspectRatio:mounted.realAspectRatio||(quarter&&baseRatio?1/baseRatio:baseRatio),iconLayout:mounted.iconLayout||rotateInstallationLayout(baseLayout,mount?.rotation||0),displaySizes:mounted.displaySizes||(quarter&&baseSizes?Object.fromEntries(Object.entries(baseSizes).map(([key,size])=>[key,key==='code'?size:{w:size.h,h:size.w}])):baseSizes),fields:{...(type.defaults||{}),...(entry.fields||{}),...(variant.fields||{})}}
  }
  function installationDirectionsFor(d){const entry=definitionFor(d),resolved=variantFor(d);if(!entry||!resolved)return [];const variant=entry.variants.find(v=>v.modelId===resolved.modelId);return (variant.installationDirectionIds||[]).map(id=>global.EquipmentCatalogBuiltin.installationDirections.find(m=>m.id===id))}
- function normalizeInstallation(d){const resolved=variantFor(d);if(!resolved?.installationDirection)return false;let changed=false;for(const [key,value]of Object.entries({installationDirection:resolved.installationDirection,orientation:resolved.orientation,...(d.paletteVariantId?{paletteVariantId:d.catalogId+'/'+resolved.modelId+'/'+resolved.orientation}:{})})){if(d[key]!==value){d[key]=value;changed=true}}return changed}
+ function normalizeInstallation(d){const resolved=variantFor(d);if(!resolved?.installationDirection)return false;let changed=false;for(const [key,value]of Object.entries({installationDirection:resolved.installationDirection,orientation:resolved.orientation,...(d.paletteVariantId?{paletteVariantId:(d.catalogId||definitionFor(d)?.catalogId)+'/'+resolved.modelId+'/'+resolved.orientation}:{})})){if(d[key]!==value){d[key]=value;changed=true}}return changed}
 
  function orientationsFor(d,requestedModel){const entry=definitionFor(d),resolved=variantFor(d,requestedModel);if(!entry||!resolved)return [];return (entry.variants.find(v=>v.modelId===resolved.modelId).orientationIds||[]).map(id=>global.EquipmentCatalogBuiltin.orientations.find(o=>o.id===id))}
  // A deliberate installation change may replace only an untouched stock icon list.

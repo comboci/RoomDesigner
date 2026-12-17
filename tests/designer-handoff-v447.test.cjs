@@ -20,6 +20,10 @@ test('provisional 9R has a unique code, 3x3 editable slots and synchronized SVG 
  assert.equal(d.gangCount,9);assert.equal(d.referenceStatus,'PENDING_REFERENCE');assert.equal(d.physicalDimensionsStatus,'UNCONFIRMED');
  const v=eq.variantFor(d);assert.equal(v.iconLayout.centers.length,9);assert.equal(new Set(v.iconLayout.centers.map(p=>p[0])).size,3);assert.equal(new Set(v.iconLayout.centers.map(p=>p[1])).size,3);
  assert(d.gangIcons.every(i=>i==='rd447-command-unconfirmed'));
+ assert.deepEqual(plain(eq.definitionFor(d).ports),[
+  {id:'socket-power-1',name:'برق پریز 1',type:'power',side:'bottom',enabled:false},
+  {id:'bus',name:'RS-485',type:'rs485',side:'top',enabled:false}
+ ]);
  const lib=c.SvgLibraryBuiltin;assert(eq.validateCatalog(c.EquipmentCatalogBuiltin,lib.assets)!==false);
  assert.deepEqual(plain(lib.manifest),JSON.parse(fs.readFileSync('data/svg-library.json','utf8')));assert.deepEqual(plain(lib.map),JSON.parse(fs.readFileSync('data/equipment-svg-map.json','utf8')));
  assert.deepEqual(plain(c.EquipmentCatalogBuiltin),JSON.parse(fs.readFileSync('data/equipment-catalog.json','utf8')));

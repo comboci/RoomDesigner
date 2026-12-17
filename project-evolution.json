@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V475",
-    "project_evolution_version": "V475",
+    "software_version": "V476",
+    "project_evolution_version": "V476",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -99,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V475",
+  "current_source_release": "V476",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2344,6 +2344,12 @@
       "date": "2026-12-13",
       "summary": "RD-AUD-04S — بودجه دوطرفه Journal، شواهد فشرده و بدون اتلاف برگشت و ثبت مرز نگهداری V475؛ رفع ظرفیت و ۳۷ شکست تاریخی باز.",
       "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "version": "V476",
+      "date": "2026-12-17",
+      "summary": "افزودن RS-485 به ده خانواده شیشه جدید، حفظ اتصال و هویت پورت قدیمی، اصلاح شناسایی پنل‌های همراه پریز؛ ۶۷ آزمون Node و شش مجموعه مرورگر موفق، CorelDRAW و پذیرش کاربر باز.",
+      "evidence": "audit/new-panels-ports-v476-2026-12-17.md"
     }
   ],
   "records": [
@@ -10897,6 +10903,55 @@
       "implementation_status": "METADATA_RECONCILED_STATIC",
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "id": "RD476-PORTS-01",
+      "record_type": "user-report",
+      "module": "Catalog / Ports / Cable endpoints",
+      "source": "RoomDesigner_New_Panels_Ports_Handoff.md; current user attachment",
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V476",
+      "status": "IMPLEMENTED_SCOPED_TESTS_PASSED_PENDING_USER",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "CHROMIUM_SCOPED_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING",
+      "verification_evidence": "audit/new-panels-ports-v476-2026-12-17.md",
+      "user_statement": "محصولات شیشه‌ای جدید قابل انتخاب و جانمایی هستند، اما پورت‌های ارتباطی آن‌ها تعریف نشده‌اند؛ پورت صحیح و حفظ اتصال در جابه‌جایی، تغییر ابعاد، چرخش، قرینه، ذخیره، کپی، Undo/Redo و PDF/DXF لازم است.",
+      "assistant_interpretation": "افزودن باس تأییدشده به ده خانواده، حفظ پورت‌های قبلی و ظاهر محصولات، ترمیم غیرمخرب نمونه‌ها و تطبیق مستقل خروجی‌ها."
+    },
+    {
+      "id": "RD476-PORTS-02",
+      "record_type": "hardware-confirmation",
+      "module": "NSP controller RS485 contract",
+      "source": "Current conversation; direct response to explicit RS-485 topology questions",
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V476",
+      "status": "IMPLEMENTED_SCOPED_TESTS_PASSED_PENDING_USER",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "CHROMIUM_SCOPED_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING",
+      "verification_evidence": "audit/new-panels-ports-v476-2026-12-17.md",
+      "user_statement": "همه دستگاههای ما، همه دستگاههای ما پورت ۴۵۵ رو دارند، همشون.",
+      "assistant_interpretation": "در زمینه پرسش صریح RS-485، پاسخ تأیید باس همه دستگاه‌ها و بخش‌های کنترلی NSP است. قرارداد منطقی یک bus مانند محصولات قبلی برای هفت خانواده خالی و سه پنل کنترلی/پریز اعمال شد. پایه‌ها، تغذیه جداگانه و توپولوژی تلفن/شبکه پنل صرفاً سوکت از این پاسخ استنتاج نشد.",
+      "supersedes_scope": "V413/V420 uncertainty about RS-485 on these ten controller families only; historical records retained."
+    },
+    {
+      "id": "RD476-PORTS-03",
+      "record_type": "implementation-analysis",
+      "module": "Legacy identity / Port materialization / Palette count",
+      "source": "Source audit of V475 d5d67a2301b964b362bbad7fbacefb3942b38688",
+      "source_actor": "Reza",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-17",
+      "target_version": "V476",
+      "status": "IMPLEMENTED_SCOPED_TESTS_PASSED_PENDING_USER",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "CHROMIUM_SCOPED_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING",
+      "verification_evidence": "audit/new-panels-ports-v476-2026-12-17.md",
+      "user_statement": "محصولات جدیدی که قبلاً در نقشه قرار گرفته‌اند بدون حذف اطلاعات یا نیاز به جانمایی مجدد، در صورت امکان با تعریف صحیح پورت به‌روزرسانی شوند.",
+      "assistant_interpretation": "ترمیم نمونه صریحاً visible با پورت خالی؛ حفظ شناسه پورت قدیمی و جلوگیری از ساخت باس تکراری؛ شناسایی یکتای خانواده قدیمی و شمار صحیح پورت در منوی محصولات."
     }
   ],
   "analyses": [
@@ -13313,6 +13368,39 @@
         "Historical V473 report 648 pass/37 fail/1 optional skip; no V474 test pass claim.",
         "Full sequential audit, native/browser/physical storage and owner acceptance remain open."
       ]
+    },
+    {
+      "id": "RD476-NEW-PANEL-PORTS-ANALYSIS",
+      "record_id": "RD476-PORTS-01",
+      "created_at": "2026-12-17",
+      "module": "Catalog / Connections / Persistence / Export",
+      "baseline_commit": "d5d67a2301b964b362bbad7fbacefb3942b38688",
+      "problem": "Seven new control families had intentionally empty definitions and three mixed families had only socket power. Visible empty instances were skipped; legacy UUID buses could be duplicated; ambiguous kind/count fallback could select a different socket product.",
+      "decision": "Use owner-confirmed logical bus only on ten named controller families. Preserve prior ports and drawing appearance; canonicalize only unambiguous legacy matches while preserving endpoint IDs; restore explicitly enabled instances; resolve legacy families from stable catalog evidence.",
+      "verification": {
+        "node_tests_passed": 67,
+        "node_tests_failed": 0,
+        "browser_suites_passed": 6,
+        "controller_families": 10,
+        "model_variants": 11,
+        "pointer_created_cables": 14,
+        "transformed_svg_checks": 80,
+        "copied_graph": {
+          "devices": 24,
+          "cables": 28
+        },
+        "dxf_port_edges": 16,
+        "dxf_cable_segments": 9,
+        "pdf_raster_samples": 31,
+        "browser": "Chromium 152.0.7977.0; Playwright 1.62.1"
+      },
+      "remaining_risks": [
+        "CorelDRAW and user environment acceptance remain pending.",
+        "Passive socket-only product telephone/network quantity and ordering remain unconfirmed; its prior definitions are retained.",
+        "Logical top-side port convention does not certify physical connector position or pinout.",
+        "Full historical test suite and prior V475 storage/audit work were not closed by this task."
+      ],
+      "evidence": "audit/new-panels-ports-v476-2026-12-17.md"
     }
   ],
   "deferred_scope": [
@@ -13555,6 +13643,16 @@
         "owner_acceptance": "NOT_RUN",
         "evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
       }
+    },
+    {
+      "id": "RD476-PORTS-VERIFICATION",
+      "date": "2026-12-17",
+      "release": "V476",
+      "scope": "Ten new controller families and related old connection contracts",
+      "node_result": "67 PASS / 0 FAIL / 0 SKIP",
+      "browser_result": "6 scoped suites PASS; Chromium 152.0.7977.0",
+      "export_result": "Actual PDF and DXF downloads independently checked; PDF reopened/rendered; CorelDRAW NOT_RUN",
+      "report": "audit/new-panels-ports-v476-2026-12-17.md"
     }
   ],
   "change_log": [
@@ -15468,31 +15566,49 @@
       ],
       "description": "شواهد بازخوانی‌شده Rollback بدون تکرار داده، کنترل بودجه هر دو جهت قبل از نشانگر، حفاظت Journal معتبر قدیمی، طراحی ظرفیت بدون حذف آرشیو؛ ۳۷ شکست تاریخی باز.",
       "verification": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+    },
+    {
+      "version": "V476",
+      "date": "2026-12-17",
+      "findings": [
+        "RD476-PORTS-01",
+        "RD476-PORTS-02",
+        "RD476-PORTS-03"
+      ],
+      "description": "پورت باس ۱۱ مدل جدید با تأیید کاربر، ترمیم نمونه فعال بدون حذف یا جانمایی مجدد، حفظ شناسه کابل، شناسایی صحیح خانواده قدیمی و شمار پورت در منو.",
+      "verification": "audit/new-panels-ports-v476-2026-12-17.md"
     }
   ],
   "current_release_gate": {
-    "release": "V475",
-    "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
-    "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-    "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+    "release": "V476",
+    "source_status": "NEW_PANEL_PORTS_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
+    "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
+    "audit": "audit/new-panels-ports-v476-2026-12-17.md",
     "prior_release_gate": {
-      "release": "V474",
-      "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
+      "release": "V475",
+      "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
       "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-      "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+      "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
       "prior_release_gate": {
-        "release": "V472",
-        "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+        "release": "V474",
+        "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
         "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-        "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
-        "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
-      },
-      "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+        "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+        "prior_release_gate": {
+          "release": "V472",
+          "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+          "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+          "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+          "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+        },
+        "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+      }
     }
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
     "known_next_items": [
+      "V476 new-panel ports: ten confirmed controller families / eleven variants; 67 Node tests and six Chromium suites passed. User/CorelDRAW acceptance and passive socket telephone/network topology remain pending. Prior storage audit is unchanged; do not infer its closure from this patch. See audit/new-panels-ports-v476-2026-12-17.md.",
       "V475 RD-AUD-04S: compact lossless rollback evidence v2, both-direction intent budget before marker and safe legacy refusal; 7 authored NOT_RUN; 37 historical failures remain open without exact names/logs; capacity and full audit OPEN. Next RD-AUD-04T; next prospective multiple-of-five boundary V480.",
       "V474 RD-AUD-04R: V473 baseline 845 inventory entries reconciled from stale V470 (34 paths); request-level IDB-before-projection, shrink-first, no redundant rollback writes, reopened evidence and strict equality; 14 authored NOT_RUN, V406 fixture adapted. Capacity/full-runtime/full-source OPEN. Next RD-AUD-04S / V475 maintenance; V473 reported 37 full Node failures remain open.",
       "V470 RD-AUD-04Q prospective maintenance: guarded DB open/archive, exact external re-open hold review, read-only capacity diagnostics, six adapted fixtures, 11 authored tests NOT_RUN. No automatic archive prune, pending-prune exception or authority cutover. Full source/runtime and capacity resolution OPEN; next RD-AUD-04R, V475 prospective maintenance boundary.",
