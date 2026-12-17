@@ -2,16 +2,16 @@
   "format": 1,
   "repository": "comboci/RoomDesigner",
   "branch": "main",
-  "execution_source": "RD-AUD-04S",
-  "execution_timestamp": "2026-12-13",
-  "source_head": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
+  "execution_source": "RD477-NEW-PANEL-PORTS",
+  "execution_timestamp": "2026-12-17",
+  "source_head": "472f087c4663f31eeb779633ee6994053a01acbc",
   "delivery_commit": "Git commit containing this checkpoint (not self-referential)",
-  "product_release": "V475",
+  "product_release": "V477",
   "inventory_path": "audit/regression/inventory.json",
-  "inventory_blob_sha": "52af99060be5317aebd621166e6b27c5964a6470",
+  "inventory_blob_sha": "1f3bf5985180bb9a975b37115948e5cbe624ef45",
   "policy_path": "audit/regression/POLICY.md",
   "default_review_status": "UNREAD unless an exact-blob segment below covers that line",
-  "coverage_note": "Pinned V474 actual 847/847 inventory path/blob/mode/byte matches. Focused V475 source changes and static syntax parsing only; changed blobs stale, no new broad sequential coverage.",
+  "coverage_note": "Manifest regenerated from exact V477 staged blobs after reconciling V475 stale metadata and V476 changes. Existing segments retained; changed blobs are stale. No new sequential line-review coverage claimed.",
   "segments": [
     {
       "path": "index.html",
@@ -118,12 +118,16 @@
       "actual_read_end_line": 55,
       "reviewed_start_line": 1,
       "reviewed_end_line": 55,
-      "status": "REVIEWED_NO_FINDING",
+      "status": "STALE_BLOB",
       "findings": [],
       "reviewed_at": "2026-11-05T14:44:01.133195+00:00",
       "source_head": "73b63743f51b53a242c4527dcdc2a805a543e31e",
       "review_basis": "candidate blob after source patch; exact blob is in this delivery commit",
-      "truncated": false
+      "truncated": false,
+      "historical_status": "REVIEWED_NO_FINDING",
+      "coverage_valid": false,
+      "stale": true,
+      "invalidation_reason": "Exact candidate blob differs in V477 manifest; current lines are UNREAD."
     },
     {
       "path": "index.html",
@@ -2102,7 +2106,7 @@
     "start_line": 1,
     "end_line": 11,
     "status": "UNREAD",
-    "reason": "Earliest previously uncovered eligible line, unchanged exact blob; V475 focused source maintenance, no new sequential coverage credit."
+    "reason": "Earliest previously uncovered eligible line remains unchanged; V477 port task adds no sequential coverage credit."
   },
   "validation": {
     "automated_tests": "V417_WITH_HARNESS_CORRECTION_265_PASS_60_FAIL_1_SKIPPED; NO_SUITE_ACCEPTANCE",
@@ -2114,7 +2118,7 @@
     "static_diff": "Focused V416-R source corrections; full source audit OPEN",
     "build_validation": "NOT_RUN",
     "runtime_review": "PENDING_USER",
-    "latest_scoped_checks": "V475_RD_AUD_04S_SYNTAX_ONLY; 7_AUTHORED_NOT_RUN; V473_REPORT_648_PASS_37_FAIL_1_SKIP_HISTORICAL_NOT_RERUN; EXACT_FAILURE_NAMES_UNAVAILABLE; NATIVE_BROWSER_BUILD_NOT_RUN"
+    "latest_scoped_checks": "V477: 76 relevant Node PASS and 7 Chromium suites PASS. Historical lighting-model assertion fails identically on V476/V477. CorelDRAW NOT_RUN; full source/storage/user acceptance remain OPEN."
   },
   "lock_recovery": {
     "authorization": "Explicit one-time user governance exception in current conversation: مجاز لست; prior user statement that Work completed reconciled with checkpoint owner",
@@ -2129,16 +2133,16 @@
     "limitation": "No independent old Work process liveness record; explicit user exception is authority. No future automatic takeover authorized."
   },
   "inventory_refresh": {
-    "method": "Verified actual pinned V474 recursive tree path/blob/mode/byte metadata; updated only candidate changes and excluded two state files.",
-    "baseline_head": "d3e1f7e9f2bb7368bc05dc6a70179b6b6f63b9e2",
-    "baseline_entries": 847,
-    "baseline_mismatches": 0,
-    "added_paths": 2,
-    "modified_paths": 6,
-    "entries": 849,
-    "candidate_files": 8,
-    "no_product_execution": true,
-    "notes": "No new sequential coverage credit."
+    "method": "Deterministic tools/regression-inventory.py --staged; state files exclude themselves. Exact main V475 baseline compared.",
+    "baseline_head": "d5d67a2301b964b362bbad7fbacefb3942b38688",
+    "baseline_actual_entries": 853,
+    "prior_inventory_entries": 849,
+    "prior_inventory_mismatched_paths": 20,
+    "candidate_entries": 861,
+    "candidate_changes_vs_main": 26,
+    "newly_stale_segments": 1,
+    "new_sequential_coverage_credited": false,
+    "notes": "Source tests are authorized by the current port-acceptance task. The standing scheduled/static-audit policy was not changed."
   },
   "branch_review": {
     "branches": [
@@ -2450,6 +2454,14 @@
       "findings": 5,
       "validation": "2 inline scripts, storage module and 1 fixture syntax parsed; 7 authored NOT_RUN; 37 historical failures OPEN",
       "scope": "RD-AUD-04S"
+    },
+    {
+      "path": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+      "source_head": "472f087c4663f31eeb779633ee6994053a01acbc",
+      "release": "V477",
+      "status": "SCOPED_PORTS_NODE_AND_BROWSER_PASS_COREL_NOT_RUN",
+      "validation": "76 relevant Node PASS; 7 browser suites PASS; one historical fixture reproduced on V476 and V477",
+      "scope": "RD477-NEW-PANEL-PORTS"
     }
   ],
   "rd_full_professional_audit": {
@@ -3355,5 +3367,15 @@
       "candidate_entries": 849,
       "baseline_mismatches": 0
     }
+  },
+  "new_panel_ports_v477": {
+    "source_status": "IMPLEMENTED",
+    "runtime_status": "SCOPED_PASS_USER_ACCEPTANCE_PENDING",
+    "report": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+    "corel_draw": "NOT_RUN_NO_USABLE_RUNTIME",
+    "logical_socket_topology": "2 power + 1 ethernet + 1 telephone",
+    "physical_jack_order": "UNCONFIRMED",
+    "prior_storage_findings": "UNCHANGED_OPEN",
+    "new_sequential_coverage_credited": false
   }
 }

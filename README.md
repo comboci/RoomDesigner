@@ -1,5 +1,9 @@
 # RoomDesigner
 
+V477 (2026-12-17): پورت مستقل تلفن مطابق بخش ۱۳ هندآف اصلی به پنل سوکت اضافه شد؛ دو پورت برق و پورت شبکه با شناسه‌های قبلی حفظ می‌شوند. [گزارش تکمیل پورت‌ها و وضعیت CorelDRAW](audit/socket-ports-and-corel-v477-2026-12-17.md).
+
+V476 (2026-12-17): پورت RS-485 یازده مدل جدید با تأیید کاربر اضافه شد؛ اتصال کابل، شناسه پورت و خانواده پنل‌های قدیمی حفظ می‌شود. ۶۷ آزمون Node و شش مجموعه مرورگر موفق؛ PDF/DXF بررسی شدند و پذیرش CorelDRAW و کاربر باقی است. [گزارش اصلاح پورت‌ها](audit/new-panels-ports-v476-2026-12-17.md).
+
 V475 (2026-12-13): reserve the workspace intent budget for rollback before preparing, retain a valid legacy intent on a rollback size refusal, and reduce duplicated rollback review evidence losslessly. Focused static maintenance; full validation and capacity resolution remain open. See [the V475 audit](audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md).
 
 V474 (2026-12-13): stage final workspace IDB requests before local projection, reduce transient capacity demand, require exact reopened rollback evidence, and reconcile the stale audit inventory. Static source maintenance; runtime and capacity acceptance remain open. See [the V474 storage audit](audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md).
@@ -54,7 +58,7 @@ V386-R (2026-11-20): Corrected bootstrap selection in 87 browser regression scri
 
 V385-R (2026-11-20): Correct local preview dependency allowlist and add an isolated HTTP regression test. The four previously blocked JavaScript files are now allowed; directory traversal protection is preserved. Test execution and browser/device acceptance remain pending.
 
-Current source release: **V411-R** (runtime acceptance pending user).
+Current source release: **V477** (runtime acceptance pending user).
 
 V272: [physical connections, equipment and field devices](./CONNECTION-MODEL.md).
 

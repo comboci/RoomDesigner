@@ -50,6 +50,6 @@ for item in raw.split(b'\0'):
     lines = None if binary else payload.count(b'\n') + int(bool(payload) and not payload.endswith(b'\n'))
     entries.append({'path': path, 'blob_sha': sha, 'mode': mode, 'bytes': len(payload),
                     'lines': lines, 'category': category(path), 'binary': binary})
-print(json.dumps({'format': 1, 'repository': 'salesnspelectronics-create/RoomDesigner',
+print(json.dumps({'format': 1, 'repository': 'comboci/RoomDesigner',
                   'branch': 'main', 'order': 'path Unicode code-point ascending',
                   'entries': sorted(entries, key=lambda row: row['path'])}, indent=2, ensure_ascii=False))

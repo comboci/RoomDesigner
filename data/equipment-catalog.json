@@ -4082,7 +4082,15 @@
       "code": "SOS",
       "w": 50,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 0,
       "gangIcons": [],
       "gangIconColors": [],
@@ -4153,7 +4161,15 @@
       "code": "CURTAIN",
       "w": 50,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 2,
       "gangIcons": [
         "rd413-open",
@@ -4229,7 +4245,15 @@
       "code": "BSP12TL",
       "w": 100,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 12,
       "gangIcons": [
         "rd415-spotlight",
@@ -4366,7 +4390,15 @@
       "code": "BSP9TL",
       "w": 100,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 9,
       "gangIcons": [
         "rd415-reading",
@@ -4485,7 +4517,15 @@
       "code": "TMP7sec-4L",
       "w": 100,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 4,
       "gangIcons": [
         "rd413-ceiling",
@@ -4574,7 +4614,15 @@
       "code": "TMP7sec-3R",
       "w": 100,
       "h": 50,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 3,
       "gangIcons": [
         "rd415-laundry-hanger",
@@ -4657,7 +4705,15 @@
       "code": "DB-FI-BP",
       "w": 50,
       "h": 76.92307692307692,
-      "ports": [],
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
       "gangCount": 3,
       "gangIcons": [
         "rd415-maid",
@@ -4761,6 +4817,13 @@
           "name": "برق پریز 1",
           "type": "power",
           "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
           "enabled": false
         }
       ],
@@ -4883,6 +4946,13 @@
           "type": "power",
           "side": "bottom",
           "enabled": false
+        },
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
         }
       ],
       "gangCount": 4,
@@ -4995,6 +5065,13 @@
           "type": "ethernet",
           "side": "bottom",
           "enabled": false
+        },
+        {
+          "id": "socket-telephone",
+          "name": "تلفن",
+          "type": "telephone",
+          "side": "bottom",
+          "enabled": false
         }
       ],
       "gangCount": 0,
@@ -5064,6 +5141,13 @@
           "name": "برق پریز 1",
           "type": "power",
           "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
           "enabled": false
         }
       ],
