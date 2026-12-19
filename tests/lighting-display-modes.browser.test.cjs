@@ -15,11 +15,11 @@ for(const n of [1,2,3,4,6,8]){
  await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n&&RoomEquipment.variantFor(t)?.modelId==='negin')),n);
  assert.equal(await root.locator('[data-live-prop="gangCount"]').count(),0);
  assert.equal(await root.locator('[data-inspector-tab="lighting"]').textContent(),'اختصاصی');
- assert.equal(await root.locator('p[dir="ltr"]').count(),0);const swatch=await root.locator('[data-desk-prop="codeColor"]').boundingBox();assert.ok(swatch.width>swatch.height&&swatch.width<70);assert.equal(await root.locator('[data-desk-prop="showCode"]').isDisabled(),true);
+ assert.equal(await root.locator('p[dir="ltr"]').count(),0);assert.equal(await root.locator('[data-desk-prop="codeColor"]').isVisible(),false);assert.equal(await root.locator('[data-desk-prop="showCode"]').isDisabled(),true);
  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="code"]').check();
  let state=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {code:d.code,mode:d.displayMode,art:audit.effectiveArtwork(d),ratio:d.w/d.h}});
  assert.equal(state.code,n+'L-NE');assert.equal(state.mode,'code');assert.ok(state.art.includes('>'+n+'L-NE</text>'));assert.equal((state.art.match(/<svg /g)||[]).length,1);
- assert.equal(await root.locator('[data-desk-prop="codeColor"]').isEnabled(),true);assert.equal(await root.locator('[data-inspector-tab="lighting"]').count(),1);
+ assert.equal(await root.locator('[data-desk-prop="codeColor"]').isEnabled(),true);const swatch=await root.locator('[data-desk-prop="codeColor"]').boundingBox();assert.ok(swatch.width>swatch.height&&swatch.width<70);assert.equal(await root.locator('[data-inspector-tab="lighting"]').count(),1);
  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="real"]').check();
  for(const [w,h] of [[180,35],[35,180]]){
   await root.locator('[data-desk-prop="w"]').fill(String(w));await root.locator('[data-desk-prop="h"]').fill(String(h));
@@ -27,7 +27,7 @@ for(const n of [1,2,3,4,6,8]){
   assert.ok(Math.abs(rendered.w-w)<1e-8);assert.ok(Math.abs(rendered.h-h)<1e-8);assert.equal(rendered.aspect,'none');assert.ok(rendered.inner.includes('preserveAspectRatio="none"'));
  }
 
- for(const key of ['backgroundColor','borderColor','borderVisible','backgroundVisible','showCode','codeColor'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isDisabled(),true);
+ for(const key of ['backgroundColor','borderColor','borderVisible','backgroundVisible','showCode','codeColor'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isDisabled(),true);for(const key of ['borderVisible','backgroundVisible','showCode'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isChecked(),false);for(const key of ['borderWidth','borderColor','backgroundColor','codeColor'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isVisible(),false);
  await root.locator('[data-inspector-tab="lighting"]').click();assert.ok((await root.locator('#lightingProperties').textContent()).includes('موردی وجود ندارد'));await root.locator('[data-inspector-tab="general"]').click();
  assert.equal(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return audit.effectiveArtwork(d).includes('<path')}),true);
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'l');
