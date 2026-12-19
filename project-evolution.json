@@ -2468,6 +2468,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 batch 1: five root causes classified, two test corrections committed, three repair tasks open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 2: two source corrections committed, three repair tasks remain open"
     }
   ],
   "records": [
@@ -11505,7 +11510,7 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "RD-283/284 explicitly remove addBend and replace with draggable midpoint; old test also expects automatic orthogonal route and double-click insertion. Existing cable-line-editing and polyline-cleanup cover current contract. Need full migration/lock/geometry assertion mapping before editing; no deletion or weakening.",
+      "assistant_interpretation": "RD-283/284 remove context insertion and orthogonal editing; full replacement coverage for locks, legacy geometry and export remains pending.",
       "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_INTERACTION_CONTRACT",
@@ -11529,7 +11534,7 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "RD-283 explicitly replaces auto obstacle routing with manual polylines, no route mode; old test expects cabling section, automatic obstacle avoidance and route modes. Need preserve legacy evaluator coverage and map current UI behavior before editing.",
+      "assistant_interpretation": "RD-283 removes routing section and auto routing; legacy evaluator and manual geometry coverage mapping remains pending.",
       "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_ROUTING_CONTRACT",
@@ -11553,7 +11558,7 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "equipment-release.js cleanDocument preserves active objects and wiring; connection-model.js resetBrowserData only sets marker, does not erase data; RD-282 supersedes rs485_power and V477 six types. Old test expects deletion, seven types, 36 catalog items and old ports. Need deterministic fixtures and exact endpoint/profile/shortcut/reset preservation assertions before editing.",
+      "assistant_interpretation": "Current migration preserves valid legacy links and reset marker is non-destructive; full deterministic fixture rewrite remains pending.",
       "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_MIGRATION_CONTRACT",
@@ -11575,18 +11580,19 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "ROOM_DXF_FIXTURE undefined; supply valid deterministic fixture, preserve import coverage",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "Undefined ROOM_DXF_FIXTURE caused readFileSync failure; deterministic 24-segment 40x70 toilet ellipse on furniture layer follows dxf-objects.js recognition thresholds, retains external override and existing assertions; explicit unit confirmation. Runtime pending.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_MISSING_FIXTURE",
       "verification_evidence": {
         "baseline": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 70,\n  expected: 36,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: connection-model.browser.test.cjs\nPASS: idle desktop wheel pan retains scene nodes and geometry; Ctrl-wheel zoom renders and reload preserves the drawing\nPASS: actual rendered leader detours, impossible leader is omitted with status, removing obstacle restores the leader.\nTypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined\n    at Object.readFileSync (node:fs:438:14)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/display-controls.browser.test.cjs:12:16\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  code: 'ERR_INVALID_ARG_TYPE'\n}",
         "verify": "    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: connection-model.browser.test.cjs\nPASS: idle desktop wheel pan retains scene nodes and geometry; Ctrl-wheel zoom renders and reload preserves the drawing\nPASS: actual rendered leader detours, impossible leader is omitted with status, removing obstacle restores the leader.\nTypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined\n    at Object.readFileSync (node:fs:438:14)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/display-controls.browser.test.cjs:12:16 {\n  code: 'ERR_INVALID_ARG_TYPE'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "3d32478f4f7915adcf0119ae7d096a985ec36d79"
     },
     {
       "id": "RD-CI-FIX-07-08",
@@ -11598,18 +11604,19 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "extra DB-FI-BP tile; verify approved catalog",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "RD447-DESIGNER-CATALOG and rd413-doorbell-fi-bp catalog entry confirm DB-FI-BP; exact ordered expected array updated, all other assertions retained.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_STALE_CATALOG_EXPECTATION",
       "verification_evidence": {
         "baseline": "    'DB-P-AZ',\n    'DB-L-AZ',\n    'DB-P-AL',\n+   'DB-FI-BP',\n    'DB-L-AL',\n    'DB-S-NE',\n    'DB-MP-NE',\n    'DB-ML-NE'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/doorbell-edit-isolation.browser.test.cjs:21:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "verify": "    'DB-P-AZ',\n    'DB-L-AZ',\n    'DB-P-AL',\n+   'DB-FI-BP',\n    'DB-L-AL',\n    'DB-S-NE',\n    'DB-MP-NE',\n    'DB-ML-NE'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/doorbell-edit-isolation.browser.test.cjs:21:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "7f08971ac71b29c15bbddcc73e304a5cceabd4f8"
     },
     {
       "id": "RD-CI-FIX-07-09",
@@ -14926,6 +14933,41 @@
       "decision": "equipment-release.js cleanDocument preserves active objects and wiring; connection-model.js resetBrowserData only sets marker, does not erase data; RD-282 supersedes rs485_power and V477 six types. Old test expects deletion, seven types, 36 catalog items and old ports. Need deterministic fixtures and exact endpoint/profile/shortcut/reset preservation assertions before editing.",
       "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
       "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH02",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "RD-283/284 remove context insertion and orthogonal editing; full replacement coverage for locks, legacy geometry and export remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH02",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "RD-283 removes routing section and auto routing; legacy evaluator and manual geometry coverage mapping remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH02",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Current migration preserves valid legacy links and reset marker is non-destructive; full deterministic fixture rewrite remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-07-BATCH02",
+      "record_id": "RD-CI-FIX-07-07",
+      "decision": "Undefined ROOM_DXF_FIXTURE caused readFileSync failure; deterministic 24-segment 40x70 toilet ellipse on furniture layer follows dxf-objects.js recognition thresholds, retains external override and existing assertions; explicit unit confirmation. Runtime pending.",
+      "evidence": "3d32478f4f7915adcf0119ae7d096a985ec36d79",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-08-BATCH02",
+      "record_id": "RD-CI-FIX-07-08",
+      "decision": "RD447-DESIGNER-CATALOG and rd413-doorbell-fi-bp catalog entry confirm DB-FI-BP; exact ordered expected array updated, all other assertions retained.",
+      "evidence": "7f08971ac71b29c15bbddcc73e304a5cceabd4f8",
+      "status": "source_implemented_runtime_pending"
     }
   ],
   "deferred_scope": [
@@ -17305,6 +17347,18 @@
         "RD-CI-FIX-07-06"
       ],
       "description": "Current contract audit; no runtime verification"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06",
+        "RD-CI-FIX-07-07",
+        "RD-CI-FIX-07-08"
+      ],
+      "description": "Test-only corrections; no runtime verification"
     }
   ],
   "current_release_gate": {
