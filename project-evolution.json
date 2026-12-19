@@ -2483,6 +2483,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 04–06 requested follow-up assertions added; final CI pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 09 committed; 11 partial backup assertions; 10/12/13 remain open"
     }
   ],
   "records": [
@@ -11644,10 +11649,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "null convert button; trace dialog lifecycle before fix",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11655,7 +11660,8 @@
         "verify": "  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: doorbell-edit-isolation.browser.test.cjs\nPASS: seven added doorbells; 9 palette products, model policies, fixed directions, independent icons/number/color, stacked portrait digits, real ratio/resize, code, validation and reload.\nPASS: doorbell palette, three independent icons, editable room number, fixed artwork, code/real modes, aspect ratio and reload.\npage.waitForFunction: TypeError: Cannot read properties of null (reading 'disabled')\n    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:50)\n    at predicate (eval at evaluate (:311:30), <anonymous>:7:27)\n    at next (eval at evaluate (:311:30), <anonymous>:29:33)\n    at eval (eval at evaluate (:311:30), <anonymous>:42:13)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at open (/home/runner/work/RoomDesigner/RoomDesigner/tests/dwg-import.browser.test.cjs:10:216)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/tests/dwg-import.browser.test.cjs:11:2 {\n  log: []\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "3d4ee61b25b2fda1f1da6b7d46520c4326adebeb"
     },
     {
       "id": "RD-CI-FIX-07-10",
@@ -11693,7 +11699,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "backup keys retained; verify retention policy and exact bytes",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11701,7 +11707,8 @@
         "verify": "+ actual - expected\n\n+ [\n+   'rd_equipment_backup_v260',\n+   'rd_connection_backup_v1',\n+   'rd_equipment_last_import_backup',\n+   'rd_equipment_import_backup_123'\n+ ]\n- []\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/field-devices.browser.test.cjs:21:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08"
     },
     {
       "id": "RD-CI-FIX-07-12",
@@ -15026,6 +15033,20 @@
       "decision": "Nonempty IndexedDB fixture with exact raw bytes checked before and after reset and new-user reload; user list and active user persistence and legacy cable retained.",
       "evidence": "83c6d471442cbc6e3b3328edc04d45c38f9c28d3",
       "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-09-BATCH04",
+      "record_id": "RD-CI-FIX-07-09",
+      "decision": "Async dialog and worker readiness corrected; original scenarios retained.",
+      "evidence": "3d4ee61b25b2fda1f1da6b7d46520c4326adebeb",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-BATCH04",
+      "record_id": "RD-CI-FIX-07-11",
+      "decision": "LocalStorage backup exact values, IndexedDB key retention and legacy object preservation assertions corrected; remaining field-device fixture compatibility and IndexedDB byte assertions require review.",
+      "evidence": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
+      "status": "open"
     }
   ],
   "deferred_scope": [
@@ -17439,6 +17460,16 @@
       ],
       "description": "Test-only coverage follow-up",
       "verification": "Static source inspection only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-09",
+        "RD-CI-FIX-07-11"
+      ],
+      "description": "DWG readiness and partial field-device backup preservation",
+      "verification": "Static only; no build/runtime/CI"
     }
   ],
   "current_release_gate": {
