@@ -2463,6 +2463,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 register 33 shared failures; two radio fixes and two linked PDF fixes; remaining root audits open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 1: five root causes classified, two test corrections committed, three repair tasks open"
     }
   ],
   "records": [
@@ -11427,18 +11432,19 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "DO tooltip selector returns empty; trace global visibility and aria labels",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "connection-model.js types() names DO; index.html portTooltip uses type name + port name. Assert all 16 DO nodes by device and port ID, aria and title.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_STALE_TOOLTIP_CONTRACT",
       "verification_evidence": {
         "baseline": "-     side: 'top',\n-     type: 'di'\n-   },\n-   {\n-     name: 'S2',\n-     side: 'top',\n-     type: 'di'\n-   }\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/actuator-catalog.browser.test.cjs:15:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "verify": "-   'Digital Output — DO | R9',\n-   'Digital Output — DO | R10',\n-   'Digital Output — DO | R11',\n-   'Digital Output — DO | R12',\n-   'Digital Output — DO | R1',\n-   'Digital Output — DO | R2',\n-   'Digital Output — DO | R3',\n-   'Digital Output — DO | R4'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/actuator-catalog.browser.test.cjs:22:167 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "7c8a0e314dd8d2a62198a93e9e2c6124e43ffdc8"
     },
     {
       "id": "RD-CI-FIX-07-02",
@@ -11473,18 +11479,19 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "obsolete 18L-L-AT tile lookup; verify variant contract",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "RD-253 and LIGHTING-MODEL.md single 18L-AT product, two installation directions; catalog orientationIds landscape, installationDirectionIds landscape/portrait. Test both assets, identity, mounting, 18 icons and radio modes.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_PALETTE_IDENTITY",
       "verification_evidence": {
         "baseline": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: actuator-hardware.browser.test.cjs\nPASS: plain first selection survives later Ctrl/Shift click, repeated additions and toggle removal; Ctrl-first selection still works.\nPASS: absent versus read-only appearance states across Negin/Almas/Azin and power switch, real/iconic/code modes, automatic fallback frames, detail toggle, lock state and retained user preferences.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/atlas-18l.browser.test.cjs:16:66 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "    `  - waiting for locator('#deskProperties').locator('[data-desk-prop=\"displayMode\"]')`\n  ]\n}\nFAILED: actuator-hardware.browser.test.cjs\nPASS: plain first selection survives later Ctrl/Shift click, repeated additions and toggle removal; Ctrl-first selection still works.\nPASS: absent versus read-only appearance states across Negin/Almas/Azin and power switch, real/iconic/code modes, automatic fallback frames, detail toggle, lock state and retained user preferences.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/atlas-18l.browser.test.cjs:16:66 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "4bb5f253f785823b37cbd1355cd652be4fbc99bb"
     },
     {
       "id": "RD-CI-FIX-07-04",
@@ -11498,16 +11505,17 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "obsolete addBend menu; verify midpoint replacement and all legacy route assertions",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "RD-283/284 explicitly remove addBend and replace with draggable midpoint; old test also expects automatic orthogonal route and double-click insertion. Existing cable-line-editing and polyline-cleanup cover current contract. Need full migration/lock/geometry assertion mapping before editing; no deletion or weakening.",
+      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_INTERACTION_CONTRACT",
       "verification_evidence": {
         "baseline": "  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: atlas-18l.browser.test.cjs\nPASS: background-controlled Negin/Almas outline and editable fallback color, invariant Azin gold, code controls, immutable real mode and reload.\nPASS: one BSP-6R-AL product, category ordering, four mounting options/real assets, upright editable icons, constant code/identity, ratio, validation and reload.\nPASS: live border thickness, immutable real mode, reload, rotated 45/90-degree edge cursors.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('[data-context-action=\"addBend\"]')\n\n    at add (/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-bend-insertion.browser.test.cjs:18:95)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-bend-insertion.browser.test.cjs:20:24 {\n  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}",
         "verify": "  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: atlas-18l.browser.test.cjs\nPASS: background-controlled Negin/Almas outline and editable fallback color, invariant Azin gold, code controls, immutable real mode and reload.\nPASS: one BSP-6R-AL product, category ordering, four mounting options/real assets, upright editable icons, constant code/identity, ratio, validation and reload.\nPASS: live border thickness, immutable real mode, reload, rotated 45/90-degree edge cursors.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('[data-context-action=\"addBend\"]')\n\n    at add (/home/runner/work/RoomDesigner/RoomDesigner/tests/cable-bend-insertion.browser.test.cjs:18:95)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/tests/cable-bend-insertion.browser.test.cjs:20:24 {\n  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": null
     },
     {
       "id": "RD-CI-FIX-07-05",
@@ -11521,16 +11529,17 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "removed cabling section; redesign scenario around current polyline contract",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "RD-283 explicitly replaces auto obstacle routing with manual polylines, no route mode; old test expects cabling section, automatic obstacle avoidance and route modes. Need preserve legacy evaluator coverage and map current UI behavior before editing.",
+      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_ROUTING_CONTRACT",
       "verification_evidence": {
         "baseline": "  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}\nFAILED: cable-bend-insertion.browser.test.cjs\nPASS: mouse/touch click-to-bend draft, preserved previews/waypoints, port completion, Escape cancellation, Undo/Redo/reload; compact single-row ports/type tooltips and transient two-blink locating for hidden/visible ports.\nPASS: flow context/inspector toggle and persistence independent of selection; label click/rotate, transparent label, inspector order/visibility; Shift right-angle and straight snapping on line/cable, including stationary Shift.\nPASS: label rotation handle stays 14 screen pixels from actual text edge with 5-pixel hit gap across 90 zoom/angle/name combinations; drag rotation works.\nPASS: initial straight cable, midpoint bend insertion, vertex drag/removal, port-bound reconnection, solid/dashed only, no route/reserve controls, iconic side radios before/after activation, fixed manual bends on port move, Undo/Redo, legacy geometry preservation and reload.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-routing.browser.test.cjs:13:67 {\n  log: [\n    `  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')`\n  ],\n  name: 'TimeoutError'\n}",
         "verify": "  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}\nFAILED: cable-bend-insertion.browser.test.cjs\nPASS: mouse/touch click-to-bend draft, preserved previews/waypoints, port completion, Escape cancellation, Undo/Redo/reload; compact single-row ports/type tooltips and transient two-blink locating for hidden/visible ports.\nPASS: flow context/inspector toggle and persistence independent of selection; label click/rotate, transparent label, inspector order/visibility; Shift right-angle and straight snapping on line/cable, including stationary Shift.\nPASS: label rotation handle stays 14 screen pixels from actual text edge with 5-pixel hit gap across 90 zoom/angle/name combinations; drag rotation works.\nPASS: initial straight cable, midpoint bend insertion, vertex drag/removal, port-bound reconnection, solid/dashed only, no route/reserve controls, iconic side radios before/after activation, fixed manual bends on port move, Undo/Redo, legacy geometry preservation and reload.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/cable-routing.browser.test.cjs:13:67 {\n  log: [\n    `  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')`\n  ],\n  name: 'TimeoutError'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": null
     },
     {
       "id": "RD-CI-FIX-07-06",
@@ -11544,16 +11553,17 @@
       "target_version": "V486",
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "legacy cable retained; validate endpoints and remaining catalog expectations",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "assistant_interpretation": "equipment-release.js cleanDocument preserves active objects and wiring; connection-model.js resetBrowserData only sets marker, does not erase data; RD-282 supersedes rs485_power and V477 six types. Old test expects deletion, seven types, 36 catalog items and old ports. Need deterministic fixtures and exact endpoint/profile/shortcut/reset preservation assertions before editing.",
+      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_MIGRATION_CONTRACT",
       "verification_evidence": {
         "baseline": "PASS: 250 color inputs / 80 devices: one affected image refresh, other nodes retained, one Undo, exact final color, focus and independent number retained. Burst ms: 5.5\nPASS: conditional general-row controls, left-aligned color and flexible size, independent caption ink including callouts/history/reload, compact room/icon controls and icon picker interaction.\nPASS: compact borderless categories, four-column icon-only palette, no plus/cabling, shortcut retention and menu visibility, bright transparent symbols, large hover/focus preview, search by code, and insertion.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n70 !== 36\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/connection-model.browser.test.cjs:17:122\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 70,\n  expected: 36,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "PASS: 250 color inputs / 80 devices: one affected image refresh, other nodes retained, one Undo, exact final color, focus and independent number retained. Burst ms: 4.2\nPASS: conditional general-row controls, left-aligned color and flexible size, independent caption ink including callouts/history/reload, compact room/icon controls and icon picker interaction.\nPASS: compact borderless categories, four-column icon-only palette, no plus/cabling, shortcut retention and menu visibility, bright transparent symbols, large hover/focus preview, search by code, and insertion.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/connection-model.browser.test.cjs:17:93\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": null
     },
     {
       "id": "RD-CI-FIX-07-07",
@@ -14881,6 +14891,41 @@
       "decision": "cleanDocument preserves old and arch; ordinary render suppresses owner caption when detailViewVisible, detail renderer assigns owner ID. Assert exact ordinary caption IDs arch/old and detail owner initial.id; after detail disabled assert arch/old/owner. Preserve remaining assertions and product source.",
       "evidence": "143e1fc70aa066a6550087cbba3471be7a4c457b",
       "remaining_risks": "Static derivation; DOM and later assertions unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-07-01-BATCH01",
+      "record_id": "RD-CI-FIX-07-01",
+      "decision": "connection-model.js types() names DO; index.html portTooltip uses type name + port name. Assert all 16 DO nodes by device and port ID, aria and title.",
+      "evidence": "7c8a0e314dd8d2a62198a93e9e2c6124e43ffdc8",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-03-BATCH01",
+      "record_id": "RD-CI-FIX-07-03",
+      "decision": "RD-253 and LIGHTING-MODEL.md single 18L-AT product, two installation directions; catalog orientationIds landscape, installationDirectionIds landscape/portrait. Test both assets, identity, mounting, 18 icons and radio modes.",
+      "evidence": "4bb5f253f785823b37cbd1355cd652be4fbc99bb",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH01",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "RD-283/284 explicitly remove addBend and replace with draggable midpoint; old test also expects automatic orthogonal route and double-click insertion. Existing cable-line-editing and polyline-cleanup cover current contract. Need full migration/lock/geometry assertion mapping before editing; no deletion or weakening.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH01",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "RD-283 explicitly replaces auto obstacle routing with manual polylines, no route mode; old test expects cabling section, automatic obstacle avoidance and route modes. Need preserve legacy evaluator coverage and map current UI behavior before editing.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH01",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "equipment-release.js cleanDocument preserves active objects and wiring; connection-model.js resetBrowserData only sets marker, does not erase data; RD-282 supersedes rs485_power and V477 six types. Old test expects deletion, seven types, 36 catalog items and old ports. Need deterministic fixtures and exact endpoint/profile/shortcut/reset preservation assertions before editing.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
     }
   ],
   "deferred_scope": [
@@ -17248,6 +17293,18 @@
       ],
       "description": "Shared failure queue and evidence",
       "verification": "Static only"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-01",
+        "RD-CI-FIX-07-03",
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Current contract audit; no runtime verification"
     }
   ],
   "current_release_gate": {
