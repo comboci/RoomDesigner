@@ -2440,6 +2440,12 @@
       "date": "2026-12-19",
       "summary": "FIX-06 test dependency and lockfile correction",
       "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-03 align legacy migration test with preservation contract",
+      "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d"
     }
   ],
   "records": [
@@ -11291,14 +11297,15 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "recovery-menu-archive line 37 expects zero cables, actual one. Trace legacy fixture endpoints through connection-model migration and archive restore; determine valid vs invalid cable; preserve original archive bytes and valid links. No blind deletion.",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
-      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
-      "root_cause_status": "ROOT_UNRESOLVED",
-      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved."
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 7666faa4fe3d4ff995975d7be285feacca92997d",
+      "root_cause_status": "CONFIRMED_STALE_DESTRUCTIVE_TEST_EXPECTATION",
+      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved.",
+      "source_commit": "7666faa4fe3d4ff995975d7be285feacca92997d"
     },
     {
       "id": "RD-CI-FIX-04",
@@ -14072,6 +14079,14 @@
       "decision": "Pin pdf-lib 1.17.1 and four transitive packages in lock v3; atomic commit. Existing dependencies preserved.",
       "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca",
       "remaining_risks": "Registry DNS unavailable; lock metadata copied from public involvex/webpeel package-lock.json; npm ci and PDF tests not executed."
+    },
+    {
+      "id": "RD-CI-FIX-03-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-03",
+      "status": "source_implemented_runtime_pending",
+      "decision": "resetDocument preserves saved endpoints and cables; cleanDocument explicitly preserves active legacy objects and wiring. Fixture original-cable links existing custom RS485 p-a/p-b. Replace obsolete zero-cable assertion with exact count, ID, type, endpoints and endpoint existence/type checks; preserve archive/revision/durable assertions. Update success telemetry.",
+      "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d",
+      "remaining_risks": "Browser execution and later assertions unverified; malformed/dangling cable behavior not changed or proven by this valid fixture."
     }
   ],
   "deferred_scope": [
@@ -16403,6 +16418,15 @@
       ],
       "description": "Add pinned PDF test dependency",
       "verification": "Static only; no install/build/tests/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-03"
+      ],
+      "description": "Assert preservation of valid active legacy cable",
+      "verification": "Static only; no build/runtime/CI"
     }
   ],
   "current_release_gate": {
