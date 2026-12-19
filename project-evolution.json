@@ -2503,6 +2503,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07-10 partial migration assertion correction"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 partial palette/import update"
     }
   ],
   "records": [
@@ -11700,7 +11705,8 @@
         "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
+      "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067",
+      "coverage_commit": "240a2291593ec8f53289e8a0efd233873ead3608"
     },
     {
       "id": "RD-CI-FIX-07-11",
@@ -15110,6 +15116,13 @@
       "status": "open",
       "decision": "Exact preserved document/profile cable endpoints, wall, revision and shortcut identities asserted. Remaining palette, metadata, import and recovery UI assertions pending.",
       "evidence": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-PALETTE",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "open",
+      "decision": "Desktop and mobile palette identities, placement, name editing and import assertions updated. Metadata edit coverage, mobile geometry and recovery/backup scenarios still require repair; do not mark complete.",
+      "evidence": "240a2291593ec8f53289e8a0efd233873ead3608"
     }
   ],
   "deferred_scope": [
@@ -17562,6 +17575,15 @@
       ],
       "description": "Preservation assertions corrected; remaining coverage pending",
       "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Partial palette/import test updates; remaining coverage open",
+      "verification": "No build/runtime/CI"
     }
   ],
   "current_release_gate": {
