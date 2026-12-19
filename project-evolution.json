@@ -2488,6 +2488,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 09 committed; 11 partial backup assertions; 10/12/13 remain open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 11–13 partial test corrections; 10 remains open"
     }
   ],
   "records": [
@@ -11708,7 +11713,8 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08"
+      "source_commit": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
+      "coverage_commit": "0bec9ba11feae20e7984767fd9844d01ee435f31"
     },
     {
       "id": "RD-CI-FIX-07-12",
@@ -11723,7 +11729,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "legacy code lookup returns no device; map approved variants",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11731,7 +11737,9 @@
         "verify": "  diff: 'simple'\n}\nFAILED: field-devices.browser.test.cjs\nPASS: exact palettes, six separate insertions, fixed identity and model, 8L and 8R Almas mounting, valid SVGs, code bounds and portrait reload.\n151.0.7922.34\nPASS Chromium desktop — single bed, double bed and bedside table placed and reloaded\nPASS Chromium mobile touch layout — single bed, double bed and bedside table placed and reloaded\nPASS: General first, five moved shapes, raster insertion/replacement, reference storage, snapshots and reload.\nPASS: all five shapes insert immediately, full-shape thickness updates, eight proportional image handles and proportional numeric dimensions.\nPASS: empty/global/mixed-state controls; all-product detail conversion to part number; all-device port show/hide preserving IDs; one-step Undo/Redo; new port inheritance; multi-selection exclusion and reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'kind')\n    at Object.deviceArtwork (https://roomdesigner.test/:1419:32)\n    at eval (eval at evaluate (:311:30), <anonymous>:4:147)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "coverage_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
+      "source_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e"
     },
     {
       "id": "RD-CI-FIX-07-13",
@@ -11746,7 +11754,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "8R tile count 2 vs 3; verify variant contract",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11754,7 +11762,9 @@
         "verify": "    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}\nFAILED: hotel-svg.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/installation-direction.browser.test.cjs:15:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "coverage_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
+      "source_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1"
     },
     {
       "id": "RD-CI-FIX-07-14",
@@ -15047,6 +15057,34 @@
       "decision": "LocalStorage backup exact values, IndexedDB key retention and legacy object preservation assertions corrected; remaining field-device fixture compatibility and IndexedDB byte assertions require review.",
       "evidence": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
       "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-BATCH05",
+      "record_id": "RD-CI-FIX-07-10",
+      "decision": "Remaining full equipment menu migration and catalog fixture rewrite not committed.",
+      "evidence": "No new commit",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-BATCH05",
+      "record_id": "RD-CI-FIX-07-11",
+      "decision": "Exact IndexedDB backup values added; remaining field-device fixture compatibility not confirmed.",
+      "evidence": "0bec9ba11feae20e7984767fd9844d01ee435f31",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-12-BATCH05",
+      "record_id": "RD-CI-FIX-07-12",
+      "decision": "Stable catalog IDs and historical SVG fixtures separated; current placed artwork coverage requires follow-up.",
+      "evidence": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-13-BATCH05",
+      "record_id": "RD-CI-FIX-07-13",
+      "decision": "Combined-products 8R-AL-L placement and portrait code expectation, radio controls corrected; remaining identity/name assertions require static review.",
+      "evidence": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
+      "status": "open"
     }
   ],
   "deferred_scope": [
@@ -17470,6 +17508,17 @@
       ],
       "description": "DWG readiness and partial field-device backup preservation",
       "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-11",
+        "RD-CI-FIX-07-12",
+        "RD-CI-FIX-07-13"
+      ],
+      "description": "Partial test corrections; static coverage review pending",
+      "verification": "No build/runtime/CI"
     }
   ],
   "current_release_gate": {
