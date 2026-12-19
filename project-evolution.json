@@ -2473,6 +2473,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 batch 2: two source corrections committed, three repair tasks remain open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 3: three independent test rewrites; coverage follow-up and runtime verification pending"
     }
   ],
   "records": [
@@ -11508,10 +11513,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "RD-283/284 remove context insertion and orthogonal editing; full replacement coverage for locks, legacy geometry and export remains pending.",
-      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
+      "assistant_interpretation": "Midpoint/vertex editing, legacy direct/free/orthogonal migration, endpoint identity, undo/redo, reload and locks. Duplicate insertion and double-click parity superseded; explicit no-op gesture coverage not independently added.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_INTERACTION_CONTRACT",
       "verification_evidence": {
@@ -11520,7 +11525,8 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": null
+      "source_commit": "8dd50ee23da1b46602aedd01b988cccfc00b2871",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-05",
@@ -11532,10 +11538,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "RD-283 removes routing section and auto routing; legacy evaluator and manual geometry coverage mapping remains pending.",
-      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
+      "assistant_interpretation": "Manual drawing, Shift orthogonal, vertex edit, fixed geometry, legacy obstacle-aware migration, import/reload. Old live auto reroute and impossible route UI superseded; independent impossible legacy route and multi-port ordering coverage not added in this file.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_ROUTING_CONTRACT",
       "verification_evidence": {
@@ -11544,7 +11550,8 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": null
+      "source_commit": "146cedec7021e536a0b28d0cb90205e7f6d798",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-06",
@@ -11556,10 +11563,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
-      "assistant_interpretation": "Current migration preserves valid legacy links and reset marker is non-destructive; full deterministic fixture rewrite remains pending.",
-      "implementation_status": "ROOT_CONFIRMED_REPAIR_PENDING",
+      "assistant_interpretation": "Deterministic legacy devices, exact endpoint/type preservation, catalog identities, load placement, connection colors, import/reload, mobile and non-destructive reset. Recovery key check may be vacuous if no existing backups; fresh-user creation not independently covered by rewritten file.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_SUPERSEDED_MIGRATION_CONTRACT",
       "verification_evidence": {
@@ -11568,7 +11575,8 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": null
+      "source_commit": "53242575745665376e1673fda339aa91cf3cc69b",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-07",
@@ -14968,6 +14976,27 @@
       "decision": "RD447-DESIGNER-CATALOG and rd413-doorbell-fi-bp catalog entry confirm DB-FI-BP; exact ordered expected array updated, all other assertions retained.",
       "evidence": "7f08971ac71b29c15bbddcc73e304a5cceabd4f8",
       "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH03",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "Midpoint/vertex editing, legacy direct/free/orthogonal migration, endpoint identity, undo/redo, reload and locks. Duplicate insertion and double-click parity superseded; explicit no-op gesture coverage not independently added.",
+      "evidence": "8dd50ee23da1b46602aedd01b988cccfc00b2871",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH03",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "Manual drawing, Shift orthogonal, vertex edit, fixed geometry, legacy obstacle-aware migration, import/reload. Old live auto reroute and impossible route UI superseded; independent impossible legacy route and multi-port ordering coverage not added in this file.",
+      "evidence": "146cedec7021e536a0b28d0cb90205e7f6d798",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH03",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Deterministic legacy devices, exact endpoint/type preservation, catalog identities, load placement, connection colors, import/reload, mobile and non-destructive reset. Recovery key check may be vacuous if no existing backups; fresh-user creation not independently covered by rewritten file.",
+      "evidence": "53242575745665376e1673fda339aa91cf3cc69b",
+      "status": "source_implemented_runtime_pending"
     }
   ],
   "deferred_scope": [
@@ -17359,6 +17388,17 @@
         "RD-CI-FIX-07-08"
       ],
       "description": "Test-only corrections; no runtime verification"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Manual cable and non-destructive migration test rewrites",
+      "verification": "Static only; coverage follow-up required"
     }
   ],
   "current_release_gate": {
