@@ -27,3 +27,5 @@ jobs:
       - name: Browser tests
         if: success() || failure()
         run: npm run test:browser
+
+# Retry 2: collect all browser suite failures without suppressing exit status.

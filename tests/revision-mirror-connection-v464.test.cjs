@@ -45,9 +45,9 @@ for(const [label,options] of [['absent marker',{}],['null marker',{model:null}],
  });
 }
 for(const [label,options] of [['explicit obsolete model',{model:'old-connections'}],['obsolete equipment',{oldEquipment:true}]]){
- test('existing explicit legacy migration policy retained: '+label,async()=>{
+ test('legacy migration preserves wiring: '+label,async()=>{
   const h=harness(options),r=await h.run();assert.equal(r.result,true);
-  assert.equal(r.doc.connectionModel,RoomConnections.version);assert.equal(r.doc.cables.length,0);
+  assert.equal(r.doc.connectionModel,RoomConnections.version);assert.deepEqual(r.doc.cables,h.source.cables);assert.deepEqual(r.doc.devices,h.source.devices);
   assert.deepEqual(r.doc.revisions,h.source.revisions);assert.equal(r.archived,h.raw);assert.equal(r.mirror,h.raw);assert.deepEqual(r.writes,[]);
  });
 }
