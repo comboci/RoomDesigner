@@ -2518,6 +2518,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 11–13 source follow-up committed; runtime pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 14–17 and 20 source commits recorded"
     }
   ],
   "records": [
@@ -11811,18 +11816,20 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "1L lookup undefined; choose approved compatible fixture with ports",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
         "baseline": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: installation-direction.browser.test.cjs\nPASS: item top-left relative to initial paper, negative coordinate edits, anchor preserved by numeric resize and display-mode standard sizing, reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'ports')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:198)\n    at Array.from (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:79)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/keyboard-hold.browser.test.cjs:16:14 {\n  log: []\n}",
         "verify": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: installation-direction.browser.test.cjs\nPASS: item top-left relative to initial paper, negative coordinate edits, anchor preserved by numeric resize and display-mode standard sizing, reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'ports')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:198)\n    at Array.from (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:79)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/keyboard-hold.browser.test.cjs:16:14 {\n  log: []\n}",
-        "source_commit": null
+        "source_commit": "03a9d2ae2365d696b9edda9cf455c9aae79488c9"
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "03a9d2ae2365d696b9edda9cf455c9aae79488c9",
+      "coverage_status": "EXISTING_ASSERTIONS_RETAINED_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-15",
@@ -11837,15 +11844,17 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "catalog codes changed; verify all variant coverage",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
         "baseline": "+   '18L-AT'\n-   '1L',\n-   '2L',\n-   '3L',\n-   '4L',\n-   '6L',\n-   '7L',\n-   '8L'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/lighting-display-modes.browser.test.cjs:13:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "verify": "+   '18L-AT'\n-   '1L',\n-   '2L',\n-   '3L',\n-   '4L',\n-   '6L',\n-   '7L',\n-   '8L'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/lighting-display-modes.browser.test.cjs:13:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
-        "source_commit": null
+        "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf"
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-16",
@@ -11860,15 +11869,17 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "8L-P-NE lookup fails; verify code mapping",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
         "baseline": "PASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '8L-P-NE'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/mode-style-names.browser.test.cjs:16:158\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: '8L-P-NE',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "PASS locked attached-door protection and unlocked edit control, persistence and Undo\nPASS: merged main locked cable routing/deletion guards and continuous polyline identity retain local editor behavior.\n[{\"tab\":\"requests\",\"entries\":[[\"13|\",\"کلید درخواست دوفرمان - نگین 2R-NE 0 پورت\"],[\"14|\",\"کلید درخواست دوفرمان - آذین 2R-AZ 0 پورت\"],[\"15|\",\"کلید درخواست سهفرمان - نگین 3R-NE 0 پورت\"],[\"16|\",\"کلید درخواست سهفرمان - آذین 3R-AZ 0 پورت\"],[\"17|\",\"کلید درخواست چهارفرمان - نگین 4R-NE 0 پورت\"],[\"18|\",\"کلید درخواست چهارفرمان - آذین 4R-AZ 0 پورت\"],[\"19|\",\"کلید درخواست ششفرمان - نگین 6R-NE 0 پورت\"],[\"20|\",\"کلید درخواست ششفرمان - آذین 6R-AZ 0 پورت\"],[\"21|\",\"کلید درخواست هشت‌فرمان - نگین 8R-NE 0 پورت\"],[\"22|\",\"کلید درخواست هشت‌فرمان - آذین 8R-AZ 0 پورت\"],[\"51|\",\"کلید کمک فوری SOS - نگین SOS-NE 0 پورت\"],[\"52|\",\"کلید کمک فوری SOS - آذین SOS-AZ 0 پورت\"]]},{\"tab\":\"thermostats\",\"entries\":[[\"24|\",\"ترموستات ست‌پوینت / OLED - نگین TMP-O-NE 0 پورت\"],[\"25|\",\"ترموستات ست‌پوینت / OLED - آذین TMP-O-AZ 0 پورت\"],[\"26|\",\"ترموستات سون‌سگمنت - نگین TMP-7S-NE 0 پورت\"],[\"27|\",\"ترموستات سون‌سگمنت - آذین TMP-7S-AZ 0 پورت\"],[\"28|\",\"ترموستات فیکس - نگین TMP-F-NE 0 پورت\"],[\"29|\",\"ترموستات فیکس - آذین TMP-F-AZ 0 پورت\"]]},{\"tab\":\"doorbells\",\"entries\":[[\"31|\",\"دوربل بزرگ عمودی - نگین DB-BP-NE 0 پورت\"],[\"32|\",\"دوربل بزرگ افقی - نگین DB-BL-NE 0 پورت\"],[\"33|\",\"دوربل عمودی - آذین DB-P-AZ 0 پورت\"],[\"34|\",\"دوربل عمودی - الماس DB-P-AL 0 پورت\"],[\"35|\",\"دوربل افقی - آذین DB-L-AZ 0 پورت\"],[\"36|\",\"دوربل افقی - الماس DB-L-AL 0 پورت\"],[\"37|\",\"دوربل کوچک - نگین DB-S-NE 0 پورت\"],[\"38|\",\"دوربل متوسط عمودی - نگین DB-MP-NE 0 پورت\"],[\"39|\",\"دوربل متوسط افقی - نگین DB-ML-NE 0 پورت\"],[\"58|\",\"دوربل پلاک فیروزه DB-FI-BP 0 پورت\"]]},{\"tab\":\"power-switches\",\"entries\":[[\"40|\",\"پاور سوییچ سه‌فرمان - نگین CR3R-NE 0 پورت\"],[\"40|CR3R-NE-L\",\"پاور سوئیچ سه فرمان نگین CR3R-NE-L 0 پورت\"],[\"41|\",\"پاور سوییچ سه‌فرمان - آذین CR3R-AZ 0 پورت\"],[\"42|\",\"پاور سوییچ سه‌فرمان - الماس CR3R-AL 0 پورت\"],[\"43|\",\"پاور سوییچ چهارفرمان - الماس CR4R-AL 0 پورت\"],[\"43|CR4R-AL-L\",\"پاور سوئیچ چهار فرمان الماس CR4R-AL-L 0 پورت\"],[\"44|\",\"پاور سوییچ بدون فرمان - نگین CR-NE 0 پورت\"],[\"45|\",\"پاور سوییچ بدون فرمان - آذین CR-AZ 0 پورت\"],[\"46|\",\"پاور سوییچ سه درخواست و سه روشنایی - اطلس CR-3R-3L-AT 0 پورت\"]]},{\"tab\":\"combined-products\",\"entries\":[[\"23|\",\"کلید درخواست هشت‌فرمان - الماس 8R-AL-L 0 پورت\"],[\"47|\",\"سرتخت شش‌فرمان - الماس BSP-6R-AL 0 پورت\"],[\"54|\",\"سرتخت 12L ترموستاتیک - الماس BSP12TL-AL-L 0 پورت\"],[\"55|\",\"سرتخت 9R ترموستاتیک - الماس BSP9TL-AL-L 0 پورت\"],[\"56|\",\"4L با ترموستات سون‌سگمنت - الماس TMP7sec-4L-AL 0 پورت\"],[\"57|\",\"3R با ترموستات سون‌سگمنت - الماس TMP7sec-3R-AL 0 پورت\"],[\"59|\",\"8R همراه پریز - اطلس 8R-AT-L 0 پورت\"],[\"60|\",\"پنل چهارکلید همراه پریز (4R / 4L) - الماس کد تأیید نشده 0 پورت\"],[\"61|\",\"پنل ترکیبی سوکت و پریز - استاندارد کد تأیید نشده 0 پورت\"],[\"62|\",\"9R مدل الماس با پریز — تصویر موقت 9R-AL-L 0 پورت\"]]},{\"tab\":\"actuators\",\"entries\":[[\"48|\",\"عملگر دوازده‌کانال AC12CH 0 پورت\"],[\"49|\",\"پاور ترمینال PT 0 پورت\"],[\"50|\",\"تابلو برق EP 0 پورت\"],[\"63|\",\"منبع تغذیه POWER-SUPPLY 0 پورت\"],[\"64|\",\"عملگر چهارکانال AC4CH 0 پورت\"],[\"71|\",\"قفل مقابل برقی 1 پورت\"]]}]\nPASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '8L-P-NE'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/mode-style-names.browser.test.cjs:16:158 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: '8L-P-NE',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
-        "source_commit": null
+        "source_commit": "8e1499ae12bca08a156a06e3352dcb73d5c80031"
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "8e1499ae12bca08a156a06e3352dcb73d5c80031",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-17",
@@ -11883,15 +11894,17 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "borderWidth hidden; verify mode and visibility policy",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
         "baseline": "    '    - locator resolved to <input disabled min=\"0.1\" max=\"100\" value=\"2\" step=\"any\" type=\"number\" title=\"ضخامت کادر\" aria-label=\"ضخامت کادر\" data-desk-prop=\"borderWidth\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" data-property-owner-id=\"x717ade41-3f29-4f53-a560-e0f1af6ed68b\"/>',\n    '    - fill(\"10\")',\n    '  - attempting fill action',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '      - waiting 100ms',\n    '    20 × waiting for element to be visible, enabled and editable',\n    '       - element is not visible',\n    '     - retrying fill action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}",
         "verify": "    '    - locator resolved to <input disabled min=\"0.1\" max=\"100\" value=\"2\" step=\"any\" type=\"number\" title=\"ضخامت کادر\" aria-label=\"ضخامت کادر\" data-desk-prop=\"borderWidth\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" data-property-owner-id=\"x04d95f6c-abc3-4528-ad1e-509c3064242f\"/>',\n    '    - fill(\"10\")',\n    '  - attempting fill action',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '      - waiting 100ms',\n    '    20 × waiting for element to be visible, enabled and editable',\n    '       - element is not visible',\n    '     - retrying fill action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}",
-        "source_commit": null
+        "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90"
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-18",
@@ -11952,15 +11965,17 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "four retired objects retained; validate migration policy and wiring",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
         "baseline": "    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs:18:158\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs'\n  ]\n}\nFAILED: pdf-import.browser.test.cjs\nPASS: line/cable straighten cleanup, vertex merging, single midpoint, contextual bend removal, no add-bend menu, Undo/Redo and reload.\nPASS: zoomed no-op gestures, Escape/pointercancel rollback with exact history, draft Shift orthogonal route to fixed port, locked cable handles, line cancellation/axis endpoints, editable closed paths and persistence.\nTypeError: Cannot read properties of undefined (reading 'filter')\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-supply-fan-coil.browser.test.cjs:13:95",
         "verify": "    '/home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import.browser.test.cjs'\n  ]\n}\nFAILED: pdf-import.browser.test.cjs\nPASS: line/cable straighten cleanup, vertex merging, single midpoint, contextual bend removal, no add-bend menu, Undo/Redo and reload.\nPASS: zoomed no-op gestures, Escape/pointercancel rollback with exact history, draft Shift orthogonal route to fixed port, locked cable handles, line cancellation/axis endpoints, editable closed paths and persistence.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n4 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-supply-fan-coil.browser.test.cjs:22:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
-        "source_commit": null
+        "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1"
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-21",
@@ -15169,6 +15184,41 @@
       "status": "source_implemented_runtime_pending",
       "decision": "Stable object/catalog identity and bidirectional mounting code/asset/geometry assertions; reload and legacy migration retained. Exact display-name equality replaced by nonempty name; name preservation not independently established.",
       "evidence": "c4b65f6c74ce410d59bdf6389972fc4142f069f6"
+    },
+    {
+      "id": "RD-CI-FIX-07-14-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-14",
+      "status": "source_implemented_runtime_pending",
+      "decision": "120 objects, 1000 repeats, cable preview, undo, blur and render budget assertions retained; explicit RS485 fixture.",
+      "evidence": "03a9d2ae2365d696b9edda9cf455c9aae79488c9"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "open",
+      "decision": "Catalog family identity and radio controls corrected; existing six Negin mode scenarios retained; conditional controls and current real geometry still need static review.",
+      "evidence": "e6add2aa42a71c125f453efa07f7dddb157d2ebf"
+    },
+    {
+      "id": "RD-CI-FIX-07-16-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-16",
+      "status": "open",
+      "decision": "Current codes and radio controls; name and style persistence assertions retained; frame applicability still needs review.",
+      "evidence": "8e1499ae12bca08a156a06e3352dcb73d5c80031"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "open",
+      "decision": "Current combined product code and section; enable frame before editing; footprint assertions retained; fixed-frame applicability still needs review.",
+      "evidence": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "open",
+      "decision": "resetCatalog preserves legacy loads; exact retained kinds, updated selectors and counts; terminal port index and relay counts require further verification.",
+      "evidence": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1"
     }
   ],
   "deferred_scope": [
@@ -17649,6 +17699,19 @@
         "RD-CI-FIX-07-13"
       ],
       "description": "Field devices, SVG and mounting test follow-up",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-14",
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-16",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Five test source corrections; four require follow-up",
       "verification": "No build/runtime/CI"
     }
   ],
