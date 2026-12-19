@@ -2478,6 +2478,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 batch 3: three independent test rewrites; coverage follow-up and runtime verification pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 04–06 requested follow-up assertions added; final CI pending"
     }
   ],
   "records": [
@@ -11526,7 +11531,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "8dd50ee23da1b46602aedd01b988cccfc00b2871",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "e3acc63f47cda6ce56403034646aa4923b831376"
     },
     {
       "id": "RD-CI-FIX-07-05",
@@ -11551,7 +11557,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "146cedec7021e536a0b28d0cb90205e7f6d798",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "9d7b7dcbbbfb8c4e49b397187863fad60edf314a"
     },
     {
       "id": "RD-CI-FIX-07-06",
@@ -11576,7 +11583,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "53242575745665376e1673fda339aa91cf3cc69b",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "83c6d471442cbc6e3b3328edc04d45c38f9c28d3"
     },
     {
       "id": "RD-CI-FIX-07-07",
@@ -14997,6 +15005,27 @@
       "decision": "Deterministic legacy devices, exact endpoint/type preservation, catalog identities, load placement, connection colors, import/reload, mobile and non-destructive reset. Recovery key check may be vacuous if no existing backups; fresh-user creation not independently covered by rewritten file.",
       "evidence": "53242575745665376e1673fda339aa91cf3cc69b",
       "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "No-op midpoint click preserves geometry and history; duplicate vertex merge asserts exact resulting points and undo.",
+      "evidence": "e3acc63f47cda6ce56403034646aa4923b831376",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "Blocked legacy route returns empty; migration preserves stored waypoint and identity; locked multi-port ordering unchanged, unlocked ordering exact and cable data unchanged.",
+      "evidence": "9d7b7dcbbbfb8c4e49b397187863fad60edf314a",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Nonempty IndexedDB fixture with exact raw bytes checked before and after reset and new-user reload; user list and active user persistence and legacy cable retained.",
+      "evidence": "83c6d471442cbc6e3b3328edc04d45c38f9c28d3",
+      "status": "source_implemented_runtime_pending"
     }
   ],
   "deferred_scope": [
@@ -17399,6 +17428,17 @@
       ],
       "description": "Manual cable and non-destructive migration test rewrites",
       "verification": "Static only; coverage follow-up required"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Test-only coverage follow-up",
+      "verification": "Static source inspection only; no build/runtime/CI"
     }
   ],
   "current_release_gate": {
