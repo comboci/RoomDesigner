@@ -2416,6 +2416,12 @@
       "date": "2026-12-19",
       "summary": "Integrate electrical handoffs and archived SVG recovery",
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "Documentation-only CI root-cause triage and FIX-01..08 queue; no shipped change",
+      "evidence": "GitHub Actions 50479525208"
     }
   ],
   "records": [
@@ -11219,6 +11225,150 @@
       "user_statement": "تداخل رو رفع کن و اجراش کن. و مرج انجام بده",
       "status": "SOURCE_INTEGRATED_RUNTIME_PENDING",
       "target_version": "V486"
+    },
+    {
+      "id": "RD-CI-FIX-01",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Recovery unit fixture",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "Test slices to obsolete exact signature function prepareRoomImport(input){; actual signature has destructured second parameter. indexOf=-1, slice includes startup and IIFE tail; identical extracted segment before and after NR. Replace extraction with AST function boundaries using existing acorn; preserve assertions and mocks.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "CONFIRMED_PRE_NR_FIXTURE",
+      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation."
+    },
+    {
+      "id": "RD-CI-FIX-02",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "AC4CH ports",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "RD-05 V481 audit explicitly confirms 4 DO bottom + 2 DI top. Pre-NR catalog already has six. equipment-ports test fallback expects one. Update explicit fixture to six with type/side/IDs checks; preserve catalog.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "CONFIRMED_PRE_NR_STALE_EXPECTATION",
+      "acceptance": "Six correct ports, stable IDs, no invented bus."
+    },
+    {
+      "id": "RD-CI-FIX-03",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Recovery cable migration",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "recovery-menu-archive line 37 expects zero cables, actual one. Trace legacy fixture endpoints through connection-model migration and archive restore; determine valid vs invalid cable; preserve original archive bytes and valid links. No blind deletion.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved."
+    },
+    {
+      "id": "RD-CI-FIX-04",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Workspace extent",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "origin-multiselection line 16 expected -1 actual -2. workspacePages uses workspaceContentBounds(false), floor relative to fixed origin and 850x1100 paper. Trace contributing object extents and fixture state; do not clamp page indices.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print."
+    },
+    {
+      "id": "RD-CI-FIX-05",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Product captions",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "product-detail line 25 expects one device caption, actual two. Trace seeded architecture and code-mode rendering, identify extra DOM caption by device ID; preserve legitimate labels.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "One intended caption in fixture, no duplicate product detail label."
+    },
+    {
+      "id": "RD-CI-FIX-06",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "PDF dependency",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "Both PDF suites fail Cannot find module pdf-lib; package.json devDependencies omit it. Inspect lock and imports; add compatible pinned dependency and synchronized lock during implementation.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "CONFIRMED_MISSING_DEPENDENCY",
+      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions."
+    },
+    {
+      "id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Shared browser failures",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "33 shared failed files; 4 verify-only and 1 baseline-only. Baseline 045d258594dbc30509bc87be8031603b00c88220 is not pre-NR 68f8fc0a1f814f16c905409da13f6c66c1a0c4f3. Compare individual assertion signatures, source and fixture contracts; split per-file tasks before repair. Shared failure does not prove identical root.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "PARTIAL_TRIAGE",
+      "acceptance": "All 33 classified with evidence; no blanket skips or assertion weakening; final CI only after all fixes."
+    },
+    {
+      "id": "RD-CI-FIX-08",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Network rack regression coverage",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
+      "implementation_status": "NOT_IMPLEMENTED",
+      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "CONFIRMED_COVERAGE_GAP",
+      "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI."
     }
   ],
   "analyses": [
@@ -13805,6 +13955,78 @@
       "record_id": "RD-MERGE-V486",
       "decision": "Preserve both branches and archived SVG preflight; align release metadata.",
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "id": "RD-CI-FIX-01-ANALYSIS",
+      "record_id": "RD-CI-FIX-01",
+      "status": "open",
+      "decision": "Test slices to obsolete exact signature function prepareRoomImport(input){; actual signature has destructured second parameter. indexOf=-1, slice includes startup and IIFE tail; identical extracted segment before and after NR. Replace extraction with AST function boundaries using existing acorn; preserve assertions and mocks.",
+      "root_cause_status": "CONFIRMED_PRE_NR_FIXTURE",
+      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-02-ANALYSIS",
+      "record_id": "RD-CI-FIX-02",
+      "status": "open",
+      "decision": "RD-05 V481 audit explicitly confirms 4 DO bottom + 2 DI top. Pre-NR catalog already has six. equipment-ports test fallback expects one. Update explicit fixture to six with type/side/IDs checks; preserve catalog.",
+      "root_cause_status": "CONFIRMED_PRE_NR_STALE_EXPECTATION",
+      "acceptance": "Six correct ports, stable IDs, no invented bus.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-03-ANALYSIS",
+      "record_id": "RD-CI-FIX-03",
+      "status": "open",
+      "decision": "recovery-menu-archive line 37 expects zero cables, actual one. Trace legacy fixture endpoints through connection-model migration and archive restore; determine valid vs invalid cable; preserve original archive bytes and valid links. No blind deletion.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-04-ANALYSIS",
+      "record_id": "RD-CI-FIX-04",
+      "status": "open",
+      "decision": "origin-multiselection line 16 expected -1 actual -2. workspacePages uses workspaceContentBounds(false), floor relative to fixed origin and 850x1100 paper. Trace contributing object extents and fixture state; do not clamp page indices.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-05-ANALYSIS",
+      "record_id": "RD-CI-FIX-05",
+      "status": "open",
+      "decision": "product-detail line 25 expects one device caption, actual two. Trace seeded architecture and code-mode rendering, identify extra DOM caption by device ID; preserve legitimate labels.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "One intended caption in fixture, no duplicate product detail label.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-06-ANALYSIS",
+      "record_id": "RD-CI-FIX-06",
+      "status": "open",
+      "decision": "Both PDF suites fail Cannot find module pdf-lib; package.json devDependencies omit it. Inspect lock and imports; add compatible pinned dependency and synchronized lock during implementation.",
+      "root_cause_status": "CONFIRMED_MISSING_DEPENDENCY",
+      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-07-ANALYSIS",
+      "record_id": "RD-CI-FIX-07",
+      "status": "open",
+      "decision": "33 shared failed files; 4 verify-only and 1 baseline-only. Baseline 045d258594dbc30509bc87be8031603b00c88220 is not pre-NR 68f8fc0a1f814f16c905409da13f6c66c1a0c4f3. Compare individual assertion signatures, source and fixture contracts; split per-file tasks before repair. Shared failure does not prove identical root.",
+      "root_cause_status": "PARTIAL_TRIAGE",
+      "acceptance": "All 33 classified with evidence; no blanket skips or assertion weakening; final CI only after all fixes.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-08-ANALYSIS",
+      "record_id": "RD-CI-FIX-08",
+      "status": "open",
+      "decision": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
+      "root_cause_status": "CONFIRMED_COVERAGE_GAP",
+      "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
     }
   ],
   "deferred_scope": [
@@ -16093,12 +16315,28 @@
       ],
       "description": "Integrate both source lines",
       "verification": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-01",
+        "RD-CI-FIX-02",
+        "RD-CI-FIX-03",
+        "RD-CI-FIX-04",
+        "RD-CI-FIX-05",
+        "RD-CI-FIX-06",
+        "RD-CI-FIX-07",
+        "RD-CI-FIX-08"
+      ],
+      "description": "Append audit queue; no application release increment",
+      "verification": "Static inspection only; unresolved causes explicitly open"
     }
   ],
   "current_release_gate": {
     "release": "V486",
     "source_status": "MERGE_CANDIDATE",
-    "runtime_status": "FULL_BROWSER_CI_AND_USER_ACCEPTANCE_PENDING",
+    "runtime_status": "FINAL_CI_FAILED; FIX_QUEUE_OPEN; USER_ACCEPTANCE_PENDING",
     "audit": "audit/rd-merge-v486-2026-12-19.md",
     "prior_release_gate": {
       "release": "V485",
@@ -16179,7 +16417,8 @@
           }
         }
       }
-    }
+    },
+    "ci_run": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",
