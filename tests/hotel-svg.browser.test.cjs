@@ -13,8 +13,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
   const result=await page.evaluate(()=>{
    const out={};
-   for(const code of ['1L','6R-01','TMP-7SEG']){
-    navigationAudit.addDevice(navigationAudit.catalog.findIndex(t=>t.code===code));const d=navigationAudit.doc.devices.at(-1),raw=navigationAudit.deviceArtwork(d),effective=navigationAudit.effectiveArtwork(d);
+   for(const [code,catalogId,asset] of [['1L','lighting-1l','nsp-1l'],['6R-01','request-6r','nsp-6r-01'],['TMP-7SEG','thermostat-7s','nsp-tmp-7seg']]){
+    const index=navigationAudit.catalog.findIndex(t=>t.catalogId===catalogId&&t.lightingModel==='negin');if(index<0)throw Error('Missing catalog identity '+catalogId);navigationAudit.addDevice(index);const placed=navigationAudit.doc.devices.at(-1),raw=SvgLibraryBuiltin.assets[asset],d={...placed,svg:raw,svgAssetId:null,svgMode:'stretch'},effective=navigationAudit.effectiveArtwork(d);
     out[code]={rawBox:SvgEngine.viewBox(SvgEngine.parse(raw).documentElement.getAttribute('viewBox')),effectiveBox:SvgEngine.viewBox(SvgEngine.parse(effective).documentElement.getAttribute('viewBox')),bounds:SvgEngine.bounds(raw),w:d.w,h:d.h};
     if(code==='TMP-7SEG'){
      const legacy=raw.replace('viewBox="306.9 257.6 452.6 416.5"','viewBox="0 0 1062 1018"');
