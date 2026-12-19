@@ -2533,6 +2533,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 15,17,20 geometry and migration fixture corrections recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 21–25 partial source corrections recorded"
     }
   ],
   "records": [
@@ -12004,7 +12009,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "nine vs seven tiles; verify approved additions",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12012,7 +12017,9 @@
         "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-supply-fan-coil.browser.test.cjs\nPASS: four new power-switch variants, mounting identity, editable 3/4 icons, zero-command empty inspector, all modes, real aspect ratios, import validation and reload.\nPASS: one CR-3R-3L-AT product, fixed orientation, six independently editable icons, three modes, reference artwork, ratio, validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n9 !== 7\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-switch-azin.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 9,\n  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "df9a14492848b3b0f52620025f15a21bfd43bd6e",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-22",
@@ -12027,7 +12034,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "POWER-TERMINAL lookup absent; verify PT identity and remaining assertions",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12035,7 +12042,9 @@
         "verify": "  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-switch-azin.browser.test.cjs\nPASS: one CR3R-NE product, two installation directions and real/fixed assets, three editable persistent icons, fixed code/identity, aspect ratio and reload.\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(index>=0)\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-terminal.browser.test.cjs:15:111 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "026f313e929770956c091ef6e7bdcd9d062fa55f",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-23",
@@ -12050,7 +12059,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "height 49.227199 vs 50; trace aspect ratio lock",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12058,7 +12067,9 @@
         "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: product-detail.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 49.22719915199611\n- 50\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/property-size-precision.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 49.22719915199611,\n  expected: 50,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "d3ad5ed83a7a612cc1559fb9cc2595c27fbfa864",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-24",
@@ -12073,7 +12084,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "8R tile absent; verify approved variants",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12081,7 +12092,9 @@
         "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: recovery-menu-archive.browser.test.cjs\n{\"n\":100,\"parses\":2,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\"}\n{\"devices\":100,\"walls\":100,\"samples\":[{\"menuMs\":34.300000000046566,\"rotateMs\":30.300000000046566,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":40.77999999999998,\"rotateTaskMs\":30.721999999999973,\"clickToLocalMs\":460.400361,\"clickToMirrorMs\":462.51583299999993,\"rendererTaskMs\":100.66900000000001,\"jsHeapBytes\":11733548,\"rawBytes\":26402}],\"medians\":{\"menuMs\":34.300000000046566,\"rotateMs\":30.300000000046566,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":40.77999999999998,\"rotateTaskMs\":30.721999999999973,\"clickToLocalMs\":460.400361,\"clickToMirrorMs\":462.51583299999993,\"rendererTaskMs\":100.66900000000001,\"jsHeapBytes\":11733548,\"rawBytes\":26402}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-8r.browser.test.cjs:12:169 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "54f1b476eded3e6bb6c3893e2072fb6928405443",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-25",
@@ -12096,7 +12109,7 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "select option list empty; inspect model control contract",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12104,7 +12117,9 @@
         "verify": "\n+ []\n- [\n-   'negin',\n-   'azin'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-azin.browser.test.cjs:15:9\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c",
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
     },
     {
       "id": "RD-CI-FIX-07-26",
@@ -15282,6 +15297,41 @@
       "status": "source_implemented_runtime_pending",
       "decision": "Explicit saved active legacy ports rather than empty default templates; expected 4 and 15 active ports, preserved legacy DI IDs; optional definitions remain disabled. Browser visibility and fixture compatibility pending.",
       "evidence": "cdf4668b511e83a698427f3e71d2e20960b877af"
+    },
+    {
+      "id": "RD-CI-FIX-07-21-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-21",
+      "status": "open",
+      "decision": "Radio controls and exact CR3R-AZ tile identity; full section count coverage requires replacement.",
+      "evidence": "df9a14492848b3b0f52620025f15a21bfd43bd6e"
+    },
+    {
+      "id": "RD-CI-FIX-07-22-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-22",
+      "status": "open",
+      "decision": "PT catalog defines six optional RS485 and one power; old RD-181 eight-port contract differs, requires decision trace; color and exact geometry coverage pending.",
+      "evidence": "026f313e929770956c091ef6e7bdcd9d062fa55f"
+    },
+    {
+      "id": "RD-CI-FIX-07-23-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-23",
+      "status": "open",
+      "decision": "Real locked aspect ratio and radio controls; remaining mode size expectations need review.",
+      "evidence": "d3ad5ed83a7a612cc1559fb9cc2595c27fbfa864"
+    },
+    {
+      "id": "RD-CI-FIX-07-24-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-24",
+      "status": "open",
+      "decision": "Negin tile and radio controls updated; independent model placement and Almas direction-specific assets pending.",
+      "evidence": "54f1b476eded3e6bb6c3893e2072fb6928405443"
+    },
+    {
+      "id": "RD-CI-FIX-07-25-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-25",
+      "status": "open",
+      "decision": "Real aspect ratio and model-specific iconic artwork assertions updated; model selection and exact asset/crop contract pending.",
+      "evidence": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c"
     }
   ],
   "deferred_scope": [
@@ -17799,6 +17849,19 @@
       ],
       "description": "Real fit geometry, iconic footprint and active legacy port fixtures",
       "verification": "Static source edits; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-21",
+        "RD-CI-FIX-07-22",
+        "RD-CI-FIX-07-23",
+        "RD-CI-FIX-07-24",
+        "RD-CI-FIX-07-25"
+      ],
+      "description": "Five partial test corrections; coverage gaps retained open",
+      "verification": "No build/runtime/CI"
     }
   ],
   "current_release_gate": {
