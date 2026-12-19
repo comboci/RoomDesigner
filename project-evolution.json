@@ -2446,6 +2446,12 @@
       "date": "2026-12-19",
       "summary": "FIX-03 align legacy migration test with preservation contract",
       "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-04 correct workspace fixture for retained legacy objects",
+      "evidence": "887b0f348a0f7be5100622d4fb143d13b35077c3"
     }
   ],
   "records": [
@@ -11316,14 +11322,15 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "origin-multiselection line 16 expected -1 actual -2. workspacePages uses workspaceContentBounds(false), floor relative to fixed origin and 850x1100 paper. Trace contributing object extents and fixture state; do not clamp page indices.",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
-      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
-      "root_cause_status": "ROOT_UNRESOLVED",
-      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print."
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 887b0f348a0f7be5100622d4fb143d13b35077c3",
+      "root_cause_status": "CONFIRMED_STALE_FIXTURE_LEGACY_OBJECT_PRESERVATION",
+      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print.",
+      "source_commit": "887b0f348a0f7be5100622d4fb143d13b35077c3"
     },
     {
       "id": "RD-CI-FIX-05",
@@ -14087,6 +14094,14 @@
       "decision": "resetDocument preserves saved endpoints and cables; cleanDocument explicitly preserves active legacy objects and wiring. Fixture original-cable links existing custom RS485 p-a/p-b. Replace obsolete zero-cable assertion with exact count, ID, type, endpoints and endpoint existence/type checks; preserve archive/revision/durable assertions. Update success telemetry.",
       "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d",
       "remaining_risks": "Browser execution and later assertions unverified; malformed/dangling cable behavior not changed or proven by this valid fixture."
+    },
+    {
+      "id": "RD-CI-FIX-04-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-04",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Legacy arch at center (180,180), 100x100, contributes min (130,130); origin (1000,2000), paper 850x1100 => floor indices -2,-2. Assert retained old and arch, then move arch to (1250,2300) and assert -1,-1 and unchanged origin. Four devices after adding two switches. Preserve product bounds and selection assertions.",
+      "evidence": "887b0f348a0f7be5100622d4fb143d13b35077c3",
+      "remaining_risks": "Static derivation; actual browser assertions, zoom/cursor behavior and print output not executed. No dedicated print assertion added."
     }
   ],
   "deferred_scope": [
@@ -16426,6 +16441,15 @@
         "RD-CI-FIX-03"
       ],
       "description": "Assert preservation of valid active legacy cable",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-04"
+      ],
+      "description": "Cover negative page indices and fixed origin with retained legacy devices",
       "verification": "Static only; no build/runtime/CI"
     }
   ],
