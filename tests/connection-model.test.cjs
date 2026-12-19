@@ -19,7 +19,7 @@ test('six separate physical connection types; published catalog equals offline d
  assert.equal(Object.keys(model.types()).length,6);
  const json=JSON.parse(fs.readFileSync(path.join(root,'data/equipment-catalog.json')));assert.deepEqual(plain(context.EquipmentCatalogBuiltin),json);
  const ids=json.entries.map(e=>e.catalogId);assert.equal(new Set(ids).size,ids.length);
- assert.equal(ids.filter(id=>!id.startsWith('rd413-')&&id!=='rd447-al-nine-socket').length,31);
+ assert.equal(ids.filter(id=>!id.startsWith('rd413-')&&id!=='rd447-al-nine-socket').length,33);
  assert.equal(ids.filter(id=>id.startsWith('rd413-')).length,10);
  assert.equal(ids.filter(id=>id==='rd447-al-nine-socket').length,1);
  for(const e of json.entries)for(const p of e.ports)assert.ok(Object.hasOwn(model.types(),p.type));
@@ -29,7 +29,7 @@ test('six separate physical connection types; published catalog equals offline d
  const old=legacy(),seed={rd_last:JSON.stringify(old),rd_profiles:JSON.stringify({saved:old}),rd_shortcuts:JSON.stringify([{id:'s',data:old}]),rd_catalog:'[]'},s=storage(seed);
  assert.equal(model.migrateStorage(s),true);
  for(const doc of [JSON.parse(s.getItem('rd_last')),JSON.parse(s.getItem('rd_profiles')).saved,JSON.parse(s.getItem('rd_shortcuts'))[0].data]){
-  assert.equal(doc.connectionModel,model.version);assert.equal(doc.cables.length,0);assert.deepEqual(doc.walls,old.walls);assert.deepEqual(doc.layers,old.layers);assert.equal(doc.devices[0].name,'Edited main');assert.equal(doc.devices[0].x,150);assert.equal(doc.devices[0].ports[0].type,'rs485');assert.equal(doc.devices[1].ports.length,0);assert.deepEqual(doc.revisions,old.revisions);
+  assert.equal(doc.connectionModel,model.version);assert.deepEqual(doc.cables,old.cables);assert.deepEqual(doc.walls,old.walls);assert.deepEqual(doc.layers,old.layers);assert.equal(doc.devices[0].name,'Edited main');assert.equal(doc.devices[0].x,150);assert.equal(doc.devices[0].ports[0].type,'power');assert.equal(doc.devices[0].ports[0].id,'power');assert.equal(doc.devices[1].ports.length,0);assert.deepEqual(doc.revisions,old.revisions);
  }
  const after=JSON.stringify([...s.data]);assert.equal(model.migrateStorage(s),false);assert.equal(JSON.stringify([...s.data]),after);
 });

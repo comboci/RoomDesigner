@@ -1,0 +1,3 @@
+# RD-07 source audit V483
+
+Reviewed portInfo, matchingDevicePort, portsForDisplay, restoreEquipmentConnectionPorts, addDevice, portSide, resize paths, effectiveArtwork, resetDocument and cleanDocument. Bound port spacing to side length and guard missing devices. Materialize new fixed PSU/AC4CH roles on insertion and restoration without replacing existing IDs. Preserve hidden state for old portless devices. Remove destructive legacy migration of devices/cables. Bypass automatic cropping of electrical panel and refresh catalog/asset script cache keys. Existing rotation transform remains shared by endpoints and artwork. Historical fixtures and export paths require follow-up audit; no runtime/build/CI performed.

@@ -1,0 +1,56 @@
+name: RoomDesigner final CI
+on:
+  push:
+    branches:
+      - dev/roomdesigner-electrical-20261219
+    paths:
+      - '.github/workflows/roomdesigner-final-ci.yml'
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: npm
+      - run: npm ci
+      - run: mkdir -p work
+      - name: Unit tests
+        run: npm test
+      - name: Install Chromium
+        if: success() || failure()
+        run: npx playwright install --with-deps chromium
+      - name: Browser tests
+        if: success() || failure()
+        run: npm run test:browser
+
+# Retry 2: collect all browser suite failures without suppressing exit status.
+ 
+  baseline:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          ref: 045d258594dbc30509bc87be8031603b00c88220
+          path: baseline
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install baseline dependencies
+        working-directory: baseline
+        run: npm ci
+      - name: Install Chromium
+        working-directory: baseline
+        run: npx playwright install --with-deps chromium
+      - name: Compare original browser suite
+        working-directory: baseline
+        run: |
+          mkdir -p work
+          cp ../tools/run-tests.cjs tools/run-tests.cjs
+          npm run test:browser

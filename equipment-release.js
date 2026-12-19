@@ -15,8 +15,8 @@
   const architectureNames=new Set(oldCatalog.filter(isArchitecture).map(x=>x.name));
   function clean(s){
    if(!s||!Array.isArray(s.devices)||!Array.isArray(s.cables))throw Error('ساختار نقشه برای مهاجرت معتبر نیست');
-   s.devices=s.devices.filter(x=>isArchitecture(x)||architectureNames.has(x.name)&&x.kind==='custom'||x.equipmentRelease===release);
-   const ids=new Set(s.devices.map(x=>x.id));s.cables=s.cables.filter(c=>ids.has(c.a?.dev)&&ids.has(c.b?.dev));
+   // Preserve active legacy objects and wiring; catalog retirement is not document deletion.
+
    s.equipmentRelease=release;
    if(s.revisions!=null){
     // Historical records are evidence, not active equipment. Validate shape without rewriting them.

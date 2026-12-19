@@ -1,0 +1,44 @@
+# CI run 50461229046
+
+789 passed, 0 failed, 1 skipped unit test. 40 browser files failed. Corrected three verified selector/count mismatches. Remaining failures require baseline comparison; no tests disabled. Baseline job runs original V477 browser suite in isolation, using current aggregate runner, to distinguish historical failures. Both jobs remain gating.
+
+- actuator-catalog.browser.test.cjs
+- actuator-hardware.browser.test.cjs
+- atlas-18l.browser.test.cjs
+- cable-bend-insertion.browser.test.cjs
+- cable-routing.browser.test.cjs
+- caption-position.browser.test.cjs
+- connection-model.browser.test.cjs
+- display-controls.browser.test.cjs
+- doorbell-edit-isolation.browser.test.cjs
+- dwg-import.browser.test.cjs
+- electrical-panel.browser.test.cjs
+- equipment-menu.browser.test.cjs
+- equipment-ports.browser.test.cjs
+- field-devices.browser.test.cjs
+- hotel-svg.browser.test.cjs
+- installation-direction.browser.test.cjs
+- keyboard-hold.browser.test.cjs
+- lighting-display-modes.browser.test.cjs
+- mode-style-names.browser.test.cjs
+- origin-multiselection.browser.test.cjs
+- palette-caption-footprint.browser.test.cjs
+- pdf-import-autosave.browser.test.cjs
+- pdf-import.browser.test.cjs
+- power-supply-fan-coil.browser.test.cjs
+- power-switch-azin.browser.test.cjs
+- power-terminal.browser.test.cjs
+- product-detail.browser.test.cjs
+- property-size-precision.browser.test.cjs
+- recovery-menu-archive.browser.test.cjs
+- request-8r.browser.test.cjs
+- request-azin.browser.test.cjs
+- request-switches.browser.test.cjs
+- rotation-and-cable-mode.browser.test.cjs
+- shape-properties-placement.browser.test.cjs
+- socket-combination-ports.browser.test.cjs
+- supplied-service-icons.browser.test.cjs
+- svg-engine.browser.test.cjs
+- thermostat-azin-integer-rotation.browser.test.cjs
+- thermostat-display-modes.browser.test.cjs
+- thermostats.browser.test.cjs

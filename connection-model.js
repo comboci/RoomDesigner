@@ -62,8 +62,8 @@
   // Legacy callers may supply an inherited model marker for an active copy.
   const current=d.connectionModel===version||(inheritedCurrent&&d.connectionModel==null);
   if(!current){
-   for(const v of d.devices)v.ports=global.RoomEquipment.isArchitecture(v)||global.RoomEquipment.definitionFor(v)?[]:(v.category==='loads'?(consumers().find(t=>t.kind===v.kind)?.ports||loadPorts()):equipmentPorts()).map((p,i)=>({...p,id:v.id+'-connection-'+i}));
-   d.cables=[];
+   // Preserve saved endpoint IDs and cables; initialize only missing port arrays.
+   for(const v of d.devices)if(!Array.isArray(v.ports))v.ports=[];
   }
   d.connectionModel=version;
   normalizeDocumentTypes(d,false);ensureRelayPorts(d);upgradeFieldDevices(d);
