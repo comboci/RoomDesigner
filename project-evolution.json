@@ -2523,6 +2523,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 14–17 and 20 source commits recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 four contract follow-up commits recorded"
     }
   ],
   "records": [
@@ -11854,7 +11859,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "eef0ef0dcb95782fbe48709df973794610ab27b5"
     },
     {
       "id": "RD-CI-FIX-07-16",
@@ -11866,10 +11872,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "8L-P-NE lookup fails; verify code mapping",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11879,7 +11885,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "8e1499ae12bca08a156a06e3352dcb73d5c80031",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "8b32171e7a52d57025a1e6baea2dcdccdb2a4cd1"
     },
     {
       "id": "RD-CI-FIX-07-17",
@@ -11904,7 +11911,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "643ea8891754a45f101cd7067cec8370fd4ee481"
     },
     {
       "id": "RD-CI-FIX-07-18",
@@ -11975,7 +11983,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "d21ee2f6710fa3cdd4125957cb7a951ad61fba80"
     },
     {
       "id": "RD-CI-FIX-07-21",
@@ -15219,6 +15228,34 @@
       "status": "open",
       "decision": "resetCatalog preserves legacy loads; exact retained kinds, updated selectors and counts; terminal port index and relay counts require further verification.",
       "evidence": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "open",
+      "decision": "Hidden unsupported controls and code swatch checks added; real geometry assertions retained but not independently verified.",
+      "evidence": "eef0ef0dcb95782fbe48709df973794610ab27b5"
+    },
+    {
+      "id": "RD-CI-FIX-07-16-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-16",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Iconic fixed frame policy and automatic outline with background off; code-mode thickness persistence asserted.",
+      "evidence": "8b32171e7a52d57025a1e6baea2dcdccdb2a4cd1"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "open",
+      "decision": "Fixed iconic width asserted; editable frame footprint scenario moved to code mode. Iconic footprint equivalence remains unverified.",
+      "evidence": "643ea8891754a45f101cd7067cec8370fd4ee481"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "open",
+      "decision": "Power and relay connections resolve by type/id instead of stale ordinal; relay migration counts and enabled definitions still require reconciliation.",
+      "evidence": "d21ee2f6710fa3cdd4125957cb7a951ad61fba80"
     }
   ],
   "deferred_scope": [
@@ -17712,6 +17749,18 @@
         "RD-CI-FIX-07-20"
       ],
       "description": "Five test source corrections; four require follow-up",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-16",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Mode control, frame and endpoint contract follow-up; unresolved coverage retained open",
       "verification": "No build/runtime/CI"
     }
   ],
