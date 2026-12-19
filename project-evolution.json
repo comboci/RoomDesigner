@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V476",
-    "project_evolution_version": "V476",
+    "software_version": "V486",
+    "project_evolution_version": "V486",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -99,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V485",
+  "current_source_release": "V486",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2404,6 +2404,18 @@
       "date": "2026-12-19",
       "summary": "Final electrical source audit",
       "evidence": "audit/rd-09-final-v485-2026-12-19.md"
+    },
+    {
+      "version": "V478",
+      "date": "2026-12-19",
+      "summary": "Restore workspaces with archived SVG assets in a fresh browser without a preinstalled local registry.",
+      "evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "Integrate electrical handoffs and archived SVG recovery",
+      "evidence": "audit/rd-merge-v486-2026-12-19.md"
     }
   ],
   "records": [
@@ -11184,6 +11196,29 @@
       "implementation_status": "SOURCE_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/rd-09-final-v485-2026-12-19.md"
+    },
+    {
+      "id": "RD-DR-HOTEL-501-SVG",
+      "record_type": "NATIVE_RECOVERY_AUDIT",
+      "module": "Workspace Disaster Recovery",
+      "source": "RD-DEEP-AUDIT-500-01 full simulation addendum, independent synthetic browser scenario",
+      "source_actor": "Reza",
+      "recorded_by": "مخته",
+      "created_at": "2026-12-19",
+      "target_version": "V478",
+      "status": "SOURCE_FIXED_CHROMIUM_SCOPED_PASS_FULL_ACCEPTANCE_PENDING",
+      "user_statement": "ذخیره، بازگشایی، Import و Export واقعی؛ شبیه‌سازی پروژه‌های اتاق، سوئیت، طبقه و هتل.",
+      "assistant_interpretation": "Recover a working set of three floor drawings exported by V477 in a clean browser profile, without treating it as a new hotel hierarchy.",
+      "implementation_status": "ARCHIVED_SVG_REGISTRY_USED_DURING_SAFE_PREFLIGHT",
+      "runtime_status": "ISOLATED_NATIVE_CHROMIUM_SCOPED_PASS",
+      "verification_evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    },
+    {
+      "id": "RD-MERGE-V486",
+      "record_type": "USER_REQUIREMENT",
+      "user_statement": "تداخل رو رفع کن و اجراش کن. و مرج انجام بده",
+      "status": "SOURCE_INTEGRATED_RUNTIME_PENDING",
+      "target_version": "V486"
     }
   ],
   "analyses": [
@@ -13751,6 +13786,25 @@
         "Cross-catalog active artwork fidelity and physical ratings unverified"
       ],
       "evidence": "audit/rd-09-final-v485-2026-12-19.md"
+    },
+    {
+      "id": "RD-DR-HOTEL-501-SVG-ANALYSIS",
+      "record_id": "RD-DR-HOTEL-501-SVG",
+      "created_at": "2026-12-19",
+      "module": "Disaster Recovery",
+      "baseline_commit": "045d258594dbc30509bc87be8031603b00c88220",
+      "problem": "V477 rejected a self-exported workspace with a present portable SVG because preflight looked at the receiving browser’s drafts instead of the archived registry.",
+      "decision": "Use the archive’s already validated registry as the detached preflight context; preserve existing format, SVG validation, safeguards and transaction.",
+      "remaining_risks": [
+        "Native hierarchy, cable endpoints, physical platform, full audit and owner acceptance not established."
+      ],
+      "evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    },
+    {
+      "id": "RD-MERGE-V486-ANALYSIS",
+      "record_id": "RD-MERGE-V486",
+      "decision": "Preserve both branches and archived SVG preflight; align release metadata.",
+      "evidence": "audit/rd-merge-v486-2026-12-19.md"
     }
   ],
   "deferred_scope": [
@@ -16021,76 +16075,100 @@
       ],
       "description": "Version metadata and regression expectations",
       "verification": "audit/rd-09-final-v485-2026-12-19.md"
+    },
+    {
+      "version": "V478",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-DR-HOTEL-501-SVG"
+      ],
+      "description": "Use archived SVG context for workspace import validation; existing sanitizer, storage transaction and ordinary NRD flow unchanged.",
+      "verification": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-MERGE-V486"
+      ],
+      "description": "Integrate both source lines",
+      "verification": "audit/rd-merge-v486-2026-12-19.md"
     }
   ],
   "current_release_gate": {
-    "release": "V485",
-    "source_status": "PARTIAL_FINAL_AUDIT",
-    "runtime_status": "CI_BLOCKED; USER_ACCEPTANCE_PENDING",
-    "audit": "audit/rd-09-final-v485-2026-12-19.md",
+    "release": "V486",
+    "source_status": "MERGE_CANDIDATE",
+    "runtime_status": "FULL_BROWSER_CI_AND_USER_ACCEPTANCE_PENDING",
+    "audit": "audit/rd-merge-v486-2026-12-19.md",
     "prior_release_gate": {
-      "release": "V484",
-      "source_status": "RD08_SOURCE_IMPLEMENTED_WITH_LIMITATIONS",
-      "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-      "audit": "audit/rd-08-export-v484-2026-12-19.md",
+      "release": "V485",
+      "source_status": "PARTIAL_FINAL_AUDIT",
+      "runtime_status": "CI_BLOCKED; USER_ACCEPTANCE_PENDING",
+      "audit": "audit/rd-09-final-v485-2026-12-19.md",
       "prior_release_gate": {
-        "release": "V483",
-        "source_status": "RD07_SOURCE_IMPLEMENTED",
+        "release": "V484",
+        "source_status": "RD08_SOURCE_IMPLEMENTED_WITH_LIMITATIONS",
         "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-        "audit": "audit/rd-07-compatibility-v483-2026-12-19.md",
+        "audit": "audit/rd-08-export-v484-2026-12-19.md",
         "prior_release_gate": {
-          "release": "V482",
-          "source_status": "RD06_SOURCE_IMPLEMENTED",
+          "release": "V483",
+          "source_status": "RD07_SOURCE_IMPLEMENTED",
           "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-          "audit": "audit/rd-06-panel-v482-2026-12-19.md",
+          "audit": "audit/rd-07-compatibility-v483-2026-12-19.md",
           "prior_release_gate": {
-            "release": "V481",
-            "source_status": "RD05_SOURCE_IMPLEMENTED",
+            "release": "V482",
+            "source_status": "RD06_SOURCE_IMPLEMENTED",
             "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-            "audit": "audit/rd-05-ac4ch-v481-2026-12-19.md",
+            "audit": "audit/rd-06-panel-v482-2026-12-19.md",
             "prior_release_gate": {
-              "release": "V480",
-              "source_status": "RD04_SOURCE_IMPLEMENTED",
+              "release": "V481",
+              "source_status": "RD05_SOURCE_IMPLEMENTED",
               "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-              "audit": "audit/rd-04-power-supply-v480-2026-12-19.md",
+              "audit": "audit/rd-05-ac4ch-v481-2026-12-19.md",
               "prior_release_gate": {
-                "release": "V479",
-                "source_status": "RD03_SOURCE_IMPLEMENTED_STAGED",
-                "runtime_status": "NOT_RUN; CI_DEFERRED",
-                "audit": "audit/rd-03-network-riser-v479-2026-12-19.md",
+                "release": "V480",
+                "source_status": "RD04_SOURCE_IMPLEMENTED",
+                "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
+                "audit": "audit/rd-04-power-supply-v480-2026-12-19.md",
                 "prior_release_gate": {
-                  "release": "V478",
-                  "source_status": "RD02_SOURCE_IMPLEMENTED_STAGED",
-                  "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
-                  "audit": "audit/rd-02-television-port-v478-2026-12-19.md",
+                  "release": "V479",
+                  "source_status": "RD03_SOURCE_IMPLEMENTED_STAGED",
+                  "runtime_status": "NOT_RUN; CI_DEFERRED",
+                  "audit": "audit/rd-03-network-riser-v479-2026-12-19.md",
                   "prior_release_gate": {
-                    "release": "V477",
-                    "source_status": "SOCKET_TELEPHONE_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
-                    "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; PHYSICAL_JACK_ORDER_UNCONFIRMED; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
-                    "audit": "audit/socket-ports-and-corel-v477-2026-12-17.md",
+                    "release": "V478",
+                    "source_status": "RD02_SOURCE_IMPLEMENTED_STAGED",
+                    "runtime_status": "NOT_RUN; CI_DEFERRED; USER_ACCEPTANCE_PENDING",
+                    "audit": "audit/rd-02-television-port-v478-2026-12-19.md",
                     "prior_release_gate": {
-                      "release": "V476",
-                      "source_status": "NEW_PANEL_PORTS_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
-                      "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
-                      "audit": "audit/new-panels-ports-v476-2026-12-17.md",
+                      "release": "V477",
+                      "source_status": "SOCKET_TELEPHONE_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
+                      "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; PHYSICAL_JACK_ORDER_UNCONFIRMED; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
+                      "audit": "audit/socket-ports-and-corel-v477-2026-12-17.md",
                       "prior_release_gate": {
-                        "release": "V475",
-                        "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
-                        "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-                        "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+                        "release": "V476",
+                        "source_status": "NEW_PANEL_PORTS_IMPLEMENTED_SCOPED_NODE_AND_BROWSER_PASS",
+                        "runtime_status": "SCOPED_BROWSER_PASS; COREL_DRAW_NOT_RUN; USER_ACCEPTANCE_PENDING; PRIOR_STORAGE_AND_FULL_AUDIT_OPEN",
+                        "audit": "audit/new-panels-ports-v476-2026-12-17.md",
                         "prior_release_gate": {
-                          "release": "V474",
-                          "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
+                          "release": "V475",
+                          "source_status": "FOCUSED_V475_MAINTENANCE_SOURCE_MITIGATIONS_TESTS_NOT_RUN_STAGE4_OPEN",
                           "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-                          "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+                          "audit": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
                           "prior_release_gate": {
-                            "release": "V472",
-                            "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+                            "release": "V474",
+                            "source_status": "FOCUSED_RECOVERY_SOURCE_MITIGATIONS_STATIC_SYNTAX_PARSED_TESTS_NOT_RUN",
                             "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
-                            "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
-                            "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
-                          },
-                          "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+                            "audit": "audit/professional-audit/rd-aud-04r-v474-workspace-capacity-rollback-2026-12-13.md",
+                            "prior_release_gate": {
+                              "release": "V472",
+                              "source_status": "NARROW_REOPEN_FIX_SCOPED_EXECUTION",
+                              "runtime_status": "FULL_RUNTIME_PENDING; RD_AUD_03_RUNTIME_PENDING; RD_AUD_04_OPEN; CAPACITY_RESOLUTION_OPEN; FULL_SOURCE_AUDIT_OPEN",
+                              "audit": "audit/professional-audit/rd-aud-v472-reopen-and-cad-qa-2026-12-13.md",
+                              "prior_storage_audit": "audit/professional-audit/rd-aud-04q-v470-maintenance-recovery-capacity-2026-12-12.md"
+                            },
+                            "prior_v473_qa": "audit/professional-audit/rd-aud-v473-legacy-nrd-recovery-2026-12-13.md"
+                          }
                         }
                       }
                     }

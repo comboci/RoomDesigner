@@ -1,6 +1,6 @@
 # RoomDesigner
 
-V485 (2026-12-19): final electrical handoff source audit; [report](audit/rd-09-final-v485-2026-12-19.md).
+V486 (2026-12-19): final electrical handoff source audit; [report](audit/rd-09-final-v485-2026-12-19.md).
 
 V484 (2026-12-19): ممیزی خروجی‌ها؛ [گزارش](audit/rd-08-export-v484-2026-12-19.md).
 
@@ -74,7 +74,7 @@ V386-R (2026-11-20): Corrected bootstrap selection in 87 browser regression scri
 
 V385-R (2026-11-20): Correct local preview dependency allowlist and add an isolated HTTP regression test. The four previously blocked JavaScript files are now allowed; directory traversal protection is preserved. Test execution and browser/device acceptance remain pending.
 
-Current source release: **V485** (runtime acceptance pending user).
+Current source release: **V486** (runtime acceptance pending user).
 
 V272: [physical connections, equipment and field devices](./CONNECTION-MODEL.md).
 

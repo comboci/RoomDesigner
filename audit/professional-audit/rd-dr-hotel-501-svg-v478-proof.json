@@ -1,0 +1,49 @@
+{
+  "actualChromium": "159.0.8154.112",
+  "actualProductVersion": "V478",
+  "sourceSha": "36d8cb3d27d79c1e602a5ed3c7365401d044fc6d",
+  "candidateIndexSha256": "6ef79df73a3dafb87dcd0d2e99ff593392a2b5bb5f68c971b2806ecf0602943d",
+  "restoredUnmodifiedBaselineArchive": true,
+  "seedReused": 501,
+  "drawings": 3,
+  "roomOutlines": 12,
+  "devices": 24,
+  "distinctSavedRevisionsAndIds": true,
+  "freshProfileWorkspaceRestoreAndActiveDrawing": true,
+  "preRestoreBackupVerifiedBeforeConfirm": "7717947a5010e0fcdaf1d655e07410ecdd805c9e43d0fdf6607aa4345465308a",
+  "workspaceSha256": "129897a6df0b797c8075bae3f56d5f6be02051839d8ba8042bc4c1102fd0c088",
+  "operations": [
+    "native NRD import",
+    "Save Local Projects revision",
+    "native NRD import",
+    "Save Local Projects revision",
+    "native NRD import",
+    "Save Local Projects revision",
+    "switch saved drawing",
+    "switch saved drawing",
+    "switch saved drawing",
+    "switch saved drawing",
+    "workspace export",
+    "workspace restore native file input",
+    "reopen restored drawing",
+    "reopen restored drawing",
+    "reopen restored drawing"
+  ],
+  "screenshots": [
+    {
+      "file": "workspace-501-source-local-projects.png",
+      "sha256": "65e5b3218461fc8c47faf126811588846e2bd529ae4b55bc42b06ba4651e5082"
+    },
+    {
+      "file": "workspace-501-restored-project-list.png",
+      "sha256": "53e59ddda8e787e748b976b2c79052da897b1b05457104a3b997c55452ad91e5"
+    },
+    {
+      "file": "workspace-501-restored-floor-two.png",
+      "sha256": "f57db871b59f1bcbd31aecfafbd89f60be16cff865285e5c2a790541af8382ca"
+    }
+  ],
+  "nativeHotelHierarchy": "NOT_RUN",
+  "wiring": "NOT_RUN",
+  "fullReleaseGate": "OPEN"
+}
