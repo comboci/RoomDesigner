@@ -14,8 +14,8 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
 
   page.on('dialog',d=>d.accept());
   await page.evaluate(()=>{
-   const t=navigationAudit.catalog.find(t=>t.code==='1L');const devices=Array.from({length:120},(_,i)=>({...structuredClone(t),id:'d'+i,x:80+(i%12)*170,y:80+Math.floor(i/12)*130,w:120,h:85,ports:t.ports.map(p=>({...p,id:'p'+i}))}));
-   navigationAudit.reset({schema:'room-designer/v0.3',id:'hold-test',name:'Hold test',connectionModel:RoomConnections.version,devices,cables:[{id:'wire',a:{dev:'d0',port:'p0'},b:{dev:'d1',port:'p1'},type:'rs485_power',routeMode:'direct',name:'Bus'}],walls:[],layers:[{id:'main',visible:true}],activeLayer:'main'});navigationAudit.single={kind:'device',id:'d0'};navigationAudit.render();nudgeMetrics.length=0;
+   const t=navigationAudit.catalog.find(t=>t.code==='1L-NE');const devices=Array.from({length:120},(_,i)=>({...structuredClone(t),id:'d'+i,x:80+(i%12)*170,y:80+Math.floor(i/12)*130,w:120,h:85,portsVisible:true,ports:[{id:'p'+i,name:'BUS',type:'rs485',side:'right'}]}));
+   navigationAudit.reset({schema:'room-designer/v0.3',id:'hold-test',name:'Hold test',connectionModel:RoomConnections.version,devices,cables:[{id:'wire',a:{dev:'d0',port:'p0'},b:{dev:'d1',port:'p1'},type:'rs485',cableGeometryVersion:1,waypoints:[],name:'Bus'}],walls:[],layers:[{id:'main',visible:true}],activeLayer:'main'});navigationAudit.single={kind:'device',id:'d0'};navigationAudit.render();nudgeMetrics.length=0;
   });
   const before=await page.evaluate(()=>({x:navigationAudit.doc.devices[0].x,history:navigationAudit.history.length}));
   await page.keyboard.down('ArrowRight');
