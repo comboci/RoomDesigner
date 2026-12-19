@@ -2513,6 +2513,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07-10 source correction completed; runtime pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 11–13 source follow-up committed; runtime pending"
     }
   ],
   "records": [
@@ -11728,10 +11733,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "backup keys retained; verify retention policy and exact bytes",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11741,7 +11746,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
-      "coverage_commit": "0bec9ba11feae20e7984767fd9844d01ee435f31"
+      "coverage_commit": "4b450144c12d3bccd39bbddff629045d18383d75",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-12",
@@ -11753,10 +11759,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "legacy code lookup returns no device; map approved variants",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11765,8 +11771,9 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "coverage_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
-      "source_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e"
+      "coverage_commit": "9f1bffe9a1e99069b4fc6f04b8c87bec749b1659",
+      "source_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-13",
@@ -11778,10 +11785,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "8R tile count 2 vs 3; verify variant contract",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11790,8 +11797,9 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "coverage_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
-      "source_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1"
+      "coverage_commit": "c4b65f6c74ce410d59bdf6389972fc4142f069f6",
+      "source_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-14",
@@ -15140,6 +15148,27 @@
       "status": "source_implemented_runtime_pending",
       "decision": "Metadata persistence, mobile image/name/plus geometry at 320/390, retired backup-key denial, recovery-only legacy document and exact archived bytes assertions added. Retired export UI replaced by absence/preservation checks; current recovery export not independently covered in this file. Runtime and fixture compatibility pending final CI.",
       "evidence": "ee5ba7d8131202d2c80118f1190e02a699b21af2"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-11",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Field-device palette/mobile selectors and named DI endpoints updated; previous archive assertions retained.",
+      "evidence": "4b450144c12d3bccd39bbddff629045d18383d75"
+    },
+    {
+      "id": "RD-CI-FIX-07-12-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-12",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Current real artwork and asset identity checked separately from historical inline cropping; manifest parity retained.",
+      "evidence": "9f1bffe9a1e99069b4fc6f04b8c87bec749b1659"
+    },
+    {
+      "id": "RD-CI-FIX-07-13-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-13",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Stable object/catalog identity and bidirectional mounting code/asset/geometry assertions; reload and legacy migration retained. Exact display-name equality replaced by nonempty name; name preservation not independently established.",
+      "evidence": "c4b65f6c74ce410d59bdf6389972fc4142f069f6"
     }
   ],
   "deferred_scope": [
@@ -17610,6 +17639,17 @@
       ],
       "description": "Metadata, mobile geometry and recovery preservation assertions",
       "verification": "Static edits only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-11",
+        "RD-CI-FIX-07-12",
+        "RD-CI-FIX-07-13"
+      ],
+      "description": "Field devices, SVG and mounting test follow-up",
+      "verification": "No build/runtime/CI"
     }
   ],
   "current_release_gate": {
