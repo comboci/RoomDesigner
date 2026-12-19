@@ -2434,6 +2434,12 @@
       "date": "2026-12-19",
       "summary": "FIX-02 AC4CH fixture source correction; no application release",
       "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-06 test dependency and lockfile correction",
+      "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
     }
   ],
   "records": [
@@ -11339,14 +11345,15 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "Both PDF suites fail Cannot find module pdf-lib; package.json devDependencies omit it. Inspect lock and imports; add compatible pinned dependency and synchronized lock during implementation.",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
-      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "implementation_status": "DEV_DEPENDENCY_AND_LOCKFILE_UPDATED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 7f0d082f0616f642512fcb2efe71da7dfd23a3ca",
       "root_cause_status": "CONFIRMED_MISSING_DEPENDENCY",
-      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions."
+      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions.",
+      "source_commit": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
     },
     {
       "id": "RD-CI-FIX-07",
@@ -14057,6 +14064,14 @@
       "decision": "Explicitly require AC4CH, verify four bottom DO relay IDs and two top DI sensor IDs, include six-port visibility checks and exact instantiated type counts. Preserve catalog and existing unrelated assertions.",
       "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331",
       "remaining_risks": "Browser execution and subsequent assertions unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-06-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-06",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Pin pdf-lib 1.17.1 and four transitive packages in lock v3; atomic commit. Existing dependencies preserved.",
+      "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca",
+      "remaining_risks": "Registry DNS unavailable; lock metadata copied from public involvex/webpeel package-lock.json; npm ci and PDF tests not executed."
     }
   ],
   "deferred_scope": [
@@ -16379,6 +16394,15 @@
       ],
       "description": "Align AC4CH tests with approved RD-05 six-port contract",
       "verification": "Static only; no tests/build/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-06"
+      ],
+      "description": "Add pinned PDF test dependency",
+      "verification": "Static only; no install/build/tests/CI"
     }
   ],
   "current_release_gate": {
