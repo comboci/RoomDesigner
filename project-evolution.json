@@ -2428,6 +2428,12 @@
       "date": "2026-12-19",
       "summary": "FIX-01 test fixture source correction; no application release",
       "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-02 AC4CH fixture source correction; no application release",
+      "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331"
     }
   ],
   "records": [
@@ -11260,14 +11266,15 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "RD-05 V481 audit explicitly confirms 4 DO bottom + 2 DI top. Pre-NR catalog already has six. equipment-ports test fallback expects one. Update explicit fixture to six with type/side/IDs checks; preserve catalog.",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
-      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; static source correction f8afba5940b7915bf15d2e4b2e82bec9f4385331",
       "root_cause_status": "CONFIRMED_PRE_NR_STALE_EXPECTATION",
-      "acceptance": "Six correct ports, stable IDs, no invented bus."
+      "acceptance": "Six correct ports, stable IDs, no invented bus.",
+      "source_commit": "f8afba5940b7915bf15d2e4b2e82bec9f4385331"
     },
     {
       "id": "RD-CI-FIX-03",
@@ -14042,6 +14049,14 @@
       "decision": "Reuse existing Acorn AST extractFunction helper; replace only obsolete string slicing; all assertions and mocks unchanged.",
       "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad",
       "remaining_risks": "Actual test pass unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-02-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-02",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Explicitly require AC4CH, verify four bottom DO relay IDs and two top DI sensor IDs, include six-port visibility checks and exact instantiated type counts. Preserve catalog and existing unrelated assertions.",
+      "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331",
+      "remaining_risks": "Browser execution and subsequent assertions unverified until final CI."
     }
   ],
   "deferred_scope": [
@@ -16354,6 +16369,15 @@
         "RD-CI-FIX-01"
       ],
       "description": "Correct recovery fixture function extraction",
+      "verification": "Static only; no tests/build/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-02"
+      ],
+      "description": "Align AC4CH tests with approved RD-05 six-port contract",
       "verification": "Static only; no tests/build/CI"
     }
   ],
