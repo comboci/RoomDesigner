@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 26,
+  "version": 27,
   "symbols": [
     {
       "id": "single_bed",
@@ -2123,11 +2123,11 @@
       "name": "تابلو برق - تصویر واقعی",
       "category": "equipment",
       "filePath": "assets/svg/equipment/electrical-panel-real.svg",
-      "viewBox": "0 0 916 1217",
+      "viewBox": "0 0 90 120",
       "defaultWidth": 60,
       "defaultHeight": 79.71615720524018,
       "preserveAspectRatio": "xMidYMid meet",
-      "version": 1,
+      "version": 2,
       "assignedEquipmentTypes": []
     },
     {
@@ -2139,7 +2139,7 @@
       "defaultWidth": 60,
       "defaultHeight": 80,
       "preserveAspectRatio": "xMidYMid meet",
-      "version": 1,
+      "version": 2,
       "assignedEquipmentTypes": []
     },
     {
