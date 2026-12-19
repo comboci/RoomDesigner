@@ -11,7 +11,7 @@ test('autosave fails closed without mirror writes',()=>{const h=harness('{broken
 test('blocked SVG migration and explicit backup confirmation',()=>{assert.match(html,/if\(recoveryJournalPending\(\)\|\|recoveryWritesBlocked\|\|safeStorage\.crossStoreWriteBlocked\|\|rdLastBlocked/);assert.match(html,/if\(!saveAuto\(true\)\)/);assert.match(html,/if\(!rdLastBackupConfirmed\)/);assert.match(html,/meta\.checksum!==mirrorChecksum\(raw\)/)});
 
 test('legacy saved product detail positions without enabled are valid; malformed enabled stays invalid',()=>{
- const fn=html.slice(html.indexOf('function validateRoomDocument(d){'),html.indexOf('function prepareRoomImport(input){'));
+ const fn=extractFunction('validateRoomDocument');
  assert.ok(fn.includes("v.detailView.enabled!=null&&typeof v.detailView.enabled!=='boolean'"));
  const LightingModel={isSwitch:v=>['doorbell','power-switch'].includes(v.kind),configuration:v=>({lightingModel:v.lightingModel,orientation:v.orientation}),modelsFor:v=>[{id:v.lightingModel}],modes:['code'],counts:[3],isIcon:()=>true};
  const RoomEquipment={typeFor:()=>({fields:[]}),definitionFor:()=>({}),installationDirectionsFor:()=>[],orientationsFor:v=>[{id:v.orientation}],familyFor:()=>({controlCount:3})};
