@@ -5260,6 +5260,72 @@
       "physicalDimensionsStatus": "UNCONFIRMED",
       "partNumber": "9R-AL-L",
       "referenceStatus": "PENDING_REFERENCE"
+    },
+    {
+      "catalogId": "power-supply",
+      "kind": "actuator-hardware",
+      "typeId": "actuator-hardware",
+      "subtypeId": "power-supply",
+      "name": "منبع تغذیه",
+      "category": "equipment",
+      "w": 96,
+      "h": 128,
+      "ports": [
+        {
+          "id": "power",
+          "name": "Power",
+          "type": "power",
+          "side": "top",
+          "enabled": false
+        }
+      ],
+      "gangCount": 0,
+      "gangIcons": [],
+      "gangIconColors": [],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#45515a",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "real",
+      "code": "POWER-SUPPLY",
+      "partNumber": "POWER-SUPPLY",
+      "lightingModel": "standard",
+      "orientation": "portrait",
+      "realAssetCropped": true,
+      "iconLayout": {
+        "width": 300,
+        "height": 400,
+        "iconSize": 20,
+        "centers": []
+      },
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 96,
+          "h": 128
+        },
+        "real": {
+          "w": 96,
+          "h": 128
+        }
+      },
+      "variants": [
+        {
+          "modelId": "standard",
+          "realAssetId": "nsp-power-supply",
+          "fixedArtworkAssetId": "nsp-power-supply",
+          "orientationIds": [
+            "portrait"
+          ],
+          "realAspectRatio": 0.75,
+          "fields": {}
+        }
+      ],
+      "iconicBackgroundColor": "#45515a",
+      "physicalDimensionsStatus": "UNCONFIRMED"
     }
   ],
   "schemaVersion": 2,
@@ -5646,6 +5712,11 @@
         {
           "id": "power-terminal",
           "name": "پاور ترمینال",
+          "controlCount": 0
+        },
+        {
+          "id": "power-supply",
+          "name": "منبع تغذیه",
           "controlCount": 0
         }
       ]
