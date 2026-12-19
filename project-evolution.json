@@ -2498,6 +2498,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07-10 partial migration assertion correction"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 partial migration assertion correction"
     }
   ],
   "records": [
@@ -11688,14 +11693,14 @@
       "assistant_interpretation": "old device retained; verify profiles, archives, shortcuts and cable endpoints",
       "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "CONFIRMED_STALE_DESTRUCTIVE_MIGRATION_EXPECTATION",
+      "root_cause_status": "CONFIRMED_STALE_MIGRATION_EXPECTATIONS",
       "verification_evidence": {
         "baseline": "PASS: preview proposals, confirmed native conversion, exact remaining geometry, bounds, grouping, undo/redo, reload, unit invalidation, unconfirmed retention, palette objects, Ctrl+Alt+N / Ctrl+O, Persian keys, modal guards.\n{\"name\":\"mixed-model-paper\",\"n\":2,\"bounds\":[6000,3200],\"positions\":null,\"outN\":2,\"outBounds\":[6000,3200],\"sameLines\":true,\"warning\":\"آیتم‌های پشتیبانی‌نشده/حذف‌شده: شیت چاپ (Paper Space) (۲)\",\"errs\":[]}\n{\"name\":\"scaled-array\",\"n\":4,\"bounds\":[150,120],\"positions\":[[-50,-300,-50,-320],[-50,-200,-50,-220],[100,-300,100,-320],[100,-200,100,-220]],\"outN\":4,\"outBounds\":[150,120],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\n{\"name\":\"mixed-case\",\"n\":2,\"bounds\":[1500,200],\"positions\":null,\"outN\":2,\"outBounds\":[1500,200],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\nPASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/equipment-menu.browser.test.cjs:14:155 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "PASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'old',\n    'bed'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/equipment-menu.browser.test.cjs:14:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
-        "source_commit": null
+        "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "source_commit": "aa633d196ac7ce294f36cdd18d4849636c0f5068"
+      "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
     },
     {
       "id": "RD-CI-FIX-07-11",
@@ -15098,6 +15103,13 @@
       "status": "open",
       "decision": "Exact retained active/profile wire endpoints, revision and shortcut assertions committed. Remaining desktop/mobile palette, metadata and recovery scenarios require correction.",
       "evidence": "aa633d196ac7ce294f36cdd18d4849636c0f5068"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-MIGRATION",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "open",
+      "decision": "Exact preserved document/profile cable endpoints, wall, revision and shortcut identities asserted. Remaining palette, metadata, import and recovery UI assertions pending.",
+      "evidence": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
     }
   ],
   "deferred_scope": [
@@ -17540,6 +17552,15 @@
         "RD-CI-FIX-07-10"
       ],
       "description": "Preservation assertions updated; remaining coverage open",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Preservation assertions corrected; remaining coverage pending",
       "verification": "Static only; no build/runtime/CI"
     }
   ],
