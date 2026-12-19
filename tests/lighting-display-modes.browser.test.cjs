@@ -23,8 +23,8 @@ for(const n of [1,2,3,4,6,8]){
  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="real"]').check();
  for(const [w,h] of [[180,35],[35,180]]){
   await root.locator('[data-desk-prop="w"]').fill(String(w));await root.locator('[data-desk-prop="h"]').fill(String(h));
-  const rendered=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),image=document.querySelector('g[data-kind="device"][data-id="'+d.id+'"] image');return {w:Number(image.getAttribute('width')),h:Number(image.getAttribute('height')),aspect:image.getAttribute('preserveAspectRatio'),inner:decodeURIComponent(image.getAttribute('href').split(',')[1])}});
-  assert.ok(Math.abs(rendered.w-w)<1e-8);assert.ok(Math.abs(rendered.h-h)<1e-8);assert.equal(rendered.aspect,'none');assert.ok(rendered.inner.includes('preserveAspectRatio="none"'));
+  const rendered=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),image=document.querySelector('g[data-kind="device"][data-id="'+d.id+'"] image');return {dw:d.w,dh:d.h,ratio:RoomEquipment.variantFor(d).realAspectRatio,w:Number(image.getAttribute('width')),h:Number(image.getAttribute('height')),aspect:image.getAttribute('preserveAspectRatio'),inner:decodeURIComponent(image.getAttribute('href').split(',')[1])}});
+  assert.ok(Math.abs(rendered.dh-h)<1e-6);assert.ok(Math.abs(rendered.dw/rendered.dh-rendered.ratio)<1e-6);assert.ok(rendered.w>0&&rendered.h>0&&rendered.w<=rendered.dw+1e-6&&rendered.h<=rendered.dh+1e-6);assert.ok(Math.abs(rendered.w-rendered.dw)<1e-6||Math.abs(rendered.h-rendered.dh)<1e-6);assert.equal(rendered.aspect,'xMidYMid meet');assert.ok(!rendered.inner.includes('preserveAspectRatio="none"'));
  }
 
  for(const key of ['backgroundColor','borderColor','borderVisible','backgroundVisible','showCode','codeColor'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isDisabled(),true);for(const key of ['borderVisible','backgroundVisible','showCode'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isChecked(),false);for(const key of ['borderWidth','borderColor','backgroundColor','codeColor'])assert.equal(await root.locator('[data-desk-prop="'+key+'"]').isVisible(),false);
