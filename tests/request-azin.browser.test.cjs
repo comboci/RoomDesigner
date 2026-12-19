@@ -14,12 +14,12 @@ for(const n of [2,3,4,6]){
  await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='request-switch'&&t.gangCount===n)),n);
  assert.deepEqual(await root.locator('[data-desk-prop="lightingModel"] option').evaluateAll(nodes=>nodes.map(n=>n.value)),['negin','azin']);
  const iconic=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-AZ');assert.equal(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1))),iconic);
+ await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-AZ');assert.notEqual(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1))),iconic);
  assert.equal(await root.locator('[data-desk-prop="orientation"]').isDisabled(),true);assert.equal(await root.locator('[data-desk-prop="orientation"]').inputValue(),'landscape');
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');
+ await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+'real'+'"]').check();
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r-azin');const svg=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(svg.includes('#e9ca16'));const box=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);assert.ok(box[0]>290&&box[0]<310&&box[2]>430&&box[2]<460);
  await root.locator('[data-desk-prop="w"]').fill('80');await root.locator('[data-desk-prop="h"]').fill('70');
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('negin');assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return[d.w,d.h]}),[80,70]);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r'+(n===6?'-01':''));
+ await root.locator('[data-desk-prop="lightingModel"]').selectOption('negin');assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r'+(n===6?'-01':''));
  await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
 await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-AZ');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
