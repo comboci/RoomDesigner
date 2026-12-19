@@ -2538,6 +2538,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 21–25 partial source corrections recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 21–25 follow-up; RD-282 resolves terminal port count"
     }
   ],
   "records": [
@@ -12006,10 +12011,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "nine vs seven tiles; verify approved additions",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -12019,7 +12024,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "df9a14492848b3b0f52620025f15a21bfd43bd6e",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "e0fd6d08d50b7246971a155217f8c82a8902a232"
     },
     {
       "id": "RD-CI-FIX-07-22",
@@ -12031,12 +12037,12 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "POWER-TERMINAL lookup absent; verify PT identity and remaining assertions",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_RD181_BY_RD282",
       "verification_evidence": {
         "baseline": "  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-switch-azin.browser.test.cjs\nPASS: one CR3R-NE product, two installation directions and real/fixed assets, three editable persistent icons, fixed code/identity, aspect ratio and reload.\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(index>=0)\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-terminal.browser.test.cjs:15:111 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}",
         "verify": "  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-switch-azin.browser.test.cjs\nPASS: one CR3R-NE product, two installation directions and real/fixed assets, three editable persistent icons, fixed code/identity, aspect ratio and reload.\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(index>=0)\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-terminal.browser.test.cjs:15:111 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}",
@@ -12044,7 +12050,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "026f313e929770956c091ef6e7bdcd9d062fa55f",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "a994716fb4fbe90883f19e286316cd815adedc39"
     },
     {
       "id": "RD-CI-FIX-07-23",
@@ -12069,7 +12076,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "d3ad5ed83a7a612cc1559fb9cc2595c27fbfa864",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "c7f2b75cf91b6abc8a18f3ef0cc8f81768297702"
     },
     {
       "id": "RD-CI-FIX-07-24",
@@ -12094,7 +12102,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "54f1b476eded3e6bb6c3893e2072fb6928405443",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "65174b0916565e4376a079f65a008f29e6c6dc2a"
     },
     {
       "id": "RD-CI-FIX-07-25",
@@ -12119,7 +12128,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED"
+      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
+      "coverage_commit": "931d2412bd8d78758054bf4826d2304061f593d6"
     },
     {
       "id": "RD-CI-FIX-07-26",
@@ -15332,6 +15342,41 @@
       "status": "open",
       "decision": "Real aspect ratio and model-specific iconic artwork assertions updated; model selection and exact asset/crop contract pending.",
       "evidence": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c"
+    },
+    {
+      "id": "RD-CI-FIX-07-21-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-21",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Palette section coverage restored using current catalog choices; selector compatibility pending.",
+      "evidence": "e0fd6d08d50b7246971a155217f8c82a8902a232"
+    },
+    {
+      "id": "RD-CI-FIX-07-22-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-22",
+      "status": "source_implemented_runtime_pending",
+      "decision": "RD-282 explicitly supersedes RD-181: six RS485 plus one power, initially inactive. RD-281 iconic body color. Exact port IDs, sides, activation, colors, dimensions and reload IDs asserted.",
+      "evidence": "a994716fb4fbe90883f19e286316cd815adedc39"
+    },
+    {
+      "id": "RD-CI-FIX-07-23-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-23",
+      "status": "open",
+      "decision": "Mode sizes compared to current standardSize; initial fixed dimensions and precision scenario require further review.",
+      "evidence": "c7f2b75cf91b6abc8a18f3ef0cc8f81768297702"
+    },
+    {
+      "id": "RD-CI-FIX-07-24-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-24",
+      "status": "open",
+      "decision": "Almas landscape code and asset updated; independent model placement and portrait coverage still pending.",
+      "evidence": "65174b0916565e4376a079f65a008f29e6c6dc2a"
+    },
+    {
+      "id": "RD-CI-FIX-07-25-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-25",
+      "status": "open",
+      "decision": "Positive viewBox and real ratio asserted; exact crop and independent model selection still pending.",
+      "evidence": "931d2412bd8d78758054bf4826d2304061f593d6"
     }
   ],
   "deferred_scope": [
@@ -17861,6 +17906,19 @@
         "RD-CI-FIX-07-25"
       ],
       "description": "Five partial test corrections; coverage gaps retained open",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-21",
+        "RD-CI-FIX-07-22",
+        "RD-CI-FIX-07-23",
+        "RD-CI-FIX-07-24",
+        "RD-CI-FIX-07-25"
+      ],
+      "description": "Five follow-up commits; three remaining coverage gaps",
       "verification": "No build/runtime/CI"
     }
   ],
