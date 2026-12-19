@@ -2508,6 +2508,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07-10 partial palette/import update"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 source correction completed; runtime pending"
     }
   ],
   "records": [
@@ -11693,20 +11698,25 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "old device retained; verify profiles, archives, shortcuts and cable endpoints",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "CONFIRMED_STALE_MIGRATION_EXPECTATIONS",
       "verification_evidence": {
         "baseline": "PASS: preview proposals, confirmed native conversion, exact remaining geometry, bounds, grouping, undo/redo, reload, unit invalidation, unconfirmed retention, palette objects, Ctrl+Alt+N / Ctrl+O, Persian keys, modal guards.\n{\"name\":\"mixed-model-paper\",\"n\":2,\"bounds\":[6000,3200],\"positions\":null,\"outN\":2,\"outBounds\":[6000,3200],\"sameLines\":true,\"warning\":\"آیتم‌های پشتیبانی‌نشده/حذف‌شده: شیت چاپ (Paper Space) (۲)\",\"errs\":[]}\n{\"name\":\"scaled-array\",\"n\":4,\"bounds\":[150,120],\"positions\":[[-50,-300,-50,-320],[-50,-200,-50,-220],[100,-300,100,-320],[100,-200,100,-220]],\"outN\":4,\"outBounds\":[150,120],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\n{\"name\":\"mixed-case\",\"n\":2,\"bounds\":[1500,200],\"positions\":null,\"outN\":2,\"outBounds\":[1500,200],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\nPASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/equipment-menu.browser.test.cjs:14:155 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "PASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'old',\n    'bed'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/equipment-menu.browser.test.cjs:14:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
-        "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
+        "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067",
+        "followup_commits": [
+          "240a2291593ec8f53289e8a0efd233873ead3608",
+          "ee5ba7d8131202d2c80118f1190e02a699b21af2"
+        ]
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067",
-      "coverage_commit": "240a2291593ec8f53289e8a0efd233873ead3608"
+      "coverage_commit": "ee5ba7d8131202d2c80118f1190e02a699b21af2",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-11",
@@ -15123,6 +15133,13 @@
       "status": "open",
       "decision": "Desktop and mobile palette identities, placement, name editing and import assertions updated. Metadata edit coverage, mobile geometry and recovery/backup scenarios still require repair; do not mark complete.",
       "evidence": "240a2291593ec8f53289e8a0efd233873ead3608"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Metadata persistence, mobile image/name/plus geometry at 320/390, retired backup-key denial, recovery-only legacy document and exact archived bytes assertions added. Retired export UI replaced by absence/preservation checks; current recovery export not independently covered in this file. Runtime and fixture compatibility pending final CI.",
+      "evidence": "ee5ba7d8131202d2c80118f1190e02a699b21af2"
     }
   ],
   "deferred_scope": [
@@ -17584,6 +17601,15 @@
       ],
       "description": "Partial palette/import test updates; remaining coverage open",
       "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Metadata, mobile geometry and recovery preservation assertions",
+      "verification": "Static edits only; no build/runtime/CI"
     }
   ],
   "current_release_gate": {
