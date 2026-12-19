@@ -1421,7 +1421,7 @@ function deviceSvgMode(d){if(LightingModel.isSwitch(d))return 'fit';return d.svg
 const stretchArtworkCache=new Map();
 function effectiveArtwork(d){
  if(LightingModel.isSwitch(d)&&LightingModel.configuration(d).displayMode!=='real')return LightingModel.artwork(d);
- const raw=deviceArtwork(d);if(!raw||d.kind==='electrical-panel'||deviceSvgMode(d)==='center'||LightingModel.isSwitch(d)&&RoomEquipment.definitionFor(d)?.realAssetCropped===true)return raw;
+ const raw=deviceArtwork(d);if(!raw||['electrical-panel','network-rack'].includes(d.kind)||deviceSvgMode(d)==='center'||LightingModel.isSwitch(d)&&RoomEquipment.definitionFor(d)?.realAssetCropped===true)return raw;
  if(stretchArtworkCache.has(raw))return stretchArtworkCache.get(raw);
  let result=raw;
  try{
