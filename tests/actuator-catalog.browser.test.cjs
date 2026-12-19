@@ -19,7 +19,7 @@ const fs=require('fs'),path=require('path'),assert=require('node:assert/strict')
 
  }
  await page.evaluate(()=>actuatorAudit.setGlobalDisplay('ports',true));
- const relayTooltips=await page.locator('#drawing .port[fill="#D97706"]').evaluateAll(ports=>ports.map(p=>p.querySelector('title').textContent));assert.deepEqual(relayTooltips,[...Array.from({length:12},(_,i)=>'Digital Output — DO | R'+(i+1)),...Array.from({length:4},(_,i)=>'Digital Output — DO | R'+(i+1))]);await page.locator('#drawing .port[fill="#D97706"]').first().hover();
+ const relayTooltips=await page.locator('#drawing .port[aria-label^="Digital Output"]').evaluateAll(ports=>ports.map(p=>p.querySelector('title').textContent));assert.deepEqual(relayTooltips,[...Array.from({length:12},(_,i)=>'Digital Output — DO | R'+(i+1)),...Array.from({length:4},(_,i)=>'Digital Output — DO | R'+(i+1))]);await page.locator('#drawing .port[aria-label^="Digital Output"]').first().hover();
  const state=await page.evaluate(()=>({count:actuatorAudit.catalog.length,first:actuatorAudit.catalog[0].name,custom:actuatorAudit.catalog.some(t=>t.name==='Saved custom device')}));assert.ok(state.count>=65);
  await page.screenshot({path:'work/actuators-desktop.png'});
  await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.actuatorAudit);assert.equal(await page.evaluate(()=>actuatorAudit.catalog.length),state.count);
