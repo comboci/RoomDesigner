@@ -2528,6 +2528,11 @@
       "version": "V486",
       "date": "2026-12-19",
       "summary": "FIX-07 four contract follow-up commits recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 15,17,20 geometry and migration fixture corrections recorded"
     }
   ],
   "records": [
@@ -11846,10 +11851,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "catalog codes changed; verify all variant coverage",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11859,8 +11864,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
-      "coverage_commit": "eef0ef0dcb95782fbe48709df973794610ab27b5"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "9dee576cb75e7c031d0def1e0c44995ff292595c"
     },
     {
       "id": "RD-CI-FIX-07-16",
@@ -11898,10 +11903,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "borderWidth hidden; verify mode and visibility policy",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11911,8 +11916,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
-      "coverage_commit": "643ea8891754a45f101cd7067cec8370fd4ee481"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "d685dd22ce7fc4f4fb7bc5cc15a7c081aa4c5a41"
     },
     {
       "id": "RD-CI-FIX-07-18",
@@ -11970,10 +11975,10 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "four retired objects retained; validate migration policy and wiring",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
       "verification_evidence": {
@@ -11983,8 +11988,8 @@
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1",
-      "coverage_status": "FOLLOWUP_STATIC_COVERAGE_REVIEW_REQUIRED",
-      "coverage_commit": "d21ee2f6710fa3cdd4125957cb7a951ad61fba80"
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "cdf4668b511e83a698427f3e71d2e20960b877af"
     },
     {
       "id": "RD-CI-FIX-07-21",
@@ -15256,6 +15261,27 @@
       "status": "open",
       "decision": "Power and relay connections resolve by type/id instead of stale ordinal; relay migration counts and enabled definitions still require reconciliation.",
       "evidence": "d21ee2f6710fa3cdd4125957cb7a951ad61fba80"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Real mode uses locked variant aspect ratio and fit rather than stretch; proportional geometry assertions replace obsolete independent dimensions.",
+      "evidence": "9dee576cb75e7c031d0def1e0c44995ff292595c"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Iconic viewBox and stroke-inclusive footprint asserted for all three models; code-mode footprint retained.",
+      "evidence": "d685dd22ce7fc4f4fb7bc5cc15a7c081aa4c5a41"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Explicit saved active legacy ports rather than empty default templates; expected 4 and 15 active ports, preserved legacy DI IDs; optional definitions remain disabled. Browser visibility and fixture compatibility pending.",
+      "evidence": "cdf4668b511e83a698427f3e71d2e20960b877af"
     }
   ],
   "deferred_scope": [
@@ -17762,6 +17788,17 @@
       ],
       "description": "Mode control, frame and endpoint contract follow-up; unresolved coverage retained open",
       "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Real fit geometry, iconic footprint and active legacy port fixtures",
+      "verification": "Static source edits; no build/runtime/CI"
     }
   ],
   "current_release_gate": {
