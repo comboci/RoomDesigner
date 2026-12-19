@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V476",
-    "project_evolution_version": "V476",
+    "software_version": "V478",
+    "project_evolution_version": "V478",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -99,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V477",
+  "current_source_release": "V478",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2356,6 +2356,13 @@
       "date": "2026-12-17",
       "summary": "تکمیل یک پورت تلفن مستقل در پنل دوپریز/شبکه، حفظ شناسه و کابل‌های قبلی، ۷۶ آزمون مرتبط و هفت مجموعه مرورگر موفق؛ پذیرش CorelDRAW به محیط واقعی نیاز دارد.",
       "evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md"
+    }
+  ,
+    {
+      "version": "V478",
+      "date": "2026-12-19",
+      "summary": "Restore workspaces with archived SVG assets in a fresh browser without a preinstalled local registry.",
+      "evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
     }
   ],
   "records": [
@@ -11009,6 +11016,23 @@
       "user_statement": "موارد باقی مانده را انجام بده",
       "assistant_interpretation": "اجرای داخل Corel بررسی شد؛ میزبان Linux، نبود Corel/Windows/native-control، نبود connector نصب‌شده و صفحه ورودی وب فاقد editor قابل استفاده مانع اجراست. فایل DXF، مرجع PDF و معیار پذیرش آماده‌اند. نتیجه NOT_RUN باقی می‌ماند."
     }
+  ,
+    {
+      "id": "RD-DR-HOTEL-501-SVG",
+      "record_type": "NATIVE_RECOVERY_AUDIT",
+      "module": "Workspace Disaster Recovery",
+      "source": "RD-DEEP-AUDIT-500-01 full simulation addendum, independent synthetic browser scenario",
+      "source_actor": "Reza",
+      "recorded_by": "مخته",
+      "created_at": "2026-12-19",
+      "target_version": "V478",
+      "status": "SOURCE_FIXED_CHROMIUM_SCOPED_PASS_FULL_ACCEPTANCE_PENDING",
+      "user_statement": "ذخیره، بازگشایی، Import و Export واقعی؛ شبیه‌سازی پروژه‌های اتاق، سوئیت، طبقه و هتل.",
+      "assistant_interpretation": "Recover a working set of three floor drawings exported by V477 in a clean browser profile, without treating it as a new hotel hierarchy.",
+      "implementation_status": "ARCHIVED_SVG_REGISTRY_USED_DURING_SAFE_PREFLIGHT",
+      "runtime_status": "ISOLATED_NATIVE_CHROMIUM_SCOPED_PASS",
+      "verification_evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    }
   ],
   "analyses": [
     {
@@ -13490,6 +13514,20 @@
       ],
       "evidence": "audit/socket-ports-and-corel-v477-2026-12-17.md"
     }
+  ,
+    {
+      "id": "RD-DR-HOTEL-501-SVG-ANALYSIS",
+      "record_id": "RD-DR-HOTEL-501-SVG",
+      "created_at": "2026-12-19",
+      "module": "Disaster Recovery",
+      "baseline_commit": "045d258594dbc30509bc87be8031603b00c88220",
+      "problem": "V477 rejected a self-exported workspace with a present portable SVG because preflight looked at the receiving browser’s drafts instead of the archived registry.",
+      "decision": "Use the archive’s already validated registry as the detached preflight context; preserve existing format, SVG validation, safeguards and transaction.",
+      "remaining_risks": [
+        "Native hierarchy, cable endpoints, physical platform, full audit and owner acceptance not established."
+      ],
+      "evidence": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
+    }
   ],
   "deferred_scope": [
     "IIS file-backed API",
@@ -15687,6 +15725,16 @@
       ],
       "description": "پشتیبانی مستقل تلفن، تکمیل چهار پورت منطقی پنل سوکت با مدرک اصلی، حفظ مدل اتصال و شناسه‌ها، آزمون مرورگر و خروجی و ثبت مانع واقعی CorelDRAW.",
       "verification": "audit/socket-ports-and-corel-v477-2026-12-17.md"
+    }
+  ,
+    {
+      "version": "V478",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-DR-HOTEL-501-SVG"
+      ],
+      "description": "Use archived SVG context for workspace import validation; existing sanitizer, storage transaction and ordinary NRD flow unchanged.",
+      "verification": "audit/professional-audit/rd-dr-hotel-501-svg-v478.md"
     }
   ],
   "current_release_gate": {
