@@ -5326,6 +5326,107 @@
       ],
       "iconicBackgroundColor": "#45515a",
       "physicalDimensionsStatus": "UNCONFIRMED"
+    },
+    {
+      "catalogId": "actuator-4ch",
+      "kind": "actuator-hardware",
+      "typeId": "actuator-hardware",
+      "subtypeId": "4ch",
+      "name": "عملگر چهارکانال",
+      "category": "equipment",
+      "w": 120,
+      "h": 85,
+      "ports": [
+        {
+          "id": "relay-01",
+          "name": "R1",
+          "type": "do",
+          "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "relay-02",
+          "name": "R2",
+          "type": "do",
+          "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "relay-03",
+          "name": "R3",
+          "type": "do",
+          "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "relay-04",
+          "name": "R4",
+          "type": "do",
+          "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "sensor-01",
+          "name": "S1",
+          "type": "di",
+          "side": "top",
+          "enabled": false
+        },
+        {
+          "id": "sensor-02",
+          "name": "S2",
+          "type": "di",
+          "side": "top",
+          "enabled": false
+        }
+      ],
+      "gangCount": 0,
+      "gangIcons": [],
+      "gangIconColors": [],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#a5a5a7",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "real",
+      "code": "AC4CH",
+      "partNumber": "AC4CH",
+      "lightingModel": "standard",
+      "orientation": "landscape",
+      "realAssetCropped": true,
+      "iconLayout": {
+        "width": 915,
+        "height": 885,
+        "iconSize": 20,
+        "centers": []
+      },
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 120,
+          "h": 85
+        },
+        "real": {
+          "w": 120,
+          "h": 85
+        }
+      },
+      "variants": [
+        {
+          "modelId": "standard",
+          "realAssetId": "nsp-ac4ch",
+          "fixedArtworkAssetId": "nsp-ac4ch",
+          "orientationIds": [
+            "landscape"
+          ],
+          "realAspectRatio": 1.0338983050847457,
+          "fields": {}
+        }
+      ],
+      "iconicBackgroundColor": "#a5a5a7",
+      "physicalDimensionsStatus": "UNCONFIRMED"
     }
   ],
   "schemaVersion": 2,
@@ -5717,6 +5818,11 @@
         {
           "id": "power-supply",
           "name": "منبع تغذیه",
+          "controlCount": 0
+        },
+        {
+          "id": "4ch",
+          "name": "عملگر چهارکانال",
           "controlCount": 0
         }
       ]

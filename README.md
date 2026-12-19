@@ -1,5 +1,7 @@
 # RoomDesigner
 
+V481 (2026-12-19): عملگر چهارکانال؛ [گزارش](audit/rd-05-ac4ch-v481-2026-12-19.md).
+
 V480 (2026-12-19): منبع تغذیه مستقل؛ [گزارش](audit/rd-04-power-supply-v480-2026-12-19.md).
 
 V479 (2026-12-19, development source): رایزر شبکه؛ [گزارش](audit/rd-03-network-riser-v479-2026-12-19.md).
@@ -64,7 +66,7 @@ V386-R (2026-11-20): Corrected bootstrap selection in 87 browser regression scri
 
 V385-R (2026-11-20): Correct local preview dependency allowlist and add an isolated HTTP regression test. The four previously blocked JavaScript files are now allowed; directory traversal protection is preserved. Test execution and browser/device acceptance remain pending.
 
-Current source release: **V480** (runtime acceptance pending user).
+Current source release: **V481** (runtime acceptance pending user).
 
 V272: [physical connections, equipment and field devices](./CONNECTION-MODEL.md).
 

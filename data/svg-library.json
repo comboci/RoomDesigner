@@ -1,6 +1,6 @@
 {
   "schemaVersion": 1,
-  "version": 25,
+  "version": 26,
   "symbols": [
     {
       "id": "single_bed",
@@ -700,7 +700,7 @@
       "defaultWidth": 120,
       "defaultHeight": 85,
       "preserveAspectRatio": "none",
-      "version": 1,
+      "version": 2,
       "assignedEquipmentTypes": [
         "nsp-ac4ch"
       ]
