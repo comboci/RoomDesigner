@@ -2422,6 +2422,12 @@
       "date": "2026-12-19",
       "summary": "Documentation-only CI root-cause triage and FIX-01..08 queue; no shipped change",
       "evidence": "GitHub Actions 50479525208"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-01 test fixture source correction; no application release",
+      "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad"
     }
   ],
   "records": [
@@ -11235,14 +11241,15 @@
       "recorded_by": "ChatGPT",
       "created_at": "2026-12-19",
       "target_version": "V486",
-      "status": "OPEN",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "Test slices to obsolete exact signature function prepareRoomImport(input){; actual signature has destructured second parameter. indexOf=-1, slice includes startup and IIFE tail; identical extracted segment before and after NR. Replace extraction with AST function boundaries using existing acorn; preserve assertions and mocks.",
-      "implementation_status": "NOT_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
-      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; static source correction e1b122ec63c276d8f613fe0c6a2b9679bfb335ad",
       "root_cause_status": "CONFIRMED_PRE_NR_FIXTURE",
-      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation."
+      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation.",
+      "source_commit": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad"
     },
     {
       "id": "RD-CI-FIX-02",
@@ -14027,6 +14034,14 @@
       "root_cause_status": "CONFIRMED_COVERAGE_GAP",
       "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI.",
       "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-01-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-01",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Reuse existing Acorn AST extractFunction helper; replace only obsolete string slicing; all assertions and mocks unchanged.",
+      "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad",
+      "remaining_risks": "Actual test pass unverified until final CI."
     }
   ],
   "deferred_scope": [
@@ -16331,6 +16346,15 @@
       ],
       "description": "Append audit queue; no application release increment",
       "verification": "Static inspection only; unresolved causes explicitly open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-01"
+      ],
+      "description": "Correct recovery fixture function extraction",
+      "verification": "Static only; no tests/build/CI"
     }
   ],
   "current_release_gate": {
