@@ -10,17 +10,17 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 const root=page.locator('#deskProperties');assert.equal(await page.locator('#deskLeft summary').first().evaluate(n=>getComputedStyle(n,'::before').borderRightWidth),'2px');
-assert.deepEqual(await page.evaluate(()=>audit.catalog.filter(t=>t.kind==='lighting-switch').map(t=>t.code)),['1L','2L','3L','4L','6L','7L','8L']);
+assert.deepEqual(await page.evaluate(()=>[...new Set(audit.catalog.filter(t=>t.kind==='lighting-switch').map(t=>t.catalogId))].sort()),["lighting-18l","lighting-1l","lighting-2l","lighting-3l","lighting-4l","lighting-6l","lighting-7l","lighting-8l"]);
 for(const n of [1,2,3,4,6,8]){
- await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n)),n);
+ await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n&&RoomEquipment.variantFor(t)?.modelId==='negin')),n);
  assert.equal(await root.locator('[data-live-prop="gangCount"]').count(),0);
  assert.equal(await root.locator('[data-inspector-tab="lighting"]').textContent(),'اختصاصی');
  assert.equal(await root.locator('p[dir="ltr"]').count(),0);const swatch=await root.locator('[data-desk-prop="codeColor"]').boundingBox();assert.ok(swatch.width>swatch.height&&swatch.width<70);assert.equal(await root.locator('[data-desk-prop="showCode"]').isDisabled(),true);
- await root.locator('[data-desk-prop="displayMode"]').selectOption('code');
+ await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="code"]').check();
  let state=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {code:d.code,mode:d.displayMode,art:audit.effectiveArtwork(d),ratio:d.w/d.h}});
  assert.equal(state.code,n+'L-NE');assert.equal(state.mode,'code');assert.ok(state.art.includes('>'+n+'L-NE</text>'));assert.equal((state.art.match(/<svg /g)||[]).length,1);
  assert.equal(await root.locator('[data-desk-prop="codeColor"]').isEnabled(),true);assert.equal(await root.locator('[data-inspector-tab="lighting"]').count(),1);
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');
+ await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="real"]').check();
  for(const [w,h] of [[180,35],[35,180]]){
   await root.locator('[data-desk-prop="w"]').fill(String(w));await root.locator('[data-desk-prop="h"]').fill(String(h));
   const rendered=await page.evaluate(()=>{const d=audit.doc.devices.at(-1),image=document.querySelector('g[data-kind="device"][data-id="'+d.id+'"] image');return {w:Number(image.getAttribute('width')),h:Number(image.getAttribute('height')),aspect:image.getAttribute('preserveAspectRatio'),inner:decodeURIComponent(image.getAttribute('href').split(',')[1])}});
@@ -32,11 +32,11 @@ for(const n of [1,2,3,4,6,8]){
  assert.equal(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return audit.effectiveArtwork(d).includes('<path')}),true);
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'l');
  await root.locator('[data-inspector-tab="general"]').click();
- await root.locator('[data-desk-prop="displayMode"]').selectOption('iconic');
+ await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="iconic"]').check();
  await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),n);
  await root.locator('[data-inspector-tab="general"]').click();
 }
-await root.locator('[data-desk-prop="displayMode"]').selectOption('code');
+await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="code"]').check();
 await root.locator('[data-desk-prop="codeColor"]').evaluate(n=>{n.value='#ff6600';n.dispatchEvent(new Event('input',{bubbles:true}))});
 assert.ok(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)).includes('#ff6600')));
 // Imported inline artwork and originals are promoted once; nested revisions carry IDs only.
@@ -48,7 +48,7 @@ await page.evaluate(()=>audit.saveAuto());
 assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
 assert.equal(await page.evaluate(()=>JSON.stringify(audit.snapshot(audit.doc)).includes('<svg')),false);
 await root.locator('[data-desk-prop="showCode"]').uncheck();assert.ok(!(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('<text'));await root.locator('[data-desk-prop="showCode"]').check();await page.screenshot({path:'work/lighting-display-code.png'});
-await root.locator('[data-desk-prop="displayMode"]').selectOption('real');await page.screenshot({path:'work/lighting-display-real.png'});
+await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="real"]').check();await page.screenshot({path:'work/lighting-display-real.png'});
 await page.evaluate(()=>audit.saveAuto());await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).displayMode),'real');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8L-NE');
 assert.equal(await page.locator('g[data-kind="device"] image').count()>0,true);
