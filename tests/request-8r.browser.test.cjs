@@ -19,6 +19,7 @@ for(const [model,code,asset] of [['negin','8R-NE','nsp-8r-negin'],['azin','8R-AZ
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),code);
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),asset);
  assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
+ await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
  await root.locator('[data-inspector-tab="lighting"]').click();
  assert.equal(await root.locator('[data-lighting-picker]').count(),8);
  await root.locator('[data-lighting-picker="0"]').click();
@@ -48,7 +49,7 @@ await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8R-AL-L');
 assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons),iconsBefore);
 assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
-const gallery=await page.evaluate(()=>['negin','azin','almas','iconic'].map(model=>({model,svg:audit.effectiveArtwork({...audit.doc.devices.at(-1),lightingModel:model==='iconic'?'negin':model,displayMode:model==='iconic'?'iconic':'real'})})));
+const gallery=await page.evaluate(()=>audit.doc.devices.filter(d=>d.catalogId==='request-8r').map(d=>({model:d.lightingModel,svg:audit.effectiveArtwork({...d,displayMode:'real'})})));
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:16px">'+gallery.map(({model,svg})=>'<div><p>8R '+model+'</p><img width="310" height="217" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/8r-model-gallery.png'});
 assert.deepEqual(errors,[]);console.log('PASS: corrected8R toolbox product, eight configurable controls plus Checkout, Negin/Azin/Almas model choices and SVG references, independent model placement and Almas mounting, codes and reference-only reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
