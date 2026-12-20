@@ -16,10 +16,11 @@ for(const [model,code,asset] of [['negin','8R-NE','nsp-8r-negin'],['azin','8R-AZ
  await tile.evaluate(n=>{n.closest('details').open=true});
  await tile.locator('img').evaluate(n=>n.decode());
  await tile.click();
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),code);
+ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),code);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).lightingModel),model);
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),asset);
  assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
  await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
+ if(model!=='almas')assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('Checkout'));
  await root.locator('[data-inspector-tab="lighting"]').click();
  assert.equal(await root.locator('[data-lighting-picker]').count(),8);
  await root.locator('[data-lighting-picker="0"]').click();
@@ -34,6 +35,7 @@ for(const [model,code,asset] of [['negin','8R-NE','nsp-8r-negin'],['azin','8R-AZ
  await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
  const image=page.locator('g[data-id="'+await page.evaluate(()=>audit.doc.devices.at(-1).id)+'"] image');
  assert.equal(await image.getAttribute('preserveAspectRatio'),'xMidYMid meet');
+ const ratio=model==='almas'?2:1.4258160237388724;assert.ok(await page.evaluate(r=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-r)<1e-6},ratio));
  await image.evaluate(n=>new Promise((resolve,reject)=>{const i=new Image();i.onload=resolve;i.onerror=reject;i.src=n.getAttribute('href')}));
  await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
@@ -50,6 +52,7 @@ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8R-AL-L');
 assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons),iconsBefore);
 assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
 const gallery=await page.evaluate(()=>audit.doc.devices.filter(d=>d.catalogId==='request-8r').map(d=>({model:d.lightingModel,svg:audit.effectiveArtwork({...d,displayMode:'real'})})));
+assert.equal(gallery.length,3);
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:16px">'+gallery.map(({model,svg})=>'<div><p>8R '+model+'</p><img width="310" height="217" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/8r-model-gallery.png'});
 assert.deepEqual(errors,[]);console.log('PASS: corrected8R toolbox product, eight configurable controls plus Checkout, Negin/Azin/Almas model choices and SVG references, independent model placement and Almas mounting, codes and reference-only reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
