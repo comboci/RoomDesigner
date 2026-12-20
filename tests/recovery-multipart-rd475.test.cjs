@@ -53,3 +53,18 @@ test('bounded string serialization matches native JSON at slice and part boundar
   for(let i=0;i<parts.length;i++){assert.equal(parts[i].index,i);assert.equal(parts[i].count,parts.length);assert.equal(parts[i].data,raw.slice(i*1000000,(i+1)*1000000))}
  }
 });
+
+test('nested inert JSON preserves native ordering, escaping and v1 part boundaries',()=>{
+ const a=api(),shared={text:'"\\\n فارسی 😀'.repeat(100000)},nullProto=Object.assign(Object.create(null),{z:1,a:true});
+ const record={z:[null,false,1e-7,shared,[],{}],10:'ten',2:'two',a:{shared,nullProto,'\uD800':'\uDC00'}};
+ const parts=Array.from(a.iterateRecoveryHoldReviewParts({[HOLD]:'review'},{...authority,mirrorMeta:record})).map(JSON.parse).filter(p=>p.section==='authority'&&p.key==='mirrorMeta');
+ const raw=JSON.stringify(record);assert.equal(parts.length,Math.ceil(raw.length/1000000));
+ for(let i=0;i<parts.length;i++){assert.equal(parts[i].index,i);assert.equal(parts[i].count,parts.length);assert.equal(parts[i].data,raw.slice(i*1000000,(i+1)*1000000))}
+});
+test('nested unsupported data and dynamic serialization fail closed',()=>{
+ const a=api(),cycle={};cycle.self=cycle;
+ const hidden=Object.defineProperty({},'hidden',{value:1}),accessor=Object.defineProperty({},'x',{enumerable:true,get(){throw Error('must not invoke')}});
+ for(const record of [cycle,hidden,accessor,{a:[,1]},{a:undefined},{a:NaN},{a:-0},{a:1n},{a:new Date()}, {a:new Map()}, {a:{toJSON(){return 1}}}, {a:{[Symbol('x')]:1}}]){
+  assert.throws(()=>Array.from(a.iterateRecoveryHoldReviewParts({[HOLD]:'review'},{...authority,mirrorMeta:record})))
+ }
+});
