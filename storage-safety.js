@@ -406,12 +406,42 @@
  }
  // Read-only multipart evidence. Each part binds its section, key and ordinal.
  // Unsupported structured-clone values still fail closed; this is not release authorization.
+ // JSON.stringify on bounded string slices preserves native escaping.
+ // Never split a valid surrogate pair at a slice boundary.
+ function* recoveryStringJsonSegments(value){
+  yield '"';
+  for(let start=0;start<value.length;){
+   let end=Math.min(start+65536,value.length);
+   if(end<value.length&&value.charCodeAt(end-1)>=0xd800&&value.charCodeAt(end-1)<=0xdbff&&value.charCodeAt(end)>=0xdc00&&value.charCodeAt(end)<=0xdfff)end--;
+   yield JSON.stringify(value.slice(start,end)).slice(1,-1);start=end
+  }
+  yield '"'
+ }
+ function* recoveryStringJsonParts(value,size){
+  let pending='';
+  for(const segment of recoveryStringJsonSegments(value)){
+   let offset=0;
+   while(offset<segment.length){
+    const take=Math.min(size-pending.length,segment.length-offset);
+    pending+=segment.slice(offset,offset+take);offset+=take;
+    if(pending.length===size){yield pending;pending=''}
+   }
+  }
+  if(pending.length)yield pending
+ }
  function* iterateRecoveryHoldReviewParts(values,authority){
   if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
   for(const [section,record] of [['local',values],['authority',authority]]){
    for(const key of Object.keys(record).sort()){
-    const raw=serializeRawRecoveryRecord(record[key]),size=1000000,count=Math.max(1,Math.ceil(raw.length/size));
-    for(let i=0;i<count;i++)yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)})
+    const value=record[key],size=1000000;
+    if(typeof value==='string'){
+     let length=0;for(const segment of recoveryStringJsonSegments(value))length+=segment.length;
+     const count=Math.ceil(length/size);let index=0;
+     for(const data of recoveryStringJsonParts(value,size))yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:index++,count,data})
+    }else{
+     const raw=serializeRawRecoveryRecord(value),count=Math.max(1,Math.ceil(raw.length/size));
+     for(let i=0;i<count;i++)yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)})
+    }
    }
   }
  }
