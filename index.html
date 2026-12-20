@@ -476,15 +476,25 @@ try{
  const multiInput=document.createElement('input');multiInput.type='file';multiInput.multiple=true;multiInput.accept='.json,application/json';multiInput.hidden=true;
  const multiLinks=document.createElement('div');multiPanel.append(multiExport,multiVerify,multiInput,multiLinks);
  let multiReview=null;
+ // Keep only the prepared baseline across UI actions. Fresh snapshots are
+ // scoped to a single exact comparison and are not retained by button closures.
+ async function checkMultipartCurrent(reviewed,readPart){
+  const authority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),values=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
+  return RoomStorageSafety.verifyRecoveryHoldReviewPartReader(values,authority,reviewed.count,readPart)
+ }
+ async function checkMultipartBaseline(reviewed){
+  const original=RoomStorageSafety.iterateRecoveryHoldReviewParts(reviewed.values,reviewed.authority);
+  try{return await checkMultipartCurrent(reviewed,()=>original.next().value)&&original.next().done}
+  finally{original.return()}
+ }
  multiExport.onclick=async()=>{
   if(holdReviewBusy)return;holdReviewBusy=true;multiExport.disabled=true;multiVerify.disabled=true;multiReview=null;multiLinks.replaceChildren();
   try{
    const db=await mirrorDb,storage=window.localStorage,values=RoomStorageSafety.captureRecoveryHoldValues(storage),authority=await RoomStorageSafety.readWorkspaceAuthority(db);
    let count=0;for(const part of RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority))count++;
-   const currentAuthority=await RoomStorageSafety.readWorkspaceAuthority(db),currentValues=RoomStorageSafety.captureRecoveryHoldValues(storage);
-   const original=RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority);
-   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(currentValues,currentAuthority,count,()=>original.next().value)||!original.next().done)throw Error('شواهد هنگام آماده‌سازی تغییر کرد');
-   multiReview={db,storage,values,authority,count};
+   const reviewed={db,storage,values,authority,count};
+   if(!await checkMultipartBaseline(reviewed))throw Error('شواهد هنگام آماده‌سازی تغییر کرد');
+   multiReview=reviewed;
    const width=String(count).length;
    for(let i=0;i<count;i++){
     const button=document.createElement('button');button.type='button';button.textContent='دانلود قطعه '+(i+1)+' از '+count;
@@ -518,11 +528,8 @@ try{
     return file.text()
    };
    if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(reviewed.values,reviewed.authority,count,readPart))throw Error('محتوای قطعات متفاوت است');
-   const authority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),values=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
-   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(values,authority,count,readPart))throw Error('شواهد فعلی تغییر کرده است');
-   const finalAuthority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),finalValues=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
-   const prior=RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority);
-   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(finalValues,finalAuthority,count,()=>prior.next().value)||!prior.next().done)throw Error('شواهد حین بازخوانی تغییر کرد');
+   if(!await checkMultipartCurrent(reviewed,readPart))throw Error('شواهد فعلی تغییر کرده است');
+   if(!await checkMultipartBaseline(reviewed))throw Error('شواهد حین بازخوانی تغییر کرد');
    message.textContent='تمام قطعات با شواهد فعلی تطبیق دارند. قفل و داده‌ها بدون تغییر باقی مانده‌اند.';
   }catch(e){message.textContent='بازخوانی تأیید نشد: '+String(e?.message||e)}
   finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview;multiInput.value=''}
