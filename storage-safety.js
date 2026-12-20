@@ -388,15 +388,41 @@
  // A durable review hold is never projected or silently cleared.
  function captureRecoveryHoldValues(storage){
   if(!storage)throw Error('LocalStorage در دسترس نیست');
-  const capture=()=>{
+  const list=()=>{
    const keys=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key==='string'&&key.startsWith('rd_'))keys.push(key)}
-   keys.sort();const values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
-   if(keys.some(k=>typeof values[k]!=='string'))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
-   return values
+   keys.sort();if(new Set(keys).size!==keys.length)throw Error('فهرست داده محلی تغییر کرد');return keys
   };
-  const values=capture();
-  if(!exactJson(values,capture())||storage.getItem('rd_recovery_hold_v469')!==(values.rd_recovery_hold_v469??null))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+  const keys=list(),values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
+  const current=list();
+  if(current.length!==keys.length||keys.some((k,i)=>k!==current[i]||typeof values[k]!=='string'||storage.getItem(k)!==values[k])||storage.getItem('rd_recovery_hold_v469')!==(values.rd_recovery_hold_v469??null))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
   return values
+ }
+ // Compare one cloned authority record at a time in a single readonly transaction.
+ // No asynchronous file reads inside the transaction; exact comparison is synchronous.
+ function compareRecoveryHoldAuthority(db,expected){
+  if(!db)return Promise.reject(Error('IndexedDB در دسترس نیست'));
+  return new Promise((resolve,reject)=>{
+   let tx,failed,match=true;
+   try{
+    tx=db.transaction('backups','readonly');const store=tx.objectStore('backups');
+    const entries=[['checkpoint',workspaceCommitKey],['intent',workspaceIntentKey],['receipt',workspaceReceiptKey],['mirror','last'],['mirrorMeta','last-meta']];
+    let index=0;
+    tx.oncomplete=()=>resolve(match&&index===entries.length);tx.onabort=()=>reject(failed||tx.error||Error('تراکنش بررسی لغو شد'));tx.onerror=()=>{};
+    const next=()=>{
+     if(index===entries.length||!match)return;
+     const [name,key]=entries[index++],req=store.get(key);
+     req.onsuccess=()=>{
+      try{
+       const a=recoveryJsonSegments(expected[name]),b=recoveryJsonSegments(req.result??null);
+       // Token boundaries are deterministic for the same JSON data.
+       try{for(;;){const x=a.next(),y=b.next();if(x.done!==y.done||x.value!==y.value){match=false;break}if(x.done)break}}
+       finally{a.return();b.return()}
+       next()
+      }catch(error){failed=error;tx.abort()}
+     }
+    };next()
+   }catch(error){try{tx?.abort()}catch(_){}reject(error)}
+  })
  }
  function makeRecoveryHoldReviewBundle(values,authority){
   if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
@@ -589,5 +615,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,compareRecoveryHoldAuthority,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
