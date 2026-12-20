@@ -11491,13 +11491,15 @@
       "status": "OPEN",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
-      "implementation_status": "PARTIAL_COVERAGE_IMPLEMENTED",
-      "runtime_status": "NOT_RUN_THIS_AUDIT",
+      "implementation_status": "COVERAGE_COMMITTED_STATIC_REVIEW_PENDING",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
       "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
       "root_cause_status": "CONFIRMED_COVERAGE_GAP",
       "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI.",
-      "coverage_commit": "8226e6c4b733bdc5d2eaf2f8bc8684a3c72b0167",
-      "remaining_coverage": "Cable connect, move/delete, panel noninterference and workflow registration; runtime deferred."
+      "coverage_commit": "f675f42af233bead7d1a732df8beff341be7d275",
+      "remaining_coverage": "Static verification of fixture selectors, geometry and panel/riser assertions; runtime deferred.",
+      "panel_coverage_commit": "ed541109fa9baf75eacb27680014dc4cbbaaedff",
+      "workflow_registration": "Existing npm run test:browser invokes tools/run-tests.cjs which automatically discovers *.browser.test.cjs; no workflow edit needed."
     },
     {
       "id": "RD-CI-FIX-07-01",
