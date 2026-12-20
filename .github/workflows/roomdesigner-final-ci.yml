@@ -56,3 +56,5 @@ jobs:
           npm run test:browser
 
 # NR-05: final network rack verification.
+
+# Final verification after sequential source corrections (3b9c9e2).
