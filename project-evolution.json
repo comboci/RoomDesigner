@@ -12510,6 +12510,97 @@
         "scope": "Test only. Verify each identity, fixed orientation, real reference, inactive bus and RD-255 code/real choices. Assert code label and 50x25 dimensions, restoration to 50x50 and reference-only storage of all six devices by ID before and after reload. Capture both rows of the gallery. No product change warranted.",
         "validation": "Static review only. Runtime and final CI acceptance pending."
       }
+    },
+    {
+      "id": "RD-CI-FIX-07-HANDOFF-20261220",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "eight_task_handoff",
+      "created_at": "2026-12-20",
+      "source": "Owner execution handoff, scoped to 07-25 through 07-31 and 07-33",
+      "branch": "dev/roomdesigner-electrical-20261219",
+      "base": "5fb30a61e5f69743af43824d89808fd474300367",
+      "implementation_status": "STATIC_COMPLETE",
+      "status": "OPEN",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "summary": "Eight independent task commits with Project Evolution updates. Seven test-only changes. 07-28 also restricts the white rectangle and square fill optimization to pure white. Eight regression files, index.html and project-evolution.json changed across this handoff.",
+      "tasks": [
+        {
+          "id": "RD-CI-FIX-07-25",
+          "commit": "903057a280ae4c9778265e8dfa2c614f7b84d56f",
+          "module": "request-azin",
+          "changes": [
+            "tests/request-azin.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-26",
+          "commit": "03f31471d19c1c260eb474fc36da56aaa22adce2",
+          "module": "request-switches",
+          "changes": [
+            "tests/request-switches.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-27",
+          "commit": "d2bbf7a114eaffc9c38819c4a5076f5e9a554a4f",
+          "module": "rotation-and-cable-mode",
+          "changes": [
+            "tests/rotation-and-cable-mode.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-28",
+          "commit": "4c39bfaefa98029cbd90f8454be054e9577fa513",
+          "module": "shape-properties-placement",
+          "changes": [
+            "index.html",
+            "tests/shape-properties-placement.browser.test.cjs"
+          ],
+          "implementation_status": "SOURCE_AND_TEST_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-29",
+          "commit": "63ae7b61086e14389057775583cde16ae02b9528",
+          "module": "supplied-service-icons",
+          "changes": [
+            "tests/supplied-service-icons.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-30",
+          "commit": "dd113b2dd55cbb0a12b9e9a34637cf7006a04512",
+          "module": "svg-engine",
+          "changes": [
+            "tests/svg-engine.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-31",
+          "commit": "f8754d4d12d754fe89b11d97902b0dace0efd0e7",
+          "module": "thermostat-azin-integer-rotation",
+          "changes": [
+            "tests/thermostat-azin-integer-rotation.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-33",
+          "commit": "bb5a8dabc350026c152e4f21046d826c99d72fea",
+          "module": "thermostats",
+          "changes": [
+            "tests/thermostats.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        }
+      ],
+      "scope_limits": "07-23, 07-24, 07-32 and Network Rack excluded. RD475-03 remains deferred and open. No changes to workflows or storage authority.",
+      "acceptance": "Runtime unverified. Keep acceptance open for all eight tasks. Await separate owner instruction before final CI. This summary does not close the parent audit."
     }
   ],
   "analyses": [
