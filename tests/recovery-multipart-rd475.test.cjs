@@ -76,6 +76,24 @@ test('explicit traversal handles deeply nested arrays without recursive call sta
 });
 test('fresh snapshots are scoped to exact comparison helpers',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),start=html.indexOf('async function checkMultipartCurrent'),end=html.indexOf('multiExport.onclick',start);assert.ok(start>=0&&end>start);
- const helper=html.slice(start,end);assert.ok(helper.includes('readWorkspaceAuthority(reviewed.db)'));assert.ok(helper.includes('captureRecoveryHoldValues(reviewed.storage)'));assert.ok(helper.includes('verifyRecoveryHoldReviewPartReader(values,authority,reviewed.count,readPart)'));assert.ok(helper.includes('finally{original.return()}'));
+ const helper=html.slice(start,end);assert.ok(helper.includes('readWorkspaceAuthority(reviewed.db)'));assert.ok(helper.includes('captureRecoveryHoldValues(reviewed.storage)'));assert.ok(helper.includes('verifyRecoveryHoldReviewPartReader(values,authority,reviewed.count,readPart)'));assert.ok(helper.includes('compareRecoveryHoldAuthority(reviewed.db,reviewed.authority)'));
  assert.doesNotMatch(helper,/releaseRecoveryHoldAfterReview|removeItem/)
+});
+
+test('recordwise authority comparison detects changed mirror without writes',async()=>{
+ const a=api(),db=await a.openRecoveryDb(new IDBFactory());
+ try{
+  const before=await a.readWorkspaceAuthority(db);
+  assert.equal(await a.compareRecoveryHoldAuthority(db,before),true);
+  await new Promise((resolve,reject)=>{const tx=db.transaction('backups','readwrite');tx.objectStore('backups').put('changed','last');tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error)});
+  const changed=await a.readWorkspaceAuthority(db);
+  assert.equal(await a.compareRecoveryHoldAuthority(db,before),false);
+  assert.equal(await a.compareRecoveryHoldAuthority(db,changed),true);
+  assert.deepEqual(await a.readWorkspaceAuthority(db),changed)
+ }finally{db.close()}
+});
+test('local capture rejects changed values during second read without writes',()=>{
+ const a=api(),s=storage({[HOLD]:'review',rd_last:'original'}),get=s.getItem;let reads=0;
+ s.getItem=k=>k==='rd_last'&&++reads>1?'changed':get(k);
+ assert.throws(()=>a.captureRecoveryHoldValues(s));assert.deepEqual(s.writes,[])
 });
