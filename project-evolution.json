@@ -11110,7 +11110,16 @@
       "multipart_regression_commit": "1c740535a0192991cd7518da018d468336500c74",
       "multipart_regression_path": "tests/recovery-multipart-rd475.test.cjs",
       "multipart_regression_status": "10_CASES_AUTHORED_NOT_RUN",
-      "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated."
+      "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated.",
+      "multipart_browser_commit": "5d2299db6fa3bbc478239f3f0fa6bb2b36a22202",
+      "multipart_browser_status": "AUTHORED_NOT_RUN",
+      "remaining_execution_gaps": [
+        "Runtime browser and unit validation deferred",
+        "Multipart proof is read-only; no approved release integration",
+        "Per-record serialization and aggregate memory limits",
+        "Actual quota relief and alternate-origin recovery remain unimplemented",
+        "Transaction abort and quota boundary runtime proof pending"
+      ]
     },
     {
       "id": "RD475-04",
