@@ -11106,7 +11106,11 @@
       "multipart_evidence_status": "READ_ONLY_CODEC_AND_UI_IMPLEMENTED_RUNTIME_PENDING",
       "multipart_evidence_notes": "Deterministic per-key JSON parts with section/key/index/count and exact ordered reopened text verification. Unsupported structured-clone values remain rejected. No release integration, storage mutation or alternate origin recovery. Full per-record serialization remains a memory limitation.",
       "multipart_ui_commit": "e13a9a3e3a7162fcfa0e227cc0fe7851c77f4afe",
-      "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open."
+      "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open.",
+      "multipart_regression_commit": "1c740535a0192991cd7518da018d468336500c74",
+      "multipart_regression_path": "tests/recovery-multipart-rd475.test.cjs",
+      "multipart_regression_status": "10_CASES_AUTHORED_NOT_RUN",
+      "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated."
     },
     {
       "id": "RD475-04",
