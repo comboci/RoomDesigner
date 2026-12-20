@@ -303,7 +303,7 @@ window.addEventListener('error',function(e){
   w.textContent=window.__roomScriptError+' — لطفاً تصویر این پیام را ارسال کنید.';
  }},0);
 },true);
-</script><script src="./storage-safety.js?v=475"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=483"></script><script src="./data/equipment-catalog-builtin.js?v=483"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=483"></script>
+</script><script src="./storage-safety.js?v=475-multipart1"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=483"></script><script src="./data/equipment-catalog-builtin.js?v=483"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=483"></script>
 <script src="./drawing-geometry.js?v=419"></script><script>
 if(typeof window.SvgLibraryBuiltin==='undefined')window.SvgLibraryBuiltin={manifest:{schemaVersion:1,version:0,symbols:[]},map:{},assets:{}};
 
@@ -470,6 +470,50 @@ try{
   }catch(e){message.textContent='رفع قفل تأیید نشد؛ داده‌ها را حفظ کنید: '+String(e?.message||e)}
   finally{holdReviewBusy=false;reviewHold.disabled=false;verifyHold.disabled=!holdReview;holdInput.value=''}
  };
+ const multiPanel=document.createElement('div');multiPanel.hidden=true;panel.append(multiPanel);
+ const multiExport=document.createElement('button');multiExport.type='button';multiExport.textContent='آماده‌سازی شواهد چندفایلی (فقط خواندن)';
+ const multiVerify=document.createElement('button');multiVerify.type='button';multiVerify.textContent='بازخوانی همه قطعات';multiVerify.disabled=true;
+ const multiInput=document.createElement('input');multiInput.type='file';multiInput.multiple=true;multiInput.accept='.json,application/json';multiInput.hidden=true;
+ const multiLinks=document.createElement('div');multiPanel.append(multiExport,multiVerify,multiInput,multiLinks);
+ let multiReview=null;
+ multiExport.onclick=async()=>{
+  if(holdReviewBusy)return;holdReviewBusy=true;multiExport.disabled=true;multiVerify.disabled=true;multiReview=null;multiLinks.replaceChildren();
+  try{
+   const db=await mirrorDb,storage=window.localStorage,values=RoomStorageSafety.captureRecoveryHoldValues(storage),authority=await RoomStorageSafety.readWorkspaceAuthority(db);
+   const parts=RoomStorageSafety.makeRecoveryHoldReviewParts(values,authority);
+   if(!RoomStorageSafety.verifyRecoveryHoldReviewParts(RoomStorageSafety.captureRecoveryHoldValues(storage),await RoomStorageSafety.readWorkspaceAuthority(db),parts))throw Error('شواهد هنگام آماده‌سازی تغییر کرد');
+   multiReview={db,storage,parts};
+   const width=String(parts.length).length;
+   parts.forEach((raw,i)=>{
+    const button=document.createElement('button');button.type='button';button.textContent='دانلود قطعه '+(i+1)+' از '+parts.length;
+    button.onclick=()=>{const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='rd-hold-part-'+String(i+1).padStart(width,'0')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+    multiLinks.append(button)
+   });
+   message.textContent='همه '+parts.length+' قطعه را ذخیره و بازخوانی کنید. این مسیر قفل را آزاد نمی‌کند.';
+  }catch(e){multiReview=null;multiLinks.replaceChildren();message.textContent='آماده‌سازی شواهد ناموفق بود: '+String(e?.message||e)}
+  finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview}
+ };
+ multiVerify.onclick=()=>{if(!holdReviewBusy&&multiReview){multiInput.value='';multiInput.click()}};
+ multiInput.onchange=async()=>{
+  if(holdReviewBusy||!multiReview)return;
+  holdReviewBusy=true;multiExport.disabled=multiVerify.disabled=true;
+  try{
+   const reviewed=multiReview,files=Array.from(multiInput.files||[]),count=reviewed.parts.length,width=String(count).length;
+   if(files.length!==count)throw Error('تعداد قطعات کامل نیست');
+   const byName=new Map(files.map(f=>[f.name,f]));
+   if(byName.size!==count)throw Error('نام قطعه تکراری است');
+   const reopened=[];
+   for(let i=0;i<count;i++){
+    const file=byName.get('rd-hold-part-'+String(i+1).padStart(width,'0')+'.json');
+    if(!file||file.size>16000000)throw Error('قطعه نامعتبر یا بیش از سقف حجم است');
+    const raw=await file.text();if(raw!==reviewed.parts[i])throw Error('محتوای قطعه '+(i+1)+' متفاوت است');reopened.push(raw)
+   }
+   const authority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),values=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
+   if(!RoomStorageSafety.verifyRecoveryHoldReviewParts(values,authority,reopened))throw Error('شواهد فعلی تغییر کرده است');
+   message.textContent='تمام قطعات با شواهد فعلی تطبیق دارند. قفل و داده‌ها بدون تغییر باقی مانده‌اند.';
+  }catch(e){message.textContent='بازخوانی تأیید نشد: '+String(e?.message||e)}
+  finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview;multiInput.value=''}
+ };
  const capacity=document.createElement('button');capacity.type='button';capacity.textContent='بررسی ظرفیت ذخیره‌سازی (فقط خواندن)';panel.append(capacity);
  const capacityInfo=document.createElement('p');capacityInfo.style.whiteSpace='pre-wrap';panel.append(capacityInfo);
  capacity.onclick=async()=>{
@@ -483,7 +527,7 @@ try{
   }catch(e){capacityInfo.textContent='بررسی ظرفیت کامل نشد؛ هیچ داده‌ای حذف نشده است: '+String(e?.message||e)}
   finally{db?.close();capacity.disabled=false}
  };
- try{const control=await RoomStorageSafety.readWorkspaceControl(await mirrorDb),held=window.localStorage.getItem('rd_recovery_hold_v469')!==null;rollback.hidden=rollbackVerify.hidden=!control.intent||held;reviewHold.hidden=verifyHold.hidden=!held}catch(_){}
+ try{const control=await RoomStorageSafety.readWorkspaceControl(await mirrorDb),held=window.localStorage.getItem('rd_recovery_hold_v469')!==null;rollback.hidden=rollbackVerify.hidden=!control.intent||held;reviewHold.hidden=verifyHold.hidden=multiPanel.hidden=!held}catch(_){}
  return;
 }
 // Unreadable LocalStorage/IndexedDB authority stops startup above; the fallback
