@@ -483,9 +483,11 @@ try{
   return RoomStorageSafety.verifyRecoveryHoldReviewPartReader(values,authority,reviewed.count,readPart)
  }
  async function checkMultipartBaseline(reviewed){
-  const original=RoomStorageSafety.iterateRecoveryHoldReviewParts(reviewed.values,reviewed.authority);
-  try{return await checkMultipartCurrent(reviewed,()=>original.next().value)&&original.next().done}
-  finally{original.return()}
+  const localMatches=()=>{
+   const current=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage),keys=Object.keys(reviewed.values);
+   return Object.keys(current).length===keys.length&&keys.every(key=>Object.hasOwn(current,key)&&current[key]===reviewed.values[key])
+  };
+  return localMatches()&&await RoomStorageSafety.compareRecoveryHoldAuthority(reviewed.db,reviewed.authority)&&localMatches()
  }
  multiExport.onclick=async()=>{
   if(holdReviewBusy)return;holdReviewBusy=true;multiExport.disabled=true;multiVerify.disabled=true;multiReview=null;multiLinks.replaceChildren();
