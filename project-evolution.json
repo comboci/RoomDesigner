@@ -12400,9 +12400,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "manifest 246 vs 33; verify exact manifest and asset coverage",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "STALE_LIBRARY_AND_EXPORT_FIXTURES_CONFIRMED_STATICALLY",
       "verification_evidence": {
         "baseline": "  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: supplied-service-icons.browser.test.cjs\n{\"baseline\":[15.13,19.13,59.74,49.74],\"group\":[15.13,19.13,59.74,49.74],\"viaClass\":[15.13,19.13,59.74,49.74],\"partial\":[2.74,6.74,910.52,896.52],\"root\":null,\"override\":[2.74,6.74,910.52,896.52],\"nested\":[98.8,118.8,82.4,44.4],\"contain\":{\"box\":[0,0,1000,1000],\"sx\":0.4,\"sy\":0.4,\"x\":200,\"y\":0,\"width\":400,\"height\":400},\"stretch\":{\"box\":[0,0,1000,1000],\"sx\":0.8,\"sy\":0.4,\"x\":0,\"y\":0,\"width\":800,\"height\":400},\"clip\":[{\"x\":0,\"y\":15},{\"x\":100,\"y\":15}]}\nPASS: visible-only bounds, white strokes, root/group styles, visible overrides, nested viewBox, fit/stretch, clipping\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n246 !== 33\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/svg-engine.browser.test.cjs:13:189 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 246,\n  expected: 33,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: supplied-service-icons.browser.test.cjs\n{\"baseline\":[15.13,19.13,59.74,49.74],\"group\":[15.13,19.13,59.74,49.74],\"viaClass\":[15.13,19.13,59.74,49.74],\"partial\":[2.74,6.74,910.52,896.52],\"root\":null,\"override\":[2.74,6.74,910.52,896.52],\"nested\":[98.8,118.8,82.4,44.4],\"contain\":{\"box\":[0,0,1000,1000],\"sx\":0.4,\"sy\":0.4,\"x\":200,\"y\":0,\"width\":400,\"height\":400},\"stretch\":{\"box\":[0,0,1000,1000],\"sx\":0.8,\"sy\":0.4,\"x\":0,\"y\":0,\"width\":800,\"height\":400},\"clip\":[{\"x\":0,\"y\":15},{\"x\":100,\"y\":15}]}\nPASS: visible-only bounds, white strokes, root/group styles, visible overrides, nested viewBox, fit/stretch, clipping\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n246 !== 33\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/svg-engine.browser.test.cjs:13:189 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 246,\n  expected: 33,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
@@ -12413,7 +12413,13 @@
       "followup_static_review": "Exact published manifest and asset ID set; remaining legacy snapshot scenarios need review.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
       "latest_coverage_commit": "e080f248753b8c24c287283544504842260a09fb",
-      "latest_static_review": "Rendered hit center and import rotation/ports preservation."
+      "latest_static_review": "Rendered hit center and import rotation/ports preservation.",
+      "static_review_2026_12_20": {
+        "base": "63ae7b61086e14389057775583cde16ae02b9528",
+        "cause": "The run compared 246 merged entries with a fixed 33. Commits 8e474a1 and e080f24 addressed published IDs and hit geometry. libraryEntries also includes local drafts. The v27 manifest and offline bundle both declare 245 symbols, with no generic doorbell mapping. The old crop source could be empty, the mobile entry moved to svgLibraryMenu, and DXF now stores block-local positions.",
+        "scope": "Test only. Verify successful published loading separately from bundled fallback, every catalog insertion and mapped asset, procedural door rendering, current and original crop references, ports and cable retention, local assignment isolation, four world-space corners resolved through BLOCK/INSERT, and mobile grid membership including drafts. Existing product behavior matches these contracts.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-31",
