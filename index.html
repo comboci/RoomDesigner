@@ -480,16 +480,26 @@ try{
   if(holdReviewBusy)return;holdReviewBusy=true;multiExport.disabled=true;multiVerify.disabled=true;multiReview=null;multiLinks.replaceChildren();
   try{
    const db=await mirrorDb,storage=window.localStorage,values=RoomStorageSafety.captureRecoveryHoldValues(storage),authority=await RoomStorageSafety.readWorkspaceAuthority(db);
-   const parts=RoomStorageSafety.makeRecoveryHoldReviewParts(values,authority);
-   if(!RoomStorageSafety.verifyRecoveryHoldReviewParts(RoomStorageSafety.captureRecoveryHoldValues(storage),await RoomStorageSafety.readWorkspaceAuthority(db),parts))throw Error('شواهد هنگام آماده‌سازی تغییر کرد');
-   multiReview={db,storage,parts};
-   const width=String(parts.length).length;
-   parts.forEach((raw,i)=>{
-    const button=document.createElement('button');button.type='button';button.textContent='دانلود قطعه '+(i+1)+' از '+parts.length;
-    button.onclick=()=>{const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='rd-hold-part-'+String(i+1).padStart(width,'0')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000)};
+   let count=0;for(const part of RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority))count++;
+   const currentAuthority=await RoomStorageSafety.readWorkspaceAuthority(db),currentValues=RoomStorageSafety.captureRecoveryHoldValues(storage);
+   const original=RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority);
+   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(currentValues,currentAuthority,count,()=>original.next().value)||!original.next().done)throw Error('شواهد هنگام آماده‌سازی تغییر کرد');
+   multiReview={db,storage,values,authority,count};
+   const width=String(count).length;
+   for(let i=0;i<count;i++){
+    const button=document.createElement('button');button.type='button';button.textContent='دانلود قطعه '+(i+1)+' از '+count;
+    button.onclick=()=>{
+     if(holdReviewBusy||!multiReview)return;
+     try{
+      let n=0;for(const raw of RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority)){
+       if(n++!==i)continue;
+       const url=URL.createObjectURL(new Blob([raw],{type:'application/json'})),a=document.createElement('a');a.href=url;a.download='rd-hold-part-'+String(i+1).padStart(width,'0')+'.json';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);break
+      }
+     }catch(e){message.textContent='دانلود قطعه ناموفق بود: '+String(e?.message||e)}
+    };
     multiLinks.append(button)
-   });
-   message.textContent='همه '+parts.length+' قطعه را ذخیره و بازخوانی کنید. این مسیر قفل را آزاد نمی‌کند.';
+   }
+   message.textContent='همه '+count+' قطعه را ذخیره و بازخوانی کنید. این مسیر قفل را آزاد نمی‌کند.';
   }catch(e){multiReview=null;multiLinks.replaceChildren();message.textContent='آماده‌سازی شواهد ناموفق بود: '+String(e?.message||e)}
   finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview}
  };
@@ -498,18 +508,21 @@ try{
   if(holdReviewBusy||!multiReview)return;
   holdReviewBusy=true;multiExport.disabled=multiVerify.disabled=true;
   try{
-   const reviewed=multiReview,files=Array.from(multiInput.files||[]),count=reviewed.parts.length,width=String(count).length;
+   const reviewed=multiReview,files=Array.from(multiInput.files||[]),count=reviewed.count,width=String(count).length;
    if(files.length!==count)throw Error('تعداد قطعات کامل نیست');
    const byName=new Map(files.map(f=>[f.name,f]));
    if(byName.size!==count)throw Error('نام قطعه تکراری است');
-   const reopened=[];
-   for(let i=0;i<count;i++){
+   const readPart=async i=>{
     const file=byName.get('rd-hold-part-'+String(i+1).padStart(width,'0')+'.json');
     if(!file||file.size>16000000)throw Error('قطعه نامعتبر یا بیش از سقف حجم است');
-    const raw=await file.text();if(raw!==reviewed.parts[i])throw Error('محتوای قطعه '+(i+1)+' متفاوت است');reopened.push(raw)
-   }
+    return file.text()
+   };
+   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(reviewed.values,reviewed.authority,count,readPart))throw Error('محتوای قطعات متفاوت است');
    const authority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),values=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
-   if(!RoomStorageSafety.verifyRecoveryHoldReviewParts(values,authority,reopened))throw Error('شواهد فعلی تغییر کرده است');
+   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(values,authority,count,readPart))throw Error('شواهد فعلی تغییر کرده است');
+   const finalAuthority=await RoomStorageSafety.readWorkspaceAuthority(reviewed.db),finalValues=RoomStorageSafety.captureRecoveryHoldValues(reviewed.storage);
+   const prior=RoomStorageSafety.iterateRecoveryHoldReviewParts(values,authority);
+   if(!await RoomStorageSafety.verifyRecoveryHoldReviewPartReader(finalValues,finalAuthority,count,()=>prior.next().value)||!prior.next().done)throw Error('شواهد حین بازخوانی تغییر کرد');
    message.textContent='تمام قطعات با شواهد فعلی تطبیق دارند. قفل و داده‌ها بدون تغییر باقی مانده‌اند.';
   }catch(e){message.textContent='بازخوانی تأیید نشد: '+String(e?.message||e)}
   finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview;multiInput.value=''}
