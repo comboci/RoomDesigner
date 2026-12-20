@@ -36,7 +36,7 @@ for(const n of [2,3,4,6]){
  }
 }
 await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-AZ');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
-const gallery=await page.evaluate(()=>[2,3,4,6].map(n=>({n,svg:audit.effectiveArtwork({kind:'request-switch',gangCount:n,lightingModel:'azin',displayMode:'real',equipmentRelease:audit.catalog[0].equipmentRelease})})));
+const gallery=await page.evaluate(()=>[2,3,4,6].map(n=>({n,svg:audit.effectiveArtwork({...audit.doc.devices.find(d=>d.code===n+'R-AZ'),displayMode:'real'})})));
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:16px">'+gallery.map(({n,svg})=>'<div><p>'+n+'R-AZ</p><img width="280" height="280" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/request-azin-gallery.png'});
 assert.deepEqual(errors,[]);console.log('PASS: four Azin request variants, metadata-driven model choices/codes/assets, fixed landscape direction, cropped real faces, unchanged iconic art, independent model placement and reference-only reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
