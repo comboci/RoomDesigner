@@ -11109,17 +11109,24 @@
       "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open.",
       "multipart_regression_commit": "1c740535a0192991cd7518da018d468336500c74",
       "multipart_regression_path": "tests/recovery-multipart-rd475.test.cjs",
-      "multipart_regression_status": "10_CASES_AUTHORED_NOT_RUN",
+      "multipart_regression_status": "11_CASES_AUTHORED_NOT_RUN",
       "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated.",
       "multipart_browser_commit": "5d2299db6fa3bbc478239f3f0fa6bb2b36a22202",
       "multipart_browser_status": "AUTHORED_NOT_RUN",
       "remaining_execution_gaps": [
-        "Runtime browser and unit validation deferred",
-        "Multipart proof is read-only; no approved release integration",
-        "Per-record serialization and aggregate memory limits",
+        "Per-record serialization and snapshot memory; aggregate part arrays mitigated",
         "Actual quota relief and alternate-origin recovery remain unimplemented",
-        "Transaction abort and quota boundary runtime proof pending"
-      ]
+        "Multipart proof remains read-only",
+        "Transaction abort and quota boundary runtime proof pending",
+        "Runtime browser and unit validation deferred"
+      ],
+      "multipart_memory_commits": [
+        "24a00cd498f406c341692541d6dc4fb60ca04d00",
+        "3354effc47c192c1ac635ab81629c03f6b7bc383",
+        "a06afc5777529f9ca9740609aa0b98f4b5d17281"
+      ],
+      "multipart_memory_status": "AGGREGATE_PART_ARRAYS_REMOVED_FROM_UI_RUNTIME_PENDING",
+      "multipart_memory_notes": "Iterator and sequential reader preserve exact v1 encoding; UI regenerates individual downloads and reads one file at a time, rechecks evidence. Full record serialization, snapshot copies, per-download Blob lifetime and repeated serialization CPU remain limitations. Compatibility array API retained. No release or storage mutation."
     },
     {
       "id": "RD475-04",
