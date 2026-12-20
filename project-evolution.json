@@ -12434,9 +12434,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "border black vs gold; verify approved style",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "STALE_THERMOSTAT_BORDER_EXPECTATION_CONFIRMED_STATICALLY",
       "verification_evidence": {
         "baseline": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: svg-engine.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '#000000'\n- '#e9ca16'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/thermostat-azin-integer-rotation.browser.test.cjs:16:294 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '#000000',\n  expected: '#e9ca16',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: svg-engine.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '#000000'\n- '#e9ca16'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/thermostat-azin-integer-rotation.browser.test.cjs:16:294 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '#000000',\n  expected: '#e9ca16',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
@@ -12445,7 +12445,13 @@
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "latest_coverage_commit": "0ea05350ba2394ade4c046ae9704394737d23061",
       "latest_static_review": "Code/real border control contrast and gallery cardinality.",
-      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING"
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "static_review_2026_12_20": {
+        "base": "dd113b2dd55cbb0a12b9e9a34637cf7006a04512",
+        "cause": "CI 50479525208 expected gold in the border field. RD-250 defines the gold Azin face and preview. RD-255 defaults thermostats to real and enables border editing only in code mode. A black field value does not describe the real SVG. Commit 0ea0535 already checked control availability.",
+        "scope": "Test only. Verify the palette stroke and actual gold and dark frame layers, 7S rounding, separate code border customization, all three asset and palette references, square dimensions, angle wraparound and persisted state by device ID. Keep numeric, drag, gallery, safety and validation checks. Catalog, renderer and supplied artwork agree.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-32",
