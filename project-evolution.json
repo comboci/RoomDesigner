@@ -12164,7 +12164,10 @@
         "verify": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: request-azin.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-switches.browser.test.cjs:15:100 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "527088f2fa03fccd1b11852c4c6da01771bc0f5b",
+      "followup_static_review": "Model-specific part numbers and fixed model identity.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-27",
@@ -12187,7 +12190,10 @@
         "verify": "}\nFAILED: request-switches.browser.test.cjs\n{\"scenario\":\"mirror-abort-then-restart\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\n{\"scenario\":\"mirror-repeat-abort-then-restart-with-later-edit\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'direct'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/rotation-and-cable-mode.browser.test.cjs:18:63 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'direct',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "26ca458bc9c6d820406ab55f89f6aaf10bb60db3",
+      "followup_static_review": "Legacy route migration and explicit polyline geometry; remaining runtime verification required.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-28",
@@ -12210,7 +12216,10 @@
         "verify": "  diff: 'simple'\n}\nFAILED: rotation-and-cable-mode.browser.test.cjs\nPASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.\nPASS: 50×50 initial switch, blue eight-point square guide, compact blue rotation, all eight rotated Shift drags, edge-only axis resize, fixed screen handle sizes, rectangle/ellipse handles, Shift/Undo and locks.\nPASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '#ffffff'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/shape-properties-placement.browser.test.cjs:18:554 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: '#ffffff',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "4bbf852119ef06c2e852b8aa6ce45352fc00e0ae",
+      "followup_static_review": "White fill raster representation matched; colored fill and hide assertions retained.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-29",
@@ -12233,7 +12242,10 @@
         "verify": "-   'room-service',\n-   'vacuum',\n-   'housekeeping',\n-   'garment',\n-   'yoga'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/supplied-service-icons.browser.test.cjs:14:73\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "9da632f2122ff58cd726a8960552d717a122820e",
+      "followup_static_review": "Shared service defaults restricted to four generic request families; dedicated products require independent coverage.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-30",
@@ -12256,7 +12268,10 @@
         "verify": "  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: supplied-service-icons.browser.test.cjs\n{\"baseline\":[15.13,19.13,59.74,49.74],\"group\":[15.13,19.13,59.74,49.74],\"viaClass\":[15.13,19.13,59.74,49.74],\"partial\":[2.74,6.74,910.52,896.52],\"root\":null,\"override\":[2.74,6.74,910.52,896.52],\"nested\":[98.8,118.8,82.4,44.4],\"contain\":{\"box\":[0,0,1000,1000],\"sx\":0.4,\"sy\":0.4,\"x\":200,\"y\":0,\"width\":400,\"height\":400},\"stretch\":{\"box\":[0,0,1000,1000],\"sx\":0.8,\"sy\":0.4,\"x\":0,\"y\":0,\"width\":800,\"height\":400},\"clip\":[{\"x\":0,\"y\":15},{\"x\":100,\"y\":15}]}\nPASS: visible-only bounds, white strokes, root/group styles, visible overrides, nested viewBox, fit/stretch, clipping\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n246 !== 33\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/svg-engine.browser.test.cjs:13:189 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 246,\n  expected: 33,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "source_commit": null
       },
-      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "8e474a13d97a7278b6ed6b08969d0441adb46826",
+      "followup_static_review": "Exact published manifest and asset ID set; remaining legacy snapshot scenarios need review.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-31",
