@@ -536,6 +536,16 @@ try{
   }catch(e){message.textContent='بازخوانی تأیید نشد: '+String(e?.message||e)}
   finally{holdReviewBusy=false;multiExport.disabled=false;multiVerify.disabled=!multiReview;multiInput.value=''}
  };
+ const quotaPlan=document.createElement('button');quotaPlan.type='button';quotaPlan.textContent='بررسی برنامه ظرفیت عملیات معلق (فقط خواندن)';quotaPlan.hidden=true;panel.append(quotaPlan);
+ const quotaPlanInfo=document.createElement('p');quotaPlanInfo.style.whiteSpace='pre-wrap';panel.append(quotaPlanInfo);
+ quotaPlan.onclick=async()=>{
+  if(holdReviewBusy)return;holdReviewBusy=true;quotaPlan.disabled=true;
+  try{
+   const plan=await RoomStorageSafety.inspectPendingWorkspaceCapacity(await mirrorDb,window.localStorage);
+   quotaPlanInfo.textContent='جهت عملیات: '+plan.direction+' — شناسه: '+plan.id+'\nکاهش منطقی متن: '+plan.shrinkChars+'؛ افزایش: '+plan.growthChars+'؛ خالص: '+plan.netChars+' واحد UTF-16.\nاین بررسی ظرفیت قابل نوشتن را اثبات نمی‌کند. هیچ داده یا آرشیوی تغییر نکرده است.';
+  }catch(e){quotaPlanInfo.textContent='برنامه ظرفیت قابل اثبات نیست: '+String(e?.message||e)}
+  finally{holdReviewBusy=false;quotaPlan.disabled=false}
+ };
  const capacity=document.createElement('button');capacity.type='button';capacity.textContent='بررسی ظرفیت ذخیره‌سازی (فقط خواندن)';panel.append(capacity);
  const capacityInfo=document.createElement('p');capacityInfo.style.whiteSpace='pre-wrap';panel.append(capacityInfo);
  capacity.onclick=async()=>{
@@ -549,7 +559,7 @@ try{
   }catch(e){capacityInfo.textContent='بررسی ظرفیت کامل نشد؛ هیچ داده‌ای حذف نشده است: '+String(e?.message||e)}
   finally{db?.close();capacity.disabled=false}
  };
- try{const control=await RoomStorageSafety.readWorkspaceControl(await mirrorDb),held=window.localStorage.getItem('rd_recovery_hold_v469')!==null;rollback.hidden=rollbackVerify.hidden=!control.intent||held;reviewHold.hidden=verifyHold.hidden=multiPanel.hidden=!held}catch(_){}
+ try{const control=await RoomStorageSafety.readWorkspaceControl(await mirrorDb),held=window.localStorage.getItem('rd_recovery_hold_v469')!==null;rollback.hidden=rollbackVerify.hidden=quotaPlan.hidden=!control.intent||held;reviewHold.hidden=verifyHold.hidden=multiPanel.hidden=!held}catch(_){}
  return;
 }
 // Unreadable LocalStorage/IndexedDB authority stops startup above; the fallback
