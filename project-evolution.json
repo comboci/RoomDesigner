@@ -11103,8 +11103,10 @@
       "latest_source_commit": "ff6ce5d2054fff9753ab9e3a5b0e1356734f1ec4",
       "latest_static_review": "Added diagnostic phase and explicit QuotaExceededError classification at finishWorkspaceRestore; no change to recovery authority, projection order, archive retention or retry policy. Alternate-origin recovery and multi-file proof remain unimplemented; runtime pending.",
       "multipart_evidence_commit": "5f759371350f326a9126284cda9e5e561bc871fd",
-      "multipart_evidence_status": "READ_ONLY_CODEC_IMPLEMENTED_UI_AND_RUNTIME_PENDING",
-      "multipart_evidence_notes": "Deterministic per-key JSON parts with section/key/index/count and exact ordered reopened text verification. Unsupported structured-clone values remain rejected. No release integration, storage mutation or alternate origin recovery. Full per-record serialization remains a memory limitation."
+      "multipart_evidence_status": "READ_ONLY_CODEC_AND_UI_IMPLEMENTED_RUNTIME_PENDING",
+      "multipart_evidence_notes": "Deterministic per-key JSON parts with section/key/index/count and exact ordered reopened text verification. Unsupported structured-clone values remain rejected. No release integration, storage mutation or alternate origin recovery. Full per-record serialization remains a memory limitation.",
+      "multipart_ui_commit": "e13a9a3e3a7162fcfa0e227cc0fe7851c77f4afe",
+      "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open."
     },
     {
       "id": "RD475-04",
