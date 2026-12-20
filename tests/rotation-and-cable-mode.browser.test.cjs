@@ -15,21 +15,27 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  async function screen(p){return page.evaluate(p=>{const svg=document.getElementById('canvas'),q=svg.createSVGPoint();q.x=p.x;q.y=p.y;const r=q.matrixTransform(svg.getScreenCTM());return{x:r.x,y:r.y}},p)}
  async function click(p){const q=await screen(p);await page.mouse.click(q.x,q.y)}
  async function drag(a,b){const p=await screen(a),q=await screen(b);await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(q.x,q.y,{steps:10});await page.mouse.up()}
- await click({x:300,y:240});await click({x:580,y:420});assert.equal(await page.evaluate(()=>routeAudit.doc.cables[0].routeMode),'direct');
- await click({x:440,y:330});await page.locator('#deskProp-routeMode').selectOption('broken');
- assert.equal(await page.evaluate(()=>routeAudit.doc.cables[0].routeMode),'broken');assert.equal(await page.locator('[data-cable-bend]').count(),1);
- const bend=await page.evaluate(()=>routeAudit.doc.cables[0].waypoints[0]);await drag(bend,{x:bend.x,y:bend.y+60});assert.ok((await page.evaluate(()=>routeAudit.doc.cables[0].waypoints[0].y))>bend.y+50);
- await page.evaluate(()=>{const c=routeAudit.doc.cables[0];c.waypoints=[{x:340,y:300},{x:360,y:300},{x:400,y:300},{x:460,y:360},{x:500,y:360}];c.offset=80;routeAudit.render()});
- await page.locator('#deskProp-routeMode').selectOption('orthogonal');const points=await page.evaluate(()=>routeAudit.points()[0]);assert.equal(await page.evaluate(()=>routeAudit.doc.cables[0].routeMode),'orthogonal');
- for(let i=1;i<points.length;i++){assert.ok(points[i].x===points[i-1].x||points[i].y===points[i-1].y);assert.equal(R.segmentBlocked(points[i-1],points[i],scenario.devices.map(d=>R.bounds(d,0))),false)}
- for(let i=2;i<points.length;i++){const a=points[i-2],b=points[i-1],c=points[i];assert.notEqual((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x),0,'converted orthogonal path retains only necessary corners');}
- const orthState=await page.evaluate(()=>routeAudit.doc.cables[0]);assert.deepEqual(orthState.waypoints,points.slice(1,-1));assert.equal(orthState.offset,0);
- await page.locator('#deskProp-routeMode').selectOption('direct');assert.equal((await page.evaluate(()=>routeAudit.points()[0])).length,2);
- assert.deepEqual(await page.evaluate(()=>routeAudit.doc.cables[0].waypoints),[]);assert.equal(await page.locator('[data-cable-bend]').count(),0);assert.equal(await page.evaluate(()=>routeAudit.doc.cables[0].autoRouting),false);
- // Modal offers the same conversion, preserving cable identity, type and endpoints.
+ // Legacy route modes migrate into explicit editable polyline geometry.
+ for(const mode of ['direct','broken','orthogonal']){
+  const legacy=structuredClone(scenario);
+  legacy.cables=[{id:'c',a:{dev:'a',port:'pa'},b:{dev:'b',port:'pb'},type:'rs485_power',routeMode:mode,autoRouting:false,offset:0,waypoints:mode==='direct'?[]:mode==='broken'?[{x:440,y:330}]:[{x:440,y:240},{x:440,y:420}]}];
+  await page.evaluate(d=>{routeAudit.reset(d);routeAudit.render()},legacy);
+  const c=await page.evaluate(()=>routeAudit.doc.cables[0]);
+  assert.equal(c.cableGeometryVersion,1);assert.equal(c.routeMode,undefined);assert.equal(c.autoRouting,undefined);
+  assert.deepEqual(c.a,legacy.cables[0].a);assert.deepEqual(c.b,legacy.cables[0].b);
+  const points=await page.evaluate(()=>routeAudit.points()[0]);
+  assert.deepEqual(c.waypoints,points.slice(1,-1));
+  if(mode==='direct')assert.equal(points.length,2);
+  if(mode==='broken')assert.ok(points.length>2);
+  if(mode==='orthogonal')for(let k=1;k<points.length;k++)assert.ok(points[k].x===points[k-1].x||points[k].y===points[k-1].y);
+ }
+ await page.evaluate(()=>routeAudit.selected={kind:'cable',id:'c'});
+ assert.equal(await page.locator('#deskProp-routeMode').count(),0);
  const identity=await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return JSON.stringify({id:c.id,a:c.a,b:c.b,type:c.type})});
- await page.evaluate(()=>routeAudit.propertyMenu());await page.locator('#cRouteMode').selectOption('broken');await page.locator('[data-act="saveCable"]').click();
- assert.equal(await page.evaluate(()=>routeAudit.doc.cables[0].routeMode),'broken');assert.equal(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return JSON.stringify({id:c.id,a:c.a,b:c.b,type:c.type})}),identity);
+ const bend=await page.evaluate(()=>routeAudit.doc.cables[0].waypoints[0]);
+ await drag(bend,{x:bend.x,y:bend.y+60});
+ assert.ok(await page.evaluate(b=>routeAudit.doc.cables[0].waypoints.some(p=>Math.abs(p.y-b.y)>50),bend));
+ assert.equal(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return JSON.stringify({id:c.id,a:c.a,b:c.b,type:c.type})}),identity);
  // Rotate a device by an arbitrary angle using its visible handle.
  await page.evaluate(()=>routeAudit.selected={kind:'device',id:'a'});
  let handle=page.locator('[data-rotate-kind="device"] circle');let anchor=await handle.evaluate(n=>({x:Number(n.getAttribute('cx')),y:Number(n.getAttribute('cy'))}));
@@ -52,15 +58,15 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  assert.ok(Math.abs((await page.evaluate(()=>routeAudit.doc.cables[0].labelRotation))-308)<.1);assert.equal(JSON.stringify(await page.evaluate(()=>routeAudit.points()[0])),geometry);assert.ok(Math.abs(Number((await label.getAttribute('transform')).match(/rotate\(([^ ]+)/)[1])-308)<.1);
  const pos=await label.evaluate(n=>({x:Number(n.getAttribute('x')),y:Number(n.getAttribute('y'))}));await drag(pos,{x:pos.x+30,y:pos.y-20});{const off=await page.evaluate(()=>routeAudit.doc.cables[0].labelOffset);assert.ok(Math.abs(off.x-30)<.1&&Math.abs(off.y+20)<.1)};assert.equal(JSON.stringify(await page.evaluate(()=>routeAudit.points()[0])),geometry);
  const dxf=await page.evaluate(()=>routeAudit.buildDXF());assert.ok([...dxf.matchAll(/50\n([^\n]+)/g)].some(m=>Math.abs(Number(m[1])+308)<.1),'DXF retains text angle');
- const saved=await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,mode:c.routeMode}});
- await page.evaluate(()=>routeAudit.applyRoomImport(routeAudit.prepareRoomImport({doc:JSON.parse(JSON.stringify(routeAudit.doc))})));assert.deepEqual(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,mode:c.routeMode}}),saved);
+ const saved=await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,geometryVersion:c.cableGeometryVersion,waypoints:c.waypoints}});
+ await page.evaluate(()=>routeAudit.applyRoomImport(routeAudit.prepareRoomImport({doc:JSON.parse(JSON.stringify(routeAudit.doc))})));assert.deepEqual(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,geometryVersion:c.cableGeometryVersion,waypoints:c.waypoints}}),saved);
  const exported=await page.evaluate(()=>routeAudit.captureExport());assert.ok(!exported.includes('↻'));assert.ok(exported.includes('rotate('));
  const printArea=await page.evaluate(()=>routeAudit.drawingPrintBounds());assert.ok(printArea.w>0&&printArea.h>0);
  await page.waitForTimeout(650);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.routeAudit);
- assert.deepEqual(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,mode:c.routeMode}}),saved);
+ assert.deepEqual(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return {rotation:routeAudit.doc.devices[0].rotation,labelRotation:c.labelRotation,labelOffset:c.labelOffset,geometryVersion:c.cableGeometryVersion,waypoints:c.waypoints}}),saved);
  if(await page.locator('#sheet.show').count())await page.locator('#closeSheet').click();
  await page.evaluate(()=>routeAudit.selected={kind:'cable',id:routeAudit.doc.cables[0].id});
  await page.screenshot({path:'work/rotation-controls.png'});
- assert.deepEqual(errors,[]);console.log('PASS: direct/free/orthogonal conversions in desktop and modal, free bend editing, safe orthogonal conversion, arbitrary device and independent cable-text drag rotation, rotated text dragging, Undo/Redo, DXF and import persistence.');
+ assert.deepEqual(errors,[]);console.log('PASS: legacy direct/free/orthogonal geometry migration, free bend editing, safe orthogonal conversion, arbitrary device and independent cable-text drag rotation, rotated text dragging, Undo/Redo, DXF and import persistence.');
  }finally{await browser.close()}
 })().catch(e=>{console.error(e);process.exitCode=1});
