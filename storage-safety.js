@@ -202,6 +202,7 @@
  function finishWorkspaceRestore(db,intent,storage,marker,receipt){
   validateWorkspaceIntent(intent);
   const historyKey='workspace-restore-history-v406:'+intent.id;
+  let phase='authority-check';
   return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store,abort)=>{
    // The existing authority must still exactly match the durable intent.
    if(!exactJson(d[workspaceIntentKey],intent)||!exactJson(d[workspaceReceiptKey],receipt)||d[workspaceReceiptKey]?.id===intent.id||d[historyKey]!==null||!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('Journal یا آینه هم‌زمان تغییر کرده؛ عملیات متوقف شد');
@@ -210,6 +211,7 @@
    // Stage all final IDB requests first. A failed request must not begin a
    // new local projection. Transaction-level commit failure can still occur
    // after projection; the pending intent/marker then remain the recovery proof.
+   phase='idb-final-requests';
    store.delete(workspaceIntentKey);
    store.add(intent,historyKey);
    if(intent.direction==='restore'){
@@ -224,12 +226,21 @@
    lastRequest.onsuccess=()=>{
     try{
      assertWorkspaceMarker(storage,marker);
+     phase='local-projection';
      const chosen=applyWorkspaceProjection(storage,intent);
      assertWorkspaceMarker(storage,intent.id);
-     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد')
+     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد');
+     phase='idb-final-commit'
     }catch(error){abort(error)}
    };
    return true
+  }).catch(error=>{
+   // Diagnostic only: do not retry, clear evidence or infer available quota.
+   const quota=error?.name==='QuotaExceededError';
+   const detail=String(error?.message||error);
+   const failure=new Error(detail+' [workspace restore: '+phase+(quota?'; quota exceeded':'')+']',{cause:error});
+   failure.name=error?.name||'Error';failure.workspaceRestorePhase=phase;failure.quotaExceeded=quota;
+   throw failure
   })
  }
  function clearWorkspaceMarker(storage,expected){
