@@ -12332,9 +12332,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "shape fill null; trace render target and background policy",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "SOURCE_AND_TEST_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "WHITE_PIXEL_COLOR_MATCH_TOO_BROAD",
       "verification_evidence": {
         "baseline": "  diff: 'simple'\n}\nFAILED: rotation-and-cable-mode.browser.test.cjs\nPASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.\nPASS: 50×50 initial switch, blue eight-point square guide, compact blue rotation, all eight rotated Shift drags, edge-only axis resize, fixed screen handle sizes, rectangle/ellipse handles, Shift/Undo and locks.\nPASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '#ffffff'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/shape-properties-placement.browser.test.cjs:18:554 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: '#ffffff',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "  diff: 'simple'\n}\nFAILED: rotation-and-cable-mode.browser.test.cjs\nPASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.\nPASS: 50×50 initial switch, blue eight-point square guide, compact blue rotation, all eight rotated Shift drags, edge-only axis resize, fixed screen handle sizes, rectangle/ellipse handles, Shift/Undo and locks.\nPASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '#ffffff'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/shape-properties-placement.browser.test.cjs:18:554 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: '#ffffff',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
@@ -12345,7 +12345,13 @@
       "followup_static_review": "White fill raster representation matched; colored fill and hide assertions retained.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
       "latest_coverage_commit": "ff53ebe0f25f818eee89a43c27661b4a1ca5d3f5",
-      "latest_static_review": "White fill semantics and both ellipse dimensions asserted."
+      "latest_static_review": "White fill semantics and both ellipse dimensions asserted.",
+      "static_review_2026_12_20": {
+        "base": "d2bbf7a114eaffc9c38819c4a5076f5e9a554a4f",
+        "cause": "The original null fill was the white image representation already covered by 4bbf852 and ff53ebe. RD-243 permits arbitrary colors. renderShapeBackgrounds treated every hex color starting with f as white, including red.",
+        "scope": "Restrict the rectangle and square pixel optimization to pure white. Cover red, mixed and near-white colors, return to white, hide/show retention and ellipse radii while preserving RD-242 placement checks.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-29",
