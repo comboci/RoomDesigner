@@ -11109,12 +11109,12 @@
       "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open.",
       "multipart_regression_commit": "1c740535a0192991cd7518da018d468336500c74",
       "multipart_regression_path": "tests/recovery-multipart-rd475.test.cjs",
-      "multipart_regression_status": "14_CASES_AUTHORED_NOT_RUN",
+      "multipart_regression_status": "16_CASES_AUTHORED_NOT_RUN",
       "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated.",
       "multipart_browser_commit": "5d2299db6fa3bbc478239f3f0fa6bb2b36a22202",
       "multipart_browser_status": "AUTHORED_NOT_RUN",
       "remaining_execution_gaps": [
-        "Snapshot retention and recursion/key metadata memory; inert JSON streaming implemented",
+        "Baseline and full authority snapshot memory, explicit stack/key arrays and GC timing",
         "Actual quota relief and alternate-origin recovery remain unimplemented",
         "Multipart proof remains read-only",
         "Transaction abort and quota boundary runtime proof pending",
@@ -11125,14 +11125,20 @@
         "3354effc47c192c1ac635ab81629c03f6b7bc383",
         "a06afc5777529f9ca9740609aa0b98f4b5d17281"
       ],
-      "multipart_memory_status": "INERT_JSON_STREAMING_IMPLEMENTED_SNAPSHOT_AND_RUNTIME_PENDING",
+      "multipart_memory_status": "ITERATIVE_TRAVERSAL_AND_SCOPED_SNAPSHOTS_IMPLEMENTED_RUNTIME_PENDING",
       "multipart_memory_notes": "Iterator and sequential reader preserve exact v1 encoding; UI regenerates individual downloads and reads one file at a time, rechecks evidence. Full record serialization, snapshot copies, per-download Blob lifetime and repeated serialization CPU remain limitations. Compatibility array API retained. No release or storage mutation.",
       "multipart_string_stream_commit": "f1a6db9933ffd40efdd1699190a10d46b8af380b",
       "multipart_string_regression_commit": "92561d2cd6f9c07b3fec7dbf01f2aa3d6bd1ae87",
       "multipart_string_notes": "Native JSON escaping in bounded 65536-code-unit slices, surrogate pair boundary protection, two-pass length and exact v1 part boundaries. Top-level strings only; structured objects and snapshot retention remain. Regression authored, not run.",
       "multipart_nested_stream_commit": "71c3d9cb83978f682a25287405edd4d09a771c01",
       "multipart_nested_regression_commit": "98f2a31974b0e09a8776d3db752e82a3eea6ec65",
-      "multipart_nested_notes": "Two-pass recursive inert JSON token stream preserves native key order, string escaping and v1 boundaries. Rejects cycles, accessors, custom toJSON, nonplain objects and unsupported values. Stricter than legacy serializer for unusual objects. Snapshot retention, recursion depth, key arrays and repeated traversal remain. No release integration."
+      "multipart_nested_notes": "Two-pass recursive inert JSON token stream preserves native key order, string escaping and v1 boundaries. Rejects cycles, accessors, custom toJSON, nonplain objects and unsupported values. Stricter than legacy serializer for unusual objects. Snapshot retention, recursion depth, key arrays and repeated traversal remain. No release integration.",
+      "multipart_snapshot_commits": [
+        "2b487b23bf80f83c93bb33b329f1a3de24d06063",
+        "38dfc8af6ef5c8d3a2a0072c7f070e34cd8f92df",
+        "a1da8566b06e947f34145d167644ddb5b5246ca8"
+      ],
+      "multipart_snapshot_notes": "Explicit traversal stack replaces recursive object traversal. Fresh authority/local snapshots scoped to sequential exact comparisons against prepared baseline; baseline retained, no hash substitution. GC timing, per-frame keys, full IDB reads and baseline memory remain. Deep 20000-level regression authored not run."
     },
     {
       "id": "RD475-04",
