@@ -12,6 +12,8 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 const serviceIds=['cleaning','do-not-disturb','laundry','room-service','vacuum','housekeeping','garment','yoga'];
 const data=JSON.parse(fs.readFileSync('data/equipment-catalog.json','utf8'));assert.deepEqual(data.icons.filter(i=>i.category==='services'&&!i.productIds).map(i=>i.id),serviceIds);assert.equal(data.icons.filter(i=>!i.productIds).length,11);
 for(const t of data.entries.filter(t=>['request-2r','request-3r','request-4r','request-6r'].includes(t.catalogId)))assert.deepEqual(t.gangIcons,serviceIds.slice(0,t.gangCount));
+assert.deepEqual(data.entries.find(t=>t.catalogId==='request-8r').gangIcons,['service-power','stop-hand','pendant','pendant','bulb','room-service','cleaning','laundry']);
+assert.deepEqual(data.entries.find(t=>t.catalogId==='rd413-sos').gangIcons,[]);
 await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='request-6r'&&t.lightingModel==='negin')));
 const root=page.locator('#deskProperties');await root.locator('[data-inspector-tab="lighting"]').click();
 for(const id of serviceIds){await root.locator('[data-lighting-picker="0"]').click();assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice]').count(),11);assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice="service-bell"]').count(),0);await page.locator('[data-lighting-gang="0"][data-lighting-choice="'+id+'"]').click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),id);await root.locator('[data-lighting-picker="0"] img').evaluate(n=>n.decode());}
