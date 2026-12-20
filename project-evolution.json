@@ -11101,7 +11101,10 @@
       "runtime_status": "NOT_RUN",
       "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
       "latest_source_commit": "ff6ce5d2054fff9753ab9e3a5b0e1356734f1ec4",
-      "latest_static_review": "Added diagnostic phase and explicit QuotaExceededError classification at finishWorkspaceRestore; no change to recovery authority, projection order, archive retention or retry policy. Alternate-origin recovery and multi-file proof remain unimplemented; runtime pending."
+      "latest_static_review": "Added diagnostic phase and explicit QuotaExceededError classification at finishWorkspaceRestore; no change to recovery authority, projection order, archive retention or retry policy. Alternate-origin recovery and multi-file proof remain unimplemented; runtime pending.",
+      "multipart_evidence_commit": "5f759371350f326a9126284cda9e5e561bc871fd",
+      "multipart_evidence_status": "READ_ONLY_CODEC_IMPLEMENTED_UI_AND_RUNTIME_PENDING",
+      "multipart_evidence_notes": "Deterministic per-key JSON parts with section/key/index/count and exact ordered reopened text verification. Unsupported structured-clone values remain rejected. No release integration, storage mutation or alternate origin recovery. Full per-record serialization remains a memory limitation."
     },
     {
       "id": "RD475-04",
