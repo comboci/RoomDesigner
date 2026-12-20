@@ -2,14 +2,14 @@
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{const browser=await chromium.launch({...(process.env.TEST_BROWSER_PATH?{executablePath:process.env.TEST_BROWSER_PATH}:{}),headless:true});try{
 const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.setDefaultTimeout(10000);
-let html=fs.readFileSync('index.html','utf8');const main=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes("(async()=>{'use strict';"))[1],at=main.lastIndexOf('})();');html=html.replace(main,main.slice(0,at)+"window.audit={get doc(){return doc},get catalog(){return catalog},addDevice,propertyMenu,render,effectiveArtwork,validateRoomDocument,prepareRoomImport,applyRoomImport,snapshot,select(id){selection={kind:'device',id};render()}};"+main.slice(at));
+let html=fs.readFileSync('index.html','utf8');const main=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes("(async()=>{'use strict';"))[1],at=main.lastIndexOf('})();');html=html.replace(main,main.slice(0,at)+"window.audit={get doc(){return doc},get catalog(){return catalog},addDevice,propertyMenu,render,effectiveArtwork,validateRoomDocument,prepareRoomImport,applyRoomImport,snapshot,saveAuto,select(id){selection={kind:'device',id};render()}};"+main.slice(at));
 await page.route('https://roomdesigner.test/**',route=>{const relative=decodeURIComponent(new URL(route.request().url()).pathname).slice(1);if(!relative)return route.fulfill({contentType:'text/html',body:html});const file=path.resolve(relative);if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file))return route.fulfill({status:404,body:''});return route.fulfill({contentType:relative.endsWith('.js')?'application/javascript':relative.endsWith('.json')?'application/json':'image/svg+xml',body:fs.readFileSync(file)});});
 const arch={id:'arch',name:'تخت',kind:'bed',category:'architecture',x:180,y:180,w:100,h:100,ports:[],backgroundColor:'#FF0000',svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10h80v80H10z" fill="none" stroke="#111"/></svg>'};const old={...arch,id:'old',name:'old',kind:'custom',category:'equipment',equipmentRelease:'nsp-equipment-260'};
 await page.addInitScript(seed=>{if(!localStorage.getItem('seeded')){for(const[k,v]of Object.entries(seed))localStorage.setItem(k,v);localStorage.setItem('seeded','1')}},{rd_storage_reset_physical_v1:'done',rd_connection_model:'physical-connections-1',rd_equipment_release:'nsp-equipment-260',rd_active_user:'Tester',rd_catalog:JSON.stringify([{kind:'custom',name:'Old equipment',ports:[],assetId:'nsp-1l'}]),rd_last:JSON.stringify({schema:'room-designer/v0.3',connectionModel:'physical-connections-1',equipmentRelease:'nsp-equipment-260',id:'test',name:'Lighting test',devices:[old,arch],cables:[],walls:[]})});
 await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
 
 
-const root=page.locator('#deskProperties');
+const root=page.locator('#deskProperties'),placed=[];
 for(const [model,code,asset] of [['negin','8R-NE','nsp-8r-negin'],['azin','8R-AZ','nsp-8r-azin'],['almas','8R-AL-L','rd449-8r-almas-landscape']]){
  const tile=page.locator('#deskLeft [data-symbol-code="'+code+'"]');
  assert.equal(await tile.count(),1);
@@ -38,6 +38,7 @@ for(const [model,code,asset] of [['negin','8R-NE','nsp-8r-negin'],['azin','8R-AZ
  const ratio=model==='almas'?2:1.4258160237388724;assert.ok(await page.evaluate(r=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-r)<1e-6},ratio));
  await image.evaluate(n=>new Promise((resolve,reject)=>{const i=new Image();i.onload=resolve;i.onerror=reject;i.src=n.getAttribute('href')}));
  await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+ placed.push(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {id:d.id,code:d.code,lightingModel:d.lightingModel,realAssetId:d.realAssetId,gangIcons:[...d.gangIcons]}}));
 }
 const iconsBefore=await page.evaluate(()=>[...audit.doc.devices.at(-1).gangIcons]);
 const before=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return {x:d.x-d.w/2,y:d.y-d.h/2}});
@@ -47,7 +48,10 @@ assert.ok(await page.evaluate(before=>{const d=audit.doc.devices.at(-1);return d
 await root.locator('[data-desk-prop="installationDirection"]').selectOption('landscape');
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'rd449-8r-almas-landscape');
 assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-2)<1e-6}));
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+await page.evaluate(()=>audit.saveAuto());
+await page.waitForFunction(expected=>{const devices=JSON.parse(localStorage.getItem('rd_last')||'{}').devices||[];return expected.every(e=>{const d=devices.find(d=>d.id===e.id);return d&&d.code===e.code&&d.lightingModel===e.lightingModel&&d.realAssetId===e.realAssetId&&JSON.stringify(d.gangIcons)===JSON.stringify(e.gangIcons)})},placed);
+await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+assert.deepEqual(await page.evaluate(ids=>ids.map(id=>{const d=audit.doc.devices.find(d=>d.id===id);return {id:d.id,code:d.code,lightingModel:d.lightingModel,realAssetId:d.realAssetId,gangIcons:[...d.gangIcons]}}),placed.map(d=>d.id)),placed);
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'8R-AL-L');
 assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons),iconsBefore);
 assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
