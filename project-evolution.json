@@ -12298,9 +12298,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "routeMode removed; verify geometry migration and preserve routing coverage",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "STALE_ROUTE_MODE_AND_UNNAMED_FIXTURE_CONFIRMED_STATICALLY",
       "verification_evidence": {
         "baseline": "}\nFAILED: request-switches.browser.test.cjs\n{\"scenario\":\"mirror-abort-then-restart\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\n{\"scenario\":\"mirror-repeat-abort-then-restart-with-later-edit\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'direct'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/rotation-and-cable-mode.browser.test.cjs:18:63 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'direct',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "}\nFAILED: request-switches.browser.test.cjs\n{\"scenario\":\"mirror-abort-then-restart\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\n{\"scenario\":\"mirror-repeat-abort-then-restart-with-later-edit\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'direct'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/rotation-and-cable-mode.browser.test.cjs:18:63 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'direct',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
@@ -12311,7 +12311,13 @@
       "followup_static_review": "Legacy route migration and explicit polyline geometry; remaining runtime verification required.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
       "latest_coverage_commit": "14e66b8129aa850ce4addb83edf7a0e2a5c1a783",
-      "latest_static_review": "Direct cable endpoint geometry and bend undo/redo."
+      "latest_static_review": "Direct cable endpoint geometry and bend undo/redo.",
+      "static_review_2026_12_20": {
+        "base": "03f31471d19c1c260eb474fc36da56aaa22adce2",
+        "cause": "CI 50479525208 expected routeMode=direct on both revisions. RD-283 and setCablePolyline store version 1 geometry without routeMode. Commits 26ca458 and 14e66b8 addressed that expectation and bend history. The remaining legacy fixture omitted name, so render and renderRotationHandles could not produce the cable text or its rotation control.",
+        "scope": "Test only. Supply a visible named cable and drag inside its transformed text. Check exact direct, broken and orthogonal coordinates including an inferred corner, reserve to dashed conversion, legacy field removal, RS485 normalization and repeated render. Check whole cable redo, rotated port anchoring, fixed manual bends, label-specific SVG and DXF angles, import storage and reload without a fixed delay. No product or storage behavior changed.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-28",
