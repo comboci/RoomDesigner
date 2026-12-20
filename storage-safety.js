@@ -199,6 +199,24 @@
   if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('تطبیق نهایی فضای کاری ناموفق بود');
   return chosen
  }
+ // Read-only quota escalation plan: prove pending authority and report only
+ // logical managed-key growth. Never infer writable capacity from these values.
+ async function inspectPendingWorkspaceCapacity(db,storage){
+  const authority=await readWorkspaceAuthority(db);
+  const review=captureWorkspaceRollbackReview(storage,authority),intent=authority.intent;
+  const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
+  const size=(k,v)=>v===null?0:k.length+v.length;
+  let shrink=0,growth=0,unchanged=0;
+  for(const key of workspaceKeys){
+   const delta=size(key,chosen[key])-size(key,review.values[key]);
+   if(delta<0)shrink-=delta;else if(delta>0)growth+=delta;
+   if(review.values[key]===chosen[key])unchanged++
+  }
+  if(!await compareRecoveryHoldAuthority(db,authority))throw Error('مرجع بازیابی هنگام بررسی ظرفیت تغییر کرد');
+  const current=captureWorkspaceRollbackReview(storage,authority);
+  if(current.marker!==review.marker||!workspaceKeys.every(k=>current.values[k]===review.values[k]))throw Error('داده محلی هنگام بررسی ظرفیت تغییر کرد');
+  return {id:intent.id,direction:intent.direction,marker:review.marker,shrinkChars:shrink,growthChars:growth,netChars:growth-shrink,unchangedKeys:unchanged,managedKeys:workspaceKeys.length}
+ }
  function finishWorkspaceRestore(db,intent,storage,marker,receipt){
   validateWorkspaceIntent(intent);
   const historyKey='workspace-restore-history-v406:'+intent.id;
@@ -615,5 +633,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,compareRecoveryHoldAuthority,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,inspectPendingWorkspaceCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,compareRecoveryHoldAuthority,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
