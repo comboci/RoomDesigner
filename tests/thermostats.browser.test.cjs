@@ -11,15 +11,15 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 
-const group=page.locator('[data-section="thermostats"]');assert.equal(await group.count(),1);await group.locator('summary').click();assert.equal(await group.locator('[data-desk-add]').count(),3);const root=page.locator('#deskProperties');
-for(const key of ['O','7S','F']){
- const tile=group.locator('[data-symbol-code="TMP-'+key+'"]');await tile.locator('img').evaluate(n=>n.decode());await tile.click();
- const d=await page.evaluate(()=>audit.doc.devices.at(-1));assert.equal(d.kind,'thermostat');assert.equal(d.code,'TMP-'+key+'-NE');assert.equal(d.w,50);assert.equal(d.h,50);assert.equal(d.ports.length,0);assert.equal(await root.locator('[data-desk-prop="lightingModel"] option').count(),1);
+const group=page.locator('[data-section="thermostats"]');assert.equal(await group.count(),1);await group.locator('summary').click();assert.equal(await group.locator('[data-desk-add]').count(),6);const root=page.locator('#deskProperties');
+for(const key of ['O','7S','F'])for(const model of ['NE','AZ']){
+ const tile=group.locator('[data-symbol-code="TMP-'+key+'-'+model+'"]');await tile.locator('img').evaluate(n=>n.decode());await tile.click();
+ const d=await page.evaluate(()=>audit.doc.devices.at(-1));assert.equal(d.kind,'thermostat');assert.equal(d.code,'TMP-'+key+'-'+model);assert.equal(d.w,50);assert.equal(d.h,50);assert.equal(d.ports.length,0);assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
  await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),0);await root.locator('[data-inspector-tab="general"]').click();
- await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('TMP-'+key+'-NE'));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(raw.includes('#020208'));assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+ await root.locator('[data-desk-prop="displayMode"][value="code"]').check();assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('TMP-'+key+'-'+model));
+ await root.locator('[data-desk-prop="displayMode"][value="real"]').check();const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(raw.includes(model==='AZ'?'#e9ca16':'#020208'));assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').length),3);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').some(d=>d.svg||d.svgOriginal)),false);
+await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').length),6);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').some(d=>d.svg||d.svgOriginal)),false);
 const gallery=await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').map(d=>({name:d.code,real:audit.effectiveArtwork({...d,displayMode:'real'}),icon:audit.effectiveArtwork({...d,displayMode:'iconic'})})));
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:20px">'+gallery.map(d=>'<div><p>'+d.name+'</p><img width="260" height="260" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.real)+'"><p>Iconic</p><img width="200" height="200" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.icon)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/thermostats-gallery.png'});
 assert.deepEqual(errors,[]);console.log('PASS: three thermostat families, toolbox SVGs, 50x50 size, model/code/real/iconic modes, safe vectors and reference-only reload.');
