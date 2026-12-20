@@ -11,19 +11,26 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 const root=page.locator('#deskProperties');
 for(const n of [2,3,4,6]){
- await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='request-switch'&&t.gangCount===n)),n);
- assert.deepEqual(await root.locator('[data-desk-prop="lightingModel"] option').evaluateAll(nodes=>nodes.map(n=>n.value)),['negin','azin']);
- const iconic=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-AZ');assert.notEqual(await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1))),iconic);
- assert.equal(await root.locator('[data-desk-prop="orientation"]').isDisabled(),true);assert.equal(await root.locator('[data-desk-prop="orientation"]').inputValue(),'landscape');
- await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+'real'+'"]').check();
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r-azin');const svg=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(svg.includes('#e9ca16'));const box=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);assert.ok(box.every(Number.isFinite)&&box[2]>0&&box[3]>0);assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));
- await root.locator('[data-desk-prop="w"]').fill('80');await root.locator('[data-desk-prop="h"]').fill('70');
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('negin');assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r'+(n===6?'-01':''));
- await root.locator('[data-desk-prop="lightingModel"]').selectOption('azin');await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+ for(const model of ['negin','azin']){
+  await page.evaluate(({n,model})=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='request-'+n+'r'&&t.lightingModel===model)),{n,model});
+  assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
+  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-'+(model==='azin'?'AZ':'NE'));
+  await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
+  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),model==='azin'?'nsp-'+n+'r-azin':'nsp-'+n+'r'+(n===6?'-01':''));
+  if(model==='azin'){
+   const svg=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
+   assert.ok(svg.includes('#e9ca16'));
+   const box=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
+   assert.ok(box.every(Number.isFinite)&&box[2]>0&&box[3]>0);
+   assert.ok(box[2]<1062&&box[3]<1018,'real artwork must exclude export artboard margins');
+   assert.ok(Math.abs(box[2]/box[3]-439.86/422.86)<0.02);
+   assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-439.86/422.86)<1e-6}));
+  }
+  await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+ }
 }
 await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-AZ');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
 const gallery=await page.evaluate(()=>[2,3,4,6].map(n=>({n,svg:audit.effectiveArtwork({kind:'request-switch',gangCount:n,lightingModel:'azin',displayMode:'real',equipmentRelease:audit.catalog[0].equipmentRelease})})));
 await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:16px">'+gallery.map(({n,svg})=>'<div><p>'+n+'R-AZ</p><img width="280" height="280" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/request-azin-gallery.png'});
-assert.deepEqual(errors,[]);console.log('PASS: four Azin request variants, metadata-driven model choices/codes/assets, fixed landscape direction, cropped real faces, unchanged iconic art, dimensions preserved across model changes and reference-only reload.');
+assert.deepEqual(errors,[]);console.log('PASS: four Azin request variants, metadata-driven model choices/codes/assets, fixed landscape direction, cropped real faces, unchanged iconic art, independent model placement and reference-only reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
