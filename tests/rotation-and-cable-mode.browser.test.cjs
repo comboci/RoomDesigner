@@ -15,6 +15,9 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
  async function screen(p){return page.evaluate(p=>{const svg=document.getElementById('canvas'),q=svg.createSVGPoint();q.x=p.x;q.y=p.y;const r=q.matrixTransform(svg.getScreenCTM());return{x:r.x,y:r.y}},p)}
  async function click(p){const q=await screen(p);await page.mouse.click(q.x,q.y)}
  async function drag(a,b){const p=await screen(a),q=await screen(b);await page.mouse.move(p.x,p.y);await page.mouse.down();await page.mouse.move(q.x,q.y,{steps:10});await page.mouse.up()}
+ await page.evaluate(()=>{routeAudit.render();routeAudit.setTool('cable')});
+ await click({x:300,y:240});await click({x:580,y:420});
+ const created=await page.evaluate(()=>routeAudit.doc.cables[0]);assert.equal(created.cableGeometryVersion,1);assert.deepEqual(created.a,{dev:'a',port:'pa'});assert.deepEqual(created.b,{dev:'b',port:'pb'});assert.equal(created.routeMode,undefined);
  // Legacy route modes migrate into explicit editable polyline geometry.
  for(const mode of ['direct','broken','orthogonal']){
   const legacy=structuredClone(scenario);
@@ -30,11 +33,11 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   if(mode==='orthogonal')for(let k=1;k<points.length;k++)assert.ok(points[k].x===points[k-1].x||points[k].y===points[k-1].y);
  }
  await page.evaluate(()=>routeAudit.selected={kind:'cable',id:'c'});
- assert.equal(await page.locator('#deskProp-routeMode').count(),0);
+ assert.equal(await page.locator('#deskProperties [data-desk-prop="routeMode"]').count(),0);
  const identity=await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return JSON.stringify({id:c.id,a:c.a,b:c.b,type:c.type})});
  const bend=await page.evaluate(()=>routeAudit.doc.cables[0].waypoints[0]);
  await drag(bend,{x:bend.x,y:bend.y+60});
- assert.ok(await page.evaluate(b=>routeAudit.doc.cables[0].waypoints.some(p=>Math.abs(p.y-b.y)>50),bend));
+ assert.ok(await page.evaluate(b=>routeAudit.doc.cables[0].waypoints.some(p=>Math.hypot(p.x-b.x,p.y-b.y-60)<2),bend));
  assert.equal(await page.evaluate(()=>{const c=routeAudit.doc.cables[0];return JSON.stringify({id:c.id,a:c.a,b:c.b,type:c.type})}),identity);
  // Rotate a device by an arbitrary angle using its visible handle.
  await page.evaluate(()=>routeAudit.selected={kind:'device',id:'a'});
