@@ -10,14 +10,14 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 const root=page.locator('#deskProperties');
-await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===8)));
+await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='lighting-8l'&&t.lightingModel==='negin')));
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).w),100);assert.ok(Math.abs(await page.evaluate(()=>audit.doc.devices.at(-1).h)-10000/203.13973112960483)<1e-6);
 await page.evaluate(()=>{const d=audit.doc.devices.at(-1);Object.assign(d,{x:123.456789,y:234.567891,w:78.123456,h:46.987654});audit.render()});
 for(const [key,value] of Object.entries({x:'84.4',y:'211.07',w:'78.12',h:'46.99'}))assert.equal(await root.locator('[data-desk-prop="'+key+'"]').inputValue(),value);
 assert.deepEqual(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.x,d.y,d.w,d.h]}),[123.456789,234.567891,78.123456,46.987654]);
 for(const mode of ['code','real','iconic']){
  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();
- const size=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});if(mode==='real')assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));else {const expected=mode==='code'?[50,25]:[100,10000/203.13973112960483];assert.ok(size.every((v,i)=>Math.abs(v-expected[i])<1e-6));}
+ const size=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});if(mode==='real')assert.ok(Math.abs(size[0]-100)<1e-6&&Math.abs(size[1]-100/2.031397311296048)<1e-6);else {const expected=mode==='code'?[50,25]:[100,10000/203.13973112960483];assert.ok(size.every((v,i)=>Math.abs(v-expected[i])<1e-6));}
 }
 await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
 for(const key of ['w','h']){const field=root.locator('[data-desk-prop="'+key+'"]');assert.equal(await field.getAttribute('min'),'1');await field.fill('1');await field.press('Tab');assert.equal(await page.evaluate(key=>audit.doc.devices.at(-1)[key],key),1)}
@@ -25,6 +25,6 @@ await root.locator('[data-desk-prop="w"]').fill('50');await root.locator('[data-
 for(const mode of ['code','real','iconic']){await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();const expected=mode==='code'?[50,25]:[100,100/2.031397311296048];const actual=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});assert.ok(actual.every((v,i)=>Math.abs(v-expected[i])<1e-6))}
 await root.locator('[data-desk-prop="x"]').fill('12.34567');await root.locator('[data-desk-prop="x"]').press('Tab');assert.equal(await root.locator('[data-desk-prop="x"]').inputValue(),'12.35');assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.x-d.w/2-12.35)<1e-6}));
 const realRatios={1:1.040202431064655,2:1.0817020054563729,3:1.0699035647459578,4:1.0627069039965455,6:1.0408095238095239};
-for(const n of [1,2,3,4,6]){await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n)),n);for(const mode of ['code','real','iconic']){await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();const expected=mode==='code'?[50,25]:mode==='iconic'?[50,50]:[50,50/realRatios[n]];const actual=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});assert.ok(actual.every((v,i)=>Math.abs(v-expected[i])<1e-6))}}await page.evaluate(()=>audit.saveAuto?.());await page.screenshot({path:'work/properties-size-precision.png'});
+for(const n of [1,2,3,4,6]){await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='lighting-'+n+'l'&&t.lightingModel==='negin')),n);for(const mode of ['code','real','iconic']){await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();const expected=mode==='code'?[50,25]:mode==='iconic'?[50,50]:[50,50/realRatios[n]];const actual=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});assert.ok(actual.every((v,i)=>Math.abs(v-expected[i])<1e-6))}}await page.evaluate(()=>audit.saveAuto?.());await page.screenshot({path:'work/properties-size-precision.png'});
 assert.deepEqual(errors,[]);console.log('PASS: model-proportional eight-gang default, two-decimal displayed geometry without mutating stored precision, 1-unit dimensions, standard dimensions reset across all modes, rounded manual numeric entry.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
