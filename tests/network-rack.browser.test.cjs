@@ -1,8 +1,8 @@
 'use strict';
 const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{chromium}=require('playwright');
 (async()=>{const browser=await chromium.launch({...(process.env.TEST_BROWSER_PATH?{executablePath:process.env.TEST_BROWSER_PATH}:{}),headless:true});try{
-const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.setDefaultTimeout(10000);
-let html=fs.readFileSync('index.html','utf8');const main=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes("(async()=>{'use strict';"))[1],at=main.lastIndexOf('})();');html=html.replace(main,main.slice(0,at)+"window.audit={get doc(){return doc},get view(){return {...view}},setView(v){selection=null;multiSelection=null;view=v;render()},positionWorkspaceView,workspacePages,portInfo,devicePortDefinitions,performUndo,performRedo,get catalog(){return catalog},addDevice,propertyMenu,render,effectiveArtwork,validateRoomDocument,prepareRoomImport,applyRoomImport,snapshot,select(id){selection={kind:'device',id};render()}};"+main.slice(at));
+const page=await browser.newPage({viewport:{width:1440,height:1000}}),errors=[];page.on('pageerror',e=>{errors.push(e.message);console.error(e.message)});page.setDefaultTimeout(10000);page.on('dialog',d=>d.accept());
+let html=fs.readFileSync('index.html','utf8');const main=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].find(m=>m[1].includes("(async()=>{'use strict';"))[1],at=main.lastIndexOf('})();');html=html.replace(main,main.slice(0,at)+"window.audit={get doc(){return doc},get view(){return {...view}},setView(v){selection=null;multiSelection=null;view=v;render()},positionWorkspaceView,workspacePages,portInfo,devicePortDefinitions,cableDisplayPoints,setTool,deleteDrawing,performUndo,performRedo,get catalog(){return catalog},addDevice,propertyMenu,render,effectiveArtwork,validateRoomDocument,prepareRoomImport,applyRoomImport,snapshot,select(id){selection={kind:'device',id};render()}};"+main.slice(at));
 await page.route('https://roomdesigner.test/**',route=>{const relative=decodeURIComponent(new URL(route.request().url()).pathname).slice(1);if(!relative)return route.fulfill({contentType:'text/html',body:html});const file=path.resolve(relative);if(!file.startsWith(process.cwd()+path.sep)||!fs.existsSync(file))return route.fulfill({status:404,body:''});return route.fulfill({contentType:relative.endsWith('.js')?'application/javascript':relative.endsWith('.json')?'application/json':'image/svg+xml',body:fs.readFileSync(file)});});
 const arch={id:'arch',name:'تخت',kind:'bed',category:'architecture',x:180,y:180,w:100,h:100,ports:[],backgroundColor:'#FF0000',svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><path d="M10 10h80v80H10z" fill="none" stroke="#111"/></svg>'};const old={...arch,id:'old',name:'old',kind:'custom',category:'equipment',equipmentRelease:'nsp-equipment-260'};
 await page.addInitScript(seed=>{if(!localStorage.getItem('seeded')){for(const[k,v]of Object.entries(seed))localStorage.setItem(k,v);localStorage.setItem('seeded','1')}},{rd_storage_reset_physical_v1:'done',rd_connection_model:'physical-connections-1',rd_equipment_release:'nsp-equipment-260',rd_active_user:'Tester',rd_catalog:JSON.stringify([{kind:'custom',name:'Old equipment',ports:[],assetId:'nsp-1l'}]),rd_last:JSON.stringify({schema:'room-designer/v0.3',connectionModel:'physical-connections-1',equipmentRelease:'nsp-equipment-260',id:'test',name:'Lighting test',devices:[old,arch],cables:[],walls:[]})});
@@ -23,6 +23,19 @@ await riserTile.evaluate(n=>{n.closest('details').open=true});await riserTile.cl
 const riser=await page.evaluate(()=>audit.doc.devices.at(-1));
 assert.equal(riser.ports.length,4);assert.ok(riser.ports.every(p=>p.type==='ethernet'));
 await page.evaluate(id=>audit.select(id),rack.id);
+const moveField=page.locator('#deskProperties [data-desk-prop="x"]');await moveField.fill(String(rack.x-rack.w/2-120));await moveField.press('Tab');
+await page.evaluate(()=>audit.setTool('cable'));
+await page.locator('[data-port="'+rack.ports[0].id+'"]').click();
+await page.locator('[data-port="'+riser.ports[0].id+'"]').click();
+const cable=await page.evaluate(()=>audit.doc.cables.at(-1));assert.equal(cable.type,'ethernet');assert.deepEqual(cable.a,{dev:rack.id,port:rack.ports[0].id});assert.deepEqual(cable.b,{dev:riser.id,port:riser.ports[0].id});
+const points=()=>page.evaluate(id=>{const c=audit.doc.cables.find(c=>c.id===id),a=audit.portInfo(audit.doc.devices.find(d=>d.id===c.a.dev),c.a.port),b=audit.portInfo(audit.doc.devices.find(d=>d.id===c.b.dev),c.b.port);return audit.cableDisplayPoints(c,a,b)},cable.id);
+const beforeMove=await points();
+await page.evaluate(id=>audit.select(id),rack.id);
+await moveField.fill(String(rack.x-rack.w/2-160));await moveField.press('Tab');
+const afterMove=await points();assert.notDeepEqual(afterMove[0],beforeMove[0]);assert.deepEqual(afterMove.at(-1),beforeMove.at(-1));
+await page.evaluate(()=>audit.performUndo());assert.deepEqual(await points(),beforeMove);
+await page.evaluate(()=>audit.performRedo());assert.deepEqual(await points(),afterMove);
+await page.evaluate(id=>audit.select(id),rack.id);
 const root=page.locator('#deskProperties');
 const angle=root.locator('[data-desk-prop="rotation"]');await angle.fill('90');await angle.press('Tab');
 assert.equal(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).rotation,rack.id),90);
@@ -32,5 +45,12 @@ await page.evaluate(()=>audit.performUndo());await page.evaluate(()=>audit.perfo
 await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
 const restored=await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id),rack.id);
 assert.equal(restored.rotation,90);assert.deepEqual(restored.ports.map(p=>p.id),rack.ports.map(p=>p.id));
+assert.deepEqual(await page.evaluate(id=>{const c=audit.doc.cables.find(c=>c.id===id);return [c.a,c.b,c.type]},cable.id),[cable.a,cable.b,'ethernet']);
+await page.evaluate(id=>{audit.select(id);audit.deleteDrawing()},rack.id);
+assert.equal(await page.evaluate(id=>audit.doc.devices.some(d=>d.id===id),rack.id),false);
+assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.id),false);
+await page.evaluate(()=>audit.performUndo());assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.id),true);
+await page.evaluate(()=>audit.performRedo());assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.id),false);
+assert.deepEqual(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).ports,riser.id),riser.ports);
 assert.deepEqual(errors,[]);
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
