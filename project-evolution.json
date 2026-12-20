@@ -12088,8 +12088,8 @@
       "followup_static_review": "Model ratio and coordinate assertions updated; remaining precision scenario review required.",
       "final_static_coverage_commit": "2c3876698eebc3dc982a59b4531964e2521dc761",
       "final_static_review": "All four stored geometry precision fields asserted; runtime pending.",
-      "latest_coverage_commit": "cb9907e5ced135dd4d4b9ffa6f21721f2f05099e",
-      "latest_static_review": "Independent expected sizes replace self-referential assertions."
+      "latest_coverage_commit": "aae2116bf39eac325d218e031df201a10fc73db5",
+      "latest_static_review": "Exact Negin catalog IDs and independent real dimensions."
     },
     {
       "id": "RD-CI-FIX-07-24",
@@ -12152,7 +12152,8 @@
       "followup_static_review": "Independent model placement and crop bounds/ratio assertions added; exact crop and remaining UI coverage require review.",
       "final_static_coverage_commit": "63de5bdfc2d91ff560a95db9048a1a599df91b04",
       "final_static_review": "All four source SVG face rectangles inspected; exact padded crop and toolbox assertions added.",
-      "latest_coverage_commit": "6e62b856b9ca431450bf559fc2af0500396086b2"
+      "latest_coverage_commit": "8e95c0666d8dabba18c6ae86bf9340eae4acff10",
+      "latest_static_review": "Independent model identity, iconic control count and actual image decoding."
     },
     {
       "id": "RD-CI-FIX-07-26",
@@ -12367,8 +12368,8 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "latest_coverage_commit": "e9980945dc68f9960dfc4c7967a362e83fedd31f",
-      "latest_static_review": "Six independent thermostat variants and radio mode coverage; remaining static review pending.",
+      "latest_coverage_commit": "32185b8d7fe3bbd171c554fb90000699b1d2b4eb",
+      "latest_static_review": "Default real mode, asset identity, absence of iconic mode and inactive RS485 inspector.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING"
     }
   ],
