@@ -32,6 +32,14 @@ test('successful multipart verification is read-only and cannot authorize hold r
 });
 test('UI requires complete named files and current evidence without invoking release',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),start=html.indexOf('multiInput.onchange=async()=>'),end=html.indexOf("const capacity=document.createElement('button')",start);assert.ok(start>=0&&end>start);const body=html.slice(start,end);
- for(const fragment of ['files.length!==count','byName.size!==count','raw!==reviewed.parts[i]','readWorkspaceAuthority(reviewed.db)','captureRecoveryHoldValues(reviewed.storage)','verifyRecoveryHoldReviewParts(values,authority,reopened)'])assert.ok(body.includes(fragment),fragment);
+ for(const fragment of ['files.length!==count','byName.size!==count','verifyRecoveryHoldReviewPartReader(reviewed.values,reviewed.authority,count,readPart)','readWorkspaceAuthority(reviewed.db)','captureRecoveryHoldValues(reviewed.storage)','verifyRecoveryHoldReviewPartReader(values,authority,count,readPart)'])assert.ok(body.includes(fragment),fragment);
  assert.doesNotMatch(body,/releaseRecoveryHoldAfterReview|removeItem|location\.reload/)
+});
+
+test('sequential reader preserves exact parts and rejects incomplete or changed input',async()=>{
+ const a=api(),parts=a.makeRecoveryHoldReviewParts(values,authority),seen=[];
+ assert.equal(await a.verifyRecoveryHoldReviewPartReader(values,authority,parts.length,async i=>{seen.push(i);return parts[i]}),true);
+ assert.deepEqual(seen,Array.from({length:parts.length},(_,i)=>i));
+ assert.equal(await a.verifyRecoveryHoldReviewPartReader(values,authority,parts.length-1,i=>parts[i]),false);
+ assert.equal(await a.verifyRecoveryHoldReviewPartReader(values,authority,parts.length,i=>i===1?'changed':parts[i]),false)
 });
