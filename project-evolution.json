@@ -11491,7 +11491,7 @@
       "status": "OPEN",
       "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
       "assistant_interpretation": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
-      "implementation_status": "COVERAGE_COMMITTED_STATIC_REVIEW_PENDING",
+      "implementation_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
       "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
       "root_cause_status": "CONFIRMED_COVERAGE_GAP",
@@ -11499,7 +11499,9 @@
       "coverage_commit": "f675f42af233bead7d1a732df8beff341be7d275",
       "remaining_coverage": "Static verification of fixture selectors, geometry and panel/riser assertions; runtime deferred.",
       "panel_coverage_commit": "ed541109fa9baf75eacb27680014dc4cbbaaedff",
-      "workflow_registration": "Existing npm run test:browser invokes tools/run-tests.cjs which automatically discovers *.browser.test.cjs; no workflow edit needed."
+      "workflow_registration": "Existing npm run test:browser invokes tools/run-tests.cjs which automatically discovers *.browser.test.cjs; no workflow edit needed.",
+      "latest_coverage_commit": "b51c4ca6b5d2947853d75a61ff3f2a5200f97d90",
+      "latest_static_review": "Compared rack/riser port definitions, creation, cable lifecycle and deletion against index.html; added port visibility/roles, geometry version, rotation history and panel geometry assertions. Browser behavior remains unverified."
     },
     {
       "id": "RD-CI-FIX-07-01",
@@ -12118,7 +12120,8 @@
       "followup_static_review": "Independent catalog placement and Almas portrait/landscape coverage added; toolbox UI and icon persistence coverage still requires review.",
       "final_static_coverage_commit": "cca4352548d69147b18c756658ef2d297a6ab9a9",
       "final_static_review": "Toolbox selection and icon edit/reload assertions restored; mounting icon mapping needs runtime confirmation.",
-      "latest_coverage_commit": "09c745a5e4cd2f17aa1af33331e21347ccf5cf9a"
+      "latest_coverage_commit": "606dfba32adcd64d4f407cad3df8a7c3fb34e908",
+      "latest_static_review": "Independent model identity, Checkout on Negin/Azin, real aspect ratios and gallery cardinality."
     },
     {
       "id": "RD-CI-FIX-07-25",
