@@ -43,3 +43,13 @@ test('sequential reader preserves exact parts and rejects incomplete or changed 
  assert.equal(await a.verifyRecoveryHoldReviewPartReader(values,authority,parts.length-1,i=>parts[i]),false);
  assert.equal(await a.verifyRecoveryHoldReviewPartReader(values,authority,parts.length,i=>i===1?'changed':parts[i]),false)
 });
+
+test('bounded string serialization matches native JSON at slice and part boundaries',()=>{
+ const a=api();
+ for(const value of ['', 'x'.repeat(65535)+'😀', 'x'.repeat(999998)+'😀', '\uD800x\uDC00', ('"\\\n\t\u0000 فارسی 😀').repeat(100000)]){
+  const v={[HOLD]:'review',rd_last:value},parts=Array.from(a.iterateRecoveryHoldReviewParts(v,authority)).map(JSON.parse).filter(p=>p.section==='local'&&p.key==='rd_last');
+  const raw=JSON.stringify(value);
+  assert.equal(parts.length,Math.ceil(raw.length/1000000));
+  for(let i=0;i<parts.length;i++){assert.equal(parts[i].index,i);assert.equal(parts[i].count,parts.length);assert.equal(parts[i].data,raw.slice(i*1000000,(i+1)*1000000))}
+ }
+});
