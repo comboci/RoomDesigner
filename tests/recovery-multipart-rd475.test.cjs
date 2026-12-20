@@ -32,7 +32,7 @@ test('successful multipart verification is read-only and cannot authorize hold r
 });
 test('UI requires complete named files and current evidence without invoking release',()=>{
  const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),start=html.indexOf('multiInput.onchange=async()=>'),end=html.indexOf("const capacity=document.createElement('button')",start);assert.ok(start>=0&&end>start);const body=html.slice(start,end);
- for(const fragment of ['files.length!==count','byName.size!==count','verifyRecoveryHoldReviewPartReader(reviewed.values,reviewed.authority,count,readPart)','readWorkspaceAuthority(reviewed.db)','captureRecoveryHoldValues(reviewed.storage)','verifyRecoveryHoldReviewPartReader(values,authority,count,readPart)'])assert.ok(body.includes(fragment),fragment);
+ for(const fragment of ['files.length!==count','byName.size!==count','verifyRecoveryHoldReviewPartReader(reviewed.values,reviewed.authority,count,readPart)','checkMultipartCurrent(reviewed,readPart)','checkMultipartBaseline(reviewed)'])assert.ok(body.includes(fragment),fragment);
  assert.doesNotMatch(body,/releaseRecoveryHoldAfterReview|removeItem|location\.reload/)
 });
 
@@ -67,4 +67,15 @@ test('nested unsupported data and dynamic serialization fail closed',()=>{
  for(const record of [cycle,hidden,accessor,{a:[,1]},{a:undefined},{a:NaN},{a:-0},{a:1n},{a:new Date()}, {a:new Map()}, {a:{toJSON(){return 1}}}, {a:{[Symbol('x')]:1}}]){
   assert.throws(()=>Array.from(a.iterateRecoveryHoldReviewParts({[HOLD]:'review'},{...authority,mirrorMeta:record})))
  }
+});
+
+test('explicit traversal handles deeply nested arrays without recursive call stack',()=>{
+ const a=api(),depth=20000;let record=0;for(let i=0;i<depth;i++)record=[record];
+ const parts=Array.from(a.iterateRecoveryHoldReviewParts({[HOLD]:'review'},{...authority,mirrorMeta:record})).map(JSON.parse).filter(p=>p.section==='authority'&&p.key==='mirrorMeta');
+ assert.equal(parts.map(p=>p.data).join(''),'['.repeat(depth)+'0'+']'.repeat(depth))
+});
+test('fresh snapshots are scoped to exact comparison helpers',()=>{
+ const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8'),start=html.indexOf('async function checkMultipartCurrent'),end=html.indexOf('multiExport.onclick',start);assert.ok(start>=0&&end>start);
+ const helper=html.slice(start,end);assert.ok(helper.includes('readWorkspaceAuthority(reviewed.db)'));assert.ok(helper.includes('captureRecoveryHoldValues(reviewed.storage)'));assert.ok(helper.includes('verifyRecoveryHoldReviewPartReader(values,authority,reviewed.count,readPart)'));assert.ok(helper.includes('finally{original.return()}'));
+ assert.doesNotMatch(helper,/releaseRecoveryHoldAfterReview|removeItem/)
 });
