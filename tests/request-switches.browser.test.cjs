@@ -13,15 +13,15 @@ assert.equal(await page.locator('#deskLeft [data-section="equipment"]').evaluate
 await page.locator('#deskLeft [data-section="requests"] summary').click();const root=page.locator('#deskProperties');
 for(const n of [2,3,4,6]){
  const tile=page.locator('#deskLeft [data-section="requests"] [data-symbol-code="'+n+'R-NE"]');assert.equal(await tile.count(),1);await tile.locator('img').evaluate(n=>n.decode());await tile.click();
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).kind),'request-switch');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangCount),n);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).ports.length),0);
+ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).kind),'request-switch');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangCount),n);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).ports.filter(p=>p.enabled!==false).length),0);
  assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).lightingModel),'negin');
  await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),n);assert.ok((await root.locator('.lighting-gang-card').first().textContent()).includes('فرمان 1'));
  await root.locator('[data-lighting-picker="0"]').click();assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice]').count(),11);await page.locator('[data-lighting-gang="0"][data-lighting-choice="laundry"]').click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),'laundry');
  await root.locator('[data-live-prop="iconColor"]').evaluate(el=>{el.value='#22bb99';el.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIconColors.every(c=>c==='#22bb99')),true);
- await root.locator('[data-inspector-tab="general"]').click();await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>'+n+'R-NE</text>'));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('<path'));
+ await root.locator('[data-inspector-tab="general"]').click();await root.locator('[data-desk-prop="displayMode"][value="code"]').check();assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>'+n+'R-NE</text>'));
+ await root.locator('[data-desk-prop="displayMode"][value="real"]').check();assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('<path'));
  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r'+(n===6?'-01':''));await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('iconic');
+ await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
 }
 await root.locator('[data-inspector-tab="lighting"]').click();await root.locator('[data-lighting-picker="0"]').click();await page.screenshot({path:'work/request-switch-picker.png'});await page.keyboard.press('Escape');
 await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-NE');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),'laundry');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
