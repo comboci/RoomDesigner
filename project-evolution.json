@@ -11144,7 +11144,14 @@
         "a7dad78f6b79573179e2c32b4a4b181d1729c7aa",
         "e00a6eda37cba16e609822909404ce2899280fc0"
       ],
-      "multipart_recordwise_notes": "Local capture compares keys and strings directly, avoiding duplicate full JSON serialization. Baseline authority comparison reads sequentially in one readonly IDB transaction and compares exact deterministic JSON tokens. Initial baseline and file verification still use full authority snapshots; individual IDB records cloned whole; GC and cross-store atomicity not guaranteed. No hash substitution or release."
+      "multipart_recordwise_notes": "Local capture compares keys and strings directly, avoiding duplicate full JSON serialization. Baseline authority comparison reads sequentially in one readonly IDB transaction and compares exact deterministic JSON tokens. Initial baseline and file verification still use full authority snapshots; individual IDB records cloned whole; GC and cross-store atomicity not guaranteed. No hash substitution or release.",
+      "quota_plan_commits": [
+        "89eb359f094e7f551c6b98134ef68840e9e55be1",
+        "1c6be0ecb424329ac965a53ce56ead09029c8864",
+        "670fb4dfe301d0daab21fb4a8e1440570a9cdf13"
+      ],
+      "quota_plan_status": "READ_ONLY_PENDING_PLAN_IMPLEMENTED_RUNTIME_PENDING",
+      "quota_plan_notes": "V475 contract permits exact read-only pending authority and logical shrink/growth plan, not actual quota relief. UI exposes plan only for pending intent without independent hold. No writes, pruning, retry or authority change. Two authored cases not run. Actual relief requires owner-approved isolated alternate origin design; no cross-store atomicity claim."
     },
     {
       "id": "RD475-04",
