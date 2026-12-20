@@ -406,20 +406,26 @@
  }
  // Read-only multipart evidence. Each part binds its section, key and ordinal.
  // Unsupported structured-clone values still fail closed; this is not release authorization.
- function makeRecoveryHoldReviewParts(values,authority){
+ function* iterateRecoveryHoldReviewParts(values,authority){
   if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
-  const sections=[['local',values],['authority',authority]],parts=[];
-  for(const [section,record] of sections){
+  for(const [section,record] of [['local',values],['authority',authority]]){
    for(const key of Object.keys(record).sort()){
     const raw=serializeRawRecoveryRecord(record[key]),size=1000000,count=Math.max(1,Math.ceil(raw.length/size));
-    for(let i=0;i<count;i++)parts.push(serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)}))
+    for(let i=0;i<count;i++)yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)})
    }
   }
-  return parts
  }
+ // Compatibility API for small callers; large UI paths use the iterator.
+ function makeRecoveryHoldReviewParts(values,authority){return Array.from(iterateRecoveryHoldReviewParts(values,authority))}
  function verifyRecoveryHoldReviewParts(values,authority,reopenedParts){
-  const expected=makeRecoveryHoldReviewParts(values,authority);
-  return Array.isArray(reopenedParts)&&reopenedParts.length===expected.length&&expected.every((part,i)=>typeof reopenedParts[i]==='string'&&reopenedParts[i]===part)
+  if(!Array.isArray(reopenedParts))return false;
+  let i=0;for(const part of iterateRecoveryHoldReviewParts(values,authority)){if(reopenedParts[i++]!==part)return false}
+  return i===reopenedParts.length
+ }
+ async function verifyRecoveryHoldReviewPartReader(values,authority,count,readPart){
+  if(!Number.isSafeInteger(count)||count<1||typeof readPart!=='function')return false;
+  let i=0;for(const part of iterateRecoveryHoldReviewParts(values,authority)){if(i>=count||await readPart(i++)!==part)return false}
+  return i===count
  }
  function releaseRecoveryHoldAfterReview(db,storage,expected,authority,reopenedRaw){
   const key='rd_recovery_hold_v469';
@@ -527,5 +533,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
