@@ -12180,7 +12180,8 @@
       "followup_coverage_commit": "527088f2fa03fccd1b11852c4c6da01771bc0f5b",
       "followup_static_review": "Model-specific part numbers and fixed model identity.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
-      "latest_coverage_commit": "844405ef1b1acc75c44ce9f09cd5c7e081951eb1"
+      "latest_coverage_commit": "11c18ce91e5d4c4aadbb2dca7fa42c793cddeed5",
+      "latest_static_review": "Inactive RS485 inspector and explicit iconic mode."
     },
     {
       "id": "RD-CI-FIX-07-27",
@@ -12207,8 +12208,8 @@
       "followup_coverage_commit": "26ca458bc9c6d820406ab55f89f6aaf10bb60db3",
       "followup_static_review": "Legacy route migration and explicit polyline geometry; remaining runtime verification required.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
-      "latest_coverage_commit": "32bba796911fe1dd83f2eb8e93e524860c75ca32",
-      "latest_static_review": "Actual cable creation restored; precise bend target and current inspector selector."
+      "latest_coverage_commit": "14e66b8129aa850ce4addb83edf7a0e2a5c1a783",
+      "latest_static_review": "Direct cable endpoint geometry and bend undo/redo."
     },
     {
       "id": "RD-CI-FIX-07-28",
@@ -12263,8 +12264,8 @@
       "followup_coverage_commit": "9da632f2122ff58cd726a8960552d717a122820e",
       "followup_static_review": "Shared service defaults restricted to four generic request families; dedicated products require independent coverage.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
-      "latest_coverage_commit": "6dc1150e846dcd9c9d8788d0677a7758ca2b987f",
-      "latest_static_review": "Dedicated 8R and SOS defaults asserted."
+      "latest_coverage_commit": "0ac8a261e98834e2ac64dbc7683cdafee4e21ebe",
+      "latest_static_review": "Exact palette product and eight-icon gallery cardinality."
     },
     {
       "id": "RD-CI-FIX-07-30",
@@ -12291,8 +12292,8 @@
       "followup_coverage_commit": "8e474a13d97a7278b6ed6b08969d0441adb46826",
       "followup_static_review": "Exact published manifest and asset ID set; remaining legacy snapshot scenarios need review.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
-      "latest_coverage_commit": "ad5b6f9631fa4861c96559d14a4ad4fcdec1552d",
-      "latest_static_review": "Live rotation and explicit legacy library fixtures; further review of catalog coverage remains."
+      "latest_coverage_commit": "e080f248753b8c24c287283544504842260a09fb",
+      "latest_static_review": "Rendered hit center and import rotation/ports preservation."
     },
     {
       "id": "RD-CI-FIX-07-31",
@@ -12316,9 +12317,9 @@
         "source_commit": null
       },
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
-      "latest_coverage_commit": "03166df201224a3c054850ef7bc681acb76bd8c7",
-      "latest_static_review": "Real artwork gold retained; real mode border control disabled; integer rotation retained.",
-      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
+      "latest_coverage_commit": "0ea05350ba2394ade4c046ae9704394737d23061",
+      "latest_static_review": "Code/real border control contrast and gallery cardinality.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING"
     },
     {
       "id": "RD-CI-FIX-07-32",
