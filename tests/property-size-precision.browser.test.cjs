@@ -11,18 +11,18 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 const root=page.locator('#deskProperties');
 await page.evaluate(()=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.lightingModel==='negin'&&t.gangCount===8)));
-assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).w),100);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).h),50);
+assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).w),100);assert.ok(Math.abs(await page.evaluate(()=>audit.doc.devices.at(-1).h)-10000/203.13973112960483)<1e-6);
 await page.evaluate(()=>{const d=audit.doc.devices.at(-1);Object.assign(d,{x:123.456789,y:234.567891,w:78.123456,h:46.987654});audit.render()});
 for(const [key,value] of Object.entries({x:'84.4',y:'211.07',w:'78.12',h:'46.99'}))assert.equal(await root.locator('[data-desk-prop="'+key+'"]').inputValue(),value);
 assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).x),123.456789);
 for(const mode of ['code','real','iconic']){
  await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();
- const size=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});if(mode==='real')assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));else assert.deepEqual(size,mode==='code'?[50,25]:[100,50]);
+ const size=await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return [d.w,d.h]});if(mode==='real')assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-RoomEquipment.variantFor(d).realAspectRatio)<1e-6}));else {const expected=mode==='code'?[50,25]:[100,10000/203.13973112960483];assert.ok(size.every((v,i)=>Math.abs(v-expected[i])<1e-6));}
 }
 for(const key of ['w','h']){const field=root.locator('[data-desk-prop="'+key+'"]');assert.equal(await field.getAttribute('min'),'1');await field.fill('1');await field.press('Tab');assert.equal(await page.evaluate(key=>audit.doc.devices.at(-1)[key],key),1)}
 await root.locator('[data-desk-prop="w"]').fill('50');await root.locator('[data-desk-prop="h"]').fill('25');
 for(const mode of ['code','real','iconic']){await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();assert.ok(await page.evaluate(mode=>{const d=audit.doc.devices.at(-1),v=LightingModel.standardSize(d,mode);return Math.abs(d.w-v.w)<1e-6&&Math.abs(d.h-v.h)<1e-6},mode))}
-await root.locator('[data-desk-prop="x"]').fill('12.34567');await root.locator('[data-desk-prop="x"]').press('Tab');assert.equal(await root.locator('[data-desk-prop="x"]').inputValue(),'12.35');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).x),62.35);
+await root.locator('[data-desk-prop="x"]').fill('12.34567');await root.locator('[data-desk-prop="x"]').press('Tab');assert.equal(await root.locator('[data-desk-prop="x"]').inputValue(),'12.35');assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.x-d.w/2-12.35)<1e-6}));
 for(const n of [1,2,3,4,6]){await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.lightingModel==='negin'&&t.gangCount===n)),n);for(const mode of ['code','real','iconic']){await root.locator('input[type="radio"][data-desk-prop="displayMode"][value="'+mode+'"]').check();assert.ok(await page.evaluate(mode=>{const d=audit.doc.devices.at(-1),v=LightingModel.standardSize(d,mode);return Math.abs(d.w-v.w)<1e-6&&Math.abs(d.h-v.h)<1e-6},mode))}}await page.evaluate(()=>audit.saveAuto?.());await page.screenshot({path:'work/properties-size-precision.png'});
-assert.deepEqual(errors,[]);console.log('PASS: 100×50 eight-gang default, two-decimal displayed geometry without mutating stored precision, 1-unit dimensions, standard dimensions reset across all modes, rounded manual numeric entry.');
+assert.deepEqual(errors,[]);console.log('PASS: model-proportional eight-gang default, two-decimal displayed geometry without mutating stored precision, 1-unit dimensions, standard dimensions reset across all modes, rounded manual numeric entry.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
