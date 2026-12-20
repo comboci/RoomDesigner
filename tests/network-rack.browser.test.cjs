@@ -21,6 +21,9 @@ assert.ok(rack.ports.every(p=>p.type==='ethernet'));
 const riserTile=page.locator('#deskLeft [data-desk-symbol="network-riser"]');
 await riserTile.evaluate(n=>{n.closest('details').open=true});await riserTile.click();
 const riser=await page.evaluate(()=>audit.doc.devices.at(-1));
+const panelIndex=await page.evaluate(()=>audit.catalog.findIndex(t=>t.catalogId==='electrical-panel'));assert.ok(panelIndex>=0);
+await page.evaluate(i=>audit.addDevice(i),panelIndex);
+const panel=await page.evaluate(()=>audit.doc.devices.at(-1));assert.equal(panel.kind,'electrical-panel');
 assert.equal(riser.ports.length,4);assert.ok(riser.ports.every(p=>p.type==='ethernet'));
 await page.evaluate(id=>audit.select(id),rack.id);
 const moveField=page.locator('#deskProperties [data-desk-prop="x"]');await moveField.fill(String(rack.x-rack.w/2-120));await moveField.press('Tab');
@@ -52,5 +55,6 @@ assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.i
 await page.evaluate(()=>audit.performUndo());assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.id),true);
 await page.evaluate(()=>audit.performRedo());assert.equal(await page.evaluate(id=>audit.doc.cables.some(c=>c.id===id),cable.id),false);
 assert.deepEqual(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).ports,riser.id),riser.ports);
+assert.deepEqual(await page.evaluate(id=>audit.doc.devices.find(d=>d.id===id).ports,panel.id),panel.ports);
 assert.deepEqual(errors,[]);
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
