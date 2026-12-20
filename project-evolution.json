@@ -12086,7 +12086,8 @@
       "followup_static_review": "Model ratio and coordinate assertions updated; remaining precision scenario review required.",
       "final_static_coverage_commit": "2c3876698eebc3dc982a59b4531964e2521dc761",
       "final_static_review": "All four stored geometry precision fields asserted; runtime pending.",
-      "latest_coverage_commit": "cc4da1bdf9a28cabe4b4b57ab3acb85d829e5498"
+      "latest_coverage_commit": "cb9907e5ced135dd4d4b9ffa6f21721f2f05099e",
+      "latest_static_review": "Independent expected sizes replace self-referential assertions."
     },
     {
       "id": "RD-CI-FIX-07-24",
@@ -12201,7 +12202,9 @@
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "followup_coverage_commit": "26ca458bc9c6d820406ab55f89f6aaf10bb60db3",
       "followup_static_review": "Legacy route migration and explicit polyline geometry; remaining runtime verification required.",
-      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "32bba796911fe1dd83f2eb8e93e524860c75ca32",
+      "latest_static_review": "Actual cable creation restored; precise bend target and current inspector selector."
     },
     {
       "id": "RD-CI-FIX-07-28",
@@ -12227,7 +12230,9 @@
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "followup_coverage_commit": "4bbf852119ef06c2e852b8aa6ce45352fc00e0ae",
       "followup_static_review": "White fill raster representation matched; colored fill and hide assertions retained.",
-      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "ff53ebe0f25f818eee89a43c27661b4a1ca5d3f5",
+      "latest_static_review": "White fill semantics and both ellipse dimensions asserted."
     },
     {
       "id": "RD-CI-FIX-07-29",
@@ -12281,9 +12286,9 @@
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "followup_coverage_commit": "8e474a13d97a7278b6ed6b08969d0441adb46826",
       "followup_static_review": "Exact published manifest and asset ID set; remaining legacy snapshot scenarios need review.",
-      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING",
-      "latest_coverage_commit": "c99d08a389df6b4095e015cf5fcc254f0e484ccb",
-      "latest_static_review": "Reference-only persistence assertions updated; legacy UI review remains."
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "ad5b6f9631fa4861c96559d14a4ad4fcdec1552d",
+      "latest_static_review": "Live rotation and explicit legacy library fixtures; further review of catalog coverage remains."
     },
     {
       "id": "RD-CI-FIX-07-31",
