@@ -11151,7 +11151,9 @@
         "670fb4dfe301d0daab21fb4a8e1440570a9cdf13"
       ],
       "quota_plan_status": "READ_ONLY_PENDING_PLAN_IMPLEMENTED_RUNTIME_PENDING",
-      "quota_plan_notes": "V475 contract permits exact read-only pending authority and logical shrink/growth plan, not actual quota relief. UI exposes plan only for pending intent without independent hold. No writes, pruning, retry or authority change. Two authored cases not run. Actual relief requires owner-approved isolated alternate origin design; no cross-store atomicity claim."
+      "quota_plan_notes": "V475 contract permits exact read-only pending authority and logical shrink/growth plan, not actual quota relief. UI exposes plan only for pending intent without independent hold. No writes, pruning, retry or authority change. Two authored cases not run. Actual relief requires owner-approved isolated alternate origin design; no cross-store atomicity claim.",
+      "execution_disposition": "OPEN_ARCHITECTURE_DECISION_REQUIRED_DEFERRED_FROM_ACTIVE_QUEUE",
+      "execution_blocker": "Actual quota relief and alternate-origin recovery require owner-approved architecture; no deletion or authority change authorized."
     },
     {
       "id": "RD475-04",
@@ -12176,8 +12178,8 @@
       "followup_static_review": "Model ratio and coordinate assertions updated; remaining precision scenario review required.",
       "final_static_coverage_commit": "2c3876698eebc3dc982a59b4531964e2521dc761",
       "final_static_review": "All four stored geometry precision fields asserted; runtime pending.",
-      "latest_coverage_commit": "aae2116bf39eac325d218e031df201a10fc73db5",
-      "latest_static_review": "Exact Negin catalog IDs and independent real dimensions."
+      "latest_coverage_commit": "0eed85d12ca15ff230aaf2d48e16c85599beb99e",
+      "latest_static_review": "Explicitly commit and assert manual width/height edits; expose real saveAuto rather than optional no-op; verify exact persisted geometry and reload. Prior model ratio coverage retained. Runtime acceptance and root cause confirmation pending."
     },
     {
       "id": "RD-CI-FIX-07-24",
