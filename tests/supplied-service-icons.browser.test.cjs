@@ -11,19 +11,56 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 const serviceIds=['cleaning','do-not-disturb','laundry','room-service','vacuum','housekeeping','garment','yoga'];
 const data=JSON.parse(fs.readFileSync('data/equipment-catalog.json','utf8'));assert.deepEqual(data.icons.filter(i=>i.category==='services'&&!i.productIds).map(i=>i.id),serviceIds);assert.equal(data.icons.filter(i=>!i.productIds).length,11);
-for(const t of data.entries.filter(t=>['request-2r','request-3r','request-4r','request-6r'].includes(t.catalogId)))assert.deepEqual(t.gangIcons,serviceIds.slice(0,t.gangCount));
-assert.deepEqual(data.entries.find(t=>t.catalogId==='request-8r').gangIcons,['service-power','stop-hand','pendant','pendant','bulb','room-service','cleaning','laundry']);
-assert.deepEqual(data.entries.find(t=>t.catalogId==='rd413-sos').gangIcons,[]);
+const shared=['bulb','pendant','spot',...serviceIds];
+function checkCatalog({entries,icons,iconAliases}){
+ assert.deepEqual(icons.filter(i=>!i.productIds).map(i=>i.id).sort(),[...shared].sort());
+ assert.deepEqual(icons.filter(i=>i.category==='services'&&!i.productIds).map(i=>[i.id,i.assetId]),serviceIds.map(id=>[id,id]));
+ assert.equal(iconAliases['service-bell'],'room-service');
+ assert.equal(iconAliases.assistance,'housekeeping');
+ for(const n of [2,3,4,6,8]){
+  const family=entries.filter(t=>t.catalogId==='request-'+n+'r');
+  assert.equal(family.length,1);
+  assert.equal(family[0].gangCount,n);
+  assert.deepEqual(family[0].gangIcons,n===8?
+   ['service-power','stop-hand','pendant','pendant','bulb','room-service','cleaning','laundry']:serviceIds.slice(0,n));
+ }
+ assert.deepEqual(entries.find(t=>t.catalogId==='rd413-sos').gangIcons,[]);
+}
+checkCatalog(data);
+checkCatalog(await page.evaluate(()=>window.EquipmentCatalogBuiltin));
 const tile=page.locator('#deskLeft [data-symbol-code="6R-NE"]');assert.equal(await tile.count(),1);await tile.evaluate(n=>{n.closest('details').open=true});await tile.click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-NE');
 const root=page.locator('#deskProperties');await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();await root.locator('[data-inspector-tab="lighting"]').click();
-for(const id of serviceIds){await root.locator('[data-lighting-picker="0"]').click();assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice]').count(),11);assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice="service-bell"]').count(),0);await page.locator('[data-lighting-gang="0"][data-lighting-choice="'+id+'"]').click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),id);await root.locator('[data-lighting-picker="0"] img').evaluate(n=>n.decode());}
+const deviceId=await page.evaluate(()=>audit.doc.devices.at(-1).id);
+const picker=page.locator('#lightingPicker-0');
+for(const id of serviceIds){
+ await root.locator('[data-lighting-picker="0"]').click();
+ const choices=picker.locator('[data-lighting-choice]');
+ assert.deepEqual(await choices.evaluateAll(nodes=>nodes.map(n=>n.dataset.lightingChoice).sort()),[...shared].sort());
+ await picker.locator('[data-lighting-gang="0"][data-lighting-choice="'+id+'"]').click();
+ assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons),[id,...serviceIds.slice(1,6)]);
+ await root.locator('[data-lighting-picker="0"] img').evaluate(n=>n.decode());
+}
 await page.evaluate(()=>{const d=audit.doc.devices.at(-1);d.gangIcons[0]='service-bell';d.gangIcons[1]='assistance';audit.validateRoomDocument(audit.doc);audit.render()});
 assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons.slice(0,2)),['room-service','housekeeping']);
 await root.locator('[data-live-prop="iconColor"]').evaluate(n=>{n.value='#ff7744';n.dispatchEvent(new Event('input',{bubbles:true}))});assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('#ff7744'));
 await root.locator('[data-inspector-tab="general"]').click();await root.locator('[data-desk-prop="displayMode"][value="real"]').check();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-6r-01');
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),'room-service');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
+const canonical=['room-service','housekeeping',...serviceIds.slice(2,6)];
+function readDevice({id,stored}){
+ const doc=stored?JSON.parse(localStorage.getItem('rd_last')):audit.doc;
+ const {code,realAssetId,displayMode,gangIcons,gangIconColors}=doc.devices.find(d=>d.id===id);
+ return {code,realAssetId,displayMode,gangIcons,gangIconColors};
+}
+const expected={code:'6R-NE',realAssetId:'nsp-6r-01',displayMode:'real',gangIcons:canonical,gangIconColors:Array(6).fill('#ff7744')};
+assert.deepEqual(await page.evaluate(readDevice,{id:deviceId}),expected);
+await page.waitForFunction(id=>JSON.parse(localStorage.getItem('rd_last')||'{}').devices?.some(d=>d.id===id&&d.displayMode==='real'),deviceId);
+assert.deepEqual(await page.evaluate(readDevice,{id:deviceId,stored:true}),expected);
+await page.reload();
+await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+assert.deepEqual(await page.evaluate(readDevice,{id:deviceId}),expected);
+assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
 const icons=await page.evaluate(()=>LightingModel.icons.filter(i=>i.category==='services'&&!i.productIds).map(i=>({name:i.name,svg:LightingModel.iconSvg(i.id,'#111111')})));
 assert.equal(icons.length,8);
+assert.equal(new Set(icons.map(i=>i.svg)).size,8,'each supplied service has distinct artwork');
 await page.setContent('<html dir="rtl"><body style="background:#eee;font:16px Arial;display:flex;flex-wrap:wrap;gap:16px">'+icons.map(({name,svg})=>'<div style="padding:12px;background:white;text-align:center"><img width="120" height="120" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg)+'"><p>'+name+'</p></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/supplied-service-icons.png'});
 assert.deepEqual(errors,[]);console.log('PASS: eight supplied service-vector choices and toolbox defaults, eleven shared choices without retired icons, every selection decodes, alias migration, recoloring, original real image reference and persisted IDs.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

@@ -12366,9 +12366,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "service icon array differs; verify approved defaults",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "SHARED_DEFAULTS_APPLIED_TO_DEDICATED_PRODUCTS",
       "verification_evidence": {
         "baseline": "-   'room-service',\n-   'vacuum',\n-   'housekeeping',\n-   'garment',\n-   'yoga'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/supplied-service-icons.browser.test.cjs:14:73\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "verify": "-   'room-service',\n-   'vacuum',\n-   'housekeeping',\n-   'garment',\n-   'yoga'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/supplied-service-icons.browser.test.cjs:14:73\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
@@ -12379,7 +12379,13 @@
       "followup_static_review": "Shared service defaults restricted to four generic request families; dedicated products require independent coverage.",
       "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
       "latest_coverage_commit": "0ac8a261e98834e2ac64dbc7683cdafee4e21ebe",
-      "latest_static_review": "Exact palette product and eight-icon gallery cardinality."
+      "latest_static_review": "Exact palette product and eight-icon gallery cardinality.",
+      "static_review_2026_12_20": {
+        "base": "4c39bfaefa98029cbd90f8454be054e9577fa513",
+        "cause": "The old test applied RD-223 shared defaults to every request family, including 8R and SOS. Commits 9da632f and 0ac8a26 separated those products and selected 6R-NE. The filtered loop could still pass for a missing family.",
+        "scope": "Test only. Check each required family and distinct shared artwork against catalog and bundled data, verify all picker IDs and isolation of edits, and compare both canonical aliases, colors and the real reference in autosave and after reload. The existing icon resolver and catalog agree.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-30",
