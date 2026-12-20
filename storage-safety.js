@@ -418,32 +418,35 @@
   yield '"'
  }
  // Stream only inert JSON data. Reject accessors, custom serialization and cycles.
- function* recoveryJsonSegments(value,ancestors=new Set()){
-  if(typeof value==='string'){yield* recoveryStringJsonSegments(value);return}
-  if(value===null||typeof value==='boolean'||typeof value==='number'){
-   yield serializeRawRecoveryRecord(value);return
-  }
-  if(typeof value!=='object'||ancestors.has(value)||'toJSON' in value)throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست');
-  const array=Array.isArray(value),keys=Object.keys(value);
-  if(Reflect.ownKeys(value).length!==keys.length+(array?1:0))throw Error('ویژگی غیرقابل نمایش در JSON');
-  if(array){
-   if(keys.length!==value.length||keys.some((k,i)=>k!==String(i)))throw Error('آرایه غیرقابل نمایش بدون اتلاف در JSON')
-  }else{
-   const proto=Object.getPrototypeOf(value);
-   if(Object.prototype.toString.call(value)!=='[object Object]'||(proto!==null&&Object.getPrototypeOf(proto)!==null))throw Error('شیء غیرقابل نمایش بدون اتلاف در JSON')
-  }
-  ancestors.add(value);
-  try{
-   yield array?'[':'{';
-   for(let i=0;i<keys.length;i++){
-    const key=keys[i],descriptor=Object.getOwnPropertyDescriptor(value,key);
-    if(!descriptor||!Object.hasOwn(descriptor,'value'))throw Error('ویژگی پویا در شواهد بازیابی مجاز نیست');
-    if(i)yield ',';
-    if(!array){yield* recoveryStringJsonSegments(key);yield ':'}
-    yield* recoveryJsonSegments(descriptor.value,ancestors)
+ function* recoveryJsonSegments(root){
+  const ancestors=new Set(),stack=[];let value=root;
+  for(;;){
+   if(typeof value==='string')yield* recoveryStringJsonSegments(value);
+   else if(value===null||typeof value==='boolean'||typeof value==='number')yield serializeRawRecoveryRecord(value);
+   else{
+    if(typeof value!=='object'||ancestors.has(value)||'toJSON' in value)throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست');
+    const array=Array.isArray(value),keys=Object.keys(value);
+    if(Reflect.ownKeys(value).length!==keys.length+(array?1:0))throw Error('ویژگی غیرقابل نمایش در JSON');
+    if(array){
+     if(keys.length!==value.length||keys.some((k,i)=>k!==String(i)))throw Error('آرایه غیرقابل نمایش بدون اتلاف در JSON')
+    }else{
+     const proto=Object.getPrototypeOf(value);
+     if(Object.prototype.toString.call(value)!=='[object Object]'||(proto!==null&&Object.getPrototypeOf(proto)!==null))throw Error('شیء غیرقابل نمایش بدون اتلاف در JSON')
+    }
+    ancestors.add(value);stack.push({value,array,keys,index:0});yield array?'[':'{'
    }
-   yield array?']':'}'
-  }finally{ancestors.delete(value)}
+   let next=false;
+   while(stack.length){
+    const frame=stack[stack.length-1];
+    if(frame.index===frame.keys.length){yield frame.array?']':'}';ancestors.delete(frame.value);stack.pop();continue}
+    const index=frame.index++,key=frame.keys[index],descriptor=Object.getOwnPropertyDescriptor(frame.value,key);
+    if(!descriptor||!Object.hasOwn(descriptor,'value'))throw Error('ویژگی پویا در شواهد بازیابی مجاز نیست');
+    if(index)yield ',';
+    if(!frame.array){yield* recoveryStringJsonSegments(key);yield ':'}
+    value=descriptor.value;next=true;break
+   }
+   if(!next)return
+  }
  }
  function* recoveryJsonParts(value,size){
   let pending='';
