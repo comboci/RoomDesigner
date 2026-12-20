@@ -12226,9 +12226,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "select option list empty; inspect model control contract",
-      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "STALE_MODEL_SELECTOR_CONFIRMED_STATICALLY",
       "verification_evidence": {
         "baseline": "\n+ []\n- [\n-   'negin',\n-   'azin'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/request-azin.browser.test.cjs:15:9\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
         "verify": "\n+ []\n- [\n-   'negin',\n-   'azin'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-azin.browser.test.cjs:15:9\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
@@ -12243,7 +12243,13 @@
       "final_static_coverage_commit": "63de5bdfc2d91ff560a95db9048a1a599df91b04",
       "final_static_review": "All four source SVG face rectangles inspected; exact padded crop and toolbox assertions added.",
       "latest_coverage_commit": "8e95c0666d8dabba18c6ae86bf9340eae4acff10",
-      "latest_static_review": "Independent model identity, iconic control count and actual image decoding."
+      "latest_static_review": "Independent model identity, iconic control count and actual image decoding.",
+      "static_review_2026_12_20": {
+        "base": "5fb30a61e5f69743af43824d89808fd474300367",
+        "cause": "Run 50479525208 failed on both revisions at line 15 querying lightingModel options. RD-245 defines independent toolbox variants with immutable model and orientation. equipment-release.js defaults and the built-in catalog supply two landscape variants per 2R/3R/4R/6R. The empty inspector option list is intentional.",
+        "scope": "Test only. Prior commits already replaced model selection and restored real asset, crop and decode checks. Verify rendered command count, default icons, fixed orientation, palette identity and real aspect ratio after a width edit. Wait for actual autosave and compare all eight devices in rd_last and after reload. Product and storage unchanged.",
+        "validation": "Static review only. Runtime and CI acceptance pending."
+      }
     },
     {
       "id": "RD-CI-FIX-07-26",
@@ -15488,6 +15494,7 @@
       "id": "RD-CI-FIX-07-25-SOURCE-FOLLOWUP",
       "record_id": "RD-CI-FIX-07-25",
       "status": "open",
+      "static_resolution": "Covered by RD-CI-FIX-07-25 static review 2026-12-20. Await final CI.",
       "decision": "Real aspect ratio and model-specific iconic artwork assertions updated; model selection and exact asset/crop contract pending.",
       "evidence": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c"
     },
@@ -15523,6 +15530,7 @@
       "id": "RD-CI-FIX-07-25-CONTRACT-FOLLOWUP",
       "record_id": "RD-CI-FIX-07-25",
       "status": "open",
+      "static_resolution": "Covered by RD-CI-FIX-07-25 static review 2026-12-20. Await final CI.",
       "decision": "Positive viewBox and real ratio asserted; exact crop and independent model selection still pending.",
       "evidence": "931d2412bd8d78758054bf4826d2304061f593d6"
     }
