@@ -404,6 +404,23 @@
   if(raw.length>64000000)throw Error('حجم بررسی بیش از سقف امن است؛ داده‌ها را جداگانه صادر کنید');
   return raw
  }
+ // Read-only multipart evidence. Each part binds its section, key and ordinal.
+ // Unsupported structured-clone values still fail closed; this is not release authorization.
+ function makeRecoveryHoldReviewParts(values,authority){
+  if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
+  const sections=[['local',values],['authority',authority]],parts=[];
+  for(const [section,record] of sections){
+   for(const key of Object.keys(record).sort()){
+    const raw=serializeRawRecoveryRecord(record[key]),size=1000000,count=Math.max(1,Math.ceil(raw.length/size));
+    for(let i=0;i<count;i++)parts.push(serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)}))
+   }
+  }
+  return parts
+ }
+ function verifyRecoveryHoldReviewParts(values,authority,reopenedParts){
+  const expected=makeRecoveryHoldReviewParts(values,authority);
+  return Array.isArray(reopenedParts)&&reopenedParts.length===expected.length&&expected.every((part,i)=>typeof reopenedParts[i]==='string'&&reopenedParts[i]===part)
+ }
  function releaseRecoveryHoldAfterReview(db,storage,expected,authority,reopenedRaw){
   const key='rd_recovery_hold_v469';
   try{if(typeof reopenedRaw!=='string'||reopenedRaw!==makeRecoveryHoldReviewBundle(expected,authority))throw Error('فایل بازخوانی‌شده با شواهد بررسی یکسان نیست')}catch(error){return Promise.reject(error)}
@@ -510,5 +527,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
