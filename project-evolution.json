@@ -12492,9 +12492,9 @@
       "status": "OPEN",
       "user_statement": "Independent shared failure audit; no skip or weakened assertions",
       "assistant_interpretation": "six vs three tiles; verify approved catalog",
-      "implementation_status": "NOT_IMPLEMENTED",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
       "runtime_status": "NOT_RUN_CI_DEFERRED",
-      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "root_cause_status": "STALE_THERMOSTAT_FAMILY_COUNT_CONFIRMED_STATICALLY",
       "verification_evidence": {
         "baseline": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: thermostat-display-modes.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n6 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/thermostats.browser.test.cjs:14:140 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 6,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
         "verify": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: thermostat-display-modes.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n6 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/thermostats.browser.test.cjs:14:140 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 6,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
@@ -12503,7 +12503,13 @@
       "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
       "latest_coverage_commit": "32185b8d7fe3bbd171c554fb90000699b1d2b4eb",
       "latest_static_review": "Default real mode, asset identity, absence of iconic mode and inactive RS485 inspector.",
-      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING"
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "static_review_2026_12_20": {
+        "base": "f8754d4d12d754fe89b11d97902b0dace0efd0e7",
+        "cause": "CI 50479525208 expected three cards. RD-245 and RD-250 publish independent Negin and Azin variants for each of O, 7S and F. The six-card expectation was already corrected. Commit 32185b8 added real defaults and port restrictions. Count-only reload checks could miss duplicated or swapped variants.",
+        "scope": "Test only. Verify each identity, fixed orientation, real reference, inactive bus and RD-255 code/real choices. Assert code label and 50x25 dimensions, restoration to 50x50 and reference-only storage of all six devices by ID before and after reload. Capture both rows of the gallery. No product change warranted.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
     }
   ],
   "analyses": [

@@ -12,16 +12,68 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 const group=page.locator('[data-section="thermostats"]');assert.equal(await group.count(),1);await group.locator('summary').click();assert.equal(await group.locator('[data-desk-add]').count(),6);const root=page.locator('#deskProperties');
-for(const key of ['O','7S','F'])for(const model of ['NE','AZ']){
- const tile=group.locator('[data-symbol-code="TMP-'+key+'-'+model+'"]');await tile.locator('img').evaluate(n=>n.decode());await tile.click();
- const d=await page.evaluate(()=>audit.doc.devices.at(-1));assert.equal(d.kind,'thermostat');assert.equal(d.code,'TMP-'+key+'-'+model);assert.equal(d.w,50);assert.equal(d.h,50);assert.equal(d.displayMode,'real');assert.equal(d.realAssetId,'nsp-tmp-'+key.toLowerCase()+'-'+(model==='AZ'?'azin':'negin'));assert.equal(await root.locator('[data-desk-prop="displayMode"][value="iconic"]').count(),0);assert.equal(d.ports.filter(p=>p.enabled!==false).length,0);assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
- await root.locator('[data-inspector-tab="ports"]').click();assert.equal(await root.locator('[data-locate-port="bus"]').count(),1);assert.equal(await root.locator('[data-desk-prop="portsVisible"]').isChecked(),false);
- await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),0);await root.locator('[data-inspector-tab="general"]').click();
- await root.locator('[data-desk-prop="displayMode"][value="code"]').check();assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('TMP-'+key+'-'+model));
- await root.locator('[data-desk-prop="displayMode"][value="real"]').check();const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));assert.ok(raw.includes(model==='AZ'?'#e9ca16':'#020208'));assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+const placed=[];
+function readThermostats({ids,stored=false}){
+ const doc=stored?JSON.parse(localStorage.getItem('rd_last')):audit.doc;
+ const devices=doc.devices.filter(d=>d.kind==='thermostat');
+ return {count:devices.length,items:ids.map(id=>{
+  const d=devices.find(item=>item.id===id);
+  const {catalogId,paletteVariantId,lightingModel,orientation,code,realAssetId,displayMode,w,h,ports}=d;
+  return {id,catalogId,paletteVariantId,lightingModel,orientation,code,realAssetId,displayMode,w,h,ports,inline:!!(d.svg||d.svgOriginal)};
+ })};
 }
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').length),6);assert.equal(await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').some(d=>d.svg||d.svgOriginal)),false);
-const gallery=await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').map(d=>({name:d.code,real:audit.effectiveArtwork({...d,displayMode:'real'}),icon:audit.effectiveArtwork({...d,displayMode:'code'})})));
-await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:flex;gap:20px">'+gallery.map(d=>'<div><p>'+d.name+'</p><img width="260" height="260" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.real)+'"><p>Code</p><img width="200" height="200" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.icon)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/thermostats-gallery.png'});
+const tab=name=>root.locator('[data-inspector-tab="'+name+'"]').click();
+const mode=value=>root.locator('[data-desk-prop="displayMode"][value="'+value+'"]').check();
+for(const key of ['O','7S','F'])for(const model of ['NE','AZ']){
+ const code='TMP-'+key+'-'+model,lightingModel=model==='AZ'?'azin':'negin';
+ const catalogId='thermostat-'+key.toLowerCase(),realAssetId='nsp-tmp-'+key.toLowerCase()+'-'+lightingModel;
+ const tile=group.locator('[data-symbol-code="'+code+'"]');
+ assert.equal(await tile.count(),1,code);
+ await tile.locator('img').evaluate(n=>n.decode());
+ await tile.click();
+ const d=await page.evaluate(()=>audit.doc.devices.at(-1));
+ const expected={id:d.id,catalogId,paletteVariantId:catalogId+'/'+lightingModel+'/landscape',
+  lightingModel,orientation:'landscape',code,realAssetId,displayMode:'real',w:50,h:50,ports:[],inline:false};
+ placed.push(expected);
+ assert.equal(d.kind,'thermostat');
+ assert.deepEqual(await page.evaluate(readThermostats,{ids:[d.id]}),{count:placed.length,items:[expected]},code+' insertion');
+ assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
+ assert.deepEqual(await root.locator('[data-desk-prop="displayMode"]').evaluateAll(nodes=>nodes.map(n=>n.value)),['code','real']);
+ await tab('ports');
+ const bus=root.locator('[data-locate-port="bus"]');
+ assert.equal(await bus.count(),1);
+ assert.equal(await bus.textContent(),'RS-485');
+ assert.equal(await bus.getAttribute('data-port-owner'),d.id);
+ assert.equal(await root.locator('[data-desk-prop="portsVisible"]').isChecked(),false);
+ await tab('lighting');
+ assert.equal(await root.locator('[data-lighting-picker]').count(),0);
+ await tab('general');
+ await mode('code');
+ const label=await page.evaluate(()=>{
+  const d=audit.doc.devices.at(-1);
+  return [d.displayMode,d.w,d.h,SvgEngine.parse(audit.effectiveArtwork(d)).querySelector('text').textContent];
+ });
+ assert.deepEqual(label,['code',50,25,code]);
+ await mode('real');
+ const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
+ assert.ok(raw.includes(model==='AZ'?'#e9ca16':'#020208'));
+ assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);
+ await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+}
+const ids=placed.map(d=>d.id);
+assert.equal(new Set(ids).size,6);
+const expectedState={count:6,items:placed};
+assert.deepEqual(await page.evaluate(readThermostats,{ids}),expectedState);
+await page.waitForFunction(ids=>{
+ const devices=JSON.parse(localStorage.getItem('rd_last')||'{}').devices||[];
+ return ids.every(id=>devices.some(d=>d.id===id&&d.displayMode==='real'));
+},ids);
+assert.deepEqual(await page.evaluate(readThermostats,{ids,stored:true}),expectedState);
+await page.reload();
+await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+assert.deepEqual(await page.evaluate(readThermostats,{ids}),expectedState);
+await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+const gallery=await page.evaluate(()=>audit.doc.devices.filter(d=>d.kind==='thermostat').map(d=>({name:d.code,real:audit.effectiveArtwork({...d,displayMode:'real'}),codeArt:audit.effectiveArtwork({...d,displayMode:'code',w:50,h:25})})));
+await page.setContent('<html><body style="background:#ccc;font:16px Arial;display:grid;grid-template-columns:repeat(3,260px);gap:20px">'+gallery.map(d=>'<div><p>'+d.name+'</p><img width="260" height="260" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.real)+'"><p>Code</p><img width="200" height="100" src="data:image/svg+xml;charset=utf-8,'+encodeURIComponent(d.codeArt)+'"></div>').join('')+'</body></html>');await page.locator('img').evaluateAll(nodes=>Promise.all(nodes.map(n=>n.decode())));await page.screenshot({path:'work/thermostats-gallery.png',fullPage:true});
 assert.deepEqual(errors,[]);console.log('PASS: three thermostat families, toolbox SVGs, 50x50 size, independent model placement, code/real modes and inactive RS485, safe vectors and reference-only reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
