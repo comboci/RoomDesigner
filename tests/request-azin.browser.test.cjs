@@ -12,7 +12,12 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 const root=page.locator('#deskProperties');
 for(const n of [2,3,4,6]){
  for(const model of ['negin','azin']){
-  await page.evaluate(({n,model})=>audit.addDevice(audit.catalog.findIndex(t=>t.catalogId==='request-'+n+'r'&&t.lightingModel===model)),{n,model});
+  const code=n+'R-'+(model==='azin'?'AZ':'NE');
+  const tile=page.locator('#deskLeft [data-symbol-code="'+code+'"]');
+  assert.equal(await tile.count(),1);
+  await tile.evaluate(n=>{n.closest('details').open=true});
+  await tile.locator('img').evaluate(n=>n.decode());
+  await tile.click();
   assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
   assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-'+(model==='azin'?'AZ':'NE'));
   await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
@@ -22,7 +27,8 @@ for(const n of [2,3,4,6]){
    assert.ok(svg.includes('#e9ca16'));
    const box=svg.match(/viewBox="([^"]+)"/)[1].split(/\s+/).map(Number);
    assert.ok(box.every(Number.isFinite)&&box[2]>0&&box[3]>0);
-   assert.ok(box[2]<1062&&box[3]<1018,'real artwork must exclude export artboard margins');
+   const pad=439.86*.01;const expected=[309-pad,253-pad,439.86+2*pad,422.86+2*pad];
+   assert.ok(box.every((v,i)=>Math.abs(v-expected[i])<1e-4),'exact padded face crop');
    assert.ok(Math.abs(box[2]/box[3]-439.86/422.86)<0.02);
    assert.ok(await page.evaluate(()=>{const d=audit.doc.devices.at(-1);return Math.abs(d.w/d.h-439.86/422.86)<1e-6}));
   }
