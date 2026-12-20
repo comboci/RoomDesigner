@@ -417,9 +417,37 @@
   }
   yield '"'
  }
- function* recoveryStringJsonParts(value,size){
+ // Stream only inert JSON data. Reject accessors, custom serialization and cycles.
+ function* recoveryJsonSegments(value,ancestors=new Set()){
+  if(typeof value==='string'){yield* recoveryStringJsonSegments(value);return}
+  if(value===null||typeof value==='boolean'||typeof value==='number'){
+   yield serializeRawRecoveryRecord(value);return
+  }
+  if(typeof value!=='object'||ancestors.has(value)||'toJSON' in value)throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست');
+  const array=Array.isArray(value),keys=Object.keys(value);
+  if(Reflect.ownKeys(value).length!==keys.length+(array?1:0))throw Error('ویژگی غیرقابل نمایش در JSON');
+  if(array){
+   if(keys.length!==value.length||keys.some((k,i)=>k!==String(i)))throw Error('آرایه غیرقابل نمایش بدون اتلاف در JSON')
+  }else{
+   const proto=Object.getPrototypeOf(value);
+   if(Object.prototype.toString.call(value)!=='[object Object]'||(proto!==null&&Object.getPrototypeOf(proto)!==null))throw Error('شیء غیرقابل نمایش بدون اتلاف در JSON')
+  }
+  ancestors.add(value);
+  try{
+   yield array?'[':'{';
+   for(let i=0;i<keys.length;i++){
+    const key=keys[i],descriptor=Object.getOwnPropertyDescriptor(value,key);
+    if(!descriptor||!Object.hasOwn(descriptor,'value'))throw Error('ویژگی پویا در شواهد بازیابی مجاز نیست');
+    if(i)yield ',';
+    if(!array){yield* recoveryStringJsonSegments(key);yield ':'}
+    yield* recoveryJsonSegments(descriptor.value,ancestors)
+   }
+   yield array?']':'}'
+  }finally{ancestors.delete(value)}
+ }
+ function* recoveryJsonParts(value,size){
   let pending='';
-  for(const segment of recoveryStringJsonSegments(value)){
+  for(const segment of recoveryJsonSegments(value)){
    let offset=0;
    while(offset<segment.length){
     const take=Math.min(size-pending.length,segment.length-offset);
@@ -434,14 +462,9 @@
   for(const [section,record] of [['local',values],['authority',authority]]){
    for(const key of Object.keys(record).sort()){
     const value=record[key],size=1000000;
-    if(typeof value==='string'){
-     let length=0;for(const segment of recoveryStringJsonSegments(value))length+=segment.length;
-     const count=Math.ceil(length/size);let index=0;
-     for(const data of recoveryStringJsonParts(value,size))yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:index++,count,data})
-    }else{
-     const raw=serializeRawRecoveryRecord(value),count=Math.max(1,Math.ceil(raw.length/size));
-     for(let i=0;i<count;i++)yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:i,count,data:raw.slice(i*size,(i+1)*size)})
-    }
+    let length=0;for(const segment of recoveryJsonSegments(value))length+=segment.length;
+    const count=Math.ceil(length/size);let index=0;
+    for(const data of recoveryJsonParts(value,size))yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:index++,count,data})
    }
   }
  }
