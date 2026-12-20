@@ -20,7 +20,13 @@ for(const n of [2,3,4,6]){
   await tile.click();
   assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
   assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),n+'R-'+(model==='azin'?'AZ':'NE'));
+  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).lightingModel),model);
+  await root.locator('[data-desk-prop="displayMode"][value="iconic"]').check();
+  assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons.length),n);
   await root.locator('[data-desk-prop="displayMode"][value="real"]').check();
+  const id=await page.evaluate(()=>audit.doc.devices.at(-1).id);
+  const image=page.locator('g[data-id="'+id+'"] image');
+  await image.evaluate(node=>{const img=new Image();img.src=node.getAttribute('href');return img.decode()});
   assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),model==='azin'?'nsp-'+n+'r-azin':'nsp-'+n+'r'+(n===6?'-01':''));
   if(model==='azin'){
    const svg=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
