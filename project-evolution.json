@@ -8,8 +8,8 @@
     "provenance": "Adapted from NSP Office Project Evolution V129-updated artifact (2026-09-13); independent project record, NOT a copy of NSP Office source/history."
   },
   "_project_evolution_identity": {
-    "software_version": "V486",
-    "project_evolution_version": "V486",
+    "software_version": "V487",
+    "project_evolution_version": "V487",
     "version_alignment_required": true,
     "version_alignment_rule": "Each RoomDesigner source release increments by one integer; Project Evolution version must match the released UI version.",
     "applies_to": "RoomDesigner"
@@ -99,7 +99,7 @@
   },
   "project": "RoomDesigner",
   "created_at": "2026-10-09",
-  "current_source_release": "V486",
+  "current_source_release": "V487",
   "v446_local_preview_and_dxf_audit": {
     "release": "V446-R",
     "findings": [
@@ -2416,6 +2416,12 @@
       "date": "2026-12-19",
       "summary": "Integrate electrical handoffs and archived SVG recovery",
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "version": "V487",
+      "date": "2026-12-21",
+      "summary": "Accept centered labels and archive a proven committed Revision before retiring recovery indicators.",
+      "evidence": "RD-V487-RECOVERY-LABEL-POSITION"
     }
   ],
   "records": [
@@ -11219,6 +11225,22 @@
       "user_statement": "تداخل رو رفع کن و اجراش کن. و مرج انجام بده",
       "status": "SOURCE_INTEGRATED_RUNTIME_PENDING",
       "target_version": "V486"
+    },
+    {
+      "id": "RD-V487-RECOVERY-LABEL-POSITION",
+      "record_type": "USER_REQUIREMENT",
+      "module": "Drawing validation and recovery",
+      "source": "Updated handoff and private browser export",
+      "source_actor": "user",
+      "recorded_by": "Codex",
+      "created_at": "2026-12-21",
+      "target_version": "V487",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "رفع مشکل ورود و حفاظت و بازیابی نقشه‌ها روی main.",
+      "assistant_interpretation": "Accept the center placement supported and stored by the editor.",
+      "implementation_status": "SOURCE_IMPLEMENTED",
+      "runtime_status": "NOT_RUN",
+      "verification_evidence": "Private backup source comparison only. Local drawing matches its IndexedDB mirror and both local Revision records match journal expectations. The backup has centered labels rejected by V486."
     }
   ],
   "analyses": [
@@ -13805,6 +13827,12 @@
       "record_id": "RD-MERGE-V486",
       "decision": "Preserve both branches and archived SVG preflight; align release metadata.",
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "id": "RD-V487-RECOVERY-LABEL-POSITION-ANALYSIS",
+      "record_id": "RD-V487-RECOVERY-LABEL-POSITION",
+      "decision": "Accept the editor value during validation. After exact backup re-open and explicit approval, archive the proven committed Revision journal to IndexedDB and verify its durable readback before removing only its local indicators.",
+      "remaining_risks": "Temporary full-journal duplication can exceed local capacity. The original write error and browser recovery remain unverified."
     }
   ],
   "deferred_scope": [
@@ -16093,13 +16121,22 @@
       ],
       "description": "Integrate both source lines",
       "verification": "audit/rd-merge-v486-2026-12-19.md"
+    },
+    {
+      "version": "V487",
+      "date": "2026-12-21",
+      "findings": [
+        "RD-V487-RECOVERY-LABEL-POSITION"
+      ],
+      "description": "Accept saved centered labels and archive a proven committed Revision during explicit recovery review.",
+      "verification": "Static source and backup inspection only. Build, CI and browser runtime not run."
     }
   ],
   "current_release_gate": {
-    "release": "V486",
-    "source_status": "MERGE_CANDIDATE",
-    "runtime_status": "FULL_BROWSER_CI_AND_USER_ACCEPTANCE_PENDING",
-    "audit": "audit/rd-merge-v486-2026-12-19.md",
+    "release": "V487",
+    "source_status": "RECOVERY_SOURCE_IMPLEMENTED",
+    "runtime_status": "NOT_RUN; USER_ACCEPTANCE_PENDING",
+    "audit": "RD-V487-RECOVERY-LABEL-POSITION",
     "prior_release_gate": {
       "release": "V485",
       "source_status": "PARTIAL_FINAL_AUDIT",

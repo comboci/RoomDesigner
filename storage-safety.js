@@ -393,6 +393,46 @@
   if(raw.length>64000000)throw Error('حجم بررسی بیش از سقف امن است؛ داده‌ها را جداگانه صادر کنید');
   return raw
  }
+ function canArchiveCommittedRevisionHold(values,authority){
+  if(authority?.intent!==null||values[workspaceMarker]!=null||values.rd_pending_import!=null)return false;
+  const raw=values.rd_pending_revision,local=values.rd_last,profiles=values.rd_profiles;
+  if(typeof raw!=='string'||typeof local!=='string'||typeof profiles!=='string'||authority.mirror!==local)return false;
+  const meta=authority.mirrorMeta,checksum=workspaceChecksum(local);
+  if(meta?.length!==local.length||meta.checksum!==checksum)return false;
+  try{
+   const marker=JSON.parse(values.rd_recovery_hold_v469),journal=JSON.parse(raw);
+   if(marker?.format!==1||marker.reason!=='revision-retirement-uncertain'||marker.evidence!==null||journal?.format!==2)return false;
+   const twoKeys=rows=>Array.isArray(rows)&&rows.length===2&&rows.every(row=>Array.isArray(row)&&row.length===2)&&new Set(rows.map(row=>row[0])).size===2&&rows.some(row=>row[0]==='rd_last')&&rows.some(row=>row[0]==='rd_profiles');
+   if(!twoKeys(journal.expected)||!twoKeys(journal.previous)||!journal.previous.every(([,value])=>value===null||typeof value==='string'))return false;
+   const expected=new Map(journal.expected);
+   if(expected.get('rd_last')!==checksum||expected.get('rd_profiles')!==workspaceChecksum(profiles))return false;
+   const drawing=JSON.parse(local),registry=JSON.parse(profiles);
+   return typeof drawing?.id==='string'&&Number.isSafeInteger(drawing.revision)&&drawing.revision>0&&Array.isArray(drawing.revisions)&&drawing.revisions.filter(row=>row?.number===drawing.revision).length===1&&registry&&Object.hasOwn(registry,drawing.id)&&exactJson(registry[drawing.id],drawing);
+  }catch(_){return false}
+ }
+ async function archiveCommittedRevisionHoldAfterReview(db,storage,values,authority,reopenedRaw){
+  if(!canArchiveCommittedRevisionHold(values,authority)||makeRecoveryHoldReviewBundle(values,authority)!==reopenedRaw)throw Error('ثبت کامل Revision یا بسته بازخوانی‌شده تأیید نشد');
+  const raw=values.rd_pending_revision;
+  const archiveKey='revision-retirement-v487:'+raw.length+':'+workspaceChecksum(raw);
+  const archive={format:1,journal:raw,hold:values.rd_recovery_hold_v469};
+  const keys=[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,'last','last-meta',archiveKey];
+  const verify=d=>{
+   const current={checkpoint:d[workspaceCommitKey],intent:d[workspaceIntentKey],receipt:d[workspaceReceiptKey],mirror:d.last,mirrorMeta:d['last-meta']};
+   if(makeRecoveryHoldReviewBundle(captureRecoveryHoldValues(storage),current)!==reopenedRaw)throw Error('شواهد بازیابی پس از خروجی تغییر کرده‌اند');
+  };
+  await workspaceTransaction(db,'readwrite',keys,(d,store)=>{
+   verify(d);
+   if(d[archiveKey]===null)store.add(archive,archiveKey);
+   else if(!exactJson(d[archiveKey],archive))throw Error('آرشیو موجود با شواهد Revision یکسان نیست');
+  });
+  return workspaceTransaction(db,'readonly',keys,d=>{
+   verify(d);
+   if(!exactJson(d[archiveKey],archive))throw Error('بازخوانی آرشیو Revision تأیید نشد');
+   if(storage.removeItem('rd_pending_revision')===false||storage.getItem('rd_pending_revision')!==null)throw Error('تعیین تکلیف پایدار Revision تأیید نشد');
+   if(storage.removeItem('rd_recovery_hold_v469')===false||storage.getItem('rd_recovery_hold_v469')!==null)throw Error('رفع پایدار قفل تأیید نشد؛ آرشیو Revision محفوظ است');
+   return true
+  })
+ }
  function releaseRecoveryHoldAfterReview(db,storage,expected,authority,reopenedRaw){
   const key='rd_recovery_hold_v469';
   try{if(typeof reopenedRaw!=='string'||reopenedRaw!==makeRecoveryHoldReviewBundle(expected,authority))throw Error('فایل بازخوانی‌شده با شواهد بررسی یکسان نیست')}catch(error){return Promise.reject(error)}
@@ -499,5 +539,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,canArchiveCommittedRevisionHold,archiveCommittedRevisionHoldAfterReview,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
