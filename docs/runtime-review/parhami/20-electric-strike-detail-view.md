@@ -1,6 +1,6 @@
 # 20 — نمایش جزئیات قفل مقابل برقی
 
-Status: Open / Pending developer implementation
+Status: Source implemented / artwork and Runtime Review pending
 Date: 2026-12-22
 Role: Runtime Reviewer
 Related: [19](19-detail-leader-cross-room-walls.md)
@@ -22,3 +22,9 @@ Related: [19](19-detail-leader-cross-room-walls.md)
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## ثبت توسعه
+- نوع electric-strike در connection-model.js شناسایی شد. قابلیت جزئیات مستقل از حالت code اضافه شد؛ نماد اصلی، پورت DO و هندسه بدون تغییر باقی می‌مانند. کنترل اختصاصی و سراسری، موقعیت ذخیره‌شده، فلش و مسیر خروجی PDF موجود استفاده می‌شوند.
+- تصویر خطی SVG مجزا با چهار سوراخ و شیار، بر اساس شرح مستندات ساخته شد؛ تصویر مرجع اصلی در دسترس نبود و تطبیق دقیق نیازمند تأیید Reviewer است. عنوان 12V DC اضافه شد؛ هندسه تصویر جزئیات در خروجی DXF نیز لحاظ شد.
+- تست رگرسیون تغییر وضعیت، حفظ نماد و پورت و موقعیت و JSON اضافه شد؛ اجرا نشده است. Build، مرورگر، PDF/DXF و Undo/Redo تأیید نشده‌اند.
+- Z-index عمداً در این تسک تغییر نکرده (تسک ۲۱).
