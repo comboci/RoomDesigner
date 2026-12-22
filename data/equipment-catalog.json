@@ -34,7 +34,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -43,7 +44,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -70,7 +72,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-1l",
+        "name": "کلید روشنایی 1 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-2l",
@@ -106,7 +113,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0817020054563729
+          "realAspectRatio": 1.0817020054563729,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -115,7 +123,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         },
         {
           "modelId": "metal-trim",
@@ -156,14 +165,15 @@
             }
           },
           "partNumber": "2L-B",
-          "paletteTitle": "کلید روشنایی دو پل با زه فلزی",
+          "paletteTitle": "کلید روشنایی دو پل آذین پلاس",
           "defaultValues": {
             "gangIcons": [
               "rd413-bulb",
               "rd413-bulb"
             ]
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
       "displaySizes": {
@@ -191,7 +201,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-2l",
+        "name": "کلید روشنایی 2 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-3l",
@@ -228,7 +243,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0699035647459578
+          "realAspectRatio": 1.0699035647459578,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -237,7 +253,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -266,7 +283,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-3l",
+        "name": "کلید روشنایی 3 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-4l",
@@ -304,7 +326,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0627069039965455
+          "realAspectRatio": 1.0627069039965455,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -313,7 +336,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -343,7 +367,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-4l",
+        "name": "کلید روشنایی 4 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-6l",
@@ -383,7 +412,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0408095238095239
+          "realAspectRatio": 1.0408095238095239,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -392,7 +422,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -424,7 +455,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-6l",
+        "name": "کلید روشنایی 6 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-7l",
@@ -465,7 +501,8 @@
           "orientationIds": [
             "portrait"
           ],
-          "realAspectRatio": 0.7187827911857293
+          "realAspectRatio": 0.7187827911857293,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -474,7 +511,8 @@
           "orientationIds": [
             "portrait"
           ],
-          "realAspectRatio": 0.7187827911857293
+          "realAspectRatio": 0.7187827911857293,
+          "faceStyleId": "azin"
         }
       ],
       "iconLayout": {
@@ -542,7 +580,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-7l",
+        "name": "کلید روشنایی 7 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-8l",
@@ -651,7 +694,8 @@
                 66.22
               ]
             ]
-          }
+          },
+          "faceStyleId": "negin"
         }
       ],
       "displaySizes": {
@@ -685,7 +729,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "lighting-8l",
+        "name": "کلید روشنایی 8 پل",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "request-2r",
@@ -721,7 +770,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0672140538476227
+          "realAspectRatio": 1.0672140538476227,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -730,7 +780,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -758,7 +809,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "request-2r",
+        "name": "کلید درخواست دوفرمان",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "request-3r",
@@ -795,7 +851,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0786693421657036
+          "realAspectRatio": 1.0786693421657036,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -804,7 +861,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -833,7 +891,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "request-3r",
+        "name": "کلید درخواست سهفرمان",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "request-4r",
@@ -871,7 +934,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0496690307328604
+          "realAspectRatio": 1.0496690307328604,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -880,7 +944,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -910,7 +975,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "request-4r",
+        "name": "کلید درخواست چهارفرمان",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "request-6r",
@@ -950,7 +1020,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.0882403098886642
+          "realAspectRatio": 1.0882403098886642,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -959,7 +1030,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.040202431064655
+          "realAspectRatio": 1.040202431064655,
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -991,7 +1063,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "request-6r",
+        "name": "کلید درخواست ششفرمان",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "request-8r",
@@ -1033,7 +1110,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.4258160237388724
+          "realAspectRatio": 1.4258160237388724,
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -1042,7 +1120,8 @@
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 1.4258160237388724
+          "realAspectRatio": 1.4258160237388724,
+          "faceStyleId": "azin"
         },
         {
           "modelId": "almas",
@@ -1188,7 +1267,8 @@
                 }
               }
             }
-          }
+          },
+          "faceStyleId": "almas"
         }
       ],
       "displaySizes": {
@@ -1269,7 +1349,12 @@
       ],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "request-8r",
+        "name": "کلید درخواست هشت‌فرمان",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "thermostat-o",
@@ -1305,7 +1390,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -1314,7 +1400,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -1337,7 +1424,12 @@
       "gangIconColors": [],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "thermostat-o",
+        "name": "ست‌پوینت / OLED",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "thermostat-7s",
@@ -1373,7 +1465,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -1382,7 +1475,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "azin"
         },
         {
           "modelId": "metal-trim",
@@ -1414,8 +1508,9 @@
             }
           },
           "partNumber": "TMP-7SEG",
-          "paletteTitle": "ترموستات سون‌سگمنت با زه فلزی",
-          "realAssetCropped": true
+          "paletteTitle": "ترموستات سون‌سگمنت آذین پلاس",
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
       "displaySizes": {
@@ -1438,7 +1533,12 @@
       "gangIconColors": [],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "thermostat-7s",
+        "name": "سون‌سگمنت",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "thermostat-f",
@@ -1474,7 +1574,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -1483,7 +1584,8 @@
           "fields": {},
           "orientationIds": [
             "landscape"
-          ]
+          ],
+          "faceStyleId": "azin"
         }
       ],
       "displaySizes": {
@@ -1506,7 +1608,12 @@
       "gangIconColors": [],
       "codeColor": "#ffffff",
       "borderVisible": true,
-      "borderColor": "#000000"
+      "borderColor": "#000000",
+      "board": {
+        "id": "thermostat-f",
+        "name": "فیکس",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "lighting-18l",
@@ -1707,9 +1814,15 @@
                 }
               }
             }
-          }
+          },
+          "faceStyleId": "atlas"
         }
-      ]
+      ],
+      "board": {
+        "id": "lighting-18l",
+        "name": "کلید روشنایی 18 پل",
+        "faceMount": "three-section"
+      }
     },
     {
       "catalogId": "doorbell-bp",
@@ -1787,7 +1900,8 @@
           ],
           "realAspectRatio": 0.6517350661801912,
           "fields": {},
-          "paletteOrder": 10
+          "paletteOrder": 10,
+          "faceStyleId": "negin"
         }
       ],
       "displaySizes": {
@@ -1808,7 +1922,12 @@
       "legacyDefaultNames": [
         "دوربل نگین بزرگ عمودی",
         "دوربل نگین بزرگ عمودی - نگین"
-      ]
+      ],
+      "board": {
+        "id": "doorbell-bp",
+        "name": "بزرگ عمودی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-bl",
@@ -1886,7 +2005,8 @@
           ],
           "realAspectRatio": 1.6229498548222552,
           "fields": {},
-          "paletteOrder": 20
+          "paletteOrder": 20,
+          "faceStyleId": "negin"
         }
       ],
       "displaySizes": {
@@ -1907,7 +2027,12 @@
       "legacyDefaultNames": [
         "دوربل نگین بزرگ افقی",
         "دوربل نگین بزرگ افقی - نگین"
-      ]
+      ],
+      "board": {
+        "id": "doorbell-bl",
+        "name": "بزرگ افقی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-p",
@@ -2052,7 +2177,8 @@
               "h": 71.59590043923865
             }
           },
-          "paletteOrder": 30
+          "paletteOrder": 30,
+          "faceStyleId": "azin"
         },
         {
           "modelId": "almas",
@@ -2115,9 +2241,15 @@
               "h": 95.17958412098298
             }
           },
-          "paletteOrder": 50
+          "paletteOrder": 50,
+          "faceStyleId": "almas"
         }
-      ]
+      ],
+      "board": {
+        "id": "doorbell-p",
+        "name": "دوربل عمودی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-l",
@@ -2260,7 +2392,8 @@
               "h": 55.86912065439673
             }
           },
-          "paletteOrder": 40
+          "paletteOrder": 40,
+          "faceStyleId": "azin"
         },
         {
           "modelId": "almas",
@@ -2322,7 +2455,8 @@
               "h": 49.11937377690802
             }
           },
-          "paletteOrder": 60
+          "paletteOrder": 60,
+          "faceStyleId": "almas"
         },
         {
           "modelId": "negin",
@@ -2378,7 +2512,7 @@
           },
           "partNumber": "DB-NE-L",
           "dynamicRoomNumber": true,
-          "paletteTitle": "دوربل افقی نگین با زه فلزی",
+          "paletteTitle": "دوربل افقی نگین آذین پلاس",
           "defaultValues": {
             "roomNumber": "1801",
             "gangIcons": [
@@ -2387,9 +2521,15 @@
               "rd415-maid"
             ]
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
-      ]
+      ],
+      "board": {
+        "id": "doorbell-l",
+        "name": "دوربل افقی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-s",
@@ -2532,9 +2672,15 @@
               "h": 50
             }
           },
-          "paletteOrder": 70
+          "paletteOrder": 70,
+          "faceStyleId": "negin"
         }
-      ]
+      ],
+      "board": {
+        "id": "doorbell-s",
+        "name": "دوربل کوچک",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-mp",
@@ -2677,9 +2823,15 @@
               "h": 69.99594813614262
             }
           },
-          "paletteOrder": 80
+          "paletteOrder": 80,
+          "faceStyleId": "negin"
         }
-      ]
+      ],
+      "board": {
+        "id": "doorbell-mp",
+        "name": "دوربل متوسط عمودی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "doorbell-ml",
@@ -2822,9 +2974,15 @@
               "h": 57.31216931216931
             }
           },
-          "paletteOrder": 90
+          "paletteOrder": 90,
+          "faceStyleId": "negin"
         }
-      ]
+      ],
+      "board": {
+        "id": "doorbell-ml",
+        "name": "دوربل متوسط افقی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "power-switch-3r",
@@ -3000,7 +3158,8 @@
               "paletteTitle": "پاور سوئیچ سه فرمان نگین"
             }
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -3094,7 +3253,8 @@
               }
             }
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "azin"
         },
         {
           "modelId": "almas",
@@ -3144,9 +3304,15 @@
               "w": 100,
               "h": 49.198868991517436
             }
-          }
+          },
+          "faceStyleId": "almas"
         }
-      ]
+      ],
+      "board": {
+        "id": "power-switch-3r",
+        "name": "سه‌فرمان",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "power-switch-4r",
@@ -3329,9 +3495,15 @@
               "paletteTitle": "پاور سوئیچ چهار فرمان الماس"
             }
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "almas"
         }
-      ]
+      ],
+      "board": {
+        "id": "power-switch-4r",
+        "name": "چهارفرمان",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "power-switch-0",
@@ -3412,7 +3584,8 @@
             "iconSize": 15.267175572519085,
             "centers": []
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -3442,9 +3615,15 @@
             "iconSize": 15.936254980079681,
             "centers": []
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "azin"
         }
-      ]
+      ],
+      "board": {
+        "id": "power-switch-0",
+        "name": "بدون فرمان",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "power-switch-3r3l",
@@ -3589,9 +3768,15 @@
               "h": 39.489489489489486
             }
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "atlas"
         }
-      ]
+      ],
+      "board": {
+        "id": "power-switch-3r3l",
+        "name": "سه درخواست و سه روشنایی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "bedside-6r",
@@ -3900,9 +4085,15 @@
               }
             }
           },
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "almas"
         }
-      ]
+      ],
+      "board": {
+        "id": "bedside-6r",
+        "name": "سرتخت شش‌فرمان",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "actuator-12ch",
@@ -4280,7 +4471,8 @@
           ],
           "realAspectRatio": 1,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-sos-fixed"
+          "fixedArtworkAssetId": "rd413-sos-fixed",
+          "faceStyleId": "negin"
         },
         {
           "modelId": "azin",
@@ -4290,12 +4482,18 @@
           ],
           "realAspectRatio": 1,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-sos-fixed"
+          "fixedArtworkAssetId": "rd413-sos-fixed",
+          "faceStyleId": "azin"
         }
       ],
       "portPolicy": "fixed",
       "referenceImage": "image-1796887346908.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-sos",
+        "name": "کلید کمک فوری SOS",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "rd413-curtain",
@@ -4373,13 +4571,19 @@
             "landscape"
           ],
           "realAspectRatio": 1,
-          "fields": {}
+          "fields": {},
+          "faceStyleId": "negin"
         }
       ],
       "portPolicy": "fixed",
       "partNumberPending": true,
       "referenceImage": "image-1796887451240.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-curtain",
+        "name": "کلید پرده برقی",
+        "faceMount": "single-panel"
+      }
     },
     {
       "catalogId": "rd413-bsp12tl",
@@ -4518,13 +4722,19 @@
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd449-bsp12tl-fixed"
+          "fixedArtworkAssetId": "rd449-bsp12tl-fixed",
+          "faceStyleId": "almas"
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "BSP12TL-AL-L",
       "referenceImage": "image-1796887553266.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-bsp12tl",
+        "name": "سرتخت 12L ترموستاتیک",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-bsp9tl",
@@ -4645,13 +4855,19 @@
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd449-bsp9tl-fixed"
+          "fixedArtworkAssetId": "rd449-bsp9tl-fixed",
+          "faceStyleId": "almas"
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "BSP9TL-AL-L",
       "referenceImage": "image-1796887631126.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-bsp9tl",
+        "name": "سرتخت 9R ترموستاتیک",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-tmp7sec-4l",
@@ -4742,13 +4958,19 @@
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd449-tmp7sec-4l-fixed"
+          "fixedArtworkAssetId": "rd449-tmp7sec-4l-fixed",
+          "faceStyleId": "almas"
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "TMP7sec-4L-AL",
       "referenceImage": "image-1796887719619.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-tmp7sec-4l",
+        "name": "4L با ترموستات سون‌سگمنت",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-tmp7sec-3r",
@@ -4833,13 +5055,19 @@
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd449-tmp7sec-3r-fixed"
+          "fixedArtworkAssetId": "rd449-tmp7sec-3r-fixed",
+          "faceStyleId": "almas"
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "TMP7sec-3R-AL",
       "referenceImage": "image-1796887778129.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-tmp7sec-3r",
+        "name": "3R با ترموستات سون‌سگمنت",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-doorbell-fi-bp",
@@ -4938,14 +5166,20 @@
             "roomNumber": "201"
           },
           "dynamicRoomNumber": true,
-          "paletteTitle": "دوربل پلاک فیروزه"
+          "paletteTitle": "دوربل پلاک فیروزه",
+          "faceStyleId": "negin"
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "DB-FI-BP",
       "roomNumber": "201",
       "referenceImage": "image-1796887920985.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-doorbell-fi-bp",
+        "name": "فیروزه",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-8r-at-socket",
@@ -5121,7 +5355,8 @@
               "h": 32.25806451612903
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "atlas"
         }
       ],
       "portPolicy": "fixed",
@@ -5132,7 +5367,12 @@
         "rd449-8r-at-socket-atlas",
         "rd415-8r-at-socket-atlas",
         "rd415-8r-at-socket-fixed"
-      ]
+      ],
+      "board": {
+        "id": "rd413-8r-at-socket",
+        "name": "8R همراه پریز",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-al-four-socket",
@@ -5230,21 +5470,27 @@
           ],
           "realAspectRatio": 2,
           "fields": {},
-          "fixedArtworkAssetId": "rd449-al-four-socket-fixed"
+          "fixedArtworkAssetId": "rd449-al-four-socket-fixed",
+          "faceStyleId": "almas"
         }
       ],
       "portPolicy": "fixed",
       "partNumberPending": true,
       "reportedPartNumber": "4L-AL-L",
       "referenceImage": "image-1796889537203.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "board": {
+        "id": "rd413-al-four-socket",
+        "name": "پنل چهارکلید همراه پریز (4R / 4L)",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd413-socket-combination",
       "kind": "combined-panel",
       "typeId": "combined-panel",
       "subtypeId": "socket-combination",
-      "name": "پنل سه پریز با زه فلزی",
+      "name": "پنل سه پریز آذین پلاس",
       "category": "equipment",
       "code": "SOCKET-COMBO",
       "w": 100,
@@ -5343,7 +5589,8 @@
               "h": 33.333333333333336
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
       "portPolicy": "fixed",
@@ -5353,14 +5600,19 @@
       "legacyAssetIds": [
         "rd413-socket-combination-standard",
         "rd413-socket-combination-fixed"
-      ]
+      ],
+      "board": {
+        "id": "rd413-socket-combination",
+        "name": "پنل ترکیبی سوکت و پریز",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd447-al-nine-socket",
       "kind": "combined-panel",
       "typeId": "combined-panel",
       "subtypeId": "al-nine-socket",
-      "name": "پنل ۹ فرمان با دو پریز و زه فلزی",
+      "name": "پنل ۹ فرمان با دو پریز آذین پلاس",
       "category": "equipment",
       "code": "9R-AL-L",
       "w": 100,
@@ -5547,7 +5799,8 @@
               "h": 33.333333333333336
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
       "portPolicy": "fixed",
@@ -5558,7 +5811,12 @@
       "legacyAssetIds": [
         "rd447-al-nine-socket-real",
         "rd447-al-nine-socket-fixed"
-      ]
+      ],
+      "board": {
+        "id": "rd447-al-nine-socket",
+        "name": "9R مدل الماس با پریز — تصویر موقت",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "power-supply",
@@ -5888,10 +6146,16 @@
               "h": 34.375
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "atlas"
         }
       ],
-      "requiresCatalogIdentity": true
+      "requiresCatalogIdentity": true,
+      "board": {
+        "id": "rd-glass-atlas-12r",
+        "name": "پنل اطلس ۱۲ فرمان با پریز",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd-glass-cr3r-1l",
@@ -5999,17 +6263,23 @@
               "h": 28.285714285714285
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
-      "requiresCatalogIdentity": true
+      "requiresCatalogIdentity": true,
+      "board": {
+        "id": "rd-glass-cr3r-1l",
+        "name": "پاور سوئیچ سه فرمان و یک روشنایی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd-glass-8r-b",
       "kind": "lighting-switch",
       "typeId": "lighting-switch",
       "subtypeId": "8r-b",
-      "name": "شیشه هشت فرمان عمودی با زه فلزی",
+      "name": "شیشه هشت فرمان عمودی آذین پلاس",
       "category": "equipment",
       "code": "8R-B",
       "partNumber": "8R-B",
@@ -6134,10 +6404,16 @@
               "h": 98.36065573770492
             }
           },
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         }
       ],
-      "requiresCatalogIdentity": true
+      "requiresCatalogIdentity": true,
+      "board": {
+        "id": "rd-glass-8r-b",
+        "name": "شیشه هشت فرمان عمودی با زه فلزی",
+        "faceMount": "factory"
+      }
     },
     {
       "catalogId": "rd-glass-single-socket",
@@ -6217,8 +6493,9 @@
               "h": 50
             }
           },
-          "paletteTitle": "پریز تک با زه فلزی",
-          "realAssetCropped": true
+          "paletteTitle": "پریز تک آذین پلاس",
+          "realAssetCropped": true,
+          "faceStyleId": "azin-plus"
         },
         {
           "modelId": "negin",
@@ -6250,10 +6527,16 @@
             }
           },
           "paletteTitle": "پریز تک نگین",
-          "realAssetCropped": true
+          "realAssetCropped": true,
+          "faceStyleId": "negin"
         }
       ],
-      "requiresCatalogIdentity": true
+      "requiresCatalogIdentity": true,
+      "board": {
+        "id": "rd-glass-single-socket",
+        "name": "پریز تک",
+        "faceMount": "factory"
+      }
     }
   ],
   "schemaVersion": 2,
@@ -6326,7 +6609,7 @@
     },
     {
       "id": "metal-trim",
-      "name": "زه فلزی",
+      "name": "آذین پلاس",
       "codeSuffix": "B",
       "iconicBorder": {
         "color": "#000000",
@@ -7452,6 +7735,62 @@
       "id": "socket-bottom",
       "name": "پریز پایین",
       "rotation": 270
+    }
+  ],
+  "faceStyles": [
+    {
+      "id": "negin",
+      "name": "نگین",
+      "frameColor": "#ffffff",
+      "frameWidth": 1,
+      "sections": 1
+    },
+    {
+      "id": "almas",
+      "name": "الماس",
+      "frameColor": "#ffffff",
+      "frameWidth": 1,
+      "sections": 1
+    },
+    {
+      "id": "azin",
+      "name": "آذین",
+      "frameColor": "#e9ca16",
+      "frameWidth": 3,
+      "sections": 1
+    },
+    {
+      "id": "azin-plus",
+      "name": "آذین پلاس",
+      "frameColor": "#bd833d",
+      "frameWidth": 3,
+      "sections": 1
+    },
+    {
+      "id": "atlas",
+      "name": "اطلس",
+      "frameColor": "#ffffff",
+      "frameWidth": 1,
+      "sections": 3
+    }
+  ],
+  "faceMounts": [
+    {
+      "id": "single-panel",
+      "faceStyleIds": [
+        "negin",
+        "almas",
+        "azin",
+        "azin-plus"
+      ],
+      "defaultFaceStyleId": "negin"
+    },
+    {
+      "id": "three-section",
+      "faceStyleIds": [
+        "atlas"
+      ],
+      "defaultFaceStyleId": "atlas"
     }
   ]
 }

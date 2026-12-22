@@ -62,6 +62,10 @@
   if(!Array.isArray(catalog.icons))throw Error('Invalid icon registry');unique(catalog.icons);for(const icon of catalog.icons)if(typeof icon.name!=='string'||typeof icon.assetId!=='string'||assets&&!assets[icon.assetId])throw Error('Invalid icon reference');
   for(const [oldId,id]of Object.entries(catalog.iconAliases||{}))if(!oldId||!catalog.icons.some(i=>i.id===id))throw Error('Invalid icon alias');
   const installationIds=unique(catalog.installationDirections||[]);for(const direction of catalog.installationDirections||[])if(typeof direction.name!=='string'||![0,90,180,270].includes(direction.rotation))throw Error('Invalid installation direction');
+  if(!Array.isArray(catalog.faceStyles)||!Array.isArray(catalog.faceMounts))throw Error('Invalid product appearance registry');
+  const faces=unique(catalog.faceStyles),mounts=unique(catalog.faceMounts),boards=new Set();
+  for(const face of catalog.faceStyles)if(typeof face.name!=='string'||!/^#[0-9a-f]{6}$/i.test(face.frameColor)||!(face.frameWidth>0)||![1,3].includes(face.sections))throw Error('Invalid product appearance');
+  for(const mount of catalog.faceMounts)if(!Array.isArray(mount.faceStyleIds)||!mount.faceStyleIds.includes(mount.defaultFaceStyleId)||mount.faceStyleIds.some(id=>!faces.has(id)))throw Error('Invalid appearance mount');
   const orientationIds=unique(catalog.orientations||[]);for(const o of catalog.orientations||[])if(typeof o.name!=='string'||typeof o.codeSuffix!=='string'||!o.codeSuffix)throw Error('Invalid orientation');
   for(const m of catalog.models)if(typeof m.name!=='string'||typeof m.codeSuffix!=='string'||!m.codeSuffix)throw Error('Invalid model definition');
   for(const model of catalog.models){const b=model.iconicBorder;if(b&&(!/^#[0-9a-f]{6}$/i.test(b.color)||!Number.isFinite(b.width)||b.width<=0||!['always','optional','without-background'].includes(b.visibility)||b.editable!=null&&typeof b.editable!=='boolean'))throw Error('Invalid iconic border policy')}
@@ -69,6 +73,13 @@
   for(const type of catalog.equipmentTypes)if(!models.has(type.defaultModelId)||typeof type.modelField!=='string'||!Array.isArray(type.fields))throw Error('Invalid type definition');
   for(const e of catalog.entries){if(entries.has(e.catalogId)||!e.catalogId||!types.has(e.typeId)||!Array.isArray(e.variants)||!e.variants.length)throw Error('Invalid product definition');entries.add(e.catalogId);
    if(e.requiresCatalogIdentity!=null&&typeof e.requiresCatalogIdentity!=='boolean'||e.legacyAssetIds!=null&&(!Array.isArray(e.legacyAssetIds)||e.legacyAssetIds.some(id=>typeof id!=='string'||assets&&!assets[id])))throw Error('Invalid legacy product identity');
+   if(e.board){
+    const {id,name,faceMount}=e.board;
+    const mount=catalog.faceMounts.find(m=>m.id===faceMount);
+    if(typeof id!=='string'||!id||boards.has(id)||typeof name!=='string'||!name||faceMount!=='factory'&&!mounts.has(faceMount)
+     ||e.variants.some(v=>!faces.has(v.faceStyleId)||mount&&!mount.faceStyleIds.includes(v.faceStyleId)))throw Error('Invalid board or appearance preset');
+    boards.add(id);
+   }
    if(e.omitPartNumber!=null&&(typeof e.omitPartNumber!=='boolean'||e.omitPartNumber&&(e.partNumber!=null||e.partNumberPending||e.variants.some(v=>v.partNumber!=null||Object.values(v.installationProperties||{}).some(p=>p.partNumber!=null)))))throw Error('Invalid omitted part number');
    if(e.partNumberPending!=null&&typeof e.partNumberPending!=='boolean'||e.partNumberPending&&e.partNumber!=null)throw Error('Invalid pending part number');if(e.portPolicy!=null&&!['fixed','configurable'].includes(e.portPolicy))throw Error('Invalid port policy');if(!Array.isArray(e.ports)||new Set(e.ports.map(p=>p.id)).size!==e.ports.length||e.ports.some(p=>typeof p.id!=='string'||!p.id||typeof p.name!=='string'||!['power','rs485','do','di','ethernet','telephone'].includes(p.type)||!['left','right','top','bottom'].includes(p.side)||p.enabled!=null&&typeof p.enabled!=='boolean'))throw Error('Invalid catalog ports');if(e.iconicBackgroundColor!=null&&!/^#[0-9a-f]{6}$/i.test(e.iconicBackgroundColor))throw Error('Invalid iconic background');if(e.partNumber!=null&&(typeof e.partNumber!=='string'||!/^[-A-Za-z0-9]{1,100}$/.test(e.partNumber)))throw Error('Invalid part number');if(e.fixedArtworkAssetId&&(typeof e.fixedArtworkAssetId!=='string'||assets&&!assets[e.fixedArtworkAssetId]))throw Error('Invalid fixed artwork reference');if(e.iconicAssetId&&(typeof e.iconicAssetId!=='string'||assets&&!assets[e.iconicAssetId]))throw Error('Invalid iconic asset');if(e.displaySizes)for(const mode of ['code','iconic','real']){const size=e.displaySizes[mode];if(!size||![size.w,size.h].every(n=>Number.isFinite(n)&&n>0))throw Error('Invalid display size')}
    if(e.iconLayout){const l=e.iconLayout;if(![l.width,l.height,l.iconSize].every(n=>Number.isFinite(n)&&n>0)||!Array.isArray(l.centers)||l.centers.length!==e.gangCount||!l.centers.every(p=>Array.isArray(p)&&p.length===2&&p.every(Number.isFinite)))throw Error('Invalid icon layout');if(l.labels&&(!Array.isArray(l.labels)||!l.labels.every(label=>typeof label.text==='string'&&[label.x,label.y,label.fontSize].every(Number.isFinite)&&label.fontSize>0)))throw Error('Invalid icon layout labels')}
@@ -109,6 +120,29 @@
  }
  function typeFor(d){const entry=definitionFor(d);return global.EquipmentCatalogBuiltin.equipmentTypes.find(t=>t.id===entry?.typeId)}
  function familyFor(d){const entry=definitionFor(d),type=typeFor(d);return type?.subtypes?.find(s=>s.id===entry?.subtypeId)||null}
+ // A technical board owns its ports and control count. A face never selects another board.
+ function boardFor(d){return definitionFor(d)?.board||null}
+ function faceStylesFor(d){
+  const board=boardFor(d);if(!board)return [];
+  const catalog=global.EquipmentCatalogBuiltin,mount=catalog.faceMounts.find(m=>m.id===board.faceMount);
+  const ids=mount?.faceStyleIds||[variantFor(d)?.faceStyleId];
+  return ids.map(id=>catalog.faceStyles.find(face=>face.id===id)).filter(Boolean);
+ }
+ function faceStyleFor(d){
+  const board=boardFor(d);if(!board||d.boardId!==board.id)return null;
+  const choices=faceStylesFor(d);
+  return choices.find(face=>face.id===d.faceStyleId)||choices.find(face=>face.id===initialFaceStyle(d))||null;
+ }
+ function initialFaceStyle(d){
+  const board=boardFor(d);if(!board)return null;
+  const preset=variantFor(d)?.faceStyleId;
+  const mount=global.EquipmentCatalogBuiltin.faceMounts.find(m=>m.id===board.faceMount);
+  return !mount||mount.faceStyleIds.includes(preset)?preset:mount.defaultFaceStyleId;
+ }
+ function newProductModels(d){
+  const board=boardFor(d);
+  return board?{boardId:board.id,faceStyleId:initialFaceStyle(d)}:{};
+ }
  function toolboxSectionFor(d){return variantFor(d)?.toolboxSection||typeFor(d)?.toolboxSection||null}
  function modelsFor(d){const entry=definitionFor(d);return (entry?.variants||[]).map(v=>global.EquipmentCatalogBuiltin.models.find(m=>m.id===v.modelId)).filter(Boolean)}
  function rotateInstallationLayout(layout,rotation){if(!layout)return layout;const angle=((rotation%360)+360)%360;if(!angle)return layout;const point=([x,y])=>angle===90?[layout.height-y,x]:angle===180?[layout.width-x,layout.height-y]:[y,layout.width-x];return {...layout,width:angle===180?layout.width:layout.height,height:angle===180?layout.height:layout.width,centers:layout.centers.map(point),...(layout.labels?{labels:layout.labels.map(l=>{const [x,y]=point([l.x,l.y]);return {...l,x,y}})}:{})}}
@@ -118,7 +152,7 @@
   const allowed=variant.orientationIds||[],orientation=allowed.includes(d.orientation)?d.orientation:allowed[0]||null,oriented=variant.orientationProperties?.[orientation]||{},direction=global.EquipmentCatalogBuiltin.orientations?.find(o=>o.id===orientation);
   const mounts=variant.installationDirectionIds||[],requestedMount=d.installationDirection??(mounts.includes(d.orientation)?d.orientation:null),installationDirection=mounts.includes(requestedMount)?requestedMount:variant.defaultInstallationDirection||mounts[0]||null,mount=global.EquipmentCatalogBuiltin.installationDirections?.find(x=>x.id===installationDirection),mounted=variant.installationProperties?.[installationDirection]||{},quarter=mount?.rotation%180===90;
   const baseLayout=oriented.iconLayout||variant.iconLayout||entry.iconLayout,baseSizes=oriented.displaySizes||variant.displaySizes||entry.displaySizes,baseRatio=oriented.realAspectRatio||variant.realAspectRatio;
-  return {modelId:model.id,modelName:model.name,paletteTitle:mounted.paletteTitle||variant.paletteTitle,directPalette:mounted.directPalette===true,orientation,installationDirection,installationRotation:mount?.rotation||0,code:entry.omitPartNumber?'':entry.partNumberPending?'کد تأیید نشده':mounted.partNumber||variant.partNumber||entry.partNumber||(entry.code+'-'+(allowed.length>1?direction.codeSuffix+'-':'')+model.codeSuffix),realAssetCropped:variant.realAssetCropped??entry.realAssetCropped,assetId:variant.installationAssets?.[installationDirection]||variant.orientationAssets?.[orientation]||variant.realAssetId,iconicAssetId:variant.iconicAssetId||entry.iconicAssetId,fixedArtworkAssetId:mounted.fixedArtworkAssetId||variant.fixedArtworkAssetId||entry.fixedArtworkAssetId,defaultValues:{...(variant.defaultValues||{}),...(mounted.defaultValues||{})},toolboxSection:mounted.toolboxSection||variant.toolboxSection,dynamicRoomNumber:variant.dynamicRoomNumber===true,paletteOrder:variant.paletteOrder??entry.paletteOrder,realAspectRatio:mounted.realAspectRatio||(quarter&&baseRatio?1/baseRatio:baseRatio),iconLayout:mounted.iconLayout||rotateInstallationLayout(baseLayout,mount?.rotation||0),displaySizes:mounted.displaySizes||(quarter&&baseSizes?Object.fromEntries(Object.entries(baseSizes).map(([key,size])=>[key,key==='code'?size:{w:size.h,h:size.w}])):baseSizes),fields:{...(type.defaults||{}),...(entry.fields||{}),...(variant.fields||{})}}
+  return {modelId:model.id,modelName:model.name,faceStyleId:variant.faceStyleId,paletteTitle:mounted.paletteTitle||variant.paletteTitle,directPalette:mounted.directPalette===true,orientation,installationDirection,installationRotation:mount?.rotation||0,code:entry.omitPartNumber?'':entry.partNumberPending?'کد تأیید نشده':mounted.partNumber||variant.partNumber||entry.partNumber||(entry.code+'-'+(allowed.length>1?direction.codeSuffix+'-':'')+model.codeSuffix),realAssetCropped:variant.realAssetCropped??entry.realAssetCropped,assetId:variant.installationAssets?.[installationDirection]||variant.orientationAssets?.[orientation]||variant.realAssetId,iconicAssetId:variant.iconicAssetId||entry.iconicAssetId,fixedArtworkAssetId:mounted.fixedArtworkAssetId||variant.fixedArtworkAssetId||entry.fixedArtworkAssetId,defaultValues:{...(variant.defaultValues||{}),...(mounted.defaultValues||{})},toolboxSection:mounted.toolboxSection||variant.toolboxSection,dynamicRoomNumber:variant.dynamicRoomNumber===true,paletteOrder:variant.paletteOrder??entry.paletteOrder,realAspectRatio:mounted.realAspectRatio||(quarter&&baseRatio?1/baseRatio:baseRatio),iconLayout:mounted.iconLayout||rotateInstallationLayout(baseLayout,mount?.rotation||0),displaySizes:mounted.displaySizes||(quarter&&baseSizes?Object.fromEntries(Object.entries(baseSizes).map(([key,size])=>[key,key==='code'?size:{w:size.h,h:size.w}])):baseSizes),fields:{...(type.defaults||{}),...(entry.fields||{}),...(variant.fields||{})}}
  }
  function installationDirectionsFor(d){const entry=definitionFor(d),resolved=variantFor(d);if(!entry||!resolved)return [];const variant=entry.variants.find(v=>v.modelId===resolved.modelId);return (variant.installationDirectionIds||[]).map(id=>global.EquipmentCatalogBuiltin.installationDirections.find(m=>m.id===id))}
  function normalizeInstallation(d){const resolved=variantFor(d);if(!resolved?.installationDirection)return false;let changed=false;for(const [key,value]of Object.entries({installationDirection:resolved.installationDirection,orientation:resolved.orientation,...(d.paletteVariantId?{paletteVariantId:(d.catalogId||definitionFor(d)?.catalogId)+'/'+resolved.modelId+'/'+resolved.orientation}:{})})){if(d[key]!==value){d[key]=value;changed=true}}return changed}
@@ -148,5 +182,5 @@
  }
  // Expose only explicitly requested mounting codes as additional palette cards; never duplicate stock records.
  function paletteChoices(d){if(!d)return [];const current=variantFor(d);if(!current)return [d];const extra=installationDirectionsFor(d).map(m=>variantFor({...d,installationDirection:m.id})).filter(v=>v?.directPalette&&v.code!==current.code).map(v=>catalogForPartNumber(d,v.code)).filter(v=>v!==d);return [d,...extra]}
- global.RoomEquipment={release,paletteChoices,validateCatalog,definitionFor,typeFor,familyFor,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,catalogForPartNumber,isCurrentCustom,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
+ global.RoomEquipment={release,paletteChoices,validateCatalog,definitionFor,typeFor,familyFor,boardFor,faceStylesFor,faceStyleFor,newProductModels,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,catalogForPartNumber,isCurrentCustom,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
 })(globalThis);

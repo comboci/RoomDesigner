@@ -1,6 +1,6 @@
 # تفکیک مدل برد و ظاهر
 
-Status: Open / Pending developer implementation
+Status: Implemented / Pending Runtime Reviewer acceptance
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -10,5 +10,7 @@ Date: 2026-12-22
 
 ## وضعیت
 
-- [ ] پیاده‌سازی توسط Developer
+- [x] پیاده‌سازی توسط Developer
 - [ ] آزمون پذیرش و تأیید Runtime Reviewer
+
+برد منبع شناسه فنی و پورت‌هاست. برای بردهای با فرم تک‌پنل، ظاهر از قالب‌های همان فرم انتخاب می‌شود. اطلس فرم سه‌بخشی دارد و محصولات با ساختار ثابت، ظاهر کارخانه‌ای خود را دارند. فیروزه نام برد است. این تغییر برای اجزای تازه درج‌شده است.
