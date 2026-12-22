@@ -28,6 +28,7 @@
     const a=out.at(-3),b=out.at(-2),c=out.at(-1);
     if(Math.abs((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x))>EPS)break;
     out.splice(out.length-2,1);
+    if(Math.hypot(a.x-c.x,a.y-c.y)<EPS)out.pop();
    }
   }
   return out;
@@ -73,8 +74,40 @@
   if(side==='top')return dy<0?0:120;
   return dy>0?0:120;
  }
- function route(source,target,walls,devices=[]){
-  const key=JSON.stringify([source,target,walls,devices]);if(cache.has(key))return cache.get(key);
+ function adaptivePorts(box,other,rects){
+  const out=[],otherBox=rect(other);
+  for(const side of ['left','right','top','bottom']){
+   const horizontal=side==='left'||side==='right',lo=horizontal?box.y:box.x,span=horizontal?box.h:box.w,hi=lo+span;
+   if(!(span>0))continue;
+   const edge=side==='left'?box.x:side==='right'?box.x+box.w:side==='top'?box.y:box.y+box.h;
+   const otherLo=horizontal?otherBox.minY:otherBox.minX,otherHi=horizontal?otherBox.maxY:otherBox.maxX,center=(otherLo+otherHi)/2;
+   const clamp=v=>Math.max(lo+span*.02,Math.min(hi-span*.02,v));
+   const values=[.1,.25,.5,.75,.9].map(f=>lo+span*f).concat([clamp(center),clamp(otherLo),clamp(otherHi)]);
+   // The intervals between nearby obstacle projections supply additional anchors in narrow openings.
+   const edges=[lo,hi];
+   for(const r of rects){
+    const near=side==='left'?r.minX<edge&&r.maxX>=edge-18:side==='right'?r.maxX>edge&&r.minX<=edge+18:side==='top'?r.minY<edge&&r.maxY>=edge-18:r.maxY>edge&&r.minY<=edge+18;
+    if(!near)continue;
+    const a=horizontal?r.minY:r.minX,b=horizontal?r.maxY:r.maxX;
+    if(a>lo&&a<hi)edges.push(a);if(b>lo&&b<hi)edges.push(b);
+   }
+   edges.sort((a,b)=>a-b);
+   for(let i=1;i<edges.length;i++)if(edges[i]-edges[i-1]>EPS*4)values.push(clamp((edges[i]+edges[i-1])/2));
+   const unique=[...new Set(values.map(v=>Math.round(v*10000)/10000))].filter(v=>v>lo&&v<hi).sort((a,b)=>Math.abs(a-center)-Math.abs(b-center));
+   // Limit the number of alternatives per side, prioritizing the nearest usable points.
+   let accepted=0;
+   for(const v of unique){
+    const p=horizontal?{x:edge,y:v}:{x:v,y:edge};
+    const leads=[18,9,4,1,.25].filter(n=>!hits([p,step(p,side,n)],rects));
+    if(!leads.length)continue;
+    out.push({side,p,leads:[...new Set([leads[0],leads.at(-1)])]});
+    if(++accepted>=10)break;
+   }
+  }
+  return out;
+ }
+ function route(source,target,walls,devices=[],options={}){
+  const key=JSON.stringify([source,target,walls,devices,!!options.quick]);if(cache.has(key))return cache.get(key);
   const wallRects=walls.map((w,i)=>{
    const pad=Math.max(2,(Number(w.width)||0)/2);
    return {id:'wall-'+i,minX:Math.min(w.a.x,w.b.x)-pad,maxX:Math.max(w.a.x,w.b.x)+pad,minY:Math.min(w.a.y,w.b.y)-pad,maxY:Math.max(w.a.y,w.b.y)+pad};
@@ -86,7 +119,7 @@
   let best=null,bestScore=Infinity;
   function consider(path,side,a,endSide,b,routed){
    // Test complete, simplified paths — including merged straight segments and endpoint leads.
-   if(path.length<2||hits(path,rects)>0)return;
+   if(path.length<2||Math.hypot(path[0].x-path.at(-1).x,path[0].y-path.at(-1).y)<EPS||hits(path,rects)>0)return;
    const score=bends(path)*(routed?150:110)+shortPenalty(path)*(routed?2:1)+length(path)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
    if(score<bestScore){bestScore=score;best=path}
   }
@@ -95,7 +128,31 @@
    consider(simplify([a,s,{x:t.x,y:s.y},t,b]),side,a,endSide,b,false);
    consider(simplify([a,s,{x:s.x,y:t.y},t,b]),side,a,endSide,b,false);
   }
-  if(!best&&rects.length<=1000){
+  if(!best){
+   const from=adaptivePorts(source,target,rects),to=adaptivePorts(target,source,rects),pairs=[];
+   for(const a of from)for(const b of to)pairs.push({a,b,score:Math.abs(a.p.x-b.p.x)+Math.abs(a.p.y-b.p.y)+facingPenalty(a.side,a.p,target)+facingPenalty(b.side,b.p,source)});
+   pairs.sort((a,b)=>a.score-b.score);
+   for(const {a,b} of pairs.slice(0,options.quick?160:640)){
+    for(const sl of a.leads)for(const tl of b.leads){
+     const s=step(a.p,a.side,sl),t=step(b.p,b.side,tl);
+     consider(simplify([a.p,s,{x:t.x,y:s.y},t,b.p]),a.side,a.p,b.side,b.p,false);
+     consider(simplify([a.p,s,{x:s.x,y:t.y},t,b.p]),a.side,a.p,b.side,b.p,false);
+    }
+   }
+   // Try an extra orthogonal lane around close obstacles without requiring a 20-unit exit.
+   if(!best&&!options.quick){
+    for(const {a,b} of pairs.slice(0,96)){
+     const s=step(a.p,a.side,a.leads.at(-1)),t=step(b.p,b.side,b.leads.at(-1));
+     const lanes=(axis)=>{
+      const center=(s[axis]+t[axis])/2,keys=axis==='x'?['minX','maxX']:['minY','maxY'];
+      return [...new Set(rects.flatMap(r=>keys.map(k=>r[k])))].sort((x,y)=>Math.abs(x-center)-Math.abs(y-center)).slice(0,12);
+     };
+     for(const x of lanes('x'))consider(simplify([a.p,s,{x,y:s.y},{x,y:t.y},t,b.p]),a.side,a.p,b.side,b.p,true);
+     for(const y of lanes('y'))consider(simplify([a.p,s,{x:s.x,y},{x:t.x,y},t,b.p]),a.side,a.p,b.side,b.p,true);
+    }
+   }
+  }
+  if(!best&&!options.quick&&rects.length<=1000){
    for(const [side,a] of starts)for(const [endSide,b] of ends){
     const path=g.CableRouting.safeRoute({a,b,sourceSide:side,targetSide:endSide,sourceId:'source',targetId:'target',rects});
     if(path)consider(simplify(path),side,a,endSide,b,true);
