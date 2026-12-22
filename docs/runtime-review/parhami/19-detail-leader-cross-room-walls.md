@@ -1,6 +1,6 @@
 # 19 — عبور فلش جزئیات از دیوار اتاق
 
-Status: Open / Pending developer implementation
+Status: Source policy verified / regression execution and Runtime Review pending
 Date: 2026-12-22
 Related: tasks 14–18
 
@@ -21,3 +21,8 @@ index.html: detailAutomaticPath (1843 به بعد) دیوارهای قابل م�
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## ثبت توسعه
+- سیاست عبور از دیوار قبلاً در تسک ۱۴ پیاده شده بود. مسیر فعلی detailAutomaticPath آرایه خالی دیوار را به موتور می‌دهد؛ منطق کابل تغییر نکرد. برای جلوگیری از رگرسیون توضیح صریح قرارداد کنار تابع ثبت شد.
+- تست مستقل اتاق بسته، اتاق مجاور، دو ضخامت دیوار، هولدر و جابه‌جایی محصول اضافه شد؛ همچنین حفظ موانع تجهیزات و عدم تغییر داده کابل کنترل می‌شود.
+- تست‌ها در این نوبت اجرا نشده‌اند. بررسی مرورگر، Undo/Redo، ذخیره/بازگشایی و PDF/DXF همچنان باز است.

@@ -1926,6 +1926,7 @@ function detailRoutingObstacles(d){
  // Leaders are explanatory annotations; walls, holders, and background images are not cable obstacles.
  return doc.devices.filter(o=>o.id!==d.id&&!['door','holder','image'].includes(o.kind)&&deviceVisibleOnCanvas(o)).map(o=>CableRouting.bounds(o,3));
 }
+// Annotation policy: room walls never constrain detail leaders; cable routing remains independent.
 function detailAutomaticPath(d,b){return DetailRouting.route(detailSourceBox(d),b,[],detailRoutingObstacles(d))}
 function detailManualWaypoints(d){return Array.isArray(d.detailView?.routeWaypoints)?d.detailView.routeWaypoints.filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y)):[]}
 function detailLeaderPath(d,auto,b=detailViewBox(d)){
