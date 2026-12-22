@@ -1,6 +1,6 @@
 # نمایش دائمی پورت‌ها
 
-Status: Open / Pending developer implementation
+Status: Implemented / Pending Runtime Reviewer acceptance
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -8,5 +8,10 @@ Date: 2026-12-22
 
 index.html: addDevice (2437), devicePortsVisible (2807), setGlobalDisplay (2793). اکنون نمایش پورت به وضعیت قبلی نقشه وابسته است. پورت‌های تعریف‌شده برای همه تجهیزات همیشه نمایش داده شوند، کنترل عمومی خاموش/روشن حذف شود؛ شناسه‌ها و کابل‌های قبلی حفظ شوند. تست نقشه خالی، درج، بازگشایی و سیم‌کشی.
 
-- [ ] پیاده‌سازی و تست Developer
+- [x] پیاده‌سازی Developer
+- [ ] تست عملکرد (بر عهده Runtime Reviewer طبق دستور مالک پروژه)
 - [ ] تأیید Runtime Reviewer
+
+## گزارش پیاده‌سازی
+
+Commit سورس: `11eaced738f7f185181c2ce844c88988d8d66545`. نمایش پورت‌های موجود مستقل از portsVisible است؛ درج و بازگشایی، پورت‌های تعریف‌شده را با portsForDisplay تکمیل می‌کنند. کنترل‌های Header و Properties برای مخفی کردن پورت حذف شدند. شناسه‌های موجود با منطق matchingDevicePort حفظ می‌شوند. فیلد قدیمی portsVisible برای سازگاری خواندن داده باقی مانده اما معیار نمایش نیست. Build، آزمون‌های مرورگر و Runtime Review اجرا نشده‌اند. آزمون‌های قدیمی مبتنی بر پنهان‌سازی پورت نیازمند بازبینی هستند.
