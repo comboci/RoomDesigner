@@ -1,6 +1,6 @@
 # مهاجرت ایمن نقشه‌های قبلی
 
-Status: Open / Pending developer implementation
+Status: Deferred by owner / Not implemented
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -10,5 +10,5 @@ Date: 2026-12-22
 
 ## وضعیت
 
-- [ ] پیاده‌سازی توسط Developer
+- [ ] پیاده‌سازی — با دستور مالک پروژه تعویق افتاده است
 - [ ] آزمون پذیرش و تأیید Runtime Reviewer

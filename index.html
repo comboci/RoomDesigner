@@ -1297,11 +1297,16 @@ function normalizeSvgReferences(value,{drafts=svgDrafts,persist=true}={}){
   for(const apply of pending)apply();return value;
 }
 // Portable NRD carries only SVG resources referenced by its drawing, revisions and catalog.
+function visitRoomArtworkOwners(d,items,visit){
+ const seen=new Set();
+ const item=o=>{if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);visit(o);for(const p of o.composite?.parts||[])item(p)};
+ const drawing=o=>{if(!o||typeof o!=='object'||seen.has(o))return;seen.add(o);for(const v of o.devices||[])item(v);for(const rev of o.revisions||[])drawing(rev.snapshot)};
+ drawing(d);for(const v of items||[])item(v);
+}
 function roomSvgReferenceIds(d,items=[]){
   const ids=new Set();
   const add=item=>{for(const [inline,key] of [['svg','svgAssetId'],['svgOriginal','svgOriginalAssetId']])if(!(typeof item?.[inline]==='string'&&item[inline].includes('<svg'))&&typeof item?.[key]==='string'&&item[key])ids.add(item[key])};
-  const visit=drawing=>{if(!drawing||typeof drawing!=='object')return;for(const device of drawing.devices||[])add(device);for(const rev of drawing.revisions||[])visit(rev.snapshot)};
-  visit(d);for(const item of items||[])add(item);
+  visitRoomArtworkOwners(d,items,add);
   return ids;
 }
 function buildPortableRoomEnvelope(){
@@ -1374,8 +1379,7 @@ function stagePortableRoomSvg(input,importedDoc,importedCatalog,drafts,originalR
    }
   }
   const replace=item=>{for(const [inline,key] of [['svg','svgAssetId'],['svgOriginal','svgOriginalAssetId']])if(!(typeof item?.[inline]==='string'&&item[inline].includes('<svg'))&&typeof item?.[key]==='string'&&aliases.has(item[key]))item[key]=aliases.get(item[key])};
-  const visit=drawing=>{if(!drawing||typeof drawing!=='object')return;for(const device of drawing.devices||[])replace(device);for(const rev of drawing.revisions||[])visit(rev.snapshot)};
-  visit(importedDoc);for(const item of importedCatalog||[])replace(item);
+  visitRoomArtworkOwners(importedDoc,importedCatalog,replace);
 }
 function equipmentSvgType(d){return d.svgType||(d.kind==='custom'?'custom:'+d.name:d.kind)}
 function libraryDefault(type){const id=Object.hasOwn(svgDrafts.map,type)?svgDrafts.map[type]:svgLibrary.map[type];return id?libraryEntries().find(e=>e.id===id):null}
@@ -3714,6 +3718,22 @@ async function savePdfBlob(blob,name){
  const url=URL.createObjectURL(blob),link=document.createElement('a');link.href=url;link.download=name;document.body.append(link);link.click();link.remove();setTimeout(()=>URL.revokeObjectURL(url),60000);return 'requested';
 }
 function printMenu(){sheet('خروجی PDF / چاپ',`<label>نام فایل PDF</label><input id="pdfFilename" value="${clean((doc.name||'room').replace(/\.pdf$/i,''))}.pdf"><label>محدوده چاپ</label><select id="pdfArea"><option value="pages">صفحات بوم (جداگانه)</option><option value="all">کل نقشه در یک صفحه</option><option value="view">نمای فعلی</option></select><label>جهت صفحه PDF</label><select id="pdfOrientation"><option value="landscape">افقی (Landscape)</option><option value="portrait" selected>عمودی (Portrait)</option></select><label>نسخه نقشه</label><input id="pdfRevision" value="V1"><label>طراح</label><input id="pdfDesigner" value="NSP"><div class="checkbox"><input id="pdfReport" type="checkbox"> درج جدول ارتباطات زیر نقشه</div><p class="muted">ذخیره مستقیم PDF شامل کادر عنوان، نام طراح، نسخه و تاریخ است؛ جدول ارتباطات فقط از مسیر چاپ پشتیبانی می‌شود. در iOS مسیر دانلود/اشتراک‌گذاری مرورگر استفاده می‌شود.</p><div class="row"><button class="primary" data-act="savePdf">ذخیره فایل PDF</button><button data-act="doPrint">چاپ نقشه</button></div>`)}function deviceOutlinePoints(d){const x=d.x,y=d.y,hx=d.w/2,hy=d.h/2,angle=(Number(d.rotation)||0)*Math.PI/180,c=Math.cos(angle),si=Math.sin(angle);return [[-hx,-hy],[hx,-hy],[hx,hy],[-hx,hy]].map(([px,py])=>({x:x+px*c-py*si,y:y+px*si+py*c}))}
+// R12 DXF uses indexed colors, not arbitrary 24-bit RGB. Match the closest ACI color.
+function portColorAci(value,fallback=7){
+ if(typeof value!=='string'||!/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(value))return fallback;
+ const hex=value.slice(1),rgb=(hex.length<=4?hex.slice(0,3).split('').map(x=>x+x).join(''):hex.slice(0,6)).match(/../g).map(x=>parseInt(x,16));
+ const candidates=[[1,255,0,0],[2,255,255,0],[3,0,255,0],[4,0,255,255],[5,0,0,255],[6,255,0,255],[7,255,255,255],[8,128,128,128],[9,192,192,192]];
+ const levels=[255,165,127,76,38];
+ for(let i=0;i<24;i++){
+  const h=i/4,k=Math.floor(h),f=h-k;
+  const hue=[[1,f,0],[1-f,1,0],[0,1,f],[0,1-f,1],[f,0,1],[1,0,1-f]][k];
+  for(let n=0;n<levels.length;n++){const v=levels[n];for(let tint=0;tint<2;tint++)candidates.push([10+i*10+n*2+tint,...hue.map(c=>Math.floor(v*(tint?(1+c)/2:c)))])}
+ }
+ for(const [i,v] of [51,80,105,130,190,255].entries())candidates.push([250+i,v,v,v]);
+ let best=fallback,distance=Infinity;
+ for(const [index,...c] of candidates){const d=c.reduce((sum,v,i)=>sum+(v-rgb[i])**2,0);if(d<distance){distance=d;best=index}}
+ return best;
+}
 function buildDXF(){
  let s='0\nSECTION\n2\nHEADER\n9\n$ACADVER\n1\nAC1009\n9\n$DWGCODEPAGE\n3\nANSI_1252\n9\n$INSUNITS\n70\n5\n0\nENDSEC\n';
  const dxfLayers=new Set(['0']);
@@ -3855,7 +3875,7 @@ function buildDXF(){
    for(let i=1;i<arc.length;i++)doorLine(arc[i-1],arc[i]);
    const circle=Array.from({length:33},(_,i)=>({x:hinge.x+4*Math.cos(i*Math.PI/16),y:hinge.y+4*Math.sin(i*Math.PI/16)}));
    for(let i=1;i<circle.length;i++)doorLine(circle[i-1],circle[i]);
-  }else {const drawn=svgGeometry(d,layer);if(!drawn)for(let i=0;i<4;i++)line(pts[i],pts[(i+1)%4],layer);}for(const port of d.ports||[]){if(!devicePortsVisible(d))continue;const p=portInfo({...d,rotation:0,flipX:false,flipY:false},port.id);if(!p||![p.x,p.y].every(Number.isFinite))continue;const type=String(port.type||'').toLowerCase(),color=({power:1,ethernet:5,rs485:3,do:30,di:4,telephone:6})[type]||7,portLayer=coloredLayer(exportLayer(d,'_PORT_'+type.toUpperCase()),color);const size=portHandleRadius(d,port);const corners=[{x:p.x-size,y:p.y-size},{x:p.x+size,y:p.y-size},{x:p.x+size,y:p.y+size},{x:p.x-size,y:p.y+size}];for(let k=0;k<4;k++)line(SvgEngine.transform(corners[k],d),SvgEngine.transform(corners[(k+1)%4],d),portLayer)}if(d.showLabel!==false){const hasArtwork=!!deviceArtwork(d);const detail=detailViewVisible(d)?detailCaptionPosition(d):null,labelY=detail?detail.y:hasArtwork||d.labelPosition||d.kind==='door'?deviceLabelY(d):d.y+5;const local=deviceLabelCoordinates(d),position=detail||SvgEngine.transform(local,d);textEntity(detail?detailCaptionText(d):deviceDisplayName(d)||d.kind,position.x,detail?detail.y:hasArtwork||d.labelPosition||d.kind==='door'?position.y:labelY,deviceLabelSize(d),layer,detail?0:Number(d.rotation)||0,detail?detail.anchor:local.anchor)}
+  }else {const drawn=svgGeometry(d,layer);if(!drawn)for(let i=0;i<4;i++)line(pts[i],pts[(i+1)%4],layer);}for(const port of d.ports||[]){if(!devicePortsVisible(d))continue;const p=portInfo({...d,rotation:0,flipX:false,flipY:false},port.id);if(!p||![p.x,p.y].every(Number.isFinite))continue;const type=String(port.type||'').toLowerCase(),color=portColorAci(types[type]?.color,({power:1,ethernet:5,rs485:3,do:30,di:4,telephone:6})[type]||7),portLayer=coloredLayer(layerName(d).slice(0,180)+'_PORT_'+type.toUpperCase().replace(/[^A-Z0-9_-]/g,'_').slice(0,60),color);const size=portHandleRadius(d,port);const corners=[{x:p.x-size,y:p.y-size},{x:p.x+size,y:p.y-size},{x:p.x+size,y:p.y+size},{x:p.x-size,y:p.y+size}];for(let k=0;k<4;k++)line(SvgEngine.transform(corners[k],d),SvgEngine.transform(corners[(k+1)%4],d),portLayer,color)}if(d.showLabel!==false){const hasArtwork=!!deviceArtwork(d);const detail=detailViewVisible(d)?detailCaptionPosition(d):null,labelY=detail?detail.y:hasArtwork||d.labelPosition||d.kind==='door'?deviceLabelY(d):d.y+5;const local=deviceLabelCoordinates(d),position=detail||SvgEngine.transform(local,d);textEntity(detail?detailCaptionText(d):deviceDisplayName(d)||d.kind,position.x,detail?detail.y:hasArtwork||d.labelPosition||d.kind==='door'?position.y:labelY,deviceLabelSize(d),layer,detail?0:Number(d.rotation)||0,detail?detail.anchor:local.anchor)}
   const body=s.slice(blockStart);s=s.slice(0,blockStart);originX=originY=0;
   if(body){const name='RD_DEVICE_'+(blocks.length+1);blocks.push('0\nBLOCK\n8\n0\n2\n'+name+'\n70\n0\n10\n0\n20\n0\n30\n0\n3\n'+name+'\n1\n\n'+body+'0\nENDBLK\n8\n0\n');s+='0\nINSERT\n8\n'+entityLayer(layer)+'\n2\n'+name+'\n10\n'+d.x+'\n20\n'+(-d.y)+'\n30\n0\n';}
  }
