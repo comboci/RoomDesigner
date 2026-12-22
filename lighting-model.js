@@ -90,8 +90,30 @@ function combinedThermostatRealArtwork(d,config,variant,raw){
  }).join('');
  return raw.slice(0,start)+fixedBody+icons+'</svg>';
 }
+function editableDoorbell(d){return d?.kind==='doorbell'&&!!resolve(d)?.fixedArtworkAssetId&&!!resolve(d)?.iconLayout}
+function doorbellRealArtwork(d,config,variant,raw){
+ const layout=variant.iconLayout,fixed=resolveAsset(variant.fixedArtworkAssetId)||'',label=layout?.labels?.find(p=>p.fieldId==='roomNumber');
+ if(!fixed||!label||layout.centers.length!==config.gangCount)return raw;
+ const entry=global.RoomEquipment.definitionFor(d),stock=variant.defaultValues.gangIcons||entry.gangIcons||[],stockNumber=String(variant.defaultValues.roomNumber??entry.roomNumber??label.text);
+ const changed=String(config.roomNumber)!==stockNumber||config.roomNumberColor!=='#ffffff'||Number.isFinite(d.roomNumberFontSize)||config.gangIcons.some((id,i)=>id!==stock[i])||config.gangIconColors.some(c=>c!=='#ffffff');
+ if(!changed)return raw;
+ const w=layout.width,h=layout.height,body=fixed.slice(fixed.indexOf('>')+1,fixed.lastIndexOf('</svg>')),vb=fixed.match(/viewBox="([^"]+)"/)?.[1];
+ if(!vb)return raw;
+ // The catalog's fixed assets omit stock room digits and replaceable commands.
+ // Recompose against the real glass dimensions, keeping logos independent of user icon colors.
+ const azin=variant.modelId==='azin',plus=variant.faceStyleId==='azin-plus';
+ const background=azin?'<rect width="'+w+'" height="'+h+'" fill="#e9ca16"/><rect x="'+(w*16/(w>100?978:683))+'" y="'+(h*14/(w>100?683:978))+'" width="'+(w*(1-32/(w>100?978:683)))+'" height="'+(h*(1-28/(w>100?683:978)))+'" fill="#020208"/>':'<rect width="'+w+'" height="'+h+'" fill="#080a0f"/>';
+ const fixedInk=body.replace(/#111111/gi,'#f0f0f0');
+ const glyphs=config.gangIcons.map((id,i)=>{
+  const svg=iconSvg(id,config.gangIconColors[i]),[cx,cy]=layout.centers[i],size=layout.iconSize,view=svg.match(/viewBox="([^"]+)"/)?.[1]||'4 1 56 62';
+  return '<svg data-doorbell-command="'+i+'" x="'+(cx-size/2)+'" y="'+(cy-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+view+'">'+svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))+'</svg>';
+ }).join('');
+ const number=String(config.roomNumber??'').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8),fontScale=Number.isFinite(d.roomNumberFontSize)?config.roomNumberFontSize/Math.max(1,Math.round(label.fontSize*Math.min((d.w||variant.displaySizes.real.w)/w,(d.h||variant.displaySizes.real.h)/h))):1,fontSize=label.fontSize*fontScale;
+ const numberBody=label.flow==='vertical'?Array.from(number).map((ch,i)=>'<tspan x="'+label.x+'" dy="'+(i?label.lineHeight*fontScale:0)+'">'+ch+'</tspan>').join(''):number;
+ return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+background+'<svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="'+vb+'" preserveAspectRatio="none">'+fixedInk+'</svg>'+glyphs+'<text id="rd-room-number" x="'+label.x+'" y="'+label.y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+fontSize+'" font-weight="'+(label.fontWeight||'normal')+'" fill="'+config.roomNumberColor+'">'+numberBody+'</text></svg>';
+}
 function artwork(d,palettePreview=false){
- const config=configuration(d,palettePreview);if(config.displayMode==='real'){const variant=realArtworkVariant(d),raw=resolveAsset(variant.assetId)||'';if(editableThermostatLighting(d))return combinedThermostatRealArtwork(d,config,variant,raw);if(!variant.dynamicRoomNumber)return raw;const number=String(config.roomNumber??'201').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8);return raw.replace(/(<text\b[^>]*\bid="rd-room-number"[^>]*>)[^<]*(<\/text>)/,(_,open,close)=>open+number+close);}const definition=global.RoomEquipment.definitionFor({...d,kind:d.kind||'lighting-switch'}),resolvedDefinition={...definition,iconLayout:resolve(d).iconLayout},face=faceSize(config.gangCount,resolvedDefinition),width=Number.isFinite(d.w)&&d.w>0?d.w:face.width,height=Number.isFinite(d.h)&&d.h>0?d.h:face.height,sx=width/face.width,sy=height/face.height,scale=Math.min(sx,sy),positions=layout(config.gangCount,resolvedDefinition);
+ const config=configuration(d,palettePreview);if(config.displayMode==='real'){const variant=realArtworkVariant(d),raw=resolveAsset(variant.assetId)||'';if(editableThermostatLighting(d))return combinedThermostatRealArtwork(d,config,variant,raw);if(editableDoorbell(d))return doorbellRealArtwork(d,config,variant,raw);if(!variant.dynamicRoomNumber)return raw;const number=String(config.roomNumber??'201').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8);return raw.replace(/(<text\b[^>]*\bid="rd-room-number"[^>]*>)[^<]*(<\/text>)/,(_,open,close)=>open+number+close);}const definition=global.RoomEquipment.definitionFor({...d,kind:d.kind||'lighting-switch'}),resolvedDefinition={...definition,iconLayout:resolve(d).iconLayout},face=faceSize(config.gangCount,resolvedDefinition),width=Number.isFinite(d.w)&&d.w>0?d.w:face.width,height=Number.isFinite(d.h)&&d.h>0?d.h:face.height,sx=width/face.width,sy=height/face.height,scale=Math.min(sx,sy),positions=layout(config.gangCount,resolvedDefinition);
  const decoration=config.displayMode==='iconic'?faceDecoration(d,[0,0,width,height]):'';
  const stroke=!decoration&&config.borderVisible?Math.min(config.borderWidth*scale,width,height):0,inset=stroke/2;
  const artworkVariant=realArtworkVariant(d),fixedAsset=artworkVariant.fixedArtworkAssetId&&resolveAsset(artworkVariant.fixedArtworkAssetId),fixed=fixedAsset?fixedAsset.replace(/#111111/g,config.iconColor):null;
@@ -102,5 +124,5 @@ function artwork(d,palettePreview=false){
 
 function paletteArtwork(d){return artwork({...d,displayMode:'iconic',backgroundVisible:false,borderVisible:true,borderWidth:2,borderColor:'#e1edf5',autoOutlineColor:'#e1edf5',iconColor:'#e1edf5',gangIconColors:Array(d.gangCount||0).fill('#e1edf5')},true)}
 
-global.LightingModel={editableThermostatLighting,paletteArtwork,counts,unitName,standardSize,borderPolicy,borderControls,appearanceState,icons,iconId,isIcon,iconChoices,modes,modesFor,models,modelsFor,displayName,canonicalTitle,appearanceModePatch,variant,setAssetResolver,isSwitch,configuration,realArtworkVariant,faceDecoration,layout,faceSize,faceRatio,ensureLayout,iconSvg,artwork};
+global.LightingModel={editableDoorbell,editableThermostatLighting,paletteArtwork,counts,unitName,standardSize,borderPolicy,borderControls,appearanceState,icons,iconId,isIcon,iconChoices,modes,modesFor,models,modelsFor,displayName,canonicalTitle,appearanceModePatch,variant,setAssetResolver,isSwitch,configuration,realArtworkVariant,faceDecoration,layout,faceSize,faceRatio,ensureLayout,iconSvg,artwork};
 })(globalThis);
