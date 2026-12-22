@@ -2418,6 +2418,133 @@
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
     },
     {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "Documentation-only CI root-cause triage and FIX-01..08 queue; no shipped change",
+      "evidence": "GitHub Actions 50479525208"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-01 test fixture source correction; no application release",
+      "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-02 AC4CH fixture source correction; no application release",
+      "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-06 test dependency and lockfile correction",
+      "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-03 align legacy migration test with preservation contract",
+      "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-04 correct workspace fixture for retained legacy objects",
+      "evidence": "887b0f348a0f7be5100622d4fb143d13b35077c3"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-05 correct caption ownership fixture",
+      "evidence": "143e1fc70aa066a6550087cbba3471be7a4c457b"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 register 33 shared failures; two radio fixes and two linked PDF fixes; remaining root audits open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 1: five root causes classified, two test corrections committed, three repair tasks open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 2: two source corrections committed, three repair tasks remain open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 batch 3: three independent test rewrites; coverage follow-up and runtime verification pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 04–06 requested follow-up assertions added; final CI pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 09 committed; 11 partial backup assertions; 10/12/13 remain open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 11–13 partial test corrections; 10 remains open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 partial migration assertion correction"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 partial migration assertion correction"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 partial palette/import update"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07-10 source correction completed; runtime pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 11–13 source follow-up committed; runtime pending"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 14–17 and 20 source commits recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 four contract follow-up commits recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 15,17,20 geometry and migration fixture corrections recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 21–25 partial source corrections recorded"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "summary": "FIX-07 21–25 follow-up; RD-282 resolves terminal port count"
+    },
+    {
       "version": "V487",
       "date": "2026-12-21",
       "summary": "Accept centered labels and archive a proven committed Revision before retiring recovery indicators.",
@@ -10431,7 +10558,13 @@
       "assistant_interpretation": "A queued mirror write can cross a newly asserted recovery barrier; saveAuto detects a failed or unproven Import marker update, sets recoveryWritesBlocked=true, but still increments the mirror queue and attempts the same generation. mirrorOperation only checks crossStoreWriteBlocked for last writes, not the recovery barrier or direct journal ownership. A queued write accepted earlier also has no transaction-start recovery-ownership recheck. An independent mirror can therefore be replaced after the source has declared journal uncertainty. This is a reachable source path with a conditional failure trigger, not evidence of production data loss.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-01",
+        "source_status": "SUCCESSOR_SOURCE_MITIGATION_RUNTIME_PENDING",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD468-O02",
@@ -10447,7 +10580,13 @@
       "assistant_interpretation": "Import completion failure can be reported as safe; persistenceStatus treats durable primary success as safe unless manualSaveFailed or a pending Revision mirror is unconfirmed. A pending Import is not included in that condition. saveAuto's completion catch sets mirrorSaveOk=false and mirrorPending=false but neither marks manualSaveFailed nor holds the recovery gate; it only notifies when primarySaveOk is false. The detached NRD callback can warn but is not a common queue-completion contract, and its catch has no generation guard. The PDF catch sets manualSaveFailed but does not independently latch recovery uncertainty. Distinguish an ordinary rejected mirror from a thrown/uncertain journal-retirement operation.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-02",
+        "source_status": "SUCCESSOR_SOURCE_MITIGATION_RUNTIME_PENDING",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD468-O03",
@@ -10463,7 +10602,13 @@
       "assistant_interpretation": "Generation sidecar and receipt generation do not have canonical durable proof; Both ordinary Autosave and PDF mirror scheduling coerce the sidecar with Number(value)||0, then add one; negative, fractional, exponent and Infinity representations and overflow beyond MAX_SAFE_INTEGER are not rejected. A safeStorage.setItem success is accepted without direct readback. A receipt can contain an invalid/unproven generation (Infinity serializes to null in JSON, although IDB structured clone can retain it). classifyStorageReceipt does not use generation to choose an authority, which is an important existing safeguard; this is a receipt integrity/diagnostic defect, not proof of automatic overwrite based on generation.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-03",
+        "source_status": "SUCCESSOR_SOURCE_MITIGATION_RUNTIME_PENDING",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD468-O04",
@@ -10479,7 +10624,13 @@
       "assistant_interpretation": "Recovery uncertainty is not a single durable write barrier; recoveryWritesBlocked is a volatile boolean reconstructed from observable journal presence; read denial is collapsed to false in recoveryJournalObserved. clearRecoveryJournal assigns the flag from otherRaw alone after cleanup, with no separate independent-uncertainty latch. safeStorage guards crossStoreWriteBlocked but not recoveryWritesBlocked for general managed writes; applyHistoryStep checks the recovery latch only while a journal is observable. A failed cleanup that physically removed a journal but left uncertain readback can leave no durable marker for the next startup. A journal-owned recovery operation requires a narrow authorized write path, not an unconditional global setItem rejection.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-04",
+        "source_status": "SUCCESSOR_SOURCE_MITIGATION_RUNTIME_PENDING",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD468-O05",
@@ -10495,7 +10646,13 @@
       "assistant_interpretation": "Unavailable IndexedDB is not distinguished from proven absence of pending workspace intent; resumeWorkspaceRestore returns false when db is unavailable and the local marker is absent. Startup stops for missing mirror only on selected migration/pending-journal paths; with current model markers and ordinary local drawing data, protectCrossStoreStartup warns on unavailable mirror then can release the editor. If a durable IDB intent exists but the local marker is absent or not readable, the intent is not proven absent. This is a conditional cross-store authority gap, not evidence that a specific user's marker was lost. Existing projection-before-authority fixes and explicit primary-only/degraded-storage policy must not be silently reverted.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-05",
+        "source_status": "SUCCESSOR_SOURCE_MITIGATION_RUNTIME_PENDING",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD468-O06",
@@ -10511,7 +10668,13 @@
       "assistant_interpretation": "Quota failure can strand recovery; archive-prune guards do not include the local uncertainty latch; Existing protections are real: migration archives append without overwriting; IDB final restore writes history, receipt and authority atomically; latest receipt history and all pending-intent history pruning are protected; the UI requires a confirmed file-write outcome and a second confirmation. No automatic archive deletion was found in the inspected paths. However, LocalStorage projection precedes archive/receipt writes inside IDB; a quota-aborted transaction cannot undo local writes. The durable intent remains, but retry may continue failing under quota and ordinary prune refuses all history while an intent exists. Further, removeExportedWorkspaceHistory does not receive local marker or recovery latch evidence; an asynchronous export callback can reach pruning without revalidating them. This is a liveness and guard-gap risk, not an observed archive deletion.",
       "implementation_status": "NOT_IMPLEMENTED",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04o-v468-integrated-storage-recovery-2026-12-12.md",
+      "reconciliation": {
+        "through_release": "V486",
+        "successor": "RD469-06",
+        "source_status": "PARTIAL_MITIGATION_CAPACITY_OPEN",
+        "runtime_status": "NOT_RUN_THIS_AUDIT"
+      }
     },
     {
       "id": "RD469-01",
@@ -10940,9 +11103,63 @@
       "status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
       "user_statement": "RD-AUD-04S — V475 periodic maintenance, review 37 historical failures, recovery/rollback integrity and capacity architecture; stage 4 OPEN.",
       "assistant_interpretation": "Non-destructive capacity resolution and transaction boundary",
-      "implementation_status": "CAPACITY_DESIGN_RECORDED_IMPLEMENTATION_AND_RUNTIME_OPEN",
+      "implementation_status": "PARTIAL_DIAGNOSTIC_IMPLEMENTED_CAPACITY_RELIEF_OPEN",
       "runtime_status": "NOT_RUN",
-      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md"
+      "verification_evidence": "audit/professional-audit/rd-aud-04s-v475-maintenance-recovery-proof-2026-12-13.md",
+      "latest_source_commit": "ff6ce5d2054fff9753ab9e3a5b0e1356734f1ec4",
+      "latest_static_review": "Added diagnostic phase and explicit QuotaExceededError classification at finishWorkspaceRestore; no change to recovery authority, projection order, archive retention or retry policy. Alternate-origin recovery and multi-file proof remain unimplemented; runtime pending.",
+      "multipart_evidence_commit": "5f759371350f326a9126284cda9e5e561bc871fd",
+      "multipart_evidence_status": "READ_ONLY_CODEC_AND_UI_IMPLEMENTED_RUNTIME_PENDING",
+      "multipart_evidence_notes": "Deterministic per-key JSON parts with section/key/index/count and exact ordered reopened text verification. Unsupported structured-clone values remain rejected. No release integration, storage mutation or alternate origin recovery. Full per-record serialization remains a memory limitation.",
+      "multipart_ui_commit": "e13a9a3e3a7162fcfa0e227cc0fe7851c77f4afe",
+      "multipart_ui_notes": "Blocked startup hold panel provides explicit per-part download and multi-file reopen, rejects missing/duplicate names and changed content, recaptures current authority and local values. No hold release, deletion or authority change. Filename convention required; runtime and capacity relief remain open.",
+      "multipart_regression_commit": "1c740535a0192991cd7518da018d468336500c74",
+      "multipart_regression_path": "tests/recovery-multipart-rd475.test.cjs",
+      "multipart_regression_status": "18_CASES_AUTHORED_NOT_RUN",
+      "multipart_regression_notes": "Exact reconstruction, missing/extra/duplicate/tampered/reordered parts, changed local/authority, unsupported values, hold preservation and static UI guards. Browser file interaction and quota behavior not validated.",
+      "multipart_browser_commit": "5d2299db6fa3bbc478239f3f0fa6bb2b36a22202",
+      "multipart_browser_status": "AUTHORED_NOT_RUN",
+      "remaining_execution_gaps": [
+        "Initial baseline and file verification full authority snapshots; individual IDB structured clone memory",
+        "Actual quota relief and alternate-origin recovery remain unimplemented",
+        "Multipart proof remains read-only",
+        "Transaction abort and quota boundary runtime proof pending",
+        "Runtime browser and unit validation deferred"
+      ],
+      "multipart_memory_commits": [
+        "24a00cd498f406c341692541d6dc4fb60ca04d00",
+        "3354effc47c192c1ac635ab81629c03f6b7bc383",
+        "a06afc5777529f9ca9740609aa0b98f4b5d17281"
+      ],
+      "multipart_memory_status": "RECORDWISE_BASELINE_COMPARISON_IMPLEMENTED_RUNTIME_PENDING",
+      "multipart_memory_notes": "Iterator and sequential reader preserve exact v1 encoding; UI regenerates individual downloads and reads one file at a time, rechecks evidence. Full record serialization, snapshot copies, per-download Blob lifetime and repeated serialization CPU remain limitations. Compatibility array API retained. No release or storage mutation.",
+      "multipart_string_stream_commit": "f1a6db9933ffd40efdd1699190a10d46b8af380b",
+      "multipart_string_regression_commit": "92561d2cd6f9c07b3fec7dbf01f2aa3d6bd1ae87",
+      "multipart_string_notes": "Native JSON escaping in bounded 65536-code-unit slices, surrogate pair boundary protection, two-pass length and exact v1 part boundaries. Top-level strings only; structured objects and snapshot retention remain. Regression authored, not run.",
+      "multipart_nested_stream_commit": "71c3d9cb83978f682a25287405edd4d09a771c01",
+      "multipart_nested_regression_commit": "98f2a31974b0e09a8776d3db752e82a3eea6ec65",
+      "multipart_nested_notes": "Two-pass recursive inert JSON token stream preserves native key order, string escaping and v1 boundaries. Rejects cycles, accessors, custom toJSON, nonplain objects and unsupported values. Stricter than legacy serializer for unusual objects. Snapshot retention, recursion depth, key arrays and repeated traversal remain. No release integration.",
+      "multipart_snapshot_commits": [
+        "2b487b23bf80f83c93bb33b329f1a3de24d06063",
+        "38dfc8af6ef5c8d3a2a0072c7f070e34cd8f92df",
+        "a1da8566b06e947f34145d167644ddb5b5246ca8"
+      ],
+      "multipart_snapshot_notes": "Explicit traversal stack replaces recursive object traversal. Fresh authority/local snapshots scoped to sequential exact comparisons against prepared baseline; baseline retained, no hash substitution. GC timing, per-frame keys, full IDB reads and baseline memory remain. Deep 20000-level regression authored not run.",
+      "multipart_recordwise_commits": [
+        "137154bcd89362546f462563a373719f1e70ff58",
+        "a7dad78f6b79573179e2c32b4a4b181d1729c7aa",
+        "e00a6eda37cba16e609822909404ce2899280fc0"
+      ],
+      "multipart_recordwise_notes": "Local capture compares keys and strings directly, avoiding duplicate full JSON serialization. Baseline authority comparison reads sequentially in one readonly IDB transaction and compares exact deterministic JSON tokens. Initial baseline and file verification still use full authority snapshots; individual IDB records cloned whole; GC and cross-store atomicity not guaranteed. No hash substitution or release.",
+      "quota_plan_commits": [
+        "89eb359f094e7f551c6b98134ef68840e9e55be1",
+        "1c6be0ecb424329ac965a53ce56ead09029c8864",
+        "670fb4dfe301d0daab21fb4a8e1440570a9cdf13"
+      ],
+      "quota_plan_status": "READ_ONLY_PENDING_PLAN_IMPLEMENTED_RUNTIME_PENDING",
+      "quota_plan_notes": "V475 contract permits exact read-only pending authority and logical shrink/growth plan, not actual quota relief. UI exposes plan only for pending intent without independent hold. No writes, pruning, retry or authority change. Two authored cases not run. Actual relief requires owner-approved isolated alternate origin design; no cross-store atomicity claim.",
+      "execution_disposition": "OPEN_ARCHITECTURE_DECISION_REQUIRED_DEFERRED_FROM_ACTIVE_QUEUE",
+      "execution_blocker": "Actual quota relief and alternate-origin recovery require owner-approved architecture; no deletion or authority change authorized."
     },
     {
       "id": "RD475-04",
@@ -11225,6 +11442,1171 @@
       "user_statement": "تداخل رو رفع کن و اجراش کن. و مرج انجام بده",
       "status": "SOURCE_INTEGRATED_RUNTIME_PENDING",
       "target_version": "V486"
+    },
+    {
+      "id": "RD-CI-FIX-01",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Recovery unit fixture",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "Test slices to obsolete exact signature function prepareRoomImport(input){; actual signature has destructured second parameter. indexOf=-1, slice includes startup and IIFE tail; identical extracted segment before and after NR. Replace extraction with AST function boundaries using existing acorn; preserve assertions and mocks.",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; static source correction e1b122ec63c276d8f613fe0c6a2b9679bfb335ad",
+      "root_cause_status": "CONFIRMED_PRE_NR_FIXTURE",
+      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation.",
+      "source_commit": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad"
+    },
+    {
+      "id": "RD-CI-FIX-02",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "AC4CH ports",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "RD-05 V481 audit explicitly confirms 4 DO bottom + 2 DI top. Pre-NR catalog already has six. equipment-ports test fallback expects one. Update explicit fixture to six with type/side/IDs checks; preserve catalog.",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; static source correction f8afba5940b7915bf15d2e4b2e82bec9f4385331",
+      "root_cause_status": "CONFIRMED_PRE_NR_STALE_EXPECTATION",
+      "acceptance": "Six correct ports, stable IDs, no invented bus.",
+      "source_commit": "f8afba5940b7915bf15d2e4b2e82bec9f4385331"
+    },
+    {
+      "id": "RD-CI-FIX-03",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Recovery cable migration",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "recovery-menu-archive line 37 expects zero cables, actual one. Trace legacy fixture endpoints through connection-model migration and archive restore; determine valid vs invalid cable; preserve original archive bytes and valid links. No blind deletion.",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 7666faa4fe3d4ff995975d7be285feacca92997d",
+      "root_cause_status": "CONFIRMED_STALE_DESTRUCTIVE_TEST_EXPECTATION",
+      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved.",
+      "source_commit": "7666faa4fe3d4ff995975d7be285feacca92997d"
+    },
+    {
+      "id": "RD-CI-FIX-04",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Workspace extent",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "origin-multiselection line 16 expected -1 actual -2. workspacePages uses workspaceContentBounds(false), floor relative to fixed origin and 850x1100 paper. Trace contributing object extents and fixture state; do not clamp page indices.",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 887b0f348a0f7be5100622d4fb143d13b35077c3",
+      "root_cause_status": "CONFIRMED_STALE_FIXTURE_LEGACY_OBJECT_PRESERVATION",
+      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print.",
+      "source_commit": "887b0f348a0f7be5100622d4fb143d13b35077c3"
+    },
+    {
+      "id": "RD-CI-FIX-05",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Product captions",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "product-detail line 25 expects one device caption, actual two. Trace seeded architecture and code-mode rendering, identify extra DOM caption by device ID; preserve legitimate labels.",
+      "implementation_status": "TEST_FIXTURE_CORRECTED_PRODUCT_UNCHANGED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 143e1fc70aa066a6550087cbba3471be7a4c457b",
+      "root_cause_status": "CONFIRMED_STALE_FIXTURE_LEGACY_OBJECT_PRESERVATION",
+      "acceptance": "One intended caption in fixture, no duplicate product detail label.",
+      "source_commit": "143e1fc70aa066a6550087cbba3471be7a4c457b"
+    },
+    {
+      "id": "RD-CI-FIX-06",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "PDF dependency",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "Both PDF suites fail Cannot find module pdf-lib; package.json devDependencies omit it. Inspect lock and imports; add compatible pinned dependency and synchronized lock during implementation.",
+      "implementation_status": "DEV_DEPENDENCY_AND_LOCKFILE_UPDATED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208; 7f0d082f0616f642512fcb2efe71da7dfd23a3ca",
+      "root_cause_status": "CONFIRMED_MISSING_DEPENDENCY",
+      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions.",
+      "source_commit": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
+    },
+    {
+      "id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Shared browser failures",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "33 shared failed files; 4 verify-only and 1 baseline-only. Baseline 045d258594dbc30509bc87be8031603b00c88220 is not pre-NR 68f8fc0a1f814f16c905409da13f6c66c1a0c4f3. Compare individual assertion signatures, source and fixture contracts; split per-file tasks before repair. Shared failure does not prove identical root.",
+      "implementation_status": "SUBTASKS_REGISTERED_PARTIAL_SOURCE_CORRECTION",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "PARTIAL_TRIAGE",
+      "acceptance": "All 33 classified with evidence; no blanket skips or assertion weakening; final CI only after all fixes."
+    },
+    {
+      "id": "RD-CI-FIX-08",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "Network rack regression coverage",
+      "source": "GitHub Actions run 50479525208; user FIX-01..08 audit request",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "ممیزی عمیق سورس برای FIX-01 تا FIX-08، ثبت صف اجرایی در Project Evolution، بدون Build، Runtime Test و CI جدید.",
+      "assistant_interpretation": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
+      "implementation_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "verification_evidence": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208",
+      "root_cause_status": "CONFIRMED_COVERAGE_GAP",
+      "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI.",
+      "coverage_commit": "f675f42af233bead7d1a732df8beff341be7d275",
+      "remaining_coverage": "Static verification of fixture selectors, geometry and panel/riser assertions; runtime deferred.",
+      "panel_coverage_commit": "ed541109fa9baf75eacb27680014dc4cbbaaedff",
+      "workflow_registration": "Existing npm run test:browser invokes tools/run-tests.cjs which automatically discovers *.browser.test.cjs; no workflow edit needed.",
+      "latest_coverage_commit": "b51c4ca6b5d2947853d75a61ff3f2a5200f97d90",
+      "latest_static_review": "Compared rack/riser port definitions, creation, cable lifecycle and deletion against index.html; added port visibility/roles, geometry version, rotation history and panel geometry assertions. Browser behavior remains unverified."
+    },
+    {
+      "id": "RD-CI-FIX-07-01",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "actuator-catalog",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "connection-model.js types() names DO; index.html portTooltip uses type name + port name. Assert all 16 DO nodes by device and port ID, aria and title.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_STALE_TOOLTIP_CONTRACT",
+      "verification_evidence": {
+        "baseline": "-     side: 'top',\n-     type: 'di'\n-   },\n-   {\n-     name: 'S2',\n-     side: 'top',\n-     type: 'di'\n-   }\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/actuator-catalog.browser.test.cjs:15:10 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "-   'Digital Output — DO | R9',\n-   'Digital Output — DO | R10',\n-   'Digital Output — DO | R11',\n-   'Digital Output — DO | R12',\n-   'Digital Output — DO | R1',\n-   'Digital Output — DO | R2',\n-   'Digital Output — DO | R3',\n-   'Digital Output — DO | R4'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/actuator-catalog.browser.test.cjs:22:167 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "7c8a0e314dd8d2a62198a93e9e2c6124e43ffdc8"
+    },
+    {
+      "id": "RD-CI-FIX-07-02",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "actuator-hardware",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "selectOption targets three radios; source radioProperty confirmed",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_FIRST_FAILURE",
+      "verification_evidence": {
+        "baseline": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: actuator-catalog.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n4 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/actuator-hardware.browser.test.cjs:18:367 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: actuator-catalog.browser.test.cjs\nlocator.selectOption: Error: strict mode violation: locator('#deskProperties').locator('[data-desk-prop=\"displayMode\"]') resolved to 3 elements:\n    1) <input type=\"radio\" value=\"code\" data-desk-prop=\"displayMode\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" name=\"property-xc912ec1d-e81b-40b0-bf64-afe349b53ece\" data-property-owner-id=\"xd6512c05-526b-4f5f-9fce-23b44af9b8e8\"/> aka getByRole('radio', { name: 'پارت نامبر' })\n    2) <input checked type=\"radio\" value=\"iconic\" data-desk-prop=\"displayMode\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" name=\"property-xc912ec1d-e81b-40b0-bf64-afe349b53ece\" data-property-owner-id=\"xd6512c05-526b-4f5f-9fce-23b44af9b8e8\"/> aka getByRole('radio', { name: 'آیکون' })\n    3) <input type=\"radio\" value=\"real\" data-desk-prop=\"displayMode\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" name=\"property-xc912ec1d-e81b-40b0-bf64-afe349b53ece\" data-property-owner-id=\"xd6512c05-526b-4f5f-9fce-23b44af9b8e8\"/> aka getByRole('radio', { name: 'تصویر واقعی' })\n\nCall log:\n  - waiting for locator('#deskProperties').locator('[data-desk-prop=\"displayMode\"]')\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/actuator-hardware.browser.test.cjs:19:781 {\n  log: [\n    `  - waiting for locator('#deskProperties').locator('[data-desk-prop=\"displayMode\"]')`\n  ]\n}",
+        "source_commit": "731690249a4d43858d19ff3079387a663d2f3a3c"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+    },
+    {
+      "id": "RD-CI-FIX-07-03",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "atlas-18l",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "RD-253 and LIGHTING-MODEL.md single 18L-AT product, two installation directions; catalog orientationIds landscape, installationDirectionIds landscape/portrait. Test both assets, identity, mounting, 18 icons and radio modes.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_PALETTE_IDENTITY",
+      "verification_evidence": {
+        "baseline": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: actuator-hardware.browser.test.cjs\nPASS: plain first selection survives later Ctrl/Shift click, repeated additions and toggle removal; Ctrl-first selection still works.\nPASS: absent versus read-only appearance states across Negin/Almas/Azin and power switch, real/iconic/code modes, automatic fallback frames, detail toggle, lock state and retained user preferences.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/atlas-18l.browser.test.cjs:16:66 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "    `  - waiting for locator('#deskProperties').locator('[data-desk-prop=\"displayMode\"]')`\n  ]\n}\nFAILED: actuator-hardware.browser.test.cjs\nPASS: plain first selection survives later Ctrl/Shift click, repeated additions and toggle removal; Ctrl-first selection still works.\nPASS: absent versus read-only appearance states across Negin/Almas/Azin and power switch, real/iconic/code modes, automatic fallback frames, detail toggle, lock state and retained user preferences.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/atlas-18l.browser.test.cjs:16:66 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "4bb5f253f785823b37cbd1355cd652be4fbc99bb"
+    },
+    {
+      "id": "RD-CI-FIX-07-04",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "cable-bend-insertion",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "Midpoint/vertex editing, legacy direct/free/orthogonal migration, endpoint identity, undo/redo, reload and locks. Duplicate insertion and double-click parity superseded; explicit no-op gesture coverage not independently added.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_INTERACTION_CONTRACT",
+      "verification_evidence": {
+        "baseline": "  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: atlas-18l.browser.test.cjs\nPASS: background-controlled Negin/Almas outline and editable fallback color, invariant Azin gold, code controls, immutable real mode and reload.\nPASS: one BSP-6R-AL product, category ordering, four mounting options/real assets, upright editable icons, constant code/identity, ratio, validation and reload.\nPASS: live border thickness, immutable real mode, reload, rotated 45/90-degree edge cursors.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('[data-context-action=\"addBend\"]')\n\n    at add (/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-bend-insertion.browser.test.cjs:18:95)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-bend-insertion.browser.test.cjs:20:24 {\n  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}",
+        "verify": "  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: atlas-18l.browser.test.cjs\nPASS: background-controlled Negin/Almas outline and editable fallback color, invariant Azin gold, code controls, immutable real mode and reload.\nPASS: one BSP-6R-AL product, category ordering, four mounting options/real assets, upright editable icons, constant code/identity, ratio, validation and reload.\nPASS: live border thickness, immutable real mode, reload, rotated 45/90-degree edge cursors.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('[data-context-action=\"addBend\"]')\n\n    at add (/home/runner/work/RoomDesigner/RoomDesigner/tests/cable-bend-insertion.browser.test.cjs:18:95)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/tests/cable-bend-insertion.browser.test.cjs:20:24 {\n  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "8dd50ee23da1b46602aedd01b988cccfc00b2871",
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "e3acc63f47cda6ce56403034646aa4923b831376"
+    },
+    {
+      "id": "RD-CI-FIX-07-05",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "cable-routing",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "Manual drawing, Shift orthogonal, vertex edit, fixed geometry, legacy obstacle-aware migration, import/reload. Old live auto reroute and impossible route UI superseded; independent impossible legacy route and multi-port ordering coverage not added in this file.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_ROUTING_CONTRACT",
+      "verification_evidence": {
+        "baseline": "  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}\nFAILED: cable-bend-insertion.browser.test.cjs\nPASS: mouse/touch click-to-bend draft, preserved previews/waypoints, port completion, Escape cancellation, Undo/Redo/reload; compact single-row ports/type tooltips and transient two-blink locating for hidden/visible ports.\nPASS: flow context/inspector toggle and persistence independent of selection; label click/rotate, transparent label, inspector order/visibility; Shift right-angle and straight snapping on line/cable, including stationary Shift.\nPASS: label rotation handle stays 14 screen pixels from actual text edge with 5-pixel hit gap across 90 zoom/angle/name combinations; drag rotation works.\nPASS: initial straight cable, midpoint bend insertion, vertex drag/removal, port-bound reconnection, solid/dashed only, no route/reserve controls, iconic side radios before/after activation, fixed manual bends on port move, Undo/Redo, legacy geometry preservation and reload.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/cable-routing.browser.test.cjs:13:67 {\n  log: [\n    `  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')`\n  ],\n  name: 'TimeoutError'\n}",
+        "verify": "  log: [ `  - waiting for locator('[data-context-action=\"addBend\"]')` ],\n  name: 'TimeoutError'\n}\nFAILED: cable-bend-insertion.browser.test.cjs\nPASS: mouse/touch click-to-bend draft, preserved previews/waypoints, port completion, Escape cancellation, Undo/Redo/reload; compact single-row ports/type tooltips and transient two-blink locating for hidden/visible ports.\nPASS: flow context/inspector toggle and persistence independent of selection; label click/rotate, transparent label, inspector order/visibility; Shift right-angle and straight snapping on line/cable, including stationary Shift.\nPASS: label rotation handle stays 14 screen pixels from actual text edge with 5-pixel hit gap across 90 zoom/angle/name combinations; drag rotation works.\nPASS: initial straight cable, midpoint bend insertion, vertex drag/removal, port-bound reconnection, solid/dashed only, no route/reserve controls, iconic side radios before/after activation, fixed manual bends on port move, Undo/Redo, legacy geometry preservation and reload.\nlocator.click: Timeout 9000ms exceeded.\nCall log:\n  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/cable-routing.browser.test.cjs:13:67 {\n  log: [\n    `  - waiting for locator('#deskLeft [data-section=\"cabling\"]>summary')`\n  ],\n  name: 'TimeoutError'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "146cedec7021e536a0b28d0cb90205e7f6d798",
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "9d7b7dcbbbfb8c4e49b397187863fad60edf314a"
+    },
+    {
+      "id": "RD-CI-FIX-07-06",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "connection-model",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "Deterministic legacy devices, exact endpoint/type preservation, catalog identities, load placement, connection colors, import/reload, mobile and non-destructive reset. Recovery key check may be vacuous if no existing backups; fresh-user creation not independently covered by rewritten file.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_MIGRATION_CONTRACT",
+      "verification_evidence": {
+        "baseline": "PASS: 250 color inputs / 80 devices: one affected image refresh, other nodes retained, one Undo, exact final color, focus and independent number retained. Burst ms: 5.5\nPASS: conditional general-row controls, left-aligned color and flexible size, independent caption ink including callouts/history/reload, compact room/icon controls and icon picker interaction.\nPASS: compact borderless categories, four-column icon-only palette, no plus/cabling, shortcut retention and menu visibility, bright transparent symbols, large hover/focus preview, search by code, and insertion.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n70 !== 36\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/connection-model.browser.test.cjs:17:122\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 70,\n  expected: 36,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "PASS: 250 color inputs / 80 devices: one affected image refresh, other nodes retained, one Undo, exact final color, focus and independent number retained. Burst ms: 4.2\nPASS: conditional general-row controls, left-aligned color and flexible size, independent caption ink including callouts/history/reload, compact room/icon controls and icon picker interaction.\nPASS: compact borderless categories, four-column icon-only palette, no plus/cabling, shortcut retention and menu visibility, bright transparent symbols, large hover/focus preview, search by code, and insertion.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/connection-model.browser.test.cjs:17:93\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "53242575745665376e1673fda339aa91cf3cc69b",
+      "coverage_status": "REQUESTED_FOLLOWUP_ASSERTIONS_ADDED_RUNTIME_PENDING",
+      "coverage_commit": "83c6d471442cbc6e3b3328edc04d45c38f9c28d3"
+    },
+    {
+      "id": "RD-CI-FIX-07-07",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "display-controls",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "Undefined ROOM_DXF_FIXTURE caused readFileSync failure; deterministic 24-segment 40x70 toilet ellipse on furniture layer follows dxf-objects.js recognition thresholds, retains external override and existing assertions; explicit unit confirmation. Runtime pending.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_MISSING_FIXTURE",
+      "verification_evidence": {
+        "baseline": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 70,\n  expected: 36,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: connection-model.browser.test.cjs\nPASS: idle desktop wheel pan retains scene nodes and geometry; Ctrl-wheel zoom renders and reload preserves the drawing\nPASS: actual rendered leader detours, impossible leader is omitted with status, removing obstacle restores the leader.\nTypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined\n    at Object.readFileSync (node:fs:438:14)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/display-controls.browser.test.cjs:12:16\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  code: 'ERR_INVALID_ARG_TYPE'\n}",
+        "verify": "    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: connection-model.browser.test.cjs\nPASS: idle desktop wheel pan retains scene nodes and geometry; Ctrl-wheel zoom renders and reload preserves the drawing\nPASS: actual rendered leader detours, impossible leader is omitted with status, removing obstacle restores the leader.\nTypeError [ERR_INVALID_ARG_TYPE]: The \"path\" argument must be of type string or an instance of Buffer or URL. Received undefined\n    at Object.readFileSync (node:fs:438:14)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/display-controls.browser.test.cjs:12:16 {\n  code: 'ERR_INVALID_ARG_TYPE'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "3d32478f4f7915adcf0119ae7d096a985ec36d79"
+    },
+    {
+      "id": "RD-CI-FIX-07-08",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "doorbell-edit-isolation",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "RD447-DESIGNER-CATALOG and rd413-doorbell-fi-bp catalog entry confirm DB-FI-BP; exact ordered expected array updated, all other assertions retained.",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_STALE_CATALOG_EXPECTATION",
+      "verification_evidence": {
+        "baseline": "    'DB-P-AZ',\n    'DB-L-AZ',\n    'DB-P-AL',\n+   'DB-FI-BP',\n    'DB-L-AL',\n    'DB-S-NE',\n    'DB-MP-NE',\n    'DB-ML-NE'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/doorbell-edit-isolation.browser.test.cjs:21:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "    'DB-P-AZ',\n    'DB-L-AZ',\n    'DB-P-AL',\n+   'DB-FI-BP',\n    'DB-L-AL',\n    'DB-S-NE',\n    'DB-MP-NE',\n    'DB-ML-NE'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/doorbell-edit-isolation.browser.test.cjs:21:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "7f08971ac71b29c15bbddcc73e304a5cceabd4f8"
+    },
+    {
+      "id": "RD-CI-FIX-07-09",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "dwg-import",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "null convert button; trace dialog lifecycle before fix",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: doorbell-edit-isolation.browser.test.cjs\nPASS: seven added doorbells; 9 palette products, model policies, fixed directions, independent icons/number/color, stacked portrait digits, real ratio/resize, code, validation and reload.\nPASS: doorbell palette, three independent icons, editable room number, fixed artwork, code/real modes, aspect ratio and reload.\npage.waitForFunction: TypeError: Cannot read properties of null (reading 'disabled')\n    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:50)\n    at predicate (eval at evaluate (:311:30), <anonymous>:7:27)\n    at next (eval at evaluate (:311:30), <anonymous>:29:33)\n    at eval (eval at evaluate (:311:30), <anonymous>:42:13)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at open (/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/dwg-import.browser.test.cjs:10:216)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/dwg-import.browser.test.cjs:12:2 {\n  log: []\n}",
+        "verify": "  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: doorbell-edit-isolation.browser.test.cjs\nPASS: seven added doorbells; 9 palette products, model policies, fixed directions, independent icons/number/color, stacked portrait digits, real ratio/resize, code, validation and reload.\nPASS: doorbell palette, three independent icons, editable room number, fixed artwork, code/real modes, aspect ratio and reload.\npage.waitForFunction: TypeError: Cannot read properties of null (reading 'disabled')\n    at eval (eval at predicate (eval at evaluate (:311:30)), <anonymous>:1:50)\n    at predicate (eval at evaluate (:311:30), <anonymous>:7:27)\n    at next (eval at evaluate (:311:30), <anonymous>:29:33)\n    at eval (eval at evaluate (:311:30), <anonymous>:42:13)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at open (/home/runner/work/RoomDesigner/RoomDesigner/tests/dwg-import.browser.test.cjs:10:216)\n    at async /home/runner/work/RoomDesigner/RoomDesigner/tests/dwg-import.browser.test.cjs:11:2 {\n  log: []\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "3d4ee61b25b2fda1f1da6b7d46520c4326adebeb"
+    },
+    {
+      "id": "RD-CI-FIX-07-10",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "equipment-menu",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "old device retained; verify profiles, archives, shortcuts and cable endpoints",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_STALE_MIGRATION_EXPECTATIONS",
+      "verification_evidence": {
+        "baseline": "PASS: preview proposals, confirmed native conversion, exact remaining geometry, bounds, grouping, undo/redo, reload, unit invalidation, unconfirmed retention, palette objects, Ctrl+Alt+N / Ctrl+O, Persian keys, modal guards.\n{\"name\":\"mixed-model-paper\",\"n\":2,\"bounds\":[6000,3200],\"positions\":null,\"outN\":2,\"outBounds\":[6000,3200],\"sameLines\":true,\"warning\":\"آیتم‌های پشتیبانی‌نشده/حذف‌شده: شیت چاپ (Paper Space) (۲)\",\"errs\":[]}\n{\"name\":\"scaled-array\",\"n\":4,\"bounds\":[150,120],\"positions\":[[-50,-300,-50,-320],[-50,-200,-50,-220],[100,-300,100,-320],[100,-200,100,-220]],\"outN\":4,\"outBounds\":[150,120],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\n{\"name\":\"mixed-case\",\"n\":2,\"bounds\":[1500,200],\"positions\":null,\"outN\":2,\"outBounds\":[1500,200],\"sameLines\":true,\"warning\":\"\",\"errs\":[]}\nPASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n1 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/equipment-menu.browser.test.cjs:14:155 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 1,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "PASS: actual DXF picker, model geometry, scaled array, canvas and export.\nPASS: electrical panel palette/three modes/photo security, zero initial ports, all six types and sides, visibility/locator, stable IDs, individual Undo/Redo, removal guard for connected cable, fixed-port exclusion, many ports and reload validation.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n  [\n+   'old',\n    'bed'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/equipment-menu.browser.test.cjs:14:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067",
+        "followup_commits": [
+          "240a2291593ec8f53289e8a0efd233873ead3608",
+          "ee5ba7d8131202d2c80118f1190e02a699b21af2"
+        ]
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067",
+      "coverage_commit": "ee5ba7d8131202d2c80118f1190e02a699b21af2",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-11",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "field-devices",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "backup keys retained; verify retention policy and exact bytes",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "+ actual - expected\n\n+ [\n+   'rd_equipment_backup_v260',\n+   'rd_connection_backup_v1',\n+   'rd_equipment_last_import_backup',\n+   'rd_equipment_import_backup_123'\n+ ]\n- []\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/field-devices.browser.test.cjs:21:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "+ actual - expected\n\n+ [\n+   'rd_equipment_backup_v260',\n+   'rd_connection_backup_v1',\n+   'rd_equipment_last_import_backup',\n+   'rd_equipment_import_backup_123'\n+ ]\n- []\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/field-devices.browser.test.cjs:21:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
+      "coverage_commit": "4b450144c12d3bccd39bbddff629045d18383d75",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-12",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "hotel-svg",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "legacy code lookup returns no device; map approved variants",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "  diff: 'simple'\n}\nFAILED: field-devices.browser.test.cjs\nPASS: exact palettes, six separate insertions, fixed identity and model, 8L and 8R Almas mounting, valid SVGs, code bounds and portrait reload.\n151.0.7922.34\nPASS Chromium desktop — single bed, double bed and bedside table placed and reloaded\nPASS Chromium mobile touch layout — single bed, double bed and bedside table placed and reloaded\nPASS: General first, five moved shapes, raster insertion/replacement, reference storage, snapshots and reload.\nPASS: all five shapes insert immediately, full-shape thickness updates, eight proportional image handles and proportional numeric dimensions.\nPASS: empty/global/mixed-state controls; all-product detail conversion to part number; all-device port show/hide preserving IDs; one-step Undo/Redo; new port inheritance; multi-selection exclusion and reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'kind')\n    at Object.deviceArtwork (https://roomdesigner.test/:1417:32)\n    at eval (eval at evaluate (:311:30), <anonymous>:4:147)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}",
+        "verify": "  diff: 'simple'\n}\nFAILED: field-devices.browser.test.cjs\nPASS: exact palettes, six separate insertions, fixed identity and model, 8L and 8R Almas mounting, valid SVGs, code bounds and portrait reload.\n151.0.7922.34\nPASS Chromium desktop — single bed, double bed and bedside table placed and reloaded\nPASS Chromium mobile touch layout — single bed, double bed and bedside table placed and reloaded\nPASS: General first, five moved shapes, raster insertion/replacement, reference storage, snapshots and reload.\nPASS: all five shapes insert immediately, full-shape thickness updates, eight proportional image handles and proportional numeric dimensions.\nPASS: empty/global/mixed-state controls; all-product detail conversion to part number; all-device port show/hide preserving IDs; one-step Undo/Redo; new port inheritance; multi-selection exclusion and reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'kind')\n    at Object.deviceArtwork (https://roomdesigner.test/:1419:32)\n    at eval (eval at evaluate (:311:30), <anonymous>:4:147)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "coverage_commit": "9f1bffe9a1e99069b4fc6f04b8c87bec749b1659",
+      "source_commit": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-13",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "installation-direction",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "8R tile count 2 vs 3; verify variant contract",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}\nFAILED: hotel-svg.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/installation-direction.browser.test.cjs:15:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/hotel-svg.browser.test.cjs:14:27 {\n  log: []\n}\nFAILED: hotel-svg.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n2 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/installation-direction.browser.test.cjs:15:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "coverage_commit": "c4b65f6c74ce410d59bdf6389972fc4142f069f6",
+      "source_commit": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-14",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "keyboard-hold",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "1L lookup undefined; choose approved compatible fixture with ports",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: installation-direction.browser.test.cjs\nPASS: item top-left relative to initial paper, negative coordinate edits, anchor preserved by numeric resize and display-mode standard sizing, reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'ports')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:198)\n    at Array.from (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:79)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/keyboard-hold.browser.test.cjs:16:14 {\n  log: []\n}",
+        "verify": "  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 2,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: installation-direction.browser.test.cjs\nPASS: item top-left relative to initial paper, negative coordinate edits, anchor preserved by numeric resize and display-mode standard sizing, reload.\npage.evaluate: TypeError: Cannot read properties of undefined (reading 'ports')\n    at eval (eval at evaluate (:311:30), <anonymous>:2:198)\n    at Array.from (<anonymous>)\n    at eval (eval at evaluate (:311:30), <anonymous>:2:79)\n    at UtilityScript.evaluate (<anonymous>:313:16)\n    at UtilityScript.<anonymous> (<anonymous>:1:44)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/keyboard-hold.browser.test.cjs:16:14 {\n  log: []\n}",
+        "source_commit": "03a9d2ae2365d696b9edda9cf455c9aae79488c9"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "03a9d2ae2365d696b9edda9cf455c9aae79488c9",
+      "coverage_status": "EXISTING_ASSERTIONS_RETAINED_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-15",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "lighting-display-modes",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "catalog codes changed; verify all variant coverage",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "+   '18L-AT'\n-   '1L',\n-   '2L',\n-   '3L',\n-   '4L',\n-   '6L',\n-   '7L',\n-   '8L'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/lighting-display-modes.browser.test.cjs:13:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "+   '18L-AT'\n-   '1L',\n-   '2L',\n-   '3L',\n-   '4L',\n-   '6L',\n-   '7L',\n-   '8L'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/lighting-display-modes.browser.test.cjs:13:8 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "e6add2aa42a71c125f453efa07f7dddb157d2ebf",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "9dee576cb75e7c031d0def1e0c44995ff292595c"
+    },
+    {
+      "id": "RD-CI-FIX-07-16",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "mode-style-names",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "8L-P-NE lookup fails; verify code mapping",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "PASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '8L-P-NE'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/mode-style-names.browser.test.cjs:16:158\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: '8L-P-NE',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "PASS locked attached-door protection and unlocked edit control, persistence and Undo\nPASS: merged main locked cable routing/deletion guards and continuous polyline identity retain local editor behavior.\n[{\"tab\":\"requests\",\"entries\":[[\"13|\",\"کلید درخواست دوفرمان - نگین 2R-NE 0 پورت\"],[\"14|\",\"کلید درخواست دوفرمان - آذین 2R-AZ 0 پورت\"],[\"15|\",\"کلید درخواست سهفرمان - نگین 3R-NE 0 پورت\"],[\"16|\",\"کلید درخواست سهفرمان - آذین 3R-AZ 0 پورت\"],[\"17|\",\"کلید درخواست چهارفرمان - نگین 4R-NE 0 پورت\"],[\"18|\",\"کلید درخواست چهارفرمان - آذین 4R-AZ 0 پورت\"],[\"19|\",\"کلید درخواست ششفرمان - نگین 6R-NE 0 پورت\"],[\"20|\",\"کلید درخواست ششفرمان - آذین 6R-AZ 0 پورت\"],[\"21|\",\"کلید درخواست هشت‌فرمان - نگین 8R-NE 0 پورت\"],[\"22|\",\"کلید درخواست هشت‌فرمان - آذین 8R-AZ 0 پورت\"],[\"51|\",\"کلید کمک فوری SOS - نگین SOS-NE 0 پورت\"],[\"52|\",\"کلید کمک فوری SOS - آذین SOS-AZ 0 پورت\"]]},{\"tab\":\"thermostats\",\"entries\":[[\"24|\",\"ترموستات ست‌پوینت / OLED - نگین TMP-O-NE 0 پورت\"],[\"25|\",\"ترموستات ست‌پوینت / OLED - آذین TMP-O-AZ 0 پورت\"],[\"26|\",\"ترموستات سون‌سگمنت - نگین TMP-7S-NE 0 پورت\"],[\"27|\",\"ترموستات سون‌سگمنت - آذین TMP-7S-AZ 0 پورت\"],[\"28|\",\"ترموستات فیکس - نگین TMP-F-NE 0 پورت\"],[\"29|\",\"ترموستات فیکس - آذین TMP-F-AZ 0 پورت\"]]},{\"tab\":\"doorbells\",\"entries\":[[\"31|\",\"دوربل بزرگ عمودی - نگین DB-BP-NE 0 پورت\"],[\"32|\",\"دوربل بزرگ افقی - نگین DB-BL-NE 0 پورت\"],[\"33|\",\"دوربل عمودی - آذین DB-P-AZ 0 پورت\"],[\"34|\",\"دوربل عمودی - الماس DB-P-AL 0 پورت\"],[\"35|\",\"دوربل افقی - آذین DB-L-AZ 0 پورت\"],[\"36|\",\"دوربل افقی - الماس DB-L-AL 0 پورت\"],[\"37|\",\"دوربل کوچک - نگین DB-S-NE 0 پورت\"],[\"38|\",\"دوربل متوسط عمودی - نگین DB-MP-NE 0 پورت\"],[\"39|\",\"دوربل متوسط افقی - نگین DB-ML-NE 0 پورت\"],[\"58|\",\"دوربل پلاک فیروزه DB-FI-BP 0 پورت\"]]},{\"tab\":\"power-switches\",\"entries\":[[\"40|\",\"پاور سوییچ سه‌فرمان - نگین CR3R-NE 0 پورت\"],[\"40|CR3R-NE-L\",\"پاور سوئیچ سه فرمان نگین CR3R-NE-L 0 پورت\"],[\"41|\",\"پاور سوییچ سه‌فرمان - آذین CR3R-AZ 0 پورت\"],[\"42|\",\"پاور سوییچ سه‌فرمان - الماس CR3R-AL 0 پورت\"],[\"43|\",\"پاور سوییچ چهارفرمان - الماس CR4R-AL 0 پورت\"],[\"43|CR4R-AL-L\",\"پاور سوئیچ چهار فرمان الماس CR4R-AL-L 0 پورت\"],[\"44|\",\"پاور سوییچ بدون فرمان - نگین CR-NE 0 پورت\"],[\"45|\",\"پاور سوییچ بدون فرمان - آذین CR-AZ 0 پورت\"],[\"46|\",\"پاور سوییچ سه درخواست و سه روشنایی - اطلس CR-3R-3L-AT 0 پورت\"]]},{\"tab\":\"combined-products\",\"entries\":[[\"23|\",\"کلید درخواست هشت‌فرمان - الماس 8R-AL-L 0 پورت\"],[\"47|\",\"سرتخت شش‌فرمان - الماس BSP-6R-AL 0 پورت\"],[\"54|\",\"سرتخت 12L ترموستاتیک - الماس BSP12TL-AL-L 0 پورت\"],[\"55|\",\"سرتخت 9R ترموستاتیک - الماس BSP9TL-AL-L 0 پورت\"],[\"56|\",\"4L با ترموستات سون‌سگمنت - الماس TMP7sec-4L-AL 0 پورت\"],[\"57|\",\"3R با ترموستات سون‌سگمنت - الماس TMP7sec-3R-AL 0 پورت\"],[\"59|\",\"8R همراه پریز - اطلس 8R-AT-L 0 پورت\"],[\"60|\",\"پنل چهارکلید همراه پریز (4R / 4L) - الماس کد تأیید نشده 0 پورت\"],[\"61|\",\"پنل ترکیبی سوکت و پریز - استاندارد کد تأیید نشده 0 پورت\"],[\"62|\",\"9R مدل الماس با پریز — تصویر موقت 9R-AL-L 0 پورت\"]]},{\"tab\":\"actuators\",\"entries\":[[\"48|\",\"عملگر دوازده‌کانال AC12CH 0 پورت\"],[\"49|\",\"پاور ترمینال PT 0 پورت\"],[\"50|\",\"تابلو برق EP 0 پورت\"],[\"63|\",\"منبع تغذیه POWER-SUPPLY 0 پورت\"],[\"64|\",\"عملگر چهارکانال AC4CH 0 پورت\"],[\"71|\",\"قفل مقابل برقی 1 پورت\"]]}]\nPASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- '8L-P-NE'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/mode-style-names.browser.test.cjs:16:158 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: '8L-P-NE',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": "8e1499ae12bca08a156a06e3352dcb73d5c80031"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "8e1499ae12bca08a156a06e3352dcb73d5c80031",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "8b32171e7a52d57025a1e6baea2dcdccdb2a4cd1"
+    },
+    {
+      "id": "RD-CI-FIX-07-17",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "palette-caption-footprint",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "borderWidth hidden; verify mode and visibility policy",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "    '    - locator resolved to <input disabled min=\"0.1\" max=\"100\" value=\"2\" step=\"any\" type=\"number\" title=\"ضخامت کادر\" aria-label=\"ضخامت کادر\" data-desk-prop=\"borderWidth\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" data-property-owner-id=\"x717ade41-3f29-4f53-a560-e0f1af6ed68b\"/>',\n    '    - fill(\"10\")',\n    '  - attempting fill action',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '      - waiting 100ms',\n    '    20 × waiting for element to be visible, enabled and editable',\n    '       - element is not visible',\n    '     - retrying fill action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}",
+        "verify": "    '    - locator resolved to <input disabled min=\"0.1\" max=\"100\" value=\"2\" step=\"any\" type=\"number\" title=\"ضخامت کادر\" aria-label=\"ضخامت کادر\" data-desk-prop=\"borderWidth\" data-property-document-id=\"test\" data-property-owner-kind=\"device\" data-property-owner-id=\"x04d95f6c-abc3-4528-ad1e-509c3064242f\"/>',\n    '    - fill(\"10\")',\n    '  - attempting fill action',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '    - waiting 20ms',\n    '    2 × waiting for element to be visible, enabled and editable',\n    '      - element is not visible',\n    '    - retrying fill action',\n    '      - waiting 100ms',\n    '    20 × waiting for element to be visible, enabled and editable',\n    '       - element is not visible',\n    '     - retrying fill action',\n    '       - waiting 500ms'\n  ],\n  name: 'TimeoutError'\n}",
+        "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "d685dd22ce7fc4f4fb7bc5cc15a7c081aa4c5a41"
+    },
+    {
+      "id": "RD-CI-FIX-07-18",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "pdf-import-autosave",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "pdf-lib missing; FIX-06 already committed",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_FIRST_FAILURE",
+      "verification_evidence": {
+        "baseline": "Error: Cannot find module 'pdf-lib'\nRequire stack:\n- /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import-autosave.browser.test.cjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import-autosave.browser.test.cjs:19:25\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import-autosave.browser.test.cjs'\n  ]\n}",
+        "verify": "Error: Cannot find module 'pdf-lib'\nRequire stack:\n- /home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import-autosave.browser.test.cjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import-autosave.browser.test.cjs:19:25\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import-autosave.browser.test.cjs'\n  ]\n}",
+        "source_commit": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+    },
+    {
+      "id": "RD-CI-FIX-07-19",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "pdf-import",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "pdf-lib missing; FIX-06 already committed",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_FIRST_FAILURE",
+      "verification_evidence": {
+        "baseline": "Error: Cannot find module 'pdf-lib'\nRequire stack:\n- /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs:18:158\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs'\n  ]\n}",
+        "verify": "}\nFAILED: pdf-import-autosave.browser.test.cjs\nError: Cannot find module 'pdf-lib'\nRequire stack:\n- /home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import.browser.test.cjs\n    at Function._resolveFilename (node:internal/modules/cjs/loader:1430:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1040:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import.browser.test.cjs:18:158 {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import.browser.test.cjs'\n  ]\n}",
+        "source_commit": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required."
+    },
+    {
+      "id": "RD-CI-FIX-07-20",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "power-supply-fan-coil",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "four retired objects retained; validate migration policy and wiring",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1045:22)\n    at Function._load (node:internal/modules/cjs/loader:1216:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:254:19)\n    at Module.require (node:internal/modules/cjs/loader:1527:12)\n    at require (node:internal/modules/helpers:147:16)\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs:18:158\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9) {\n  code: 'MODULE_NOT_FOUND',\n  requireStack: [\n    '/home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/pdf-import.browser.test.cjs'\n  ]\n}\nFAILED: pdf-import.browser.test.cjs\nPASS: line/cable straighten cleanup, vertex merging, single midpoint, contextual bend removal, no add-bend menu, Undo/Redo and reload.\nPASS: zoomed no-op gestures, Escape/pointercancel rollback with exact history, draft Shift orthogonal route to fixed port, locked cable handles, line cancellation/axis endpoints, editable closed paths and persistence.\nTypeError: Cannot read properties of undefined (reading 'filter')\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-supply-fan-coil.browser.test.cjs:13:95",
+        "verify": "    '/home/runner/work/RoomDesigner/RoomDesigner/tests/pdf-import.browser.test.cjs'\n  ]\n}\nFAILED: pdf-import.browser.test.cjs\nPASS: line/cable straighten cleanup, vertex merging, single midpoint, contextual bend removal, no add-bend menu, Undo/Redo and reload.\nPASS: zoomed no-op gestures, Escape/pointercancel rollback with exact history, draft Shift orthogonal route to fixed port, locked cable handles, line cancellation/axis endpoints, editable closed paths and persistence.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n4 !== 0\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-supply-fan-coil.browser.test.cjs:22:9 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 4,\n  expected: 0,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "cdf4668b511e83a698427f3e71d2e20960b877af"
+    },
+    {
+      "id": "RD-CI-FIX-07-21",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "power-switch-azin",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "nine vs seven tiles; verify approved additions",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "PASS: zoomed no-op gestures, Escape/pointercancel rollback with exact history, draft Shift orthogonal route to fixed port, locked cable handles, line cancellation/axis endpoints, editable closed paths and persistence.\nTypeError: Cannot read properties of undefined (reading 'filter')\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-supply-fan-coil.browser.test.cjs:13:95\nFAILED: power-supply-fan-coil.browser.test.cjs\nPASS: four new power-switch variants, mounting identity, editable 3/4 icons, zero-command empty inspector, all modes, real aspect ratios, import validation and reload.\nPASS: one CR-3R-3L-AT product, fixed orientation, six independently editable icons, three modes, reference artwork, ratio, validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n9 !== 7\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-switch-azin.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 9,\n  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-supply-fan-coil.browser.test.cjs\nPASS: four new power-switch variants, mounting identity, editable 3/4 icons, zero-command empty inspector, all modes, real aspect ratios, import validation and reload.\nPASS: one CR-3R-3L-AT product, fixed orientation, six independently editable icons, three modes, reference artwork, ratio, validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n9 !== 7\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-switch-azin.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 9,\n  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "df9a14492848b3b0f52620025f15a21bfd43bd6e",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "e0fd6d08d50b7246971a155217f8c82a8902a232"
+    },
+    {
+      "id": "RD-CI-FIX-07-22",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "power-terminal",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "POWER-TERMINAL lookup absent; verify PT identity and remaining assertions",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_SUPERSEDED_RD181_BY_RD282",
+      "verification_evidence": {
+        "baseline": "  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-switch-azin.browser.test.cjs\nPASS: one CR3R-NE product, two installation directions and real/fixed assets, three editable persistent icons, fixed code/identity, aspect ratio and reload.\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(index>=0)\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/power-terminal.browser.test.cjs:15:111 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}",
+        "verify": "  expected: 7,\n  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: power-switch-azin.browser.test.cjs\nPASS: one CR3R-NE product, two installation directions and real/fixed assets, three editable persistent icons, fixed code/identity, aspect ratio and reload.\nAssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:\n\n  assert.ok(index>=0)\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/power-terminal.browser.test.cjs:15:111 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: false,\n  expected: true,\n  operator: '==',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "026f313e929770956c091ef6e7bdcd9d062fa55f",
+      "coverage_status": "UPDATED_ASSERTIONS_RUNTIME_PENDING",
+      "coverage_commit": "a994716fb4fbe90883f19e286316cd815adedc39"
+    },
+    {
+      "id": "RD-CI-FIX-07-23",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "property-size-precision",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "height 49.227199 vs 50; trace aspect ratio lock",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "{\"errs\":[],\"missing\":[],\"state\":{\"ready\":true,\"geometry\":\"object\",\"canvas\":true}}\nPASS: print document inherits canvas font, copies @font-face with absolute URL, loads it before invoking print, and retains caption text metrics.\nPASS: six-gang detail crops original oversized artboard, uses a uniform 1.4x real-mode standard size with arrow/caption/extents across products and installation directions, compact caption spacing, single-page boundary, power-switch compatibility and persistence.\nPASS: Persian part-number labels, code-only details toggle, non-overlapping initial placement, draggable real reference, linked arrow, isolated owner position, Undo/Redo, mode visibility, validation and persistence.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 49.22719915199611\n- 50\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/property-size-precision.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 49.22719915199611,\n  expected: 50,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: product-detail.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ 49.22719915199611\n- 50\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/property-size-precision.browser.test.cjs:14:78 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 49.22719915199611,\n  expected: 50,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "d3ad5ed83a7a612cc1559fb9cc2595c27fbfa864",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "coverage_commit": "c7f2b75cf91b6abc8a18f3ef0cc8f81768297702",
+      "followup_coverage_commit": "7e4d6e41abac14c258ff3e6434139170dd85b17b",
+      "followup_static_review": "Model ratio and coordinate assertions updated; remaining precision scenario review required.",
+      "final_static_coverage_commit": "2c3876698eebc3dc982a59b4531964e2521dc761",
+      "final_static_review": "All four stored geometry precision fields asserted; runtime pending.",
+      "latest_coverage_commit": "0eed85d12ca15ff230aaf2d48e16c85599beb99e",
+      "latest_static_review": "Explicitly commit and assert manual width/height edits; expose real saveAuto rather than optional no-op; verify exact persisted geometry and reload. Prior model ratio coverage retained. Runtime acceptance and root cause confirmation pending."
+    },
+    {
+      "id": "RD-CI-FIX-07-24",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "request-8r",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "8R tile absent; verify approved variants",
+      "implementation_status": "PARTIAL_SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "FIRST_FAILURE_TRIAGED_ROOT_PENDING",
+      "verification_evidence": {
+        "baseline": "PASS: eight rotated real-image resize handles, portrait numeric ratio, free code/iconic numeric sizing and reload.\n{\"scenario\":\"legacy-browser-startup-migration-archive\",\"status\":\"PASS\",\"head\":\"working-tree\",\"chromium\":\"151.0.7922.34\",\"currentOldWireRemoved\":true,\"rawOriginalAndProfilesExact\":true,\"historicalRevisionExact\":true,\"archiveReadThroughUI\":true}\n{\"scenario\":\"archive-restore-original-cable\",\"status\":\"PASS\",\"head\":\"working-tree\",\"independentId\":true,\"oldWireRestored\":true,\"revisionAndRawUnchanged\":true,\"matchingDurableStoresAndMetadata\":true,\"reloadPreservesWire\":true,\"confirm\":[\"نقشه: Synthetic legacy wired room\\nتجهیزات: 2 → 2 | کابل‌ها: 1 → 1\\nنسخه بازیابی با شناسه جدید باز می‌شود؛ نقشه‌ها و Revisionهای ذخیره‌شده دیگر حذف نمی‌شوند. کاتالوگ و انواع ارتباط ممکن است طبق Import جایگزین شوند.\\nآرشیو همه منابع تاریخی را ندارد؛ برای بخشی از اطلاعات از کتابخانه یا تنظیمات فعلی استفاده می‌شود. تطابق تاریخی تضمین نمی‌شود.\\nهشدار: تبدیل مدل قدیمی ممکن است بعضی تجهیزات یا کابل‌ها را حذف کند؛ آرشیو خام حفظ می‌شود.\\nابتدا نسخه پشتیبان نقشه فعلی صادر شود؟\",\"آیا فایل پشتیبان نقشه فعلی را واقعاً خارج از مرورگر ذخیره و بررسی کرده‌اید؟ فقط در صورت تأیید، نسخه بازیابی باز می‌شود.\"]}\n{\"scenario\":\"direct-nrd-open-legacy-wired\",\"status\":\"PASS\",\"head\":\"working-tree\",\"legacyMarkersMissing\":true,\"currentMarkersWritten\":true,\"cableAndEndpointsPreserved\":true,\"matchingDurableStoresAndMetadata\":true,\"revisionExact\":true}\n{\"n\":100,\"parses\":2,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\"}\n{\"devices\":100,\"walls\":100,\"samples\":[{\"menuMs\":38,\"rotateMs\":28.70000000001164,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":48.65199999999997,\"rotateTaskMs\":36.00799999999998,\"clickToLocalMs\":449.78118600000016,\"clickToMirrorMs\":451.938136,\"rendererTaskMs\":121.02200000000002,\"jsHeapBytes\":10629324,\"rawBytes\":26402}],\"medians\":{\"menuMs\":38,\"rotateMs\":28.70000000001164,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":48.65199999999997,\"rotateTaskMs\":36.00799999999998,\"clickToLocalMs\":449.78118600000016,\"clickToMirrorMs\":451.938136,\"rendererTaskMs\":121.02200000000002,\"jsHeapBytes\":10629324,\"rawBytes\":26402}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/request-8r.browser.test.cjs:12:169 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: recovery-menu-archive.browser.test.cjs\n{\"n\":100,\"parses\":2,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\"}\n{\"devices\":100,\"walls\":100,\"samples\":[{\"menuMs\":34.300000000046566,\"rotateMs\":30.300000000046566,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":40.77999999999998,\"rotateTaskMs\":30.721999999999973,\"clickToLocalMs\":460.400361,\"clickToMirrorMs\":462.51583299999993,\"rendererTaskMs\":100.66900000000001,\"jsHeapBytes\":11733548,\"rawBytes\":26402}],\"medians\":{\"menuMs\":34.300000000046566,\"rotateMs\":30.300000000046566,\"artHash\":\"be593a4337d7978b77268a81c33afe43545cbfb81d18154a35e06737978be065\",\"parses\":2,\"menuTaskMs\":40.77999999999998,\"rotateTaskMs\":30.721999999999973,\"clickToLocalMs\":460.400361,\"clickToMirrorMs\":462.51583299999993,\"rendererTaskMs\":100.66900000000001,\"jsHeapBytes\":11733548,\"rawBytes\":26402}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-8r.browser.test.cjs:12:169 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "54f1b476eded3e6bb6c3893e2072fb6928405443",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "coverage_commit": "65174b0916565e4376a079f65a008f29e6c6dc2a",
+      "followup_coverage_commit": "b98233bf863a5b3b5692e2c65e31aeb43fa3258c",
+      "followup_static_review": "Independent catalog placement and Almas portrait/landscape coverage added; toolbox UI and icon persistence coverage still requires review.",
+      "final_static_coverage_commit": "cca4352548d69147b18c756658ef2d297a6ab9a9",
+      "final_static_review": "Toolbox selection and icon edit/reload assertions restored; mounting icon mapping needs runtime confirmation.",
+      "latest_coverage_commit": "be5f81467747b36cd7c32ac5f9e354beef570950",
+      "latest_static_review": "RD-229/231/245/253 reconciled: three independent models, Almas mounting direction, prior ratios and assets retained. Replace fixed delay with actual save and exact persisted identity, model, asset and eight icons for all three devices after reload. No product source change justified by this coverage gap. Runtime and root cause confirmation pending."
+    },
+    {
+      "id": "RD-CI-FIX-07-25",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "request-azin",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "select option list empty; inspect model control contract",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_MODEL_SELECTOR_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "\n+ []\n- [\n-   'negin',\n-   'azin'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/request-azin.browser.test.cjs:15:9\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "\n+ []\n- [\n-   'negin',\n-   'azin'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-azin.browser.test.cjs:15:9\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "source_commit": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "coverage_commit": "931d2412bd8d78758054bf4826d2304061f593d6",
+      "followup_coverage_commit": "eb0cdae1976fc86b9c4d87a6fb6349dafc4ebd4b",
+      "followup_static_review": "Independent model placement and crop bounds/ratio assertions added; exact crop and remaining UI coverage require review.",
+      "final_static_coverage_commit": "63de5bdfc2d91ff560a95db9048a1a599df91b04",
+      "final_static_review": "All four source SVG face rectangles inspected; exact padded crop and toolbox assertions added.",
+      "latest_coverage_commit": "8e95c0666d8dabba18c6ae86bf9340eae4acff10",
+      "latest_static_review": "Independent model identity, iconic control count and actual image decoding.",
+      "static_review_2026_12_20": {
+        "base": "5fb30a61e5f69743af43824d89808fd474300367",
+        "cause": "Run 50479525208 failed on both revisions at line 15 querying lightingModel options. RD-245 defines independent toolbox variants with immutable model and orientation. equipment-release.js defaults and the built-in catalog supply two landscape variants per 2R/3R/4R/6R. The empty inspector option list is intentional.",
+        "scope": "Test only. Prior commits already replaced model selection and restored real asset, crop and decode checks. Verify rendered command count, default icons, fixed orientation, palette identity and real aspect ratio after a width edit. Wait for actual autosave and compare all eight devices in rd_last and after reload. Product and storage unchanged.",
+        "validation": "Static review only. Runtime and CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-26",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "request-switches",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "generic request code absent; verify variants",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_GENERIC_PART_NUMBER_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: request-azin.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/request-switches.browser.test.cjs:15:100 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: request-azin.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n0 !== 1\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/request-switches.browser.test.cjs:15:100 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 0,\n  expected: 1,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "527088f2fa03fccd1b11852c4c6da01771bc0f5b",
+      "followup_static_review": "Model-specific part numbers and fixed model identity.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "11c18ce91e5d4c4aadbb2dca7fa42c793cddeed5",
+      "latest_static_review": "Inactive RS485 inspector and explicit iconic mode.",
+      "static_review_2026_12_20": {
+        "base": "903057a280ae4c9778265e8dfa2c614f7b84d56f",
+        "cause": "CI 50479525208 failed at request-switches.browser.test.cjs:15 on both revisions. The old selector queried nR. RD-245 and equipment-release.js resolve Negin toolbox codes to nR-NE. Commit 527088f already corrected that selector and 11c18ce covered the inactive bus and iconic mode.",
+        "scope": "Test only. The built-in catalog, lighting-model.js and index.html conform to RD-223 shared commands, RD-245 variant identity and RD-282 inactive port storage for this fixture. Check exact default state, bus ownership, numbered labels and all eleven shared choices. Verify bulk and individual command colors plus icon selection across display modes and independent placements. Replace the fixed delay with autosave observation and compare all four devices by ID in storage and after reload.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-27",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "rotation-and-cable-mode",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "routeMode removed; verify geometry migration and preserve routing coverage",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_ROUTE_MODE_AND_UNNAMED_FIXTURE_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "}\nFAILED: request-switches.browser.test.cjs\n{\"scenario\":\"mirror-abort-then-restart\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\n{\"scenario\":\"mirror-repeat-abort-then-restart-with-later-edit\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'direct'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/rotation-and-cable-mode.browser.test.cjs:18:63 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'direct',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "}\nFAILED: request-switches.browser.test.cjs\n{\"scenario\":\"mirror-abort-then-restart\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\n{\"scenario\":\"mirror-repeat-abort-then-restart-with-later-edit\",\"version\":\"151.0.7922.34\",\"localCommitted\":true,\"mirrorUnchangedBeforeRestart\":true,\"journalBeforeRestart\":true,\"blockedUntilReview\":true,\"bothRawBytesExported\":true,\"cancelPreservedBoth\":true,\"confirmedLaterEditMirrored\":true,\"ui\":{\"warning\":\"Journal بازیابی هنوز تعیین تکلیف نشده است؛ فایل نقشه را صادر کنید\",\"status\":\"⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید\",\"backupVisible\":true,\"count\":1}}\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ undefined\n- 'direct'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/rotation-and-cable-mode.browser.test.cjs:18:63 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: undefined,\n  expected: 'direct',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "26ca458bc9c6d820406ab55f89f6aaf10bb60db3",
+      "followup_static_review": "Legacy route migration and explicit polyline geometry; remaining runtime verification required.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "14e66b8129aa850ce4addb83edf7a0e2a5c1a783",
+      "latest_static_review": "Direct cable endpoint geometry and bend undo/redo.",
+      "static_review_2026_12_20": {
+        "base": "03f31471d19c1c260eb474fc36da56aaa22adce2",
+        "cause": "CI 50479525208 expected routeMode=direct on both revisions. RD-283 and setCablePolyline store version 1 geometry without routeMode. Commits 26ca458 and 14e66b8 addressed that expectation and bend history. The remaining legacy fixture omitted name, so render and renderRotationHandles could not produce the cable text or its rotation control.",
+        "scope": "Test only. Supply a visible named cable and drag inside its transformed text. Check exact direct, broken and orthogonal coordinates including an inferred corner, reserve to dashed conversion, legacy field removal, RS485 normalization and repeated render. Check whole cable redo, rotated port anchoring, fixed manual bends, label-specific SVG and DXF angles, import storage and reload without a fixed delay. No product or storage behavior changed.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-28",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "shape-properties-placement",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "shape fill null; trace render target and background policy",
+      "implementation_status": "SOURCE_AND_TEST_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "WHITE_PIXEL_COLOR_MATCH_TOO_BROAD",
+      "verification_evidence": {
+        "baseline": "  diff: 'simple'\n}\nFAILED: rotation-and-cable-mode.browser.test.cjs\nPASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.\nPASS: 50×50 initial switch, blue eight-point square guide, compact blue rotation, all eight rotated Shift drags, edge-only axis resize, fixed screen handle sizes, rectangle/ellipse handles, Shift/Undo and locks.\nPASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '#ffffff'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/shape-properties-placement.browser.test.cjs:18:554 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: '#ffffff',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  diff: 'simple'\n}\nFAILED: rotation-and-cable-mode.browser.test.cjs\nPASS: rotation submenu hover, four signed angles, two mirror axes, Undo/Redo, keyboard navigation, edge positioning, Escape and object/layer locks.\nPASS: 50×50 initial switch, blue eight-point square guide, compact blue rotation, all eight rotated Shift drags, edge-only axis resize, fixed screen handle sizes, rectangle/ellipse handles, Shift/Undo and locks.\nPASS: seven-gang toolbox/hover/insertion, seven independent icons, both model references and code suffixes, standard portrait sizing, import validation and reload.\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\nnull !== '#ffffff'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/shape-properties-placement.browser.test.cjs:18:554 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: null,\n  expected: '#ffffff',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "4bbf852119ef06c2e852b8aa6ce45352fc00e0ae",
+      "followup_static_review": "White fill raster representation matched; colored fill and hide assertions retained.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "ff53ebe0f25f818eee89a43c27661b4a1ca5d3f5",
+      "latest_static_review": "White fill semantics and both ellipse dimensions asserted.",
+      "static_review_2026_12_20": {
+        "base": "d2bbf7a114eaffc9c38819c4a5076f5e9a554a4f",
+        "cause": "The original null fill was the white image representation already covered by 4bbf852 and ff53ebe. RD-243 permits arbitrary colors. renderShapeBackgrounds treated every hex color starting with f as white, including red.",
+        "scope": "Restrict the rectangle and square pixel optimization to pure white. Cover red, mixed and near-white colors, return to white, hide/show retention and ellipse radii while preserving RD-242 placement checks.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-29",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "supplied-service-icons",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "service icon array differs; verify approved defaults",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "SHARED_DEFAULTS_APPLIED_TO_DEDICATED_PRODUCTS",
+      "verification_evidence": {
+        "baseline": "-   'room-service',\n-   'vacuum',\n-   'housekeeping',\n-   'garment',\n-   'yoga'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/supplied-service-icons.browser.test.cjs:14:73\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "-   'room-service',\n-   'vacuum',\n-   'housekeeping',\n-   'garment',\n-   'yoga'\n  ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/supplied-service-icons.browser.test.cjs:14:73\n    at runNextTicks (node:internal/process/task_queues:64:5)\n    at process.processImmediate (node:internal/timers:452:9)\n    at process.callbackTrampoline (node:internal/async_hooks:130:17) {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [Array],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "9da632f2122ff58cd726a8960552d717a122820e",
+      "followup_static_review": "Shared service defaults restricted to four generic request families; dedicated products require independent coverage.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "0ac8a261e98834e2ac64dbc7683cdafee4e21ebe",
+      "latest_static_review": "Exact palette product and eight-icon gallery cardinality.",
+      "static_review_2026_12_20": {
+        "base": "4c39bfaefa98029cbd90f8454be054e9577fa513",
+        "cause": "The old test applied RD-223 shared defaults to every request family, including 8R and SOS. Commits 9da632f and 0ac8a26 separated those products and selected 6R-NE. The filtered loop could still pass for a missing family.",
+        "scope": "Test only. Check each required family and distinct shared artwork against catalog and bundled data, verify all picker IDs and isolation of edits, and compare both canonical aliases, colors and the real reference in autosave and after reload. The existing icon resolver and catalog agree.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-30",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "svg-engine",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "manifest 246 vs 33; verify exact manifest and asset coverage",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_LIBRARY_AND_EXPORT_FIXTURES_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: supplied-service-icons.browser.test.cjs\n{\"baseline\":[15.13,19.13,59.74,49.74],\"group\":[15.13,19.13,59.74,49.74],\"viaClass\":[15.13,19.13,59.74,49.74],\"partial\":[2.74,6.74,910.52,896.52],\"root\":null,\"override\":[2.74,6.74,910.52,896.52],\"nested\":[98.8,118.8,82.4,44.4],\"contain\":{\"box\":[0,0,1000,1000],\"sx\":0.4,\"sy\":0.4,\"x\":200,\"y\":0,\"width\":400,\"height\":400},\"stretch\":{\"box\":[0,0,1000,1000],\"sx\":0.8,\"sy\":0.4,\"x\":0,\"y\":0,\"width\":800,\"height\":400},\"clip\":[{\"x\":0,\"y\":15},{\"x\":100,\"y\":15}]}\nPASS: visible-only bounds, white strokes, root/group styles, visible overrides, nested viewBox, fit/stretch, clipping\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n246 !== 33\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/svg-engine.browser.test.cjs:13:189 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 246,\n  expected: 33,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: supplied-service-icons.browser.test.cjs\n{\"baseline\":[15.13,19.13,59.74,49.74],\"group\":[15.13,19.13,59.74,49.74],\"viaClass\":[15.13,19.13,59.74,49.74],\"partial\":[2.74,6.74,910.52,896.52],\"root\":null,\"override\":[2.74,6.74,910.52,896.52],\"nested\":[98.8,118.8,82.4,44.4],\"contain\":{\"box\":[0,0,1000,1000],\"sx\":0.4,\"sy\":0.4,\"x\":200,\"y\":0,\"width\":400,\"height\":400},\"stretch\":{\"box\":[0,0,1000,1000],\"sx\":0.8,\"sy\":0.4,\"x\":0,\"y\":0,\"width\":800,\"height\":400},\"clip\":[{\"x\":0,\"y\":15},{\"x\":100,\"y\":15}]}\nPASS: visible-only bounds, white strokes, root/group styles, visible overrides, nested viewBox, fit/stretch, clipping\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n246 !== 33\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/svg-engine.browser.test.cjs:13:189 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 246,\n  expected: 33,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "followup_coverage_commit": "8e474a13d97a7278b6ed6b08969d0441adb46826",
+      "followup_static_review": "Exact published manifest and asset ID set; remaining legacy snapshot scenarios need review.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "latest_coverage_commit": "e080f248753b8c24c287283544504842260a09fb",
+      "latest_static_review": "Rendered hit center and import rotation/ports preservation.",
+      "static_review_2026_12_20": {
+        "base": "63ae7b61086e14389057775583cde16ae02b9528",
+        "cause": "The run compared 246 merged entries with a fixed 33. Commits 8e474a1 and e080f24 addressed published IDs and hit geometry. libraryEntries also includes local drafts. The v27 manifest and offline bundle both declare 245 symbols, with no generic doorbell mapping. The old crop source could be empty, the mobile entry moved to svgLibraryMenu, and DXF now stores block-local positions.",
+        "scope": "Test only. Verify successful published loading separately from bundled fallback, every catalog insertion and mapped asset, procedural door rendering, current and original crop references, ports and cable retention, local assignment isolation, four world-space corners resolved through BLOCK/INSERT, and mobile grid membership including drafts. Existing product behavior matches these contracts.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-31",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "thermostat-azin-integer-rotation",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "border black vs gold; verify approved style",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_THERMOSTAT_BORDER_EXPECTATION_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: svg-engine.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '#000000'\n- '#e9ca16'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/thermostat-azin-integer-rotation.browser.test.cjs:16:294 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '#000000',\n  expected: '#e9ca16',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  operator: 'strictEqual',\n  diff: 'simple'\n}\nFAILED: svg-engine.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n+ actual - expected\n\n+ '#000000'\n- '#e9ca16'\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/thermostat-azin-integer-rotation.browser.test.cjs:16:294 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: '#000000',\n  expected: '#e9ca16',\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "latest_coverage_commit": "0ea05350ba2394ade4c046ae9704394737d23061",
+      "latest_static_review": "Code/real border control contrast and gallery cardinality.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "static_review_2026_12_20": {
+        "base": "dd113b2dd55cbb0a12b9e9a34637cf7006a04512",
+        "cause": "CI 50479525208 expected gold in the border field. RD-250 defines the gold Azin face and preview. RD-255 defaults thermostats to real and enables border editing only in code mode. A black field value does not describe the real SVG. Commit 0ea0535 already checked control availability.",
+        "scope": "Test only. Verify the palette stroke and actual gold and dark frame layers, 7S rounding, separate code border customization, all three asset and palette references, square dimensions, angle wraparound and persisted state by device ID. Keep numeric, drag, gallery, safety and validation checks. Catalog, renderer and supplied artwork agree.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-32",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "thermostat-display-modes",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "SOURCE_IMPLEMENTED_RUNTIME_PENDING",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "select options empty; source radioProperty confirmed",
+      "implementation_status": "SOURCE_CORRECTION_COMMITTED",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "CONFIRMED_FIRST_FAILURE",
+      "verification_evidence": {
+        "baseline": "FAILED: thermostat-azin-integer-rotation.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'code',\n-   'real'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/thermostat-display-modes.browser.test.cjs:16:358 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "verify": "FAILED: thermostat-azin-integer-rotation.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:\n+ actual - expected\n\n+ []\n- [\n-   'code',\n-   'real'\n- ]\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/thermostat-display-modes.browser.test.cjs:16:358 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}",
+        "source_commit": "86cd5f4f69d15d22160098045d7d8bec4d050a17"
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "latest_coverage_commit": "4ce1c16154a3e716b0fc4ab6a3d6576d39793b2b",
+      "latest_static_review": "Explicit general tab selection before radio assertions; runtime pending.",
+      "coverage_status": "FOLLOWUP_COMMITTED_REVIEW_AND_RUNTIME_PENDING"
+    },
+    {
+      "id": "RD-CI-FIX-07-33",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "thermostats",
+      "source": "CI run 50479525208",
+      "source_actor": "user",
+      "recorded_by": "ChatGPT",
+      "created_at": "2026-12-19",
+      "target_version": "V486",
+      "status": "OPEN",
+      "user_statement": "Independent shared failure audit; no skip or weakened assertions",
+      "assistant_interpretation": "six vs three tiles; verify approved catalog",
+      "implementation_status": "TEST_ONLY_STATIC_COMPLETE",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "root_cause_status": "STALE_THERMOSTAT_FAMILY_COUNT_CONFIRMED_STATICALLY",
+      "verification_evidence": {
+        "baseline": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: thermostat-display-modes.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n6 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/baseline/tests/thermostats.browser.test.cjs:14:140 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 6,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "verify": "  actual: [],\n  expected: [Array],\n  operator: 'deepStrictEqual',\n  diff: 'simple'\n}\nFAILED: thermostat-display-modes.browser.test.cjs\nAssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\n6 !== 3\n\n    at /home/runner/work/RoomDesigner/RoomDesigner/tests/thermostats.browser.test.cjs:14:140 {\n  generatedMessage: true,\n  code: 'ERR_ASSERTION',\n  actual: 6,\n  expected: 3,\n  operator: 'strictEqual',\n  diff: 'simple'\n}",
+        "source_commit": null
+      },
+      "acceptance": "Resolve first and subsequent failures without weakening coverage; final CI required.",
+      "latest_coverage_commit": "32185b8d7fe3bbd171c554fb90000699b1d2b4eb",
+      "latest_static_review": "Default real mode, asset identity, absence of iconic mode and inactive RS485 inspector.",
+      "coverage_status": "STATIC_FOLLOWUP_COMMITTED_RUNTIME_PENDING",
+      "static_review_2026_12_20": {
+        "base": "f8754d4d12d754fe89b11d97902b0dace0efd0e7",
+        "cause": "CI 50479525208 expected three cards. RD-245 and RD-250 publish independent Negin and Azin variants for each of O, 7S and F. The six-card expectation was already corrected. Commit 32185b8 added real defaults and port restrictions. Count-only reload checks could miss duplicated or swapped variants.",
+        "scope": "Test only. Verify each identity, fixed orientation, real reference, inactive bus and RD-255 code/real choices. Assert code label and 50x25 dimensions, restoration to 50x50 and reference-only storage of all six devices by ID before and after reload. Capture both rows of the gallery. No product change warranted.",
+        "validation": "Static review only. Runtime and final CI acceptance pending."
+      }
+    },
+    {
+      "id": "RD-CI-FIX-07-HANDOFF-20261220",
+      "parent_id": "RD-CI-FIX-07",
+      "record_type": "REGRESSION_AUDIT",
+      "module": "eight_task_handoff",
+      "created_at": "2026-12-20",
+      "source": "Owner execution handoff, scoped to 07-25 through 07-31 and 07-33",
+      "branch": "dev/roomdesigner-electrical-20261219",
+      "base": "5fb30a61e5f69743af43824d89808fd474300367",
+      "implementation_status": "STATIC_COMPLETE",
+      "status": "OPEN",
+      "runtime_status": "NOT_RUN_CI_DEFERRED",
+      "summary": "Eight independent task commits with Project Evolution updates. Seven test-only changes. 07-28 also restricts the white rectangle and square fill optimization to pure white. Eight regression files, index.html and project-evolution.json changed across this handoff.",
+      "tasks": [
+        {
+          "id": "RD-CI-FIX-07-25",
+          "commit": "903057a280ae4c9778265e8dfa2c614f7b84d56f",
+          "module": "request-azin",
+          "changes": [
+            "tests/request-azin.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-26",
+          "commit": "03f31471d19c1c260eb474fc36da56aaa22adce2",
+          "module": "request-switches",
+          "changes": [
+            "tests/request-switches.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-27",
+          "commit": "d2bbf7a114eaffc9c38819c4a5076f5e9a554a4f",
+          "module": "rotation-and-cable-mode",
+          "changes": [
+            "tests/rotation-and-cable-mode.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-28",
+          "commit": "4c39bfaefa98029cbd90f8454be054e9577fa513",
+          "module": "shape-properties-placement",
+          "changes": [
+            "index.html",
+            "tests/shape-properties-placement.browser.test.cjs"
+          ],
+          "implementation_status": "SOURCE_AND_TEST_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-29",
+          "commit": "63ae7b61086e14389057775583cde16ae02b9528",
+          "module": "supplied-service-icons",
+          "changes": [
+            "tests/supplied-service-icons.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-30",
+          "commit": "dd113b2dd55cbb0a12b9e9a34637cf7006a04512",
+          "module": "svg-engine",
+          "changes": [
+            "tests/svg-engine.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-31",
+          "commit": "f8754d4d12d754fe89b11d97902b0dace0efd0e7",
+          "module": "thermostat-azin-integer-rotation",
+          "changes": [
+            "tests/thermostat-azin-integer-rotation.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        },
+        {
+          "id": "RD-CI-FIX-07-33",
+          "commit": "bb5a8dabc350026c152e4f21046d826c99d72fea",
+          "module": "thermostats",
+          "changes": [
+            "tests/thermostats.browser.test.cjs"
+          ],
+          "implementation_status": "TEST_ONLY_STATIC_COMPLETE"
+        }
+      ],
+      "scope_limits": "07-23, 07-24, 07-32 and Network Rack excluded. RD475-03 remains deferred and open. No changes to workflows or storage authority.",
+      "acceptance": "Runtime unverified. Keep acceptance open for all eight tasks. Await separate owner instruction before final CI. This summary does not close the parent audit."
     },
     {
       "id": "RD-V487-RECOVERY-LABEL-POSITION",
@@ -13829,6 +15211,485 @@
       "evidence": "audit/rd-merge-v486-2026-12-19.md"
     },
     {
+      "id": "RD-CI-FIX-01-ANALYSIS",
+      "record_id": "RD-CI-FIX-01",
+      "status": "open",
+      "decision": "Test slices to obsolete exact signature function prepareRoomImport(input){; actual signature has destructured second parameter. indexOf=-1, slice includes startup and IIFE tail; identical extracted segment before and after NR. Replace extraction with AST function boundaries using existing acorn; preserve assertions and mocks.",
+      "root_cause_status": "CONFIRMED_PRE_NR_FIXTURE",
+      "acceptance": "Unit 300 passes with valid/invalid detailView cases; no product validation relaxation.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-02-ANALYSIS",
+      "record_id": "RD-CI-FIX-02",
+      "status": "open",
+      "decision": "RD-05 V481 audit explicitly confirms 4 DO bottom + 2 DI top. Pre-NR catalog already has six. equipment-ports test fallback expects one. Update explicit fixture to six with type/side/IDs checks; preserve catalog.",
+      "root_cause_status": "CONFIRMED_PRE_NR_STALE_EXPECTATION",
+      "acceptance": "Six correct ports, stable IDs, no invented bus.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-03-ANALYSIS",
+      "record_id": "RD-CI-FIX-03",
+      "status": "open",
+      "decision": "recovery-menu-archive line 37 expects zero cables, actual one. Trace legacy fixture endpoints through connection-model migration and archive restore; determine valid vs invalid cable; preserve original archive bytes and valid links. No blind deletion.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Valid links retained, invalid handled per approved migration, archive and revisions preserved.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-04-ANALYSIS",
+      "record_id": "RD-CI-FIX-04",
+      "status": "open",
+      "decision": "origin-multiselection line 16 expected -1 actual -2. workspacePages uses workspaceContentBounds(false), floor relative to fixed origin and 850x1100 paper. Trace contributing object extents and fixture state; do not clamp page indices.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "Correct bounds including negative pages, fixed origin, multiselection and print.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-05-ANALYSIS",
+      "record_id": "RD-CI-FIX-05",
+      "status": "open",
+      "decision": "product-detail line 25 expects one device caption, actual two. Trace seeded architecture and code-mode rendering, identify extra DOM caption by device ID; preserve legitimate labels.",
+      "root_cause_status": "ROOT_UNRESOLVED",
+      "acceptance": "One intended caption in fixture, no duplicate product detail label.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-06-ANALYSIS",
+      "record_id": "RD-CI-FIX-06",
+      "status": "open",
+      "decision": "Both PDF suites fail Cannot find module pdf-lib; package.json devDependencies omit it. Inspect lock and imports; add compatible pinned dependency and synchronized lock during implementation.",
+      "root_cause_status": "CONFIRMED_MISSING_DEPENDENCY",
+      "acceptance": "npm ci reproducible; both PDF suites execute, no skipped assertions.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-07-ANALYSIS",
+      "record_id": "RD-CI-FIX-07",
+      "status": "open",
+      "decision": "33 shared failed files; 4 verify-only and 1 baseline-only. Baseline 045d258594dbc30509bc87be8031603b00c88220 is not pre-NR 68f8fc0a1f814f16c905409da13f6c66c1a0c4f3. Compare individual assertion signatures, source and fixture contracts; split per-file tasks before repair. Shared failure does not prove identical root.",
+      "root_cause_status": "PARTIAL_TRIAGE",
+      "acceptance": "All 33 classified with evidence; no blanket skips or assertion weakening; final CI only after all fixes.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-08-ANALYSIS",
+      "record_id": "RD-CI-FIX-08",
+      "status": "open",
+      "decision": "NR diff only index.html, audit and workflow; no dedicated rack tests. Add fixture for toolbox, Persian title, eight Ethernet ports, stable endpoint IDs, cable connect, move/rotate/delete, undo/redo, save/reload and noninterference with panel/riser. Fixed count is implementation choice, not approved hardware spec.",
+      "root_cause_status": "CONFIRMED_COVERAGE_GAP",
+      "acceptance": "Dedicated rack tests plus panel/riser regressions; no runtime until final CI.",
+      "constraints": "No build/runtime/CI during audit; no weakening tests; one final CI only after approved fixes."
+    },
+    {
+      "id": "RD-CI-FIX-01-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-01",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Reuse existing Acorn AST extractFunction helper; replace only obsolete string slicing; all assertions and mocks unchanged.",
+      "evidence": "e1b122ec63c276d8f613fe0c6a2b9679bfb335ad",
+      "remaining_risks": "Actual test pass unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-02-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-02",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Explicitly require AC4CH, verify four bottom DO relay IDs and two top DI sensor IDs, include six-port visibility checks and exact instantiated type counts. Preserve catalog and existing unrelated assertions.",
+      "evidence": "f8afba5940b7915bf15d2e4b2e82bec9f4385331",
+      "remaining_risks": "Browser execution and subsequent assertions unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-06-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-06",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Pin pdf-lib 1.17.1 and four transitive packages in lock v3; atomic commit. Existing dependencies preserved.",
+      "evidence": "7f0d082f0616f642512fcb2efe71da7dfd23a3ca",
+      "remaining_risks": "Registry DNS unavailable; lock metadata copied from public involvex/webpeel package-lock.json; npm ci and PDF tests not executed."
+    },
+    {
+      "id": "RD-CI-FIX-03-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-03",
+      "status": "source_implemented_runtime_pending",
+      "decision": "resetDocument preserves saved endpoints and cables; cleanDocument explicitly preserves active legacy objects and wiring. Fixture original-cable links existing custom RS485 p-a/p-b. Replace obsolete zero-cable assertion with exact count, ID, type, endpoints and endpoint existence/type checks; preserve archive/revision/durable assertions. Update success telemetry.",
+      "evidence": "7666faa4fe3d4ff995975d7be285feacca92997d",
+      "remaining_risks": "Browser execution and later assertions unverified; malformed/dangling cable behavior not changed or proven by this valid fixture."
+    },
+    {
+      "id": "RD-CI-FIX-04-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-04",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Legacy arch at center (180,180), 100x100, contributes min (130,130); origin (1000,2000), paper 850x1100 => floor indices -2,-2. Assert retained old and arch, then move arch to (1250,2300) and assert -1,-1 and unchanged origin. Four devices after adding two switches. Preserve product bounds and selection assertions.",
+      "evidence": "887b0f348a0f7be5100622d4fb143d13b35077c3",
+      "remaining_risks": "Static derivation; actual browser assertions, zoom/cursor behavior and print output not executed. No dedicated print assertion added."
+    },
+    {
+      "id": "RD-CI-FIX-05-IMPLEMENTATION",
+      "record_id": "RD-CI-FIX-05",
+      "status": "source_implemented_runtime_pending",
+      "decision": "cleanDocument preserves old and arch; ordinary render suppresses owner caption when detailViewVisible, detail renderer assigns owner ID. Assert exact ordinary caption IDs arch/old and detail owner initial.id; after detail disabled assert arch/old/owner. Preserve remaining assertions and product source.",
+      "evidence": "143e1fc70aa066a6550087cbba3471be7a4c457b",
+      "remaining_risks": "Static derivation; DOM and later assertions unverified until final CI."
+    },
+    {
+      "id": "RD-CI-FIX-07-01-BATCH01",
+      "record_id": "RD-CI-FIX-07-01",
+      "decision": "connection-model.js types() names DO; index.html portTooltip uses type name + port name. Assert all 16 DO nodes by device and port ID, aria and title.",
+      "evidence": "7c8a0e314dd8d2a62198a93e9e2c6124e43ffdc8",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-03-BATCH01",
+      "record_id": "RD-CI-FIX-07-03",
+      "decision": "RD-253 and LIGHTING-MODEL.md single 18L-AT product, two installation directions; catalog orientationIds landscape, installationDirectionIds landscape/portrait. Test both assets, identity, mounting, 18 icons and radio modes.",
+      "evidence": "4bb5f253f785823b37cbd1355cd652be4fbc99bb",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH01",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "RD-283/284 explicitly remove addBend and replace with draggable midpoint; old test also expects automatic orthogonal route and double-click insertion. Existing cable-line-editing and polyline-cleanup cover current contract. Need full migration/lock/geometry assertion mapping before editing; no deletion or weakening.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH01",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "RD-283 explicitly replaces auto obstacle routing with manual polylines, no route mode; old test expects cabling section, automatic obstacle avoidance and route modes. Need preserve legacy evaluator coverage and map current UI behavior before editing.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH01",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "equipment-release.js cleanDocument preserves active objects and wiring; connection-model.js resetBrowserData only sets marker, does not erase data; RD-282 supersedes rs485_power and V477 six types. Old test expects deletion, seven types, 36 catalog items and old ports. Need deterministic fixtures and exact endpoint/profile/shortcut/reset preservation assertions before editing.",
+      "evidence": "CONNECTION-MODEL.md; source and historical browser fixture",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH02",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "RD-283/284 remove context insertion and orthogonal editing; full replacement coverage for locks, legacy geometry and export remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH02",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "RD-283 removes routing section and auto routing; legacy evaluator and manual geometry coverage mapping remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH02",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Current migration preserves valid legacy links and reset marker is non-destructive; full deterministic fixture rewrite remains pending.",
+      "evidence": "Source contract audit; repair not committed",
+      "status": "root_confirmed_repair_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-07-BATCH02",
+      "record_id": "RD-CI-FIX-07-07",
+      "decision": "Undefined ROOM_DXF_FIXTURE caused readFileSync failure; deterministic 24-segment 40x70 toilet ellipse on furniture layer follows dxf-objects.js recognition thresholds, retains external override and existing assertions; explicit unit confirmation. Runtime pending.",
+      "evidence": "3d32478f4f7915adcf0119ae7d096a985ec36d79",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-08-BATCH02",
+      "record_id": "RD-CI-FIX-07-08",
+      "decision": "RD447-DESIGNER-CATALOG and rd413-doorbell-fi-bp catalog entry confirm DB-FI-BP; exact ordered expected array updated, all other assertions retained.",
+      "evidence": "7f08971ac71b29c15bbddcc73e304a5cceabd4f8",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-BATCH03",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "Midpoint/vertex editing, legacy direct/free/orthogonal migration, endpoint identity, undo/redo, reload and locks. Duplicate insertion and double-click parity superseded; explicit no-op gesture coverage not independently added.",
+      "evidence": "8dd50ee23da1b46602aedd01b988cccfc00b2871",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-BATCH03",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "Manual drawing, Shift orthogonal, vertex edit, fixed geometry, legacy obstacle-aware migration, import/reload. Old live auto reroute and impossible route UI superseded; independent impossible legacy route and multi-port ordering coverage not added in this file.",
+      "evidence": "146cedec7021e536a0b28d0cb90205e7f6d798",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-BATCH03",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Deterministic legacy devices, exact endpoint/type preservation, catalog identities, load placement, connection colors, import/reload, mobile and non-destructive reset. Recovery key check may be vacuous if no existing backups; fresh-user creation not independently covered by rewritten file.",
+      "evidence": "53242575745665376e1673fda339aa91cf3cc69b",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-04-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-04",
+      "decision": "No-op midpoint click preserves geometry and history; duplicate vertex merge asserts exact resulting points and undo.",
+      "evidence": "e3acc63f47cda6ce56403034646aa4923b831376",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-05-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-05",
+      "decision": "Blocked legacy route returns empty; migration preserves stored waypoint and identity; locked multi-port ordering unchanged, unlocked ordering exact and cable data unchanged.",
+      "evidence": "9d7b7dcbbbfb8c4e49b397187863fad60edf314a",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-06-COVERAGE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-06",
+      "decision": "Nonempty IndexedDB fixture with exact raw bytes checked before and after reset and new-user reload; user list and active user persistence and legacy cable retained.",
+      "evidence": "83c6d471442cbc6e3b3328edc04d45c38f9c28d3",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-09-BATCH04",
+      "record_id": "RD-CI-FIX-07-09",
+      "decision": "Async dialog and worker readiness corrected; original scenarios retained.",
+      "evidence": "3d4ee61b25b2fda1f1da6b7d46520c4326adebeb",
+      "status": "source_implemented_runtime_pending"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-BATCH04",
+      "record_id": "RD-CI-FIX-07-11",
+      "decision": "LocalStorage backup exact values, IndexedDB key retention and legacy object preservation assertions corrected; remaining field-device fixture compatibility and IndexedDB byte assertions require review.",
+      "evidence": "c290fe7b76871f3154dd91c9dcd4815b7bce3d08",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-BATCH05",
+      "record_id": "RD-CI-FIX-07-10",
+      "decision": "Remaining full equipment menu migration and catalog fixture rewrite not committed.",
+      "evidence": "No new commit",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-BATCH05",
+      "record_id": "RD-CI-FIX-07-11",
+      "decision": "Exact IndexedDB backup values added; remaining field-device fixture compatibility not confirmed.",
+      "evidence": "0bec9ba11feae20e7984767fd9844d01ee435f31",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-12-BATCH05",
+      "record_id": "RD-CI-FIX-07-12",
+      "decision": "Stable catalog IDs and historical SVG fixtures separated; current placed artwork coverage requires follow-up.",
+      "evidence": "de7cd032f3a6b6d8d2c96fe83a09efd873548b3e",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-13-BATCH05",
+      "record_id": "RD-CI-FIX-07-13",
+      "decision": "Combined-products 8R-AL-L placement and portrait code expectation, radio controls corrected; remaining identity/name assertions require static review.",
+      "evidence": "ab83476a6152e5e35abe9d20cb69f4939ead59d1",
+      "status": "open"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-MIGRATION",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "open",
+      "decision": "Exact retained active/profile wire endpoints, revision and shortcut assertions committed. Remaining desktop/mobile palette, metadata and recovery scenarios require correction.",
+      "evidence": "aa633d196ac7ce294f36cdd18d4849636c0f5068"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-MIGRATION",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "open",
+      "decision": "Exact preserved document/profile cable endpoints, wall, revision and shortcut identities asserted. Remaining palette, metadata, import and recovery UI assertions pending.",
+      "evidence": "b93d8fb2440b36f1b3d431451b4f372b7e0d2067"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-PALETTE",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "open",
+      "decision": "Desktop and mobile palette identities, placement, name editing and import assertions updated. Metadata edit coverage, mobile geometry and recovery/backup scenarios still require repair; do not mark complete.",
+      "evidence": "240a2291593ec8f53289e8a0efd233873ead3608"
+    },
+    {
+      "id": "RD-CI-FIX-07-10-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-10",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Metadata persistence, mobile image/name/plus geometry at 320/390, retired backup-key denial, recovery-only legacy document and exact archived bytes assertions added. Retired export UI replaced by absence/preservation checks; current recovery export not independently covered in this file. Runtime and fixture compatibility pending final CI.",
+      "evidence": "ee5ba7d8131202d2c80118f1190e02a699b21af2"
+    },
+    {
+      "id": "RD-CI-FIX-07-11-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-11",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Field-device palette/mobile selectors and named DI endpoints updated; previous archive assertions retained.",
+      "evidence": "4b450144c12d3bccd39bbddff629045d18383d75"
+    },
+    {
+      "id": "RD-CI-FIX-07-12-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-12",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Current real artwork and asset identity checked separately from historical inline cropping; manifest parity retained.",
+      "evidence": "9f1bffe9a1e99069b4fc6f04b8c87bec749b1659"
+    },
+    {
+      "id": "RD-CI-FIX-07-13-FINAL-SOURCE",
+      "record_id": "RD-CI-FIX-07-13",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Stable object/catalog identity and bidirectional mounting code/asset/geometry assertions; reload and legacy migration retained. Exact display-name equality replaced by nonempty name; name preservation not independently established.",
+      "evidence": "c4b65f6c74ce410d59bdf6389972fc4142f069f6"
+    },
+    {
+      "id": "RD-CI-FIX-07-14-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-14",
+      "status": "source_implemented_runtime_pending",
+      "decision": "120 objects, 1000 repeats, cable preview, undo, blur and render budget assertions retained; explicit RS485 fixture.",
+      "evidence": "03a9d2ae2365d696b9edda9cf455c9aae79488c9"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "open",
+      "decision": "Catalog family identity and radio controls corrected; existing six Negin mode scenarios retained; conditional controls and current real geometry still need static review.",
+      "evidence": "e6add2aa42a71c125f453efa07f7dddb157d2ebf"
+    },
+    {
+      "id": "RD-CI-FIX-07-16-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-16",
+      "status": "open",
+      "decision": "Current codes and radio controls; name and style persistence assertions retained; frame applicability still needs review.",
+      "evidence": "8e1499ae12bca08a156a06e3352dcb73d5c80031"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "open",
+      "decision": "Current combined product code and section; enable frame before editing; footprint assertions retained; fixed-frame applicability still needs review.",
+      "evidence": "b81bc4f2d3e16990ae92b5819b2b84e8c2abed90"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "open",
+      "decision": "resetCatalog preserves legacy loads; exact retained kinds, updated selectors and counts; terminal port index and relay counts require further verification.",
+      "evidence": "e6c5d2f599c0f60cdb56fe565db189352e53a5a1"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "open",
+      "decision": "Hidden unsupported controls and code swatch checks added; real geometry assertions retained but not independently verified.",
+      "evidence": "eef0ef0dcb95782fbe48709df973794610ab27b5"
+    },
+    {
+      "id": "RD-CI-FIX-07-16-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-16",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Iconic fixed frame policy and automatic outline with background off; code-mode thickness persistence asserted.",
+      "evidence": "8b32171e7a52d57025a1e6baea2dcdccdb2a4cd1"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "open",
+      "decision": "Fixed iconic width asserted; editable frame footprint scenario moved to code mode. Iconic footprint equivalence remains unverified.",
+      "evidence": "643ea8891754a45f101cd7067cec8370fd4ee481"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "open",
+      "decision": "Power and relay connections resolve by type/id instead of stale ordinal; relay migration counts and enabled definitions still require reconciliation.",
+      "evidence": "d21ee2f6710fa3cdd4125957cb7a951ad61fba80"
+    },
+    {
+      "id": "RD-CI-FIX-07-15-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-15",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Real mode uses locked variant aspect ratio and fit rather than stretch; proportional geometry assertions replace obsolete independent dimensions.",
+      "evidence": "9dee576cb75e7c031d0def1e0c44995ff292595c"
+    },
+    {
+      "id": "RD-CI-FIX-07-17-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-17",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Iconic viewBox and stroke-inclusive footprint asserted for all three models; code-mode footprint retained.",
+      "evidence": "d685dd22ce7fc4f4fb7bc5cc15a7c081aa4c5a41"
+    },
+    {
+      "id": "RD-CI-FIX-07-20-GEOMETRY-MIGRATION-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-20",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Explicit saved active legacy ports rather than empty default templates; expected 4 and 15 active ports, preserved legacy DI IDs; optional definitions remain disabled. Browser visibility and fixture compatibility pending.",
+      "evidence": "cdf4668b511e83a698427f3e71d2e20960b877af"
+    },
+    {
+      "id": "RD-CI-FIX-07-21-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-21",
+      "status": "open",
+      "decision": "Radio controls and exact CR3R-AZ tile identity; full section count coverage requires replacement.",
+      "evidence": "df9a14492848b3b0f52620025f15a21bfd43bd6e"
+    },
+    {
+      "id": "RD-CI-FIX-07-22-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-22",
+      "status": "open",
+      "decision": "PT catalog defines six optional RS485 and one power; old RD-181 eight-port contract differs, requires decision trace; color and exact geometry coverage pending.",
+      "evidence": "026f313e929770956c091ef6e7bdcd9d062fa55f"
+    },
+    {
+      "id": "RD-CI-FIX-07-23-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-23",
+      "status": "open",
+      "decision": "Real locked aspect ratio and radio controls; remaining mode size expectations need review.",
+      "evidence": "d3ad5ed83a7a612cc1559fb9cc2595c27fbfa864"
+    },
+    {
+      "id": "RD-CI-FIX-07-24-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-24",
+      "status": "open",
+      "decision": "Negin tile and radio controls updated; independent model placement and Almas direction-specific assets pending.",
+      "evidence": "54f1b476eded3e6bb6c3893e2072fb6928405443"
+    },
+    {
+      "id": "RD-CI-FIX-07-25-SOURCE-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-25",
+      "status": "open",
+      "static_resolution": "Covered by RD-CI-FIX-07-25 static review 2026-12-20. Await final CI.",
+      "decision": "Real aspect ratio and model-specific iconic artwork assertions updated; model selection and exact asset/crop contract pending.",
+      "evidence": "f2f6bde71b59a884e90ee7d028cd5e9bb43ef19c"
+    },
+    {
+      "id": "RD-CI-FIX-07-21-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-21",
+      "status": "source_implemented_runtime_pending",
+      "decision": "Palette section coverage restored using current catalog choices; selector compatibility pending.",
+      "evidence": "e0fd6d08d50b7246971a155217f8c82a8902a232"
+    },
+    {
+      "id": "RD-CI-FIX-07-22-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-22",
+      "status": "source_implemented_runtime_pending",
+      "decision": "RD-282 explicitly supersedes RD-181: six RS485 plus one power, initially inactive. RD-281 iconic body color. Exact port IDs, sides, activation, colors, dimensions and reload IDs asserted.",
+      "evidence": "a994716fb4fbe90883f19e286316cd815adedc39"
+    },
+    {
+      "id": "RD-CI-FIX-07-23-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-23",
+      "status": "open",
+      "decision": "Mode sizes compared to current standardSize; initial fixed dimensions and precision scenario require further review.",
+      "evidence": "c7f2b75cf91b6abc8a18f3ef0cc8f81768297702"
+    },
+    {
+      "id": "RD-CI-FIX-07-24-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-24",
+      "status": "open",
+      "decision": "Almas landscape code and asset updated; independent model placement and portrait coverage still pending.",
+      "evidence": "65174b0916565e4376a079f65a008f29e6c6dc2a"
+    },
+    {
+      "id": "RD-CI-FIX-07-25-CONTRACT-FOLLOWUP",
+      "record_id": "RD-CI-FIX-07-25",
+      "status": "open",
+      "static_resolution": "Covered by RD-CI-FIX-07-25 static review 2026-12-20. Await final CI.",
+      "decision": "Positive viewBox and real ratio asserted; exact crop and independent model selection still pending.",
+      "evidence": "931d2412bd8d78758054bf4826d2304061f593d6"
+    },
+    {
       "id": "RD-V487-RECOVERY-LABEL-POSITION-ANALYSIS",
       "record_id": "RD-V487-RECOVERY-LABEL-POSITION",
       "decision": "Accept the editor value during validation. After exact backup re-open and explicit approval, archive the proven committed Revision journal to IndexedDB and verify its durable readback before removing only its local indicators.",
@@ -16123,6 +17984,261 @@
       "verification": "audit/rd-merge-v486-2026-12-19.md"
     },
     {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-01",
+        "RD-CI-FIX-02",
+        "RD-CI-FIX-03",
+        "RD-CI-FIX-04",
+        "RD-CI-FIX-05",
+        "RD-CI-FIX-06",
+        "RD-CI-FIX-07",
+        "RD-CI-FIX-08"
+      ],
+      "description": "Append audit queue; no application release increment",
+      "verification": "Static inspection only; unresolved causes explicitly open"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-01"
+      ],
+      "description": "Correct recovery fixture function extraction",
+      "verification": "Static only; no tests/build/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-02"
+      ],
+      "description": "Align AC4CH tests with approved RD-05 six-port contract",
+      "verification": "Static only; no tests/build/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-06"
+      ],
+      "description": "Add pinned PDF test dependency",
+      "verification": "Static only; no install/build/tests/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-03"
+      ],
+      "description": "Assert preservation of valid active legacy cable",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-04"
+      ],
+      "description": "Cover negative page indices and fixed origin with retained legacy devices",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-05"
+      ],
+      "description": "Verify caption ownership with retained legacy devices",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07"
+      ],
+      "description": "Shared failure queue and evidence",
+      "verification": "Static only"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-01",
+        "RD-CI-FIX-07-03",
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Current contract audit; no runtime verification"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06",
+        "RD-CI-FIX-07-07",
+        "RD-CI-FIX-07-08"
+      ],
+      "description": "Test-only corrections; no runtime verification"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Manual cable and non-destructive migration test rewrites",
+      "verification": "Static only; coverage follow-up required"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-04",
+        "RD-CI-FIX-07-05",
+        "RD-CI-FIX-07-06"
+      ],
+      "description": "Test-only coverage follow-up",
+      "verification": "Static source inspection only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-09",
+        "RD-CI-FIX-07-11"
+      ],
+      "description": "DWG readiness and partial field-device backup preservation",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-11",
+        "RD-CI-FIX-07-12",
+        "RD-CI-FIX-07-13"
+      ],
+      "description": "Partial test corrections; static coverage review pending",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Preservation assertions updated; remaining coverage open",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Preservation assertions corrected; remaining coverage pending",
+      "verification": "Static only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Partial palette/import test updates; remaining coverage open",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-10"
+      ],
+      "description": "Metadata, mobile geometry and recovery preservation assertions",
+      "verification": "Static edits only; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-11",
+        "RD-CI-FIX-07-12",
+        "RD-CI-FIX-07-13"
+      ],
+      "description": "Field devices, SVG and mounting test follow-up",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-14",
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-16",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Five test source corrections; four require follow-up",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-16",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Mode control, frame and endpoint contract follow-up; unresolved coverage retained open",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-15",
+        "RD-CI-FIX-07-17",
+        "RD-CI-FIX-07-20"
+      ],
+      "description": "Real fit geometry, iconic footprint and active legacy port fixtures",
+      "verification": "Static source edits; no build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-21",
+        "RD-CI-FIX-07-22",
+        "RD-CI-FIX-07-23",
+        "RD-CI-FIX-07-24",
+        "RD-CI-FIX-07-25"
+      ],
+      "description": "Five partial test corrections; coverage gaps retained open",
+      "verification": "No build/runtime/CI"
+    },
+    {
+      "version": "V486",
+      "date": "2026-12-19",
+      "findings": [
+        "RD-CI-FIX-07-21",
+        "RD-CI-FIX-07-22",
+        "RD-CI-FIX-07-23",
+        "RD-CI-FIX-07-24",
+        "RD-CI-FIX-07-25"
+      ],
+      "description": "Five follow-up commits; three remaining coverage gaps",
+      "verification": "No build/runtime/CI"
+    },
+    {
       "version": "V487",
       "date": "2026-12-21",
       "findings": [
@@ -16137,6 +18253,12 @@
     "source_status": "RECOVERY_SOURCE_IMPLEMENTED",
     "runtime_status": "NOT_RUN; USER_ACCEPTANCE_PENDING",
     "audit": "RD-V487-RECOVERY-LABEL-POSITION",
+    "merged_branch_gate": {
+      "release": "V486",
+      "source_status": "MERGE_CANDIDATE",
+      "runtime_status": "FINAL_CI_FAILED; FIX_QUEUE_OPEN; USER_ACCEPTANCE_PENDING",
+      "audit": "audit/rd-merge-v486-2026-12-19.md"
+    },
     "prior_release_gate": {
       "release": "V485",
       "source_status": "PARTIAL_FINAL_AUDIT",
@@ -16216,7 +18338,8 @@
           }
         }
       }
-    }
+    },
+    "ci_run": "https://github.com/comboci/RoomDesigner/actions/runs/50479525208"
   },
   "handoff": {
     "target": "Continue UX and SVG work on RoomDesigner; do not change NSPOffice or add IIS server storage yet.",

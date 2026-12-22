@@ -199,9 +199,28 @@
   if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('تطبیق نهایی فضای کاری ناموفق بود');
   return chosen
  }
+ // Read-only quota escalation plan: prove pending authority and report only
+ // logical managed-key growth. Never infer writable capacity from these values.
+ async function inspectPendingWorkspaceCapacity(db,storage){
+  const authority=await readWorkspaceAuthority(db);
+  const review=captureWorkspaceRollbackReview(storage,authority),intent=authority.intent;
+  const chosen=(intent.direction==='rollback'?intent.before:intent.target).values;
+  const size=(k,v)=>v===null?0:k.length+v.length;
+  let shrink=0,growth=0,unchanged=0;
+  for(const key of workspaceKeys){
+   const delta=size(key,chosen[key])-size(key,review.values[key]);
+   if(delta<0)shrink-=delta;else if(delta>0)growth+=delta;
+   if(review.values[key]===chosen[key])unchanged++
+  }
+  if(!await compareRecoveryHoldAuthority(db,authority))throw Error('مرجع بازیابی هنگام بررسی ظرفیت تغییر کرد');
+  const current=captureWorkspaceRollbackReview(storage,authority);
+  if(current.marker!==review.marker||!workspaceKeys.every(k=>current.values[k]===review.values[k]))throw Error('داده محلی هنگام بررسی ظرفیت تغییر کرد');
+  return {id:intent.id,direction:intent.direction,marker:review.marker,shrinkChars:shrink,growthChars:growth,netChars:growth-shrink,unchangedKeys:unchanged,managedKeys:workspaceKeys.length}
+ }
  function finishWorkspaceRestore(db,intent,storage,marker,receipt){
   validateWorkspaceIntent(intent);
   const historyKey='workspace-restore-history-v406:'+intent.id;
+  let phase='authority-check';
   return workspaceTransaction(db,'readwrite',[workspaceCommitKey,workspaceIntentKey,workspaceReceiptKey,historyKey,'last','last-meta'],(d,store,abort)=>{
    // The existing authority must still exactly match the durable intent.
    if(!exactJson(d[workspaceIntentKey],intent)||!exactJson(d[workspaceReceiptKey],receipt)||d[workspaceReceiptKey]?.id===intent.id||d[historyKey]!==null||!exactJson(d[workspaceCommitKey],intent.priorCheckpoint)||!exactJson(d.last,intent.priorMirror)||!exactJson(d['last-meta'],intent.priorMirrorMeta))throw Error('Journal یا آینه هم‌زمان تغییر کرده؛ عملیات متوقف شد');
@@ -210,6 +229,7 @@
    // Stage all final IDB requests first. A failed request must not begin a
    // new local projection. Transaction-level commit failure can still occur
    // after projection; the pending intent/marker then remain the recovery proof.
+   phase='idb-final-requests';
    store.delete(workspaceIntentKey);
    store.add(intent,historyKey);
    if(intent.direction==='restore'){
@@ -224,12 +244,21 @@
    lastRequest.onsuccess=()=>{
     try{
      assertWorkspaceMarker(storage,marker);
+     phase='local-projection';
      const chosen=applyWorkspaceProjection(storage,intent);
      assertWorkspaceMarker(storage,intent.id);
-     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد')
+     if(!workspaceKeys.every(k=>storage.getItem(k)===chosen[k]))throw Error('داده محلی قبل از Commit نهایی تغییر کرد');
+     phase='idb-final-commit'
     }catch(error){abort(error)}
    };
    return true
+  }).catch(error=>{
+   // Diagnostic only: do not retry, clear evidence or infer available quota.
+   const quota=error?.name==='QuotaExceededError';
+   const detail=String(error?.message||error);
+   const failure=new Error(detail+' [workspace restore: '+phase+(quota?'; quota exceeded':'')+']',{cause:error});
+   failure.name=error?.name||'Error';failure.workspaceRestorePhase=phase;failure.quotaExceeded=quota;
+   throw failure
   })
  }
  function clearWorkspaceMarker(storage,expected){
@@ -377,15 +406,41 @@
  // A durable review hold is never projected or silently cleared.
  function captureRecoveryHoldValues(storage){
   if(!storage)throw Error('LocalStorage در دسترس نیست');
-  const capture=()=>{
+  const list=()=>{
    const keys=[];for(let i=0;i<storage.length;i++){const key=storage.key(i);if(typeof key==='string'&&key.startsWith('rd_'))keys.push(key)}
-   keys.sort();const values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
-   if(keys.some(k=>typeof values[k]!=='string'))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
-   return values
+   keys.sort();if(new Set(keys).size!==keys.length)throw Error('فهرست داده محلی تغییر کرد');return keys
   };
-  const values=capture();
-  if(!exactJson(values,capture())||storage.getItem('rd_recovery_hold_v469')!==(values.rd_recovery_hold_v469??null))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
+  const keys=list(),values=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)]));
+  const current=list();
+  if(current.length!==keys.length||keys.some((k,i)=>k!==current[i]||typeof values[k]!=='string'||storage.getItem(k)!==values[k])||storage.getItem('rd_recovery_hold_v469')!==(values.rd_recovery_hold_v469??null))throw Error('داده محلی حین ثبت شواهد تغییر کرد');
   return values
+ }
+ // Compare one cloned authority record at a time in a single readonly transaction.
+ // No asynchronous file reads inside the transaction; exact comparison is synchronous.
+ function compareRecoveryHoldAuthority(db,expected){
+  if(!db)return Promise.reject(Error('IndexedDB در دسترس نیست'));
+  return new Promise((resolve,reject)=>{
+   let tx,failed,match=true;
+   try{
+    tx=db.transaction('backups','readonly');const store=tx.objectStore('backups');
+    const entries=[['checkpoint',workspaceCommitKey],['intent',workspaceIntentKey],['receipt',workspaceReceiptKey],['mirror','last'],['mirrorMeta','last-meta']];
+    let index=0;
+    tx.oncomplete=()=>resolve(match&&index===entries.length);tx.onabort=()=>reject(failed||tx.error||Error('تراکنش بررسی لغو شد'));tx.onerror=()=>{};
+    const next=()=>{
+     if(index===entries.length||!match)return;
+     const [name,key]=entries[index++],req=store.get(key);
+     req.onsuccess=()=>{
+      try{
+       const a=recoveryJsonSegments(expected[name]),b=recoveryJsonSegments(req.result??null);
+       // Token boundaries are deterministic for the same JSON data.
+       try{for(;;){const x=a.next(),y=b.next();if(x.done!==y.done||x.value!==y.value){match=false;break}if(x.done)break}}
+       finally{a.return();b.return()}
+       next()
+      }catch(error){failed=error;tx.abort()}
+     }
+    };next()
+   }catch(error){try{tx?.abort()}catch(_){}reject(error)}
+  })
  }
  function makeRecoveryHoldReviewBundle(values,authority){
   if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
@@ -453,6 +508,85 @@
    if(storage.removeItem('rd_recovery_hold_v469')===false||storage.getItem('rd_recovery_hold_v469')!==null)throw Error('رفع پایدار قفل تأیید نشد؛ آرشیو Revision محفوظ است');
    return true
   })
+ }
+ // Read-only multipart evidence. Each part binds its section, key and ordinal.
+ // Unsupported structured-clone values still fail closed; this is not release authorization.
+ // JSON.stringify on bounded string slices preserves native escaping.
+ // Never split a valid surrogate pair at a slice boundary.
+ function* recoveryStringJsonSegments(value){
+  yield '"';
+  for(let start=0;start<value.length;){
+   let end=Math.min(start+65536,value.length);
+   if(end<value.length&&value.charCodeAt(end-1)>=0xd800&&value.charCodeAt(end-1)<=0xdbff&&value.charCodeAt(end)>=0xdc00&&value.charCodeAt(end)<=0xdfff)end--;
+   yield JSON.stringify(value.slice(start,end)).slice(1,-1);start=end
+  }
+  yield '"'
+ }
+ // Stream only inert JSON data. Reject accessors, custom serialization and cycles.
+ function* recoveryJsonSegments(root){
+  const ancestors=new Set(),stack=[];let value=root;
+  for(;;){
+   if(typeof value==='string')yield* recoveryStringJsonSegments(value);
+   else if(value===null||typeof value==='boolean'||typeof value==='number')yield serializeRawRecoveryRecord(value);
+   else{
+    if(typeof value!=='object'||ancestors.has(value)||'toJSON' in value)throw Error('نوع داده خام با JSON بدون اتلاف قابل خروجی نیست');
+    const array=Array.isArray(value),keys=Object.keys(value);
+    if(Reflect.ownKeys(value).length!==keys.length+(array?1:0))throw Error('ویژگی غیرقابل نمایش در JSON');
+    if(array){
+     if(keys.length!==value.length||keys.some((k,i)=>k!==String(i)))throw Error('آرایه غیرقابل نمایش بدون اتلاف در JSON')
+    }else{
+     const proto=Object.getPrototypeOf(value);
+     if(Object.prototype.toString.call(value)!=='[object Object]'||(proto!==null&&Object.getPrototypeOf(proto)!==null))throw Error('شیء غیرقابل نمایش بدون اتلاف در JSON')
+    }
+    ancestors.add(value);stack.push({value,array,keys,index:0});yield array?'[':'{'
+   }
+   let next=false;
+   while(stack.length){
+    const frame=stack[stack.length-1];
+    if(frame.index===frame.keys.length){yield frame.array?']':'}';ancestors.delete(frame.value);stack.pop();continue}
+    const index=frame.index++,key=frame.keys[index],descriptor=Object.getOwnPropertyDescriptor(frame.value,key);
+    if(!descriptor||!Object.hasOwn(descriptor,'value'))throw Error('ویژگی پویا در شواهد بازیابی مجاز نیست');
+    if(index)yield ',';
+    if(!frame.array){yield* recoveryStringJsonSegments(key);yield ':'}
+    value=descriptor.value;next=true;break
+   }
+   if(!next)return
+  }
+ }
+ function* recoveryJsonParts(value,size){
+  let pending='';
+  for(const segment of recoveryJsonSegments(value)){
+   let offset=0;
+   while(offset<segment.length){
+    const take=Math.min(size-pending.length,segment.length-offset);
+    pending+=segment.slice(offset,offset+take);offset+=take;
+    if(pending.length===size){yield pending;pending=''}
+   }
+  }
+  if(pending.length)yield pending
+ }
+ function* iterateRecoveryHoldReviewParts(values,authority){
+  if(typeof values?.rd_recovery_hold_v469!=='string'||!authority||!Object.hasOwn(authority,'intent'))throw Error('قفل یا مرجع بازیابی قابل بررسی نیست');
+  for(const [section,record] of [['local',values],['authority',authority]]){
+   for(const key of Object.keys(record).sort()){
+    const value=record[key],size=1000000;
+    let length=0;for(const segment of recoveryJsonSegments(value))length+=segment.length;
+    const count=Math.ceil(length/size);let index=0;
+    for(const data of recoveryJsonParts(value,size))yield serializeRawRecoveryRecord({format:'roomdesigner-recovery-hold-part/v1',section,key,index:index++,count,data})
+   }
+  }
+ }
+ // Compatibility API for small callers; large UI paths use the iterator.
+ function makeRecoveryHoldReviewParts(values,authority){return Array.from(iterateRecoveryHoldReviewParts(values,authority))}
+ function verifyRecoveryHoldReviewParts(values,authority,reopenedParts){
+  if(!Array.isArray(reopenedParts))return false;
+  let i=0;for(const part of iterateRecoveryHoldReviewParts(values,authority)){if(reopenedParts[i++]!==part)return false}
+  return i===reopenedParts.length
+ }
+ async function verifyRecoveryHoldReviewPartReader(values,authority,count,readPart){
+  if(!Number.isSafeInteger(count)||count<1||typeof readPart!=='function')return false;
+  let i=0;for(const part of iterateRecoveryHoldReviewParts(values,authority)){if(i>=count||await readPart(i++)!==part)return false}
+  return i===count
  }
  function releaseRecoveryHoldAfterReview(db,storage,expected,authority,reopenedRaw){
   const key='rd_recovery_hold_v469';
@@ -560,5 +694,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,archiveCommittedRevision,canArchiveCommittedRevisionHold,archiveCommittedRevisionHoldAfterReview,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,inspectPendingWorkspaceCapacity,iterateRecoveryHoldReviewParts,verifyRecoveryHoldReviewPartReader,makeRecoveryHoldReviewParts,verifyRecoveryHoldReviewParts,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,compareRecoveryHoldAuthority,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory,archiveCommittedRevision,canArchiveCommittedRevisionHold,archiveCommittedRevisionHoldAfterReview});
 })(globalThis);

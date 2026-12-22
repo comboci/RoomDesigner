@@ -54,3 +54,7 @@ jobs:
           mkdir -p work
           cp ../tools/run-tests.cjs tools/run-tests.cjs
           npm run test:browser
+
+# NR-05: final network rack verification.
+
+# Final verification after sequential source corrections (3b9c9e2).

@@ -39,3 +39,21 @@ test('startup checks authority and hold before any legacy archive or migration',
  assert.match(html,/if\(!replayedWorkspace\)await RoomStorageSafety\.ensureLegacyMirrorArchive/);
  assert.match(html,/const raw=await selected\.text\(\)/);assert.match(html,/releaseRecoveryHoldAfterReview\(reviewed\.db,reviewed\.storage,reviewed\.values,reviewed\.authority,raw\)/)
 });
+
+test('pending capacity plan proves logical growth without changing intent or archives',async()=>{
+ const a=api(),db=await a.openRecoveryDb(new IDBFactory()),s=storage({rd_last:'abc',[MARKER]:'prepare:quota-plan'});
+ try{
+  const before=a.makeWorkspaceRecord(a.captureWorkspace(s),'before'),target=a.makeWorkspaceRecord({...before.values,rd_last:'abcdefgh'},'target');
+  await put(db,ARCHIVE,{mirror:'original'});const expected=await a.readWorkspaceAuthority(db);
+  await a.stageWorkspaceRestore(db,before,target,expected,'quota-plan',s);
+  const durable=await a.readWorkspaceAuthority(db),plan=await a.inspectPendingWorkspaceCapacity(db,s);
+  assert.equal(plan.growthChars,5);assert.equal(plan.shrinkChars,0);assert.equal(plan.netChars,5);assert.equal(plan.direction,'restore');
+  assert.deepEqual(await a.readWorkspaceAuthority(db),durable);assert.deepEqual(await get(db,ARCHIVE),{mirror:'original'});assert.deepEqual(s.writes,[]);
+  s.data.set('rd_last','foreign');await assert.rejects(a.inspectPendingWorkspaceCapacity(db,s));
+  assert.deepEqual(await a.readWorkspaceAuthority(db),durable);assert.deepEqual(s.writes,[])
+ }finally{db.close()}
+});
+test('pending capacity plan refuses missing intent and independent hold',async()=>{
+ const a=api(),db=await a.openRecoveryDb(new IDBFactory()),s=storage({rd_last:'abc',[HOLD]:'review'});
+ try{await assert.rejects(a.inspectPendingWorkspaceCapacity(db,s));assert.deepEqual(s.writes,[])}finally{db.close()}
+});

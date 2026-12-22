@@ -9,16 +9,19 @@ await page.addInitScript(seed=>{if(!localStorage.getItem('seeded')){for(const[k,
 await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
 
 
-await page.evaluate(()=>{const d=audit.doc.devices[0];audit.doc.pageLayout={version:1,originX:1000,originY:2000};Object.assign(d,{x:1150,y:2250});audit.select(d.id);audit.positionWorkspaceView(true);audit.render()});
+await page.evaluate(()=>{const d=audit.doc.devices.find(d=>d.id==='old');if(!d||!audit.doc.devices.some(d=>d.id==='arch'))throw Error('Legacy objects must survive migration');audit.doc.pageLayout={version:1,originX:1000,originY:2000};Object.assign(d,{x:1150,y:2250});audit.select(d.id);audit.positionWorkspaceView(true);audit.render()});
 const root=page.locator('#deskProperties');assert.equal(await root.locator('[data-desk-prop="x"]').inputValue(),'100');assert.equal(await root.locator('[data-desk-prop="y"]').inputValue(),'200');
 const zero=await page.evaluate(()=>{const m=document.getElementById('canvas').getScreenCTM(),o=audit.doc.pageLayout;return {x:o.originX*m.a+m.e,y:o.originY*m.d+m.f}});await page.mouse.move(zero.x,zero.y);assert.equal(await page.locator('#deskCursor').textContent(),'X: 0   Y: 0');
 await root.locator('[data-desk-prop="x"]').fill('-25');await root.locator('[data-desk-prop="y"]').fill('-30');assert.deepEqual(await page.evaluate(()=>[audit.doc.devices[0].x,audit.doc.devices[0].y]),[1025,2020]);assert.equal(await root.locator('[data-desk-prop="x"]').inputValue(),'-25');
-assert.deepEqual(await page.evaluate(()=>[audit.doc.pageLayout.originX,audit.doc.pageLayout.originY]),[1000,2000]);assert.equal(await page.evaluate(()=>audit.workspacePages().minCol),-1);assert.equal(await page.evaluate(()=>audit.workspacePages().minRow),-1);
+assert.deepEqual(await page.evaluate(()=>[audit.doc.pageLayout.originX,audit.doc.pageLayout.originY]),[1000,2000]);assert.deepEqual(await page.evaluate(()=>{const p=audit.workspacePages();return [p.minCol,p.minRow]}),[-2,-2]);
+// The retained architecture object spans x=130..230 and y=130..230, two pages left/top of the fixed origin.
+await page.evaluate(()=>{const d=audit.doc.devices.find(d=>d.id==='arch');Object.assign(d,{x:1250,y:2300});audit.render()});
+assert.deepEqual(await page.evaluate(()=>{const p=audit.workspacePages();return [p.minCol,p.minRow,p.ox,p.oy]}),[-1,-1,1000,2000]);
 await page.locator('#deskZoomPercent').click();assert.equal(await root.locator('[data-desk-prop="y"]').inputValue(),'-30');
 assert.equal(await page.locator('#grid').getAttribute('x'),'1000');assert.equal(await page.locator('#grid').getAttribute('y'),'2000');
 await page.evaluate(()=>{audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'));audit.addDevice(audit.catalog.findIndex(t=>t.kind==='request-switch'));});
 await page.keyboard.press('Escape');await page.locator('#canvas').click({position:{x:200,y:200}});await page.keyboard.press('Control+a');
-const all=await page.evaluate(()=>({selected:audit.selectedDeviceIds.sort(),devices:audit.doc.devices.map(d=>d.id).sort()}));assert.equal(all.devices.length,3);assert.deepEqual(all.selected,all.devices);const frame=page.locator('[data-editor-handle="selection"][data-selection-kind="aggregate"]');assert.equal(await frame.count(),1);assert.equal(await frame.locator('[data-resize-handle]').count(),8);assert.equal(await frame.locator('path').getAttribute('stroke'),'#24b4e8');assert.equal(await frame.locator('path').getAttribute('stroke-dasharray')!==null,true);
+const all=await page.evaluate(()=>({selected:audit.selectedDeviceIds.sort(),devices:audit.doc.devices.map(d=>d.id).sort()}));assert.equal(all.devices.length,4);assert.ok(all.devices.includes('old'));assert.ok(all.devices.includes('arch'));assert.deepEqual(all.selected,all.devices);const frame=page.locator('[data-editor-handle="selection"][data-selection-kind="aggregate"]');assert.equal(await frame.count(),1);assert.equal(await frame.locator('[data-resize-handle]').count(),8);assert.equal(await frame.locator('path').getAttribute('stroke'),'#24b4e8');assert.equal(await frame.locator('path').getAttribute('stroke-dasharray')!==null,true);
 await page.screenshot({path:'work/multi-selection-origin.png'});
 assert.deepEqual(errors,[]);console.log('PASS: fixed initial-paper origin in inspector/editing/footer/grid, negative X/Y across left/top pages, stable origin after reset, and eight blue handles on the shared selection frame.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

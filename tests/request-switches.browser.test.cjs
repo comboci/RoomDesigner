@@ -11,19 +11,87 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 assert.equal(await page.locator('#deskLeft [data-section="equipment"]').evaluate(n=>n.nextElementSibling.dataset.section),'requests');
 await page.locator('#deskLeft [data-section="requests"] summary').click();const root=page.locator('#deskProperties');
-for(const n of [2,3,4,6]){
- const tile=page.locator('#deskLeft [data-section="requests"] [data-symbol-code="'+n+'R"]');assert.equal(await tile.count(),1);await tile.locator('img').evaluate(n=>n.decode());await tile.click();
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).kind),'request-switch');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangCount),n);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).ports.length),0);
- assert.equal(await root.locator('[data-desk-prop="lightingModel"]').inputValue(),'negin');
- await root.locator('[data-inspector-tab="lighting"]').click();assert.equal(await root.locator('[data-lighting-picker]').count(),n);assert.ok((await root.locator('.lighting-gang-card').first().textContent()).includes('فرمان 1'));
- await root.locator('[data-lighting-picker="0"]').click();assert.equal(await page.locator('#lightingPicker-0 [data-lighting-choice]').count(),11);await page.locator('[data-lighting-gang="0"][data-lighting-choice="laundry"]').click();assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),'laundry');
- await root.locator('[data-live-prop="iconColor"]').evaluate(el=>{el.value='#22bb99';el.dispatchEvent(new Event('input',{bubbles:true}))});assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIconColors.every(c=>c==='#22bb99')),true);
- await root.locator('[data-inspector-tab="general"]').click();await root.locator('[data-desk-prop="displayMode"]').selectOption('code');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>'+n+'R-NE</text>'));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('real');assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('<path'));
- assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),'nsp-'+n+'r'+(n===6?'-01':''));await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
- await root.locator('[data-desk-prop="displayMode"]').selectOption('iconic');
+const shared=['bulb','pendant','spot','cleaning','do-not-disturb','laundry','room-service','vacuum','housekeeping','garment','yoga'];
+const placed=[];
+function readRequests({ids,stored=false}){
+ const devices=stored?JSON.parse(localStorage.getItem('rd_last')).devices:audit.doc.devices;
+ return ids.map(id=>{
+  const {kind,catalogId,paletteVariantId,lightingModel,code,realAssetId,displayMode,gangCount,gangIcons,iconColor,gangIconColors,ports}=devices.find(d=>d.id===id);
+  return {id,kind,catalogId,paletteVariantId,lightingModel,code,realAssetId,displayMode,gangCount,gangIcons,iconColor,gangIconColors,ports};
+ });
 }
-await root.locator('[data-inspector-tab="lighting"]').click();await root.locator('[data-lighting-picker="0"]').click();await page.screenshot({path:'work/request-switch-picker.png'});await page.keyboard.press('Escape');
-await page.waitForTimeout(800);await page.reload();await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-NE');assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons[0]),'laundry');assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
-assert.deepEqual(errors,[]);console.log('PASS: Requests below Lighting, four Negin R products, command labels, nine shared icons, service selection/colors, code/real/iconic modes, catalog asset references, import validation and reload.');
+const tab=name=>root.locator('[data-inspector-tab="'+name+'"]').click();
+const mode=value=>root.locator('[data-desk-prop="displayMode"][value="'+value+'"]').check();
+const setColor=(selector,color)=>root.locator(selector).evaluate((el,value)=>{
+ el.value=value;
+ el.dispatchEvent(new Event('input',{bubbles:true}));
+},color);
+for(const n of [2,3,4,6]){
+ const code=n+'R-NE',catalogId='request-'+n+'r',realAssetId='nsp-'+n+'r'+(n===6?'-01':'');
+ const tile=page.locator('#deskLeft [data-section="requests"] [data-symbol-code="'+code+'"]');
+ assert.equal(await tile.count(),1);
+ await tile.locator('img').evaluate(img=>img.decode());
+ await tile.click();
+ const id=await page.evaluate(()=>audit.doc.devices.at(-1).id);
+ const [initial]=await page.evaluate(readRequests,{ids:[id]});
+ const expected={id,kind:'request-switch',catalogId,paletteVariantId:catalogId+'/negin/landscape',
+  lightingModel:'negin',code,realAssetId,displayMode:'iconic',gangCount:n,
+  gangIcons:shared.slice(3,3+n),iconColor:'#ffffff',gangIconColors:Array(n).fill('#ffffff'),ports:[]};
+ assert.deepEqual(initial,expected,code+' defaults');
+ assert.equal(await root.locator('[data-desk-prop="lightingModel"]').count(),0);
+ await tab('ports');
+ const bus=root.locator('[data-locate-port="bus"]');
+ assert.equal(await bus.count(),1);
+ assert.equal(await bus.textContent(),'RS-485');
+ assert.equal(await bus.getAttribute('data-port-owner'),id);
+ assert.equal(await root.locator('[data-desk-prop="portsVisible"]').isChecked(),false);
+ await tab('general');
+ await mode('iconic');
+ await tab('lighting');
+ assert.equal(await root.locator('[data-lighting-picker]').count(),n);
+ assert.deepEqual(await root.locator('.lighting-gang-card .desk-field > span').allTextContents(),
+  Array.from({length:n},(_,i)=>'فرمان '+(i+1)));
+ await root.locator('[data-lighting-picker="0"]').click();
+ const picker=page.locator('#lightingPicker-0');
+ assert.deepEqual(await picker.locator('[data-lighting-choice]').evaluateAll(nodes=>nodes.map(el=>el.dataset.lightingChoice).sort()),[...shared].sort());
+ await picker.locator('[data-lighting-gang="0"][data-lighting-choice="laundry"]').click();
+ expected.gangIcons[0]='laundry';
+ assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIcons),expected.gangIcons);
+ await setColor('[data-live-prop="iconColor"]','#22bb99');
+ expected.iconColor='#22bb99';
+ expected.gangIconColors.fill(expected.iconColor);
+ assert.deepEqual(await page.evaluate(()=>audit.doc.devices.at(-1).gangIconColors),expected.gangIconColors);
+ await setColor('[data-live-prop="gangColor"][data-gang="'+(n-1)+'"]','#ab45cd');
+ expected.gangIconColors[n-1]='#ab45cd';
+ assert.deepEqual(await page.evaluate(readRequests,{ids:[id]}),[expected],code+' independent command color');
+ await tab('general');
+ await mode('code');
+ assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('>'+code+'</text>'));
+ await mode('real');
+ assert.ok((await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)))).includes('<path'));
+ assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).realAssetId),realAssetId);
+ await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+ await mode('iconic');
+ placed.push(expected);
+}
+const ids=placed.map(d=>d.id);
+assert.equal(new Set(ids).size,4);
+assert.deepEqual(await page.evaluate(readRequests,{ids}),placed,'edits survive mode changes and later insertions');
+await tab('lighting');
+await root.locator('[data-lighting-picker="0"]').click();
+await page.screenshot({path:'work/request-switch-picker.png'});
+await page.keyboard.press('Escape');
+await page.waitForFunction(expected=>{
+ const devices=JSON.parse(localStorage.getItem('rd_last')||'{}').devices||[];
+ return expected.every(e=>devices.some(d=>d.id===e.id&&d.displayMode==='iconic'&&
+  d.gangIcons?.[0]==='laundry'&&d.gangIconColors?.[e.gangCount-1]==='#ab45cd'));
+},placed);
+assert.deepEqual(await page.evaluate(readRequests,{ids,stored:true}),placed,'saved request devices');
+await page.reload();
+await page.waitForFunction(()=>window.__roomStartupReady&&window.audit);
+assert.deepEqual(await page.evaluate(readRequests,{ids}),placed,'reloaded request devices');
+assert.equal(await page.evaluate(()=>audit.doc.devices.at(-1).code),'6R-NE');
+assert.equal(await page.evaluate(()=>localStorage.getItem('rd_last').includes('<svg')),false);
+await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
+assert.deepEqual(errors,[]);console.log('PASS: Requests below Lighting, four Negin R products, command labels, eleven shared icons, service selection/colors, code/real/iconic modes, catalog asset references, import validation and reload.');
 }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});

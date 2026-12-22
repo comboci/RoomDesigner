@@ -34,7 +34,9 @@ const state=await p.evaluate(()=>({last:localStorage.getItem('rd_last'),profiles
 const of=state.archive.find(e=>JSON.parse(e.raw).values.rd_last===raw);assert(of,'original bytes missing');
 assert.equal(JSON.parse(of.raw).values.rd_profiles,profiles);
 const migrated=JSON.parse(state.last);
-assert.equal(migrated.connectionModel,'physical-connections-1');assert.equal(migrated.cables.length,0);
+assert.equal(migrated.connectionModel,'physical-connections-1');assert.equal(migrated.cables.length,1);
+const activeCable=migrated.cables[0];assert.equal(activeCable.id,legacy.cables[0].id);assert.equal(activeCable.type,'rs485');assert.deepEqual(activeCable.a,legacy.cables[0].a);assert.deepEqual(activeCable.b,legacy.cables[0].b);
+for(const endpoint of [activeCable.a,activeCable.b]){const device=migrated.devices.find(d=>d.id===endpoint.dev);assert.ok(device,'migrated endpoint device missing');assert.equal(device.ports.find(p=>p.id===endpoint.port)?.type,'rs485');}
 assert.deepEqual(migrated.revisions,legacy.revisions);
 assert.deepEqual(errors,[]);
 const openRecovery=async()=>{if(mobile)await p.locator('#menuBtn').click();else{await p.locator('summary').filter({hasText:/^فایل$/}).click();await p.locator('[data-desk-command="recoveryCenter"]').click()}};
@@ -50,7 +52,7 @@ const dl=p.waitForEvent('download',{timeout:10000});
 await p.locator('#rdArchiveRawExport').click();
 const data=JSON.parse(fs.readFileSync(await (await dl).path(),'utf8'));
 assert.equal(data.entry.raw,of.raw);
-console.log(JSON.stringify({scenario:'legacy-browser-startup-migration-archive',status:'PASS',head,chromium:b.version(),currentOldWireRemoved:true,rawOriginalAndProfilesExact:true,historicalRevisionExact:true,archiveReadThroughUI:true}));
+console.log(JSON.stringify({scenario:'legacy-browser-startup-migration-archive',status:'PASS',head,chromium:b.version(),currentOldWirePreserved:true,rawOriginalAndProfilesExact:true,historicalRevisionExact:true,archiveReadThroughUI:true}));
 const confirm=[];p.on('dialog',async d=>{confirm.push(d.message());await d.accept()});
 const dl2=p.waitForEvent('download',{timeout:10000});
 await p.locator('#rdArchiveRestoreApply').click();
