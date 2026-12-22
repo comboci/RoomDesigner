@@ -303,7 +303,7 @@ window.addEventListener('error',function(e){
   w.textContent=window.__roomScriptError+' — لطفاً تصویر این پیام را ارسال کنید.';
  }},0);
 },true);
-</script><script src="./storage-safety.js?v=487"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=483"></script><script src="./data/equipment-catalog-builtin.js?v=483"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=483"></script>
+</script><script src="./storage-safety.js?v=487.1"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=483"></script><script src="./data/equipment-catalog-builtin.js?v=483"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=483"></script>
 <script src="./drawing-geometry.js?v=419"></script><script>
 if(typeof window.SvgLibraryBuiltin==='undefined')window.SvgLibraryBuiltin={manifest:{schemaVersion:1,version:0,symbols:[]},map:{},assets:{}};
 
@@ -834,10 +834,17 @@ function saveAuto(){
  const permit=captureMirrorWritePermit(generation,payload,primarySaveOk,importJournal,revisionJournal,importIntent);
  if(importMarkerWriteFailed){
   mirrorSaveOk=false;mirrorPending=false;manualSaveFailed=true;persistenceStatus(false);
- }else queueDrawingMirror(generation,payload,snapshotGeneration,permit,importJournal!==null||revisionJournal!==null,()=>{
+ }else queueDrawingMirror(generation,payload,snapshotGeneration,permit,importJournal!==null||revisionJournal!==null,async()=>{
   if(revisionJournal!==null){
    const state=mirrorRevisionProof(revisionJournal,payload);
-   if(!state||!importDurableValues([...state])||!clearRecoveryJournal('rd_pending_revision')||!importDurableValues([['rd_pending_revision',null],['rd_pending_import',null]])){
+   const stillOwned=()=>permit()&&importDurableValues([...state]);
+   try{
+    if(!state||!stillOwned())throw Error('Revision ownership changed');
+    await RoomStorageSafety.archiveCommittedRevision(await mirrorDb,revisionJournal,payload,stillOwned,()=>{
+     return recoveryOwnedWrite('rd_pending_revision',null,[...state])&&importDurableValues([['rd_pending_revision',null],['rd_pending_import',null]]);
+    });
+   }catch(_){
+    if(generation!==mirrorGeneration)return;
     latchRecoveryHold('revision-retirement-uncertain');manualSaveFailed=true;notify('⚠ اثبات Commit یا پاک‌سازی Revision کامل نیست')
    }
   }else if(importJournal!==null){
@@ -892,7 +899,7 @@ function queueDrawingMirror(generation,payload,snapshotGeneration,permit,hasJour
  mirrorQueue=mirrorQueue.catch(()=>{}).then(()=>{
   if(generation!==mirrorGeneration)return null;
   return permit()?mirrorOperation('readwrite',payload,'last',snapshotGeneration,permit):'blocked'
- }).then(saved=>{
+ }).then(async saved=>{
   if(generation!==mirrorGeneration)return;
   mirrorPending=false;mirrorSaveOk=saved===true;
   if(saved==='workspace-pending'){mirrorSaveOk=false;recoveryWritesBlocked=true;manualSaveFailed=true;persistenceStatus(false);notify('⚠ Journal فضای کاری در IndexedDB موجود است؛ صفحه را برای بازیابی بازخوانی کنید');return}
@@ -903,7 +910,8 @@ function queueDrawingMirror(generation,payload,snapshotGeneration,permit,hasJour
    if(hasJournal||!primarySaveOk){manualSaveFailed=true;notify('⚠ آینه تأیید نشد؛ Journal و خروجی NRD را حفظ کنید')}
    persistenceStatus(primarySaveOk);return
   }
-  onCommit();persistenceStatus(primarySaveOk)
+  await onCommit();
+  if(generation===mirrorGeneration)persistenceStatus(primarySaveOk)
  }).catch(error=>{
   if(generation!==mirrorGeneration)return;
   mirrorSaveOk=false;mirrorPending=false;manualSaveFailed=true;

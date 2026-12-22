@@ -410,6 +410,27 @@
    return typeof drawing?.id==='string'&&Number.isSafeInteger(drawing.revision)&&drawing.revision>0&&Array.isArray(drawing.revisions)&&drawing.revisions.filter(row=>row?.number===drawing.revision).length===1&&registry&&Object.hasOwn(registry,drawing.id)&&exactJson(registry[drawing.id],drawing);
   }catch(_){return false}
  }
+ // Preserve the committed journal without making a second LocalStorage copy.
+ async function archiveCommittedRevision(db,journal,payload,stillOwned,retire){
+  const key='revision-commit:'+journal.length+':'+workspaceChecksum(journal);
+  const archive={format:1,journal};
+  const keys=[workspaceIntentKey,'last','last-meta',key];
+  const verify=d=>{
+   if(!stillOwned()||d[workspaceIntentKey]!==null||d.last!==payload||
+      d['last-meta']?.length!==payload.length||d['last-meta'].checksum!==workspaceChecksum(payload)){
+    throw Error('مرجع Revision پیش از ثبت آرشیو تغییر کرده است');
+   }
+  };
+  await workspaceTransaction(db,'readwrite',keys,(d,store)=>{
+   verify(d);
+   if(d[key]===null)store.add(archive,key);
+   else if(!exactJson(d[key],archive))throw Error('آرشیو موجود با Journal یکسان نیست');
+  });
+  return workspaceTransaction(db,'readonly',keys,d=>{
+   verify(d);
+   if(!exactJson(d[key],archive)||!retire())throw Error('بازخوانی آرشیو یا پاک‌سازی Journal تأیید نشد');
+  })
+ }
  async function archiveCommittedRevisionHoldAfterReview(db,storage,values,authority,reopenedRaw){
   if(!canArchiveCommittedRevisionHold(values,authority)||makeRecoveryHoldReviewBundle(values,authority)!==reopenedRaw)throw Error('ثبت کامل Revision یا بسته بازخوانی‌شده تأیید نشد');
   const raw=values.rd_pending_revision;
@@ -539,5 +560,5 @@
    return JSON.stringify(a)===mirrorRaw;
   }catch(_){return false}
  }
- global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,canArchiveCommittedRevisionHold,archiveCommittedRevisionHoldAfterReview,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
+ global.RoomStorageSafety=Object.freeze({sameCanonicalDrawingExceptActiveLayer,openRecoveryDb,ensureLegacyMirrorArchive,inspectRecoveryCapacity,makeRecoveryHoldReviewBundle,captureRecoveryHoldValues,archiveCommittedRevision,canArchiveCommittedRevisionHold,archiveCommittedRevisionHoldAfterReview,releaseRecoveryHoldAfterReview,serializeRawRecoveryRecord,openExistingRecoveryDb,listRawRecoveryRecords,readRawRecoveryRecord,acquireWriter,preserveMigration,migrationArchiveEntries,archiveKey,workspaceKeys,workspaceMarker,workspaceCharLimit,workspaceChecksum,captureWorkspace,makeWorkspaceRecord,validateWorkspaceRecord,workspaceEqual,readWorkspaceControl,readWorkspaceAuthority,writeWorkspaceCheckpoint,stageWorkspaceRestore,beginWorkspaceRestore,applyWorkspaceProjection,resumeWorkspaceRestore,captureWorkspaceRollbackReview,makeWorkspaceRollbackReviewBundle,requestWorkspaceRollback,readWorkspaceHistory,readWorkspaceHistoryEntry,removeExportedWorkspaceHistory});
 })(globalThis);
