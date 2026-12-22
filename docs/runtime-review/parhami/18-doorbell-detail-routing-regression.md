@@ -1,6 +1,6 @@
 # 18 — رگرسیون فلش جزئیات دوربل‌ها
 
-Status: Open / Pending developer implementation
+Status: Source implemented / regression execution and Runtime Review pending
 Date: 2026-12-22
 Related: [14](14-detail-leader-blocked.md), [15](15-lighting-detail-routing-regression.md), [16](16-request-detail-routing-regression.md), [17](17-thermostat-detail-routing-regression.md)
 
@@ -28,3 +28,8 @@ Related: [14](14-detail-leader-blocked.md), [15](15-lighting-detail-routing-regr
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## ثبت توسعه
+- ساده‌سازی فقط نقاط دقیقاً هم‌محور را حذف می‌کند؛ نقاط نزدیک ولی متفاوت حفظ می‌شوند. مسیر خودکار غیرمتعامد یا غیرمتناهی رد می‌شود و برخورد با مستطیل‌ها با محور دقیق بررسی می‌شود.
+- تست رگرسیون برای ۱۱ واریانت دوربل، دو جهت و دو فاصله (۴۴ سناریو) و حفظ نقطه دستی اضافه شد. اجرای تست Node و مرورگر در این نوبت انجام نشده است؛ نتیجه موفقیت ادعا نمی‌شود.
+- موقعیت، شماره اتاق، کاتالوگ و کابل‌ها دست نخورده‌اند. علت گزارش اصلی هنوز نیازمند بازتولید واقعی است.

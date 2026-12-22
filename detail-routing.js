@@ -22,24 +22,24 @@
  function simplify(path){
   const out=[];
   for(const p of path){
-   if(out.length&&Math.hypot(p.x-out.at(-1).x,p.y-out.at(-1).y)<EPS)continue;
+   if(out.length&&p.x===out.at(-1).x&&p.y===out.at(-1).y)continue;
    out.push({x:p.x,y:p.y});
    while(out.length>=3){
     const a=out.at(-3),b=out.at(-2),c=out.at(-1);
-    if(Math.abs((b.x-a.x)*(c.y-b.y)-(b.y-a.y)*(c.x-b.x))>EPS)break;
+    if(!((a.x===b.x&&b.x===c.x)||(a.y===b.y&&b.y===c.y)))break;
     out.splice(out.length-2,1);
-    if(Math.hypot(a.x-c.x,a.y-c.y)<EPS)out.pop();
+    if(a.x===c.x&&a.y===c.y)out.pop();
    }
   }
   return out;
  }
  function segmentHitsRect(a,b,r,pad=0){
   r=rect(r);const minX=r.minX-pad,maxX=r.maxX+pad,minY=r.minY-pad,maxY=r.maxY+pad;
-  if(Math.abs(a.x-b.x)<EPS){
+  if(a.x===b.x){
    if(a.x<=minX||a.x>=maxX)return false;
    const lo=Math.min(a.y,b.y),hi=Math.max(a.y,b.y);return hi>minY&&lo<maxY;
   }
-  if(Math.abs(a.y-b.y)<EPS){
+  if(a.y===b.y){
    if(a.y<=minY||a.y>=maxY)return false;
    const lo=Math.min(a.x,b.x),hi=Math.max(a.x,b.x);return hi>minX&&lo<maxX;
   }
@@ -121,7 +121,7 @@
   let best=null,bestScore=Infinity;
   function consider(path,side,a,endSide,b,routed){
    // Test complete, simplified paths — including merged straight segments and endpoint leads.
-   if(path.length<2||Math.hypot(path[0].x-path.at(-1).x,path[0].y-path.at(-1).y)<EPS||hits(path,rects)>0)return;
+   if(path.length<2||path.some((p,i)=>!Number.isFinite(p.x)||!Number.isFinite(p.y)||(i>0&&p.x!==path[i-1].x&&p.y!==path[i-1].y))||Math.hypot(path[0].x-path.at(-1).x,path[0].y-path.at(-1).y)<EPS||hits(path,rects)>0)return;
    const score=bends(path)*(routed?150:110)+shortPenalty(path)*(routed?2:1)+length(path)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
    if(score<bestScore){bestScore=score;best=path}
   }
