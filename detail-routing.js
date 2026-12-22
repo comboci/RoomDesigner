@@ -1,7 +1,7 @@
 /* Detail leader routing: prefer simple orthogonal routes with clean endpoint leads. */
 (function(g){
  const cache=new Map();
- const EPS=.001;
+ const EPS=.001,MAX_SEARCH_RECTS=1000,MAX_PORT_PROJECTIONS=160;
  function rect(r){
   if(r&&Number.isFinite(r.minX))return r;
   return {minX:r.x,maxX:r.x+r.w,minY:r.y,maxY:r.y+r.h};
@@ -96,7 +96,7 @@
    const unique=[...new Set(values.map(v=>Math.round(v*10000)/10000))].filter(v=>v>lo&&v<hi).sort((a,b)=>Math.abs(a-center)-Math.abs(b-center));
    // Limit the number of alternatives per side, prioritizing the nearest usable points.
    let accepted=0;
-   for(const v of unique){
+   for(const v of unique.slice(0,MAX_PORT_PROJECTIONS)){
     const p=horizontal?{x:edge,y:v}:{x:v,y:edge};
     const leads=[18,9,4,1,.25].filter(n=>!hits([p,step(p,side,n)],rects));
     if(!leads.length)continue;
@@ -128,7 +128,9 @@
    consider(simplify([a,s,{x:t.x,y:s.y},t,b]),side,a,endSide,b,false);
    consider(simplify([a,s,{x:s.x,y:t.y},t,b]),side,a,endSide,b,false);
   }
-  if(!best){
+  // Preserve the existing resource limit: the fast direct pass is allowed,
+  // but neither adaptive search nor the grid fallback may exceed the rectangle budget.
+  if(!best&&rects.length<=MAX_SEARCH_RECTS){
    const from=adaptivePorts(source,target,rects),to=adaptivePorts(target,source,rects),pairs=[];
    for(const a of from)for(const b of to)pairs.push({a,b,score:Math.abs(a.p.x-b.p.x)+Math.abs(a.p.y-b.p.y)+facingPenalty(a.side,a.p,target)+facingPenalty(b.side,b.p,source)});
    pairs.sort((a,b)=>a.score-b.score);
@@ -152,7 +154,7 @@
     }
    }
   }
-  if(!best&&!options.quick&&rects.length<=1000){
+  if(!best&&!options.quick&&rects.length<=MAX_SEARCH_RECTS){
    for(const [side,a] of starts)for(const [endSide,b] of ends){
     const path=g.CableRouting.safeRoute({a,b,sourceSide:side,targetSide:endSide,sourceId:'source',targetId:'target',rects});
     if(path)consider(simplify(path),side,a,endSide,b,true);
