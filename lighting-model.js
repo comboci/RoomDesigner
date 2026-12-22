@@ -74,8 +74,24 @@ const centers={
 function layout(count,definition=entryForCount(count)){const config=definition?.iconLayout,size=config?.iconSize||20;return (config?.centers||centers[count]||centers[1]).map(([x,y])=>({x:x-size/2,y:y-size/2,width:size,height:size}));}
 function ensureLayout(doc){let changed=false;for(const d of doc.devices||[]){if(!isSwitch(d))continue;const defaultInk=global.RoomEquipment.definitionFor(d)?.iconicBackgroundColor;if(defaultInk&&d.iconicAppearanceVersion!==1){if(d.displayMode==='iconic'&&(!d.backgroundColor||d.backgroundColor.toLowerCase()==='#000000'))d.backgroundColor=defaultInk;if(d.appearanceByMode?.iconic?.backgroundColor?.toLowerCase()==='#000000')d.appearanceByMode.iconic.backgroundColor=defaultInk;d.iconicAppearanceVersion=1;changed=true}if(d.faceLayoutVersion===2)continue;if(d.gangCount===8&&Math.abs(d.w/d.h-1)<.01)d.w=d.h*faceRatio;d.faceLayoutVersion=2;changed=true;}return changed;}
 function iconSvg(id,ink='#ffffff'){const svg=(resolveAsset((icons.find(x=>x.id===iconId(id))||icons[0]).assetId)||'').replace(/#111111/g,color(ink,'#ffffff'));return svg.replace('viewBox="0 0 64 64"','viewBox="4 1 56 62"');}
+// The factory 4L artwork contains four stock left-side icons after the fixed thermostat group.
+function editableThermostatLighting(d){return global.RoomEquipment.definitionFor(d)?.catalogId==='rd413-tmp7sec-4l'&&resolve(d)?.modelId==='almas'}
+function combinedThermostatRealArtwork(d,config,variant,raw){
+ const fixed=resolveAsset(variant.fixedArtworkAssetId)||'',layout=variant.iconLayout;
+ if(!fixed||!layout||layout.centers.length!==4)return raw;
+ const fixedBody=fixed.slice(fixed.indexOf('>')+1,fixed.lastIndexOf('</svg>'));
+ const start=raw.indexOf(fixedBody);
+ // Fail closed on a different asset revision rather than painting duplicate controls.
+ if(start<0||!raw.includes('</svg>'))return raw;
+ const icons=config.gangIcons.map((id,i)=>{
+  const svg=iconSvg(id,config.gangIconColors[i]),[cx,cy]=layout.centers[i],size=layout.iconSize;
+  const vb=svg.match(/viewBox="([^"]+)"/)?.[1]||'4 1 56 62';
+  return '<svg x="'+(cx-size/2)+'" y="'+(cy-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+vb+'">'+svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))+'</svg>';
+ }).join('');
+ return raw.slice(0,start)+fixedBody+icons+'</svg>';
+}
 function artwork(d,palettePreview=false){
- const config=configuration(d,palettePreview);if(config.displayMode==='real'){const variant=realArtworkVariant(d),raw=resolveAsset(variant.assetId)||'';if(!variant.dynamicRoomNumber)return raw;const number=String(config.roomNumber??'201').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8);return raw.replace(/(<text\b[^>]*\bid="rd-room-number"[^>]*>)[^<]*(<\/text>)/,(_,open,close)=>open+number+close);}const definition=global.RoomEquipment.definitionFor({...d,kind:d.kind||'lighting-switch'}),resolvedDefinition={...definition,iconLayout:resolve(d).iconLayout},face=faceSize(config.gangCount,resolvedDefinition),width=Number.isFinite(d.w)&&d.w>0?d.w:face.width,height=Number.isFinite(d.h)&&d.h>0?d.h:face.height,sx=width/face.width,sy=height/face.height,scale=Math.min(sx,sy),positions=layout(config.gangCount,resolvedDefinition);
+ const config=configuration(d,palettePreview);if(config.displayMode==='real'){const variant=realArtworkVariant(d),raw=resolveAsset(variant.assetId)||'';if(editableThermostatLighting(d))return combinedThermostatRealArtwork(d,config,variant,raw);if(!variant.dynamicRoomNumber)return raw;const number=String(config.roomNumber??'201').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8);return raw.replace(/(<text\b[^>]*\bid="rd-room-number"[^>]*>)[^<]*(<\/text>)/,(_,open,close)=>open+number+close);}const definition=global.RoomEquipment.definitionFor({...d,kind:d.kind||'lighting-switch'}),resolvedDefinition={...definition,iconLayout:resolve(d).iconLayout},face=faceSize(config.gangCount,resolvedDefinition),width=Number.isFinite(d.w)&&d.w>0?d.w:face.width,height=Number.isFinite(d.h)&&d.h>0?d.h:face.height,sx=width/face.width,sy=height/face.height,scale=Math.min(sx,sy),positions=layout(config.gangCount,resolvedDefinition);
  const decoration=config.displayMode==='iconic'?faceDecoration(d,[0,0,width,height]):'';
  const stroke=!decoration&&config.borderVisible?Math.min(config.borderWidth*scale,width,height):0,inset=stroke/2;
  const artworkVariant=realArtworkVariant(d),fixedAsset=artworkVariant.fixedArtworkAssetId&&resolveAsset(artworkVariant.fixedArtworkAssetId),fixed=fixedAsset?fixedAsset.replace(/#111111/g,config.iconColor):null;
@@ -86,5 +102,5 @@ function artwork(d,palettePreview=false){
 
 function paletteArtwork(d){return artwork({...d,displayMode:'iconic',backgroundVisible:false,borderVisible:true,borderWidth:2,borderColor:'#e1edf5',autoOutlineColor:'#e1edf5',iconColor:'#e1edf5',gangIconColors:Array(d.gangCount||0).fill('#e1edf5')},true)}
 
-global.LightingModel={paletteArtwork,counts,unitName,standardSize,borderPolicy,borderControls,appearanceState,icons,iconId,isIcon,iconChoices,modes,modesFor,models,modelsFor,displayName,canonicalTitle,appearanceModePatch,variant,setAssetResolver,isSwitch,configuration,realArtworkVariant,faceDecoration,layout,faceSize,faceRatio,ensureLayout,iconSvg,artwork};
+global.LightingModel={editableThermostatLighting,paletteArtwork,counts,unitName,standardSize,borderPolicy,borderControls,appearanceState,icons,iconId,isIcon,iconChoices,modes,modesFor,models,modelsFor,displayName,canonicalTitle,appearanceModePatch,variant,setAssetResolver,isSwitch,configuration,realArtworkVariant,faceDecoration,layout,faceSize,faceRatio,ensureLayout,iconSvg,artwork};
 })(globalThis);
