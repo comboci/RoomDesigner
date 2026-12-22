@@ -76,41 +76,71 @@ function ensureLayout(doc){let changed=false;for(const d of doc.devices||[]){if(
 function iconSvg(id,ink='#ffffff'){const svg=(resolveAsset((icons.find(x=>x.id===iconId(id))||icons[0]).assetId)||'').replace(/#111111/g,color(ink,'#ffffff'));return svg.replace('viewBox="0 0 64 64"','viewBox="4 1 56 62"');}
 // The factory 4L artwork contains four stock left-side icons after the fixed thermostat group.
 function editableThermostatLighting(d){return global.RoomEquipment.definitionFor(d)?.catalogId==='rd413-tmp7sec-4l'&&resolve(d)?.modelId==='almas'}
+// Split the SVG root into complete direct children, including nested SVGs.
+function svgParts(raw){
+ const root=raw.match(/<svg\b[^>]*>/i);if(!root)return null;
+ const close=raw.lastIndexOf('</svg>');if(close<root.index+root[0].length)return null;
+ const body=raw.slice(root.index+root[0].length,close),children=[];let depth=0,start=0;
+ for(const m of body.matchAll(/<!--[\s\S]*?-->|<\?[^>]*\?>|<\/?[A-Za-z][^>]*>/g)){
+  const tag=m[0];if(tag.startsWith('<!--')||tag.startsWith('<?'))continue;
+  if(tag.startsWith('</')){if(--depth===0)children.push(body.slice(start,m.index+tag.length));}
+  else {if(depth===0)start=m.index;if(!tag.endsWith('/>'))depth++;else if(depth===0)children.push(tag);}
+ }
+ const box=root[0].match(/viewBox="([^"]+)"/i)?.[1]?.trim().split(/[ ,]+/).map(Number);
+ return depth===0&&box?.length===4&&box.every(Number.isFinite)&&box[2]>0&&box[3]>0?{open:root[0],children,box}:null;
+}
+function svgAttr(tag,key){return tag.match(new RegExp('(?:^|\\s)'+key+'="([^"]*)"'))?.[1]}
+function dynamicIcon(id,ink,i,cx,cy,size){
+ const svg=iconSvg(id,ink),p=svgParts(svg);if(!p)return '';
+ return '<svg data-doorbell-command="'+i+'" x="'+(cx-size/2)+'" y="'+(cy-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+p.box.join(' ')+'">'+p.children.join('')+'</svg>';
+}
 function combinedThermostatRealArtwork(d,config,variant,raw){
- const fixed=resolveAsset(variant.fixedArtworkAssetId)||'',layout=variant.iconLayout;
- if(!fixed||!layout||layout.centers.length!==4)return raw;
- const fixedBody=fixed.slice(fixed.indexOf('>')+1,fixed.lastIndexOf('</svg>'));
- const start=raw.indexOf(fixedBody);
- // Fail closed on a different asset revision rather than painting duplicate controls.
- if(start<0||!raw.includes('</svg>'))return raw;
- const icons=config.gangIcons.map((id,i)=>{
-  const svg=iconSvg(id,config.gangIconColors[i]),[cx,cy]=layout.centers[i],size=layout.iconSize;
-  const vb=svg.match(/viewBox="([^"]+)"/)?.[1]||'4 1 56 62';
-  return '<svg x="'+(cx-size/2)+'" y="'+(cy-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+vb+'">'+svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))+'</svg>';
- }).join('');
- return raw.slice(0,start)+fixedBody+icons+'</svg>';
+ const fixed=svgParts(resolveAsset(variant.fixedArtworkAssetId)||''),factory=svgParts(raw),layout=variant.iconLayout;
+ if(!fixed||!factory||!layout||layout.centers.length!==4)return raw;
+ const background=factory.children.filter(s=>/^<rect\\b/.test(s)&&Number(svgAttr(s,'width'))===factory.box[2]&&Number(svgAttr(s,'height'))===factory.box[3]);
+ const glyphs=config.gangIcons.map((id,i)=>dynamicIcon(id,config.gangIconColors[i],i,...layout.centers[i],layout.iconSize)).join('');
+ return factory.open+background.join('')+fixed.children.join('')+glyphs+'</svg>';
 }
 function editableDoorbell(d){return d?.kind==='doorbell'&&!!resolve(d)?.fixedArtworkAssetId&&!!resolve(d)?.iconLayout}
+function stableRoomFont(d,variant,label){
+ const size=variant.displaySizes.iconic,layout=variant.iconLayout,scale=Math.min(size.w/layout.width,size.h/layout.height);
+ return Number.isFinite(d.roomNumberFontSize)?d.roomNumberFontSize/scale:label.fontSize;
+}
+// Explicitly structured factory variants: replace only the three known command nodes
+// and room-number node; keep every other factory child intact.
 function doorbellRealArtwork(d,config,variant,raw){
- const layout=variant.iconLayout,fixed=resolveAsset(variant.fixedArtworkAssetId)||'',label=layout?.labels?.find(p=>p.fieldId==='roomNumber');
- if(!fixed||!label||layout.centers.length!==config.gangCount)return raw;
+ const layout=variant.iconLayout,label=layout?.labels?.find(p=>p.fieldId==='roomNumber'),factory=svgParts(raw);
+ if(!factory||!label||layout.centers.length!==config.gangCount)return raw;
  const entry=global.RoomEquipment.definitionFor(d),stock=variant.defaultValues.gangIcons||entry.gangIcons||[],stockNumber=String(variant.defaultValues.roomNumber??entry.roomNumber??label.text);
  const changed=String(config.roomNumber)!==stockNumber||config.roomNumberColor!=='#ffffff'||Number.isFinite(d.roomNumberFontSize)||config.gangIcons.some((id,i)=>id!==stock[i])||config.gangIconColors.some(c=>c!=='#ffffff');
  if(!changed)return raw;
- const w=layout.width,h=layout.height,body=fixed.slice(fixed.indexOf('>')+1,fixed.lastIndexOf('</svg>')),vb=fixed.match(/viewBox="([^"]+)"/)?.[1];
- if(!vb)return raw;
- // The catalog's fixed assets omit stock room digits and replaceable commands.
- // Recompose against the real glass dimensions, keeping logos independent of user icon colors.
- const azin=variant.modelId==='azin',plus=variant.faceStyleId==='azin-plus';
- const background=azin?'<rect width="'+w+'" height="'+h+'" fill="#e9ca16"/><rect x="'+(w*16/(w>100?978:683))+'" y="'+(h*14/(w>100?683:978))+'" width="'+(w*(1-32/(w>100?978:683)))+'" height="'+(h*(1-28/(w>100?683:978)))+'" fill="#020208"/>':'<rect width="'+w+'" height="'+h+'" fill="#080a0f"/>';
- const fixedInk=body.replace(/#111111/gi,'#f0f0f0');
- const glyphs=config.gangIcons.map((id,i)=>{
-  const svg=iconSvg(id,config.gangIconColors[i]),[cx,cy]=layout.centers[i],size=layout.iconSize,view=svg.match(/viewBox="([^"]+)"/)?.[1]||'4 1 56 62';
-  return '<svg data-doorbell-command="'+i+'" x="'+(cx-size/2)+'" y="'+(cy-size/2)+'" width="'+size+'" height="'+size+'" viewBox="'+view+'">'+svg.slice(svg.indexOf('>')+1,svg.lastIndexOf('</svg>'))+'</svg>';
- }).join('');
- const number=String(config.roomNumber??'').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8),fontScale=Number.isFinite(d.roomNumberFontSize)?config.roomNumberFontSize/Math.max(1,Math.round(label.fontSize*Math.min((d.w||variant.displaySizes.real.w)/w,(d.h||variant.displaySizes.real.h)/h))):1,fontSize=label.fontSize*fontScale;
- const numberBody=label.flow==='vertical'?Array.from(number).map((ch,i)=>'<tspan x="'+label.x+'" dy="'+(i?label.lineHeight*fontScale:0)+'">'+ch+'</tspan>').join(''):number;
- return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 '+w+' '+h+'">'+background+'<svg x="0" y="0" width="'+w+'" height="'+h+'" viewBox="'+vb+'" preserveAspectRatio="none">'+fixedInk+'</svg>'+glyphs+'<text id="rd-room-number" x="'+label.x+'" y="'+label.y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+fontSize+'" font-weight="'+(label.fontWeight||'normal')+'" fill="'+config.roomNumberColor+'">'+numberBody+'</text></svg>';
+ const [ox,oy,w,h]=factory.box,sx=w/layout.width,sy=h/layout.height;
+ const points=layout.centers.map(([x,y])=>[ox+x*sx,oy+y*sy]),size=layout.iconSize*Math.min(sx,sy);
+ const number=String(config.roomNumber??'').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8),font=stableRoomFont(d,variant,label)*sy,x=ox+label.x*sx,y=oy+label.y*sy;
+ const numberBody=label.flow==='vertical'?Array.from(number).map((ch,i)=>'<tspan x="'+x+'" dy="'+(i?label.lineHeight*font/(label.fontSize*sy)*sy:0)+'">'+ch+'</tspan>').join(''):number;
+ const text='<text id="rd-room-number" x="'+x+'" y="'+y+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="'+font+'" font-weight="'+(label.fontWeight||'normal')+'" fill="'+config.roomNumberColor+'">'+numberBody+'</text>';
+ const glyphs=config.gangIcons.map((id,i)=>dynamicIcon(id,config.gangIconColors[i],i,...points[i],size));
+ const structured=['nsp-db-az-p','nsp-db-az-l','rd-glass-db-ne-l','nsp-db-ne-s','nsp-db-ml-negin','rd449-doorbell-fi-bp-firoozeh'].includes(variant.assetId);
+ if(structured){
+  const indices=points.map(([cx,cy])=>factory.children.findIndex(s=>{
+   const tag=s.slice(0,s.indexOf('>')+1);
+   if(/^<svg\\b/.test(tag)){const a=Number(svgAttr(tag,'x')),b=Number(svgAttr(tag,'y')),u=Number(svgAttr(tag,'width')),v=Number(svgAttr(tag,'height'));return [a,b,u,v].every(Number.isFinite)&&Math.abs(a+u/2-cx)<size*.25&&Math.abs(b+v/2-cy)<size*.25;}
+   const m=tag.match(/transform="translate\\(([-.0-9]+)[ ,]+([-.0-9]+)\\) scale\\(([-.0-9]+)\\)"/);
+   return /^<g\\b/.test(tag)&&m&&Math.abs(+m[1]+32*+m[3]-cx)<size*.25&&Math.abs(+m[2]+32*+m[3]-cy)<size*.25;
+  }));
+  const n=factory.children.findIndex(s=>/^<text\\b/.test(s)&&(/id="rd-room-number"/.test(s)||s.replace(/<[^>]+>/g,'').trim()===stockNumber));
+  if(indices.every(i=>i>=0)&&new Set(indices).size===3&&n>=0)return factory.open+factory.children.map((s,i)=>i===n?text:indices.includes(i)?glyphs[indices.indexOf(i)]:s).join('')+'</svg>';
+ }
+ // Legacy outlined digits/icons are inseparable paths. Preserve the published
+ // artwork outside the editable regions rather than rebuilding the entire face.
+ // Region bounds are conservative; visual acceptance of these legacy variants remains required.
+ const ink=variant.assetId==='nsp-db-bl-negin'?'#ffffff':'#080a0f';
+ const boxes=points.map(([cx,cy])=>({x:cx-size*.65,y:cy-size*.65,w:size*1.3,h:size*1.3}));
+ const fw=label.flow==='vertical'?label.fontSize*sx*1.2:label.fontSize*sx*Math.max(stockNumber.length,number.length,3)*.65;
+ const fh=label.flow==='vertical'?(label.fontSize+label.lineHeight*Math.max(stockNumber.length-1,number.length-1))*sy:label.fontSize*sy*1.18;
+ boxes.push({x:x-fw/2,y:y-label.fontSize*sy*.95,w:fw,h:fh});
+ const covers=boxes.map(b=>'<rect x="'+b.x+'" y="'+b.y+'" width="'+b.w+'" height="'+b.h+'" fill="'+ink+'"/>').join('');
+ return factory.open+factory.children.join('')+covers+glyphs.join('')+text+'</svg>';
 }
 function artwork(d,palettePreview=false){
  const config=configuration(d,palettePreview);if(config.displayMode==='real'){const variant=realArtworkVariant(d),raw=resolveAsset(variant.assetId)||'';if(editableThermostatLighting(d))return combinedThermostatRealArtwork(d,config,variant,raw);if(editableDoorbell(d))return doorbellRealArtwork(d,config,variant,raw);if(!variant.dynamicRoomNumber)return raw;const number=String(config.roomNumber??'201').replace(/[^0-9۰-۹٠-٩]/g,'').slice(0,8);return raw.replace(/(<text\b[^>]*\bid="rd-room-number"[^>]*>)[^<]*(<\/text>)/,(_,open,close)=>open+number+close);}const definition=global.RoomEquipment.definitionFor({...d,kind:d.kind||'lighting-switch'}),resolvedDefinition={...definition,iconLayout:resolve(d).iconLayout},face=faceSize(config.gangCount,resolvedDefinition),width=Number.isFinite(d.w)&&d.w>0?d.w:face.width,height=Number.isFinite(d.h)&&d.h>0?d.h:face.height,sx=width/face.width,sy=height/face.height,scale=Math.min(sx,sy),positions=layout(config.gangCount,resolvedDefinition);
