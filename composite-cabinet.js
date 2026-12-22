@@ -44,5 +44,13 @@
   }
   return seen.size===[...parts.values()].reduce((sum,p)=>sum+global.RoomEquipment.definitionFor(p).ports.length,0);
  }
- global.RoomComposite=Object.freeze({kind,slotSize,maxSlots,faces,isCabinet,eligible,capacityOK,slots,slotOffset,localPoint,insertionIndex,portFrame,valid});
+ function renewPartIds(d,makeId){
+  if(!isCabinet(d))return;
+  const ids=new Map();
+  for(const part of d.composite.parts){
+   const id=makeId();ids.set(part.id,id);part.id=id;
+  }
+  for(const port of d.ports)port.componentId=ids.get(port.componentId);
+ }
+ global.RoomComposite=Object.freeze({kind,slotSize,maxSlots,faces,isCabinet,eligible,capacityOK,slots,slotOffset,localPoint,insertionIndex,portFrame,valid,renewPartIds});
 })(globalThis);

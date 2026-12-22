@@ -1,6 +1,6 @@
 # ذخیره ترکیب در Shortcuts
 
-Status: Open / Pending developer implementation
+Status: Implemented / Pending Runtime Reviewer acceptance
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -10,5 +10,7 @@ Date: 2026-12-22
 
 ## وضعیت
 
-- [ ] پیاده‌سازی توسط Developer
+- [x] پیاده‌سازی توسط Developer
 - [ ] آزمون پذیرش و تأیید Runtime Reviewer
+
+میان‌بر، ظاهر و ظرفیت کابین، ترتیب قطعه‌ها، شناسهٔ مدل برد و ظاهر هر قطعه را ذخیره می‌کند. در درج دوباره شناسه‌های کابین، قطعه‌ها و پورت‌ها تازه‌اند و کابل‌های انتخاب‌شده‌ای که هر دو سر آن‌ها در میان‌بر است به شناسه‌های تازه وصل می‌شوند.
