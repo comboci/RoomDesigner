@@ -19,7 +19,7 @@
   let changed=false;
   for(const v of d.devices||[]){
    const entry=global.EquipmentCatalogBuiltin.entries.find(t=>['AC12CH','AC4CH'].includes(t.code)&&((t.assetId===(v.assetId||v.svgType||v.svgAssetId))||t.code===v.code));
-   if(!entry||!Array.isArray(v.ports))continue;
+   if(!entry||v.portsCustomized===true||!Array.isArray(v.ports))continue;
    for(const p of entry.ports.filter(p=>p.enabled!==false&&(p.type==='do'||p.type==='di'))){
     const aliases=p.type==='di'?[p.name,p.id==='sensor-01'?'سنسور 1':'سنسور 2',p.id==='sensor-01'?'سنسور ۱':'سنسور ۲']: [p.name];
     const existing=v.ports.find(existing=>existing.type===p.type&&(existing.catalogPortId===p.id||existing.id===p.id||aliases.includes(existing.name)));
@@ -73,7 +73,7 @@
  function electricStrike(){return {catalogId:'electric-strike',kind:'electric-strike',category:'actuators',equipmentRelease:global.RoomEquipment.release,connectionModel:version,name:'قفل مقابل برقی',nameEn:'Electric Strike Lock',w:25,h:45,svgMode:'fit',showLabel:true,ports:[{id:'strike',name:'DO',type:'do',side:'top'}],svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 45"><g stroke="#304e65" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="2" width="19" height="41" rx="2" fill="#f5fbff"/><rect x="7" y="12" width="12" height="21" rx="1" fill="#dcecf4"/><path d="M7 17h8v11H7M12.5 5v4M12.5 36v4" fill="none"/><circle cx="12.5" cy="7" r="1" fill="#304e65"/><circle cx="12.5" cy="38" r="1" fill="#304e65"/></g></svg>'}}
  function resetCatalog(items){
  const kept=items.filter(t=>global.RoomEquipment.isArchitecture(t)||global.RoomEquipment.isCurrentCustom(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators').map(t=>t.category==='loads'?{...t,equipmentRelease:global.RoomEquipment.release}:t);
- const result=[...global.RoomEquipment.defaults(),...kept];
+ const result=[...global.RoomEquipment.defaults(items),...kept];
  for(const t of [...consumers(),electricStrike()])if(!result.some(x=>x.kind===t.kind))result.push(t);
  return JSON.stringify(result)===JSON.stringify(items)?items:result;
  }
