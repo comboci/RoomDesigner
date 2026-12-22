@@ -1,6 +1,6 @@
 # 21 — اولویت نمایش قفل مقابل برقی روی در
 
-Status: Open / Pending developer implementation
+Status: Source implemented / Runtime Review pending
 Date: 2026-12-22
 Related: [20](20-electric-strike-detail-view.md)
 
@@ -18,3 +18,8 @@ index.html خطوط 2851–2853: defaultDeviceZIndex برای door مقدار 40
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## ثبت توسعه
+- نوع electric-strike در defaultDeviceZIndex مقدار ۸۰ می‌گیرد؛ در ۴۰ و دوربل ۲۰۰ باقی ماندند. ترتیب رندر و hit-test از همان devicesByZIndex استفاده می‌کنند.
+- مقدار صریح zIndex حتی صفر حفظ می‌شود. نقشه‌های قدیمی فاقد مقدار صریح به‌صورت غیرمخرب از پیش‌فرض جدید استفاده می‌کنند؛ داده ذخیره‌شده بازنویسی نمی‌شود.
+- دو تست رگرسیون برای ترتیب درج، چهار چرخش، مقدار صریح، لایه مخفی و JSON اضافه شد. Build، تست مرورگر و PDF/DXF اجرا نشده‌اند.
