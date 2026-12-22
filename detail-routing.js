@@ -103,5 +103,23 @@
   }
   if(cache.size>100)cache.clear();cache.set(key,best);return best;
  }
- g.DetailRouting={route};if(typeof module!=='undefined')module.exports=g.DetailRouting;
+ // A leader is an annotation, not a cable. If no collision-free route exists,
+ // provide a deterministic, editable guide without claiming it is obstacle-free.
+ function fallback(source,target,waypoints=[]){
+  const middle=waypoints.filter(p=>p&&Number.isFinite(p.x)&&Number.isFinite(p.y));
+  const starts=points(source),ends=points(target),rects=[rect(source),rect(target)];
+  const distinct=path=>path.filter((p,i)=>i===0||Math.hypot(p.x-path[i-1].x,p.y-path[i-1].y)>EPS).map(p=>({x:p.x,y:p.y}));
+  let best=null,bestScore=Infinity;
+  for(const [side,a] of starts)for(const [endSide,b] of ends){
+   const s=step(a,side,12),t=step(b,endSide,12);
+   const candidates=middle.length?[[a,...middle,b]]:[[a,s,{x:t.x,y:s.y},t,b],[a,s,{x:s.x,y:t.y},t,b]];
+   for(const candidate of candidates){
+    const path=distinct(candidate);if(path.length<2)continue;
+    const score=middle.length?Math.hypot(a.x-middle[0].x,a.y-middle[0].y)+Math.hypot(b.x-middle.at(-1).x,b.y-middle.at(-1).y):hits(path,rects)*100000+bends(path)*25+length(path)+facingPenalty(side,a,target)+facingPenalty(endSide,b,source);
+    if(score<bestScore){bestScore=score;best=path}
+   }
+  }
+  return best;
+ }
+ g.DetailRouting={route,fallback};if(typeof module!=='undefined')module.exports=g.DetailRouting;
 })(globalThis);
