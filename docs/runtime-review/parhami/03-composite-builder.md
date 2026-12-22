@@ -1,6 +1,6 @@
 # کانتینر محصولات ترکیبی و Drag & Drop
 
-Status: Open / Pending developer implementation
+Status: Implemented / Pending Runtime Reviewer acceptance
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -10,5 +10,7 @@ Date: 2026-12-22
 
 ## وضعیت
 
-- [ ] پیاده‌سازی توسط Developer
+- [x] پیاده‌سازی توسط Developer
 - [ ] آزمون پذیرش و تأیید Runtime Reviewer
+
+طبق تصمیم کاربر، کابین‌های هر سه ظاهر ظرفیت یک، دو یا سه خانه دارند. هر قطعهٔ سازگار یک خانه می‌گیرد و ظاهر هر قطعه جدا از ظاهر کابین انتخاب می‌شود.
