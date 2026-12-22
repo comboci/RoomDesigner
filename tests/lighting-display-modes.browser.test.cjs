@@ -10,7 +10,7 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 const root=page.locator('#deskProperties');assert.equal(await page.locator('#deskLeft summary').first().evaluate(n=>getComputedStyle(n,'::before').borderRightWidth),'2px');
-assert.deepEqual(await page.evaluate(()=>[...new Set(audit.catalog.filter(t=>t.kind==='lighting-switch').map(t=>t.catalogId))].sort()),["lighting-18l","lighting-1l","lighting-2l","lighting-3l","lighting-4l","lighting-6l","lighting-7l","lighting-8l"]);
+assert.deepEqual(await page.evaluate(()=>[...new Set(audit.catalog.filter(t=>t.kind==='lighting-switch').map(t=>t.catalogId))].sort()),["lighting-18l","lighting-1l","lighting-2l","lighting-3l","lighting-4l","lighting-6l","lighting-7l","lighting-8l","rd-glass-8r-b"]);
 for(const n of [1,2,3,4,6,8]){
  await page.evaluate(n=>audit.addDevice(audit.catalog.findIndex(t=>t.kind==='lighting-switch'&&t.gangCount===n&&RoomEquipment.variantFor(t)?.modelId==='negin')),n);
  assert.equal(await root.locator('[data-live-prop="gangCount"]').count(),0);

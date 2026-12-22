@@ -6,6 +6,7 @@ const eq=context.RoomEquipment,plain=value=>JSON.parse(JSON.stringify(value));
 const stock=id=>plain(eq.defaults().find(item=>item.catalogId===id));
 const socketFamilies=['rd413-al-four-socket','rd447-al-nine-socket'];
 const socketPorts=[['socket-power-1','power'],['bus','rs485']];
+const portsFor=id=>id==='rd447-al-nine-socket'?[...socketPorts,['socket-power-2','power']]:socketPorts;
 function resolveWithoutMutation(device,id,ports){
  const before=plain(device),entry=eq.definitionFor(device);
  assert.equal(entry?.catalogId,id);
@@ -26,7 +27,7 @@ test('socket panels with deleted catalogId retain the family recorded in their p
  for(const id of socketFamilies){
   const d=stock(id);delete d.catalogId;d.name='نام سفارشی';
   d.ports=[{id:'saved-port',catalogPortId:'socket-power-1',name:'Custom socket',type:'power',side:'left'}];
-  resolveWithoutMutation(d,id,socketPorts);
+  resolveWithoutMutation(d,id,portsFor(id));
   assert.equal(eq.variantFor(d).assetId,d.realAssetId);
  }
 });
@@ -34,10 +35,11 @@ test('socket panels with deleted catalogId retain the family recorded in their p
 test('known artwork recovers each socket panel when catalog and palette IDs are absent',()=>{
  for(const id of socketFamilies){
   const original=stock(id),fixed=eq.variantFor(original).fixedArtworkAssetId;
-  for(const reference of [{realAssetId:original.realAssetId},{svgAssetId:fixed}]){
+  const legacy=id==='rd447-al-nine-socket'?[{svgAssetId:'rd447-al-nine-socket-fixed'}]:[];
+  for(const reference of [{realAssetId:original.realAssetId},{svgAssetId:fixed},...legacy]){
    assert.ok(Object.values(reference)[0]);
    const d={kind:original.kind,gangCount:original.gangCount,name:'Keep artwork',ports:[],...reference};
-   resolveWithoutMutation(d,id,socketPorts);
+   resolveWithoutMutation(d,id,portsFor(id));
   }
  }
 });
@@ -45,6 +47,7 @@ test('known artwork recovers each socket panel when catalog and palette IDs are 
 test('exact product codes and part numbers distinguish legacy combined and doorbell families',()=>{
  for(const [kind,gangCount,code,id] of [
   ['combined-panel',9,'9R-AL-L','rd447-al-nine-socket'],
+  ['combined-panel',9,'9R-SOCKET','rd447-al-nine-socket'],
   ['combined-panel',9,'BSP9TL-AL-L','rd413-bsp9tl'],
   ['combined-panel',4,'TMP7sec-4L-AL','rd413-tmp7sec-4l'],
   ['doorbell',3,'DB-L-AL','doorbell-l'],

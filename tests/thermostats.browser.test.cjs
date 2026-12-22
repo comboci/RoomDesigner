@@ -11,7 +11,7 @@ await page.goto('https://roomdesigner.test/');await page.waitForFunction(()=>win
 
 
 
-const group=page.locator('[data-section="thermostats"]');assert.equal(await group.count(),1);await group.locator('summary').click();assert.equal(await group.locator('[data-desk-add]').count(),6);const root=page.locator('#deskProperties');
+const group=page.locator('[data-section="thermostats"]');assert.equal(await group.count(),1);await group.locator('summary').click();assert.equal(await group.locator('[data-desk-add]').count(),7);const root=page.locator('#deskProperties');
 const placed=[];
 function readThermostats({ids,stored=false}){
  const doc=stored?JSON.parse(localStorage.getItem('rd_last')):audit.doc;
@@ -24,9 +24,13 @@ function readThermostats({ids,stored=false}){
 }
 const tab=name=>root.locator('[data-inspector-tab="'+name+'"]').click();
 const mode=value=>root.locator('[data-desk-prop="displayMode"][value="'+value+'"]').check();
-for(const key of ['O','7S','F'])for(const model of ['NE','AZ']){
- const code='TMP-'+key+'-'+model,lightingModel=model==='AZ'?'azin':'negin';
- const catalogId='thermostat-'+key.toLowerCase(),realAssetId='nsp-tmp-'+key.toLowerCase()+'-'+lightingModel;
+const models=['O','7S','F'].flatMap(key=>['NE','AZ'].map(model=>{
+ const lightingModel=model==='AZ'?'azin':'negin';
+ return {code:'TMP-'+key+'-'+model,lightingModel,catalogId:'thermostat-'+key.toLowerCase(),
+  realAssetId:'nsp-tmp-'+key.toLowerCase()+'-'+lightingModel,ink:model==='AZ'?'#e9ca16':'#020208'};
+}));
+models.push({code:'TMP-7SEG',lightingModel:'metal-trim',catalogId:'thermostat-7s',realAssetId:'rd-glass-tmp-7seg',ink:'#bd833d'});
+for(const {code,lightingModel,catalogId,realAssetId,ink} of models){
  const tile=group.locator('[data-symbol-code="'+code+'"]');
  assert.equal(await tile.count(),1,code);
  await tile.locator('img').evaluate(n=>n.decode());
@@ -56,13 +60,13 @@ for(const key of ['O','7S','F'])for(const model of ['NE','AZ']){
  assert.deepEqual(label,['code',50,25,code]);
  await mode('real');
  const raw=await page.evaluate(()=>audit.effectiveArtwork(audit.doc.devices.at(-1)));
- assert.ok(raw.includes(model==='AZ'?'#e9ca16':'#020208'));
+ assert.ok(raw.includes(ink));
  assert.equal(await page.evaluate(raw=>SvgEngine.sanitize(raw)!==null,raw),true);
  await page.evaluate(()=>audit.validateRoomDocument(audit.doc));
 }
 const ids=placed.map(d=>d.id);
-assert.equal(new Set(ids).size,6);
-const expectedState={count:6,items:placed};
+assert.equal(new Set(ids).size,models.length);
+const expectedState={count:models.length,items:placed};
 assert.deepEqual(await page.evaluate(readThermostats,{ids}),expectedState);
 await page.waitForFunction(ids=>{
  const devices=JSON.parse(localStorage.getItem('rd_last')||'{}').devices||[];

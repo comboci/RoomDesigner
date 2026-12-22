@@ -24,13 +24,13 @@ test('V449 dynamic room number, traced logo and matching service icons',()=>{
  for(const mode of ['real','iconic']){const raw=lm.artwork({...d,roomNumber:'427',displayMode:mode});assert.match(raw,/>427<\/text>/);assert.match(raw,/translate\(21.3 45.5\) scale\(0.225\)/)}
  assert.equal(eq.variantFor(d).dynamicRoomNumber,true);
 });
-test('V449 Atlas spacing and four-key universal socket, unconfirmed identities unchanged',()=>{
- const a=get('8R-AT-L'),f=byId('rd413-al-four-socket');assert.deepEqual(plain(eq.variantFor(a).iconLayout.centers.slice(0,4)),[[32,27],[77,27],[137,27],[178,27]]);
- assert.equal(f.gangIcons[0],'rd449-power-outline');assert.equal(f.partNumberPending,true);assert.match(lib.assets[eq.variantFor(f).fixedArtworkAssetId],/M54 31H60V35/);assert.equal(get('9R-AL-L').referenceStatus,'PENDING_REFERENCE');
+test('V449 Atlas spacing and four-key universal socket, final 9R keeps its original catalog identity',()=>{
+ const a=get('8R-AT-L'),f=byId('rd413-al-four-socket');assert.deepEqual(plain(eq.variantFor(a).iconLayout.centers.slice(0,4)),[[34,31],[76,31],[137,31],[180,31]]);
+ assert.equal(f.gangIcons[0],'rd449-power-outline');assert.equal(f.partNumberPending,true);assert.match(lib.assets[eq.variantFor(f).fixedArtworkAssetId],/M54 31H60V35/);assert.equal(get('9R-SOCKET').catalogId,'rd447-al-nine-socket');
 });
 test('V449 bundles synchronized, old vectors retained, all 15 models render three modes',()=>{
  assert.equal(eq.validateCatalog(cat,lib.assets),true);assert.deepEqual(plain(cat),JSON.parse(fs.readFileSync('data/equipment-catalog.json','utf8')));assert.deepEqual(plain(lib.manifest),JSON.parse(fs.readFileSync('data/svg-library.json','utf8')));assert.deepEqual(plain(lib.map),JSON.parse(fs.readFileSync('data/equipment-svg-map.json','utf8')));
  for(const s of lib.manifest.symbols.filter(s=>s.id.startsWith('rd449-'))){assert.equal(lib.assets[s.id].trim(),fs.readFileSync(s.filePath,'utf8').trim());assert.doesNotMatch(lib.assets[s.id],/<image\b/);}
  for(const id of ['rd415-8r-almas-landscape','rd413-doorbell-fi-bp-firoozeh','rd415-bsp12tl-almas','rd415-bsp9tl-almas','rd415-tmp7sec-4l-almas','rd415-tmp7sec-3r-almas','rd415-8r-at-socket-atlas','rd415-al-four-socket-almas'])assert.ok(lib.assets[id]);
- const p=stock.filter(d=>['SOS-NE','SOS-AZ','CR3R-NE-L','8R-AL-L','BSP12TL-AL-L','BSP9TL-AL-L','TMP7sec-4L-AL','TMP7sec-3R-AL','DB-FI-BP','8R-AT-L','CR4R-AL-L','9R-AL-L'].includes(d.code)||['rd413-curtain','rd413-al-four-socket','rd413-socket-combination'].includes(d.catalogId));assert.equal(p.length,15);for(const d of p)for(const mode of ['real','iconic','code'])assert.ok(lm.artwork({...d,displayMode:mode}).startsWith('<svg'));
+ const p=stock.filter(d=>['SOS-NE','SOS-AZ','CR3R-NE-L','8R-AL-L','BSP12TL-AL-L','BSP9TL-AL-L','TMP7sec-4L-AL','TMP7sec-3R-AL','DB-FI-BP','8R-AT-L','CR4R-AL-L','9R-SOCKET'].includes(d.code)||['rd413-curtain','rd413-al-four-socket','rd413-socket-combination'].includes(d.catalogId));assert.equal(p.length,15);for(const d of p)for(const mode of ['real','iconic','code'])assert.ok(lm.artwork({...d,displayMode:mode}).startsWith('<svg'));
 });

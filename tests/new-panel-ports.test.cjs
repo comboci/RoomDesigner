@@ -49,6 +49,7 @@ test('all ten confirmed controller families and eleven palette variants expose o
   const buses=entry.ports.filter(p=>p.type==='rs485');
   assert.deepEqual(buses,[{id:'bus',name:'RS-485',type:'rs485',side:'top',enabled:false}],entry.catalogId);
   assert.deepEqual(entry.ports.filter(p=>p.type!=='rs485').map(p=>[p.id,p.type,p.side]),
+   entry.catalogId==='rd447-al-nine-socket'?[['socket-power-1','power','bottom'],['socket-power-2','power','bottom']]:
    mixedIds.has(entry.catalogId)?[['socket-power-1','power','bottom']]:[],entry.catalogId);
  }
  for(const t of palette){

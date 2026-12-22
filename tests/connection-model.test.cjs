@@ -19,7 +19,7 @@ test('six separate physical connection types; published catalog equals offline d
  assert.equal(Object.keys(model.types()).length,6);
  const json=JSON.parse(fs.readFileSync(path.join(root,'data/equipment-catalog.json')));assert.deepEqual(plain(context.EquipmentCatalogBuiltin),json);
  const ids=json.entries.map(e=>e.catalogId);assert.equal(new Set(ids).size,ids.length);
- assert.equal(ids.filter(id=>!id.startsWith('rd413-')&&id!=='rd447-al-nine-socket').length,33);
+ assert.equal(ids.filter(id=>!id.startsWith('rd413-')&&id!=='rd447-al-nine-socket').length,37);
  assert.equal(ids.filter(id=>id.startsWith('rd413-')).length,10);
  assert.equal(ids.filter(id=>id==='rd447-al-nine-socket').length,1);
  for(const e of json.entries)for(const p of e.ports)assert.ok(Object.hasOwn(model.types(),p.type));

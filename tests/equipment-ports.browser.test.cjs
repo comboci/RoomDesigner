@@ -19,7 +19,7 @@ await page.goto('https://roomdesigner.test/',{timeout:30000});await page.waitFor
 const root=page.locator('#deskProperties');assert.deepEqual(await page.evaluate(()=>Object.fromEntries(Object.entries(audit.types).map(([id,v])=>[id,v.color]))),{power:'#DC2626',rs485:'#16A34A',do:'#D97706',di:'#0891B2',ethernet:'#2563EB',telephone:'#9333EA'});
 const requirements=await page.evaluate(()=>RoomEquipment.defaults().map(t=>({id:t.catalogId,ports:t.ports.length,definitions:RoomEquipment.definitionFor(t).ports})));assert.ok(requirements.every(d=>d.ports===0));
 const confirmedControllers=['rd413-sos','rd413-curtain','rd413-bsp12tl','rd413-bsp9tl','rd413-tmp7sec-4l','rd413-tmp7sec-3r','rd413-doorbell-fi-bp'];
-const socketConnections={'rd413-8r-at-socket':['power','rs485'],'rd413-al-four-socket':['power','rs485'],'rd447-al-nine-socket':['power','rs485'],'rd413-socket-combination':['power','power','ethernet','telephone']};
+const socketConnections={'rd413-8r-at-socket':['power','rs485'],'rd413-al-four-socket':['power','rs485'],'rd447-al-nine-socket':['power','rs485','power'], 'rd-glass-atlas-12r':['power','rs485'],'rd413-socket-combination':['power','power','ethernet','telephone']};
 for(const id of [...confirmedControllers,...Object.keys(socketConnections),'actuator-4ch'])assert.ok(requirements.some(d=>d.id===id),id);
 for(const d of requirements){
  assert.ok(d.definitions.every(p=>p.enabled===false),d.id);

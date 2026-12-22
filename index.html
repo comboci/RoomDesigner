@@ -303,7 +303,7 @@ window.addEventListener('error',function(e){
   w.textContent=window.__roomScriptError+' — لطفاً تصویر این پیام را ارسال کنید.';
  }},0);
 },true);
-</script><script src="./storage-safety.js?v=487.2"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=483"></script><script src="./data/equipment-catalog-builtin.js?v=483"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=483"></script>
+</script><script src="./storage-safety.js?v=487.2"></script><script src="./svg-engine.js?v=436"></script><script src="./data/svg-library-builtin.js?v=487-glass"></script><script src="./data/equipment-catalog-builtin.js?v=487-glass"></script><script src="./cable-routing.js?v=336"></script><script src="./connection-model.js?v=483"></script><script src="./selection-geometry.js?v=336"></script><script src="./polyline-editor.js?v=336"></script><script src="./lighting-model.js?v=413"></script><script src="./equipment-release.js?v=487-glass"></script>
 <script src="./drawing-geometry.js?v=419"></script><script>
 if(typeof window.SvgLibraryBuiltin==='undefined')window.SvgLibraryBuiltin={manifest:{schemaVersion:1,version:0,symbols:[]},map:{},assets:{}};
 
@@ -1508,7 +1508,7 @@ function deviceSvgMode(d){if(LightingModel.isSwitch(d))return 'fit';return d.svg
 const stretchArtworkCache=new Map();
 function effectiveArtwork(d){
  if(LightingModel.isSwitch(d)&&LightingModel.configuration(d).displayMode!=='real')return LightingModel.artwork(d);
- const raw=deviceArtwork(d);if(!raw||['electrical-panel','network-rack'].includes(d.kind)||deviceSvgMode(d)==='center'||LightingModel.isSwitch(d)&&RoomEquipment.definitionFor(d)?.realAssetCropped===true)return raw;
+ const raw=deviceArtwork(d);if(!raw||['electrical-panel','network-rack'].includes(d.kind)||deviceSvgMode(d)==='center'||LightingModel.isSwitch(d)&&RoomEquipment.variantFor(d)?.realAssetCropped===true)return raw;
  if(stretchArtworkCache.has(raw))return stretchArtworkCache.get(raw);
  let result=raw;
  try{
@@ -2444,7 +2444,7 @@ function addMenu(category='equipment'){
  else if(category==='architecture'){
   content='<div class="grid mobile-architecture-tools"><button class="tile" data-act="archLine">╱ خط صاف</button><button class="tile" data-act="archRect">▭ مستطیل</button><button class="tile" data-act="archSquare">□ مربع</button><button class="tile" data-act="archCircle">◯ دایره</button><button class="tile" data-act="archWC">🚽 WC / Toilet</button><button class="tile" data-act="archTV">▣ Television</button><button class="tile" data-act="archBed">▤ Bed</button><button class="tile" data-act="archDoor">◴ در</button><button class="tile" data-act="planLibrary">▦ کتابخانه نمادهای پلان</button></div>';
  }else if(category==='loads')content='<div class="grid">'+catalog.map((t,i)=>({t,i})).filter(x=>x.t.category==='loads').map(({t,i})=>'<button class="tile" data-add="'+i+'"><img class="plan-symbol-thumb" src="'+svgImageData(deviceArtwork(t))+'" alt=""><span>'+clean(t.name)+'</span></button>').join('')+'</div>';
- else content='<div class="grid">'+paletteEntries().filter(x=>groupOf(x.t)===category).map(({t,i,part})=>'<button class="tile" data-add="'+i+'" data-palette-part="'+clean(part)+'"><b>'+clean(t.paletteName||t.name)+'</b>'+(t.code?'<small class="equipment-code" dir="ltr">'+clean(t.code)+'</small>':'')+'<small>'+((t.ports||[]).length)+' پورت</small></button>').join('')+'</div>';
+ else content='<div class="grid">'+paletteEntries().filter(x=>groupOf(x.t)===category).map(({t,i,part})=>'<button class="tile" data-add="'+i+'" data-palette-part="'+clean(part)+'"><b>'+clean(t.paletteName||t.name)+'</b>'+(t.code?'<small class="equipment-code" dir="ltr">'+clean(t.code)+'</small>':'')+'<small>'+(devicePortDefinitions(t).length||(t.ports||[]).length)+' پورت</small></button>').join('')+'</div>';
  sheet('تجهیزات',nav+'<div class="mobile-equipment-panel">'+(content||'<p class="muted">موردی در این دسته تعریف نشده است.</p>')+'</div>');
  $('sheet').classList.add('mobile-category-sheet');
 }

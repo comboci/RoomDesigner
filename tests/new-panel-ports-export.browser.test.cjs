@@ -15,6 +15,7 @@ const expectedPorts=[
  {x:820,y:430},
  {x:760,y:505}
 ];
+const secondSocket={x:700,y:430};
 const busRoute=[expectedPorts[0],{x:100,y:145},{x:100,y:90},{x:900,y:90},{x:900,y:430},expectedPorts[2]];
 const powerRoute=[expectedPorts[1],{x:180,y:300},{x:180,y:570},{x:760,y:570},expectedPorts[3]];
 const close=(a,b,message='coordinate')=>assert.ok(Math.abs(a-b)<1e-7,message+': '+a+' != '+b);
@@ -136,7 +137,7 @@ const server=http.createServer((req,res)=>{
   const dxf=parseDownloadedDxf(fs.readFileSync(dxfPath,'utf8'));assert.equal(dxf.blocks.size,2);assert.equal(dxf.inserts.length,2);
   dxf.inserts.forEach((insert,i)=>{close(Number(insert.fields[10]),fixtures[i].x,'block insertion x');close(Number(insert.fields[20]),-fixtures[i].y,'block insertion y')});
   exactLines(dxf.segments.filter(s=>s.layer==='RD_main_PORT_RS485'),[...markerLines(expectedPorts[0],fixtures[0]),...markerLines(expectedPorts[2],fixtures[1])],'RS485 markers');
-  exactLines(dxf.segments.filter(s=>s.layer==='RD_main_PORT_POWER'),[...markerLines(expectedPorts[1],fixtures[0]),...markerLines(expectedPorts[3],fixtures[1])],'power markers');
+  exactLines(dxf.segments.filter(s=>s.layer==='RD_main_PORT_POWER'),[...markerLines(expectedPorts[1],fixtures[0]),...markerLines(expectedPorts[3],fixtures[1]),...markerLines(secondSocket,fixtures[1])],'power markers');
   exactLines(dxf.segments.filter(s=>s.layer==='RD_main_CABLE_rs485'),linePairs(busRoute),'RS485 cable');
   exactLines(dxf.segments.filter(s=>s.layer==='RD_main_CABLE_power'),linePairs(powerRoute),'power cable');
 
@@ -148,6 +149,7 @@ const server=http.createServer((req,res)=>{
   const jpeg=embeddedPdfJpeg(fs.readFileSync(pdfPath));fs.writeFileSync(path.join(out,'transformed-panels-pdf-raster.jpg'),jpeg.image);
   // Compare rendered PDF pixels with known world coordinates, not with a screenshot of the editor.
   const samples=expectedPorts.map((point,i)=>({point,color:i%2===0?[22,163,74]:[220,38,38],label:'port '+i}));
+  samples.push({point:secondSocket,color:[220,38,38],label:'second 9R socket'});
   for(const [route,color,label] of [[busRoute,[22,163,74],'RS485'],[powerRoute,[220,38,38],'power']])for(const [i,segment] of linePairs(route).entries())for(const t of [.25,.5,.75])samples.push({point:{x:segment.a.x+(segment.b.x-segment.a.x)*t,y:segment.a.y+(segment.b.y-segment.a.y)*t},color,label:label+' segment '+i+' t='+t});
   const rasterChecks=await page.evaluate(async({base64,width,height,area,samples})=>{
    const img=new Image();img.src='data:image/jpeg;base64,'+base64;await img.decode();
@@ -161,8 +163,8 @@ const server=http.createServer((req,res)=>{
   },{base64:jpeg.image.toString('base64'),width:jpeg.width,height:jpeg.height,area,samples});
   for(const sample of rasterChecks)assert.ok(sample.matching>=3,'PDF raster '+JSON.stringify(sample));
   assert.deepEqual(errors,[],'no page errors');
-  const evidence={browser:browser.version(),version:scene.version,devices:fixtures,expectedPorts,portIds:scene.ids,dxf:{blocks:dxf.blocks.size,inserts:dxf.inserts.length,portMarkerEdges:16,cableSegments:9},pdf:{width:jpeg.width,height:jpeg.height,samples:rasterChecks},pageErrors:errors,corelDraw:'NOT_RUN'};
+  const evidence={browser:browser.version(),version:scene.version,devices:fixtures,expectedPorts,portIds:scene.ids,dxf:{blocks:dxf.blocks.size,inserts:dxf.inserts.length,portMarkerEdges:20,cableSegments:9},pdf:{width:jpeg.width,height:jpeg.height,samples:rasterChecks},pageErrors:errors,corelDraw:'NOT_RUN'};
   fs.writeFileSync(path.join(out,'export-evidence.json'),JSON.stringify(evidence,null,2));
-  console.log('PASS: actual PDF/DXF downloads; two device blocks, 16 transformed port edges, nine cable segments and '+rasterChecks.length+' independent PDF raster samples; no CorelDRAW claim.');
+  console.log('PASS: actual PDF/DXF downloads; two device blocks, 20 transformed port edges, nine cable segments and '+rasterChecks.length+' independent PDF raster samples; no CorelDRAW claim.');
  }finally{await browser?.close();await new Promise(resolve=>server.close(resolve))}
 })().catch(error=>{console.error(error);process.exitCode=1});

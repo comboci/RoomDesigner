@@ -22,9 +22,9 @@ test('existing mounting families are not duplicated; exact handoff part numbers 
  assert.equal(eq.defaults().filter(t=>t.catalogId==='request-8r').length,3);
 });
 test('pending codes and confirmed socket roles leave physical pinouts unspecified',()=>{
- const pending=added.filter(e=>e.partNumberPending);assert.equal(pending.length,3);
+ const pending=added.filter(e=>e.partNumberPending);assert.equal(pending.length,2);
  for(const e of pending){assert.equal(e.partNumber,undefined);assert.equal(eq.variantFor(e).code,'کد تأیید نشده')}
- const socket=added.find(e=>e.catalogId==='rd413-socket-combination');assert.deepEqual(Array.from(socket.ports,p=>p.type),['power','power','ethernet','telephone']);assert.ok(socket.ports.every(p=>p.enabled===false));
+ const socket=added.find(e=>e.catalogId==='rd413-socket-combination');assert.equal(socket.partNumber,'3-SOCKET');assert.deepEqual(Array.from(socket.ports,p=>p.type),['power','power','ethernet','telephone']);assert.ok(socket.ports.every(p=>p.enabled===false));
  assert.ok(added.every(e=>e.physicalDimensionsStatus==='UNCONFIRMED'));
 });
 test('owner-confirmed NSP control families expose one stable bus and passive sockets keep separate connection roles',()=>{
@@ -39,7 +39,7 @@ test('owner-confirmed NSP control families expose one stable bus and passive soc
  }
  for(const id of mixed){
   const entry=catalog.entries.find(e=>e.catalogId===id);assert.ok(entry,id);
-  assert.deepEqual(plain(entry.ports),[socketPower,bus],id);
+  assert.deepEqual(plain(entry.ports),id==='rd447-al-nine-socket'?[socketPower,bus,{...socketPower,id:'socket-power-2',name:'برق پریز 2'}]:[socketPower,bus],id);
  }
  const passive=catalog.entries.find(e=>e.catalogId==='rd413-socket-combination');
  assert.deepEqual(plain(passive.ports),[socketPower,{id:'socket-power-2',name:'برق پریز 2',type:'power',side:'bottom',enabled:false},{id:'socket-network',name:'شبکه',type:'ethernet',side:'bottom',enabled:false},{id:'socket-telephone',name:'تلفن',type:'telephone',side:'bottom',enabled:false}]);

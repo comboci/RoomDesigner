@@ -32,8 +32,19 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
    assert.ok(entries.every(x=>x[1].includes('پورت')),tab+' must retain port count');
   }
   await pickTab('combined-products');
+  for(const [code,count] of [['8R-AT-L',2],['12R-AT-L',2],['9R-SOCKET',3],['3-SOCKET',4]]){
+   const card=sheet.locator('.tile[data-add]').filter({has:page.getByText(code,{exact:true})});
+   assert.equal(await card.count(),1);
+   assert.equal(await card.getByText(count+' پورت',{exact:true}).count(),1);
+  }
+  for(const label of ['پریز تک با زه فلزی','پریز تک نگین']){
+   const card=sheet.locator('.tile[data-add]').filter({has:page.getByText(label,{exact:true})});
+   assert.equal(await card.count(),1);
+   assert.equal(await card.locator('.equipment-code').count(),0);
+   assert.equal(await card.getByText('1 پورت',{exact:true}).count(),1);
+  }
   assert.ok(await sheet.getByText('کد تأیید نشده',{exact:true}).count()>0,'unknown codes remain visibly unknown');
-  for(const [tab,sku] of [['requests','SOS-AZ'],['power-switches','CR3R-AZ'],['combined-products','9R-AL-L']]){
+  for(const [tab,sku] of [['requests','SOS-AZ'],['power-switches','CR3R-AZ'],['combined-products','9R-SOCKET']]){
    if(!await page.locator('#sheet.show').count())await add();
    await pickTab(tab);
    const card=sheet.locator('.tile[data-add]').filter({has:page.getByText(sku,{exact:true})});
@@ -42,7 +53,7 @@ const fs=require('node:fs'),path=require('node:path'),assert=require('node:asser
   }
   const state=()=>page.evaluate(()=>JSON.parse(localStorage.getItem('rd_last')).devices.map(d=>[d.id,d.code,d.lightingModel,d.paletteVariantId]));
   const before=await state();
-  assert.equal(new Set(before.map(x=>x[0])).size,3);assert.deepEqual(before.map(x=>x.slice(1,3)),[['SOS-AZ','azin'],['CR3R-AZ','azin'],['9R-AL-L','almas']]);assert.ok(before.slice(0,2).every(x=>x[3]?.includes('/azin/')));assert.equal(before[2][3],'rd447-al-nine-socket/almas/landscape');
+  assert.equal(new Set(before.map(x=>x[0])).size,3);assert.deepEqual(before.map(x=>x.slice(1,3)),[['SOS-AZ','azin'],['CR3R-AZ','azin'],['9R-SOCKET','almas']]);assert.ok(before.slice(0,2).every(x=>x[3]?.includes('/azin/')));assert.equal(before[2][3],'rd447-al-nine-socket/almas/landscape');
   await page.reload();await ready();assert.deepEqual(await state(),before);
   await add();await pickTab('requests');assert.equal(await sheet.getByText('SOS-AZ',{exact:true}).count(),1);
   assert.deepEqual(errors,[]);console.log('PASS: differentiated mobile categories; exact SOS/CR3R Azin and 9R Almas insertion and persisted variant identity.');

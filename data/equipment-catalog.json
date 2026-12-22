@@ -116,6 +116,54 @@
             "landscape"
           ],
           "realAspectRatio": 1.040202431064655
+        },
+        {
+          "modelId": "metal-trim",
+          "realAssetId": "rd-glass-2l-b",
+          "fixedArtworkAssetId": "rd-glass-2l-b-fixed",
+          "iconLayout": {
+            "width": 100,
+            "height": 100,
+            "iconSize": 20,
+            "centers": [
+              [
+                31,
+                52
+              ],
+              [
+                69,
+                52
+              ]
+            ]
+          },
+          "realAspectRatio": 1,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 50,
+              "h": 50
+            },
+            "real": {
+              "w": 50,
+              "h": 50
+            }
+          },
+          "partNumber": "2L-B",
+          "paletteTitle": "کلید روشنایی دو پل با زه فلزی",
+          "defaultValues": {
+            "gangIcons": [
+              "rd413-bulb",
+              "rd413-bulb"
+            ]
+          },
+          "realAssetCropped": true
         }
       ],
       "displaySizes": {
@@ -1335,6 +1383,39 @@
           "orientationIds": [
             "landscape"
           ]
+        },
+        {
+          "modelId": "metal-trim",
+          "realAssetId": "rd-glass-tmp-7seg",
+          "iconLayout": {
+            "width": 100,
+            "height": 100,
+            "iconSize": 16,
+            "centers": []
+          },
+          "realAspectRatio": 1,
+          "iconicAssetId": "rd-glass-tmp-7seg-fixed",
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 50,
+              "h": 50
+            },
+            "real": {
+              "w": 50,
+              "h": 50
+            }
+          },
+          "partNumber": "TMP-7SEG",
+          "paletteTitle": "ترموستات سون‌سگمنت با زه فلزی",
+          "realAssetCropped": true
         }
       ],
       "displaySizes": {
@@ -2242,6 +2323,71 @@
             }
           },
           "paletteOrder": 60
+        },
+        {
+          "modelId": "negin",
+          "realAssetId": "rd-glass-db-ne-l",
+          "fixedArtworkAssetId": "rd-glass-db-ne-l-fixed",
+          "iconLayout": {
+            "width": 167,
+            "height": 100,
+            "iconSize": 18,
+            "centers": [
+              [
+                25,
+                77
+              ],
+              [
+                52,
+                77
+              ],
+              [
+                79,
+                77
+              ]
+            ],
+            "labels": [
+              {
+                "fieldId": "roomNumber",
+                "text": "1801",
+                "x": 47,
+                "y": 44,
+                "fontSize": 28,
+                "fontWeight": "bold"
+              }
+            ]
+          },
+          "realAspectRatio": 1.67,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 85,
+              "h": 50.89820359281437
+            },
+            "real": {
+              "w": 85,
+              "h": 50.89820359281437
+            }
+          },
+          "partNumber": "DB-NE-L",
+          "dynamicRoomNumber": true,
+          "paletteTitle": "دوربل افقی نگین با زه فلزی",
+          "defaultValues": {
+            "roomNumber": "1801",
+            "gangIcons": [
+              "doorbell-laundry",
+              "doorbell-bell",
+              "rd415-maid"
+            ]
+          },
+          "realAssetCropped": true
         }
       ]
     },
@@ -4810,7 +4956,7 @@
       "category": "equipment",
       "code": "8R-AT-L",
       "w": 100,
-      "h": 30,
+      "h": 32.25806451612903,
       "ports": [
         {
           "id": "socket-power-1",
@@ -4829,14 +4975,14 @@
       ],
       "gangCount": 8,
       "gangIcons": [
+        "rd413-shade",
+        "rd449-curtain-split-inward",
         "rd413-power",
         "rd415-dome",
-        "rd415-cup",
-        "rd415-dnd-tag",
-        "rd449-lit-bulb",
-        "rd413-bulb",
-        "rd415-laundry-basket",
-        "rd415-broom-bucket"
+        "rd449-curtain-full-outward",
+        "rd449-curtain-split-inward",
+        "rd415-reading",
+        "rd415-double-pendant"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -4857,41 +5003,41 @@
       "orientation": "landscape",
       "realAssetCropped": true,
       "iconLayout": {
-        "width": 300,
-        "height": 90,
-        "iconSize": 17,
+        "width": 310,
+        "height": 100,
+        "iconSize": 16,
         "centers": [
           [
-            32,
-            27
+            34,
+            31
           ],
           [
-            77,
-            27
-          ],
-          [
-            137,
-            27
-          ],
-          [
-            178,
-            27
-          ],
-          [
-            32,
-            63
-          ],
-          [
-            77,
-            63
+            76,
+            31
           ],
           [
             137,
-            63
+            31
           ],
           [
-            178,
-            63
+            180,
+            31
+          ],
+          [
+            34,
+            68
+          ],
+          [
+            76,
+            68
+          ],
+          [
+            137,
+            68
+          ],
+          [
+            180,
+            68
           ]
         ]
       },
@@ -4902,11 +5048,11 @@
         },
         "iconic": {
           "w": 100,
-          "h": 30
+          "h": 32.25806451612903
         },
         "real": {
           "w": 100,
-          "h": 30
+          "h": 32.25806451612903
         }
       },
       "codeColor": "#ffffff",
@@ -4915,19 +5061,78 @@
       "variants": [
         {
           "modelId": "atlas",
-          "realAssetId": "rd449-8r-at-socket-atlas",
+          "realAssetId": "rd-glass-atlas-8r",
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 3.3333333333333335,
+          "realAspectRatio": 3.1,
           "fields": {},
-          "fixedArtworkAssetId": "rd415-8r-at-socket-fixed"
+          "fixedArtworkAssetId": "rd-glass-atlas-8r-fixed",
+          "iconLayout": {
+            "width": 310,
+            "height": 100,
+            "iconSize": 16,
+            "centers": [
+              [
+                34,
+                31
+              ],
+              [
+                76,
+                31
+              ],
+              [
+                137,
+                31
+              ],
+              [
+                180,
+                31
+              ],
+              [
+                34,
+                68
+              ],
+              [
+                76,
+                68
+              ],
+              [
+                137,
+                68
+              ],
+              [
+                180,
+                68
+              ]
+            ]
+          },
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 100,
+              "h": 32.25806451612903
+            },
+            "real": {
+              "w": 100,
+              "h": 32.25806451612903
+            }
+          },
+          "realAssetCropped": true
         }
       ],
       "portPolicy": "fixed",
       "partNumber": "8R-AT-L",
       "referenceImage": "image-1796888023833.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "legacyAssetIds": [
+        "rd449-8r-at-socket-atlas",
+        "rd415-8r-at-socket-atlas",
+        "rd415-8r-at-socket-fixed"
+      ]
     },
     {
       "catalogId": "rd413-al-four-socket",
@@ -5039,7 +5244,7 @@
       "kind": "combined-panel",
       "typeId": "combined-panel",
       "subtypeId": "socket-combination",
-      "name": "پنل ترکیبی سوکت و پریز",
+      "name": "پنل سه پریز با زه فلزی",
       "category": "equipment",
       "code": "SOCKET-COMBO",
       "w": 100,
@@ -5088,7 +5293,7 @@
       "iconLayout": {
         "width": 300,
         "height": 100,
-        "iconSize": 15,
+        "iconSize": 16,
         "centers": []
       },
       "displaySizes": {
@@ -5111,30 +5316,55 @@
       "variants": [
         {
           "modelId": "standard",
-          "realAssetId": "rd413-socket-combination-standard",
+          "realAssetId": "rd-glass-3-socket",
           "orientationIds": [
             "landscape"
           ],
           "realAspectRatio": 3,
           "fields": {},
-          "fixedArtworkAssetId": "rd413-socket-combination-fixed"
+          "fixedArtworkAssetId": "rd-glass-3-socket-fixed",
+          "iconLayout": {
+            "width": 300,
+            "height": 100,
+            "iconSize": 16,
+            "centers": []
+          },
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 100,
+              "h": 33.333333333333336
+            },
+            "real": {
+              "w": 100,
+              "h": 33.333333333333336
+            }
+          },
+          "realAssetCropped": true
         }
       ],
       "portPolicy": "fixed",
-      "partNumberPending": true,
       "referenceImage": "image-1796889642961.jpg",
-      "physicalDimensionsStatus": "UNCONFIRMED"
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "partNumber": "3-SOCKET",
+      "legacyAssetIds": [
+        "rd413-socket-combination-standard",
+        "rd413-socket-combination-fixed"
+      ]
     },
     {
       "catalogId": "rd447-al-nine-socket",
       "kind": "combined-panel",
       "typeId": "combined-panel",
       "subtypeId": "al-nine-socket",
-      "name": "9R مدل الماس با پریز — تصویر موقت",
+      "name": "پنل ۹ فرمان با دو پریز و زه فلزی",
       "category": "equipment",
       "code": "9R-AL-L",
       "w": 100,
-      "h": 50,
+      "h": 33.333333333333336,
       "ports": [
         {
           "id": "socket-power-1",
@@ -5149,19 +5379,26 @@
           "type": "rs485",
           "side": "top",
           "enabled": false
+        },
+        {
+          "id": "socket-power-2",
+          "name": "برق پریز 2",
+          "type": "power",
+          "side": "bottom",
+          "enabled": false
         }
       ],
       "gangCount": 9,
       "gangIcons": [
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed",
-        "rd447-command-unconfirmed"
+        "rd415-laundry-basket",
+        "doorbell-washer",
+        "rd415-maid",
+        "rd415-double-pendant",
+        "rd413-power",
+        "rd415-double-pendant",
+        "rd415-reading",
+        "rd413-power",
+        "rd415-dome"
       ],
       "gangIconColors": [
         "#ffffff",
@@ -5183,45 +5420,45 @@
       "orientation": "landscape",
       "realAssetCropped": true,
       "iconLayout": {
-        "width": 200,
+        "width": 300,
         "height": 100,
-        "iconSize": 17,
+        "iconSize": 14,
         "centers": [
           [
-            112,
-            23
+            225,
+            27
           ],
           [
-            144,
-            23
+            249,
+            27
           ],
           [
-            176,
-            23
+            273,
+            27
           ],
           [
-            112,
+            225,
             50
           ],
           [
-            144,
+            249,
             50
           ],
           [
-            176,
+            273,
             50
           ],
           [
-            112,
-            77
+            225,
+            73
           ],
           [
-            144,
-            77
+            249,
+            73
           ],
           [
-            176,
-            77
+            273,
+            73
           ]
         ]
       },
@@ -5232,11 +5469,11 @@
         },
         "iconic": {
           "w": 100,
-          "h": 50
+          "h": 33.333333333333336
         },
         "real": {
           "w": 100,
-          "h": 50
+          "h": 33.333333333333336
         }
       },
       "codeColor": "#ffffff",
@@ -5245,21 +5482,83 @@
       "variants": [
         {
           "modelId": "almas",
-          "realAssetId": "rd447-al-nine-socket-real",
+          "realAssetId": "rd-glass-9r-socket",
           "orientationIds": [
             "landscape"
           ],
-          "realAspectRatio": 2,
+          "realAspectRatio": 3,
           "fields": {},
-          "fixedArtworkAssetId": "rd447-al-nine-socket-fixed",
-          "paletteTitle": "9R مدل الماس با پریز — تصویر موقت"
+          "fixedArtworkAssetId": "rd-glass-9r-socket-fixed",
+          "paletteTitle": "پنل ۹ فرمان با دو پریز و زه فلزی",
+          "iconLayout": {
+            "width": 300,
+            "height": 100,
+            "iconSize": 14,
+            "centers": [
+              [
+                225,
+                27
+              ],
+              [
+                249,
+                27
+              ],
+              [
+                273,
+                27
+              ],
+              [
+                225,
+                50
+              ],
+              [
+                249,
+                50
+              ],
+              [
+                273,
+                50
+              ],
+              [
+                225,
+                73
+              ],
+              [
+                249,
+                73
+              ],
+              [
+                273,
+                73
+              ]
+            ]
+          },
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 100,
+              "h": 33.333333333333336
+            },
+            "real": {
+              "w": 100,
+              "h": 33.333333333333336
+            }
+          },
+          "realAssetCropped": true
         }
       ],
       "portPolicy": "fixed",
       "referenceImage": "9R-AL-L.jpg",
       "physicalDimensionsStatus": "UNCONFIRMED",
-      "partNumber": "9R-AL-L",
-      "referenceStatus": "PENDING_REFERENCE"
+      "partNumber": "9R-SOCKET",
+      "referenceStatus": "CONFIRMED",
+      "legacyAssetIds": [
+        "rd447-al-nine-socket-real",
+        "rd447-al-nine-socket-fixed"
+      ]
     },
     {
       "catalogId": "power-supply",
@@ -5427,6 +5726,534 @@
       ],
       "iconicBackgroundColor": "#a5a5a7",
       "physicalDimensionsStatus": "UNCONFIRMED"
+    },
+    {
+      "catalogId": "rd-glass-atlas-12r",
+      "kind": "combined-panel",
+      "typeId": "combined-panel",
+      "subtypeId": "atlas-12r-socket",
+      "name": "پنل اطلس ۱۲ فرمان با پریز",
+      "category": "equipment",
+      "code": "12R-AT-L",
+      "partNumber": "12R-AT-L",
+      "w": 110,
+      "h": 34.375,
+      "ports": [
+        {
+          "id": "socket-power-1",
+          "name": "برق پریز 1",
+          "type": "power",
+          "side": "bottom",
+          "enabled": false
+        },
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
+      "gangCount": 12,
+      "gangIcons": [
+        "rd413-shade",
+        "rd415-dome",
+        "rd449-curtain-split-inward",
+        "rd449-curtain-full-outward",
+        "rd413-power",
+        "rd449-curtain-split-inward",
+        "housekeeping",
+        "rd415-reading",
+        "rd415-double-pendant",
+        "rd-glass-minus",
+        "rd-glass-on-off",
+        "rd-glass-plus"
+      ],
+      "gangIconColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#000000",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "iconic",
+      "lightingModel": "atlas",
+      "orientation": "landscape",
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 110,
+          "h": 34.375
+        },
+        "real": {
+          "w": 110,
+          "h": 34.375
+        }
+      },
+      "codeColor": "#ffffff",
+      "borderVisible": true,
+      "borderColor": "#000000",
+      "portPolicy": "fixed",
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "variants": [
+        {
+          "modelId": "atlas",
+          "realAssetId": "rd-glass-atlas-12r",
+          "fixedArtworkAssetId": "rd-glass-atlas-12r-fixed",
+          "iconLayout": {
+            "width": 320,
+            "height": 100,
+            "iconSize": 14,
+            "centers": [
+              [
+                35,
+                26
+              ],
+              [
+                65,
+                26
+              ],
+              [
+                95,
+                26
+              ],
+              [
+                35,
+                50
+              ],
+              [
+                65,
+                50
+              ],
+              [
+                95,
+                50
+              ],
+              [
+                35,
+                74
+              ],
+              [
+                65,
+                74
+              ],
+              [
+                95,
+                74
+              ],
+              [
+                139,
+                73
+              ],
+              [
+                166,
+                73
+              ],
+              [
+                193,
+                73
+              ]
+            ]
+          },
+          "realAspectRatio": 3.2,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 110,
+              "h": 34.375
+            },
+            "real": {
+              "w": 110,
+              "h": 34.375
+            }
+          },
+          "realAssetCropped": true
+        }
+      ],
+      "requiresCatalogIdentity": true
+    },
+    {
+      "catalogId": "rd-glass-cr3r-1l",
+      "kind": "power-switch",
+      "typeId": "power-switch",
+      "subtypeId": "cr3r-1l",
+      "name": "پاور سوئیچ سه فرمان و یک روشنایی",
+      "category": "equipment",
+      "code": "CR3R-1L",
+      "partNumber": "CR3R-1L",
+      "w": 110,
+      "h": 28.285714285714285,
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
+      "gangCount": 4,
+      "gangIcons": [
+        "rd415-dome",
+        "rd415-laundry-basket",
+        "doorbell-washer",
+        "rd415-maid"
+      ],
+      "gangIconColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#000000",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "iconic",
+      "lightingModel": "metal-trim",
+      "orientation": "landscape",
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 110,
+          "h": 28.285714285714285
+        },
+        "real": {
+          "w": 110,
+          "h": 28.285714285714285
+        }
+      },
+      "codeColor": "#ffffff",
+      "borderVisible": true,
+      "borderColor": "#000000",
+      "portPolicy": "fixed",
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "variants": [
+        {
+          "modelId": "metal-trim",
+          "realAssetId": "rd-glass-cr3r-1l",
+          "fixedArtworkAssetId": "rd-glass-cr3r-1l-fixed",
+          "iconLayout": {
+            "width": 350,
+            "height": 90,
+            "iconSize": 15,
+            "centers": [
+              [
+                133,
+                45
+              ],
+              [
+                201,
+                45
+              ],
+              [
+                222,
+                45
+              ],
+              [
+                243,
+                45
+              ]
+            ]
+          },
+          "realAspectRatio": 3.888888888888889,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 110,
+              "h": 28.285714285714285
+            },
+            "real": {
+              "w": 110,
+              "h": 28.285714285714285
+            }
+          },
+          "realAssetCropped": true
+        }
+      ],
+      "requiresCatalogIdentity": true
+    },
+    {
+      "catalogId": "rd-glass-8r-b",
+      "kind": "lighting-switch",
+      "typeId": "lighting-switch",
+      "subtypeId": "8r-b",
+      "name": "شیشه هشت فرمان عمودی با زه فلزی",
+      "category": "equipment",
+      "code": "8R-B",
+      "partNumber": "8R-B",
+      "w": 50,
+      "h": 98.36065573770492,
+      "ports": [
+        {
+          "id": "bus",
+          "name": "RS-485",
+          "type": "rs485",
+          "side": "top",
+          "enabled": false
+        }
+      ],
+      "gangCount": 8,
+      "gangIcons": [
+        "doorbell-washer",
+        "rd415-dome",
+        "rd449-curtain-split-inward",
+        "rd449-curtain-full-outward",
+        "rd413-power",
+        "rd415-spotlight",
+        "rd415-reading",
+        "rd413-shade"
+      ],
+      "gangIconColors": [
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff",
+        "#ffffff"
+      ],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#000000",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "iconic",
+      "lightingModel": "metal-trim",
+      "orientation": "landscape",
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 50,
+          "h": 98.36065573770492
+        },
+        "real": {
+          "w": 50,
+          "h": 98.36065573770492
+        }
+      },
+      "codeColor": "#ffffff",
+      "borderVisible": true,
+      "borderColor": "#000000",
+      "portPolicy": "fixed",
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "variants": [
+        {
+          "modelId": "metal-trim",
+          "realAssetId": "rd-glass-8r-b",
+          "fixedArtworkAssetId": "rd-glass-8r-b-fixed",
+          "iconLayout": {
+            "width": 61,
+            "height": 120,
+            "iconSize": 11,
+            "centers": [
+              [
+                20,
+                20
+              ],
+              [
+                41,
+                20
+              ],
+              [
+                20,
+                47
+              ],
+              [
+                41,
+                47
+              ],
+              [
+                20,
+                74
+              ],
+              [
+                41,
+                74
+              ],
+              [
+                20,
+                101
+              ],
+              [
+                41,
+                101
+              ]
+            ]
+          },
+          "realAspectRatio": 0.5083333333333333,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 50,
+              "h": 98.36065573770492
+            },
+            "real": {
+              "w": 50,
+              "h": 98.36065573770492
+            }
+          },
+          "realAssetCropped": true
+        }
+      ],
+      "requiresCatalogIdentity": true
+    },
+    {
+      "catalogId": "rd-glass-single-socket",
+      "kind": "combined-panel",
+      "typeId": "combined-panel",
+      "subtypeId": "single-socket",
+      "name": "پریز تک",
+      "category": "equipment",
+      "omitPartNumber": true,
+      "w": 50,
+      "h": 50,
+      "ports": [
+        {
+          "id": "socket-power-1",
+          "name": "برق پریز 1",
+          "type": "power",
+          "side": "bottom",
+          "enabled": false
+        }
+      ],
+      "gangCount": 0,
+      "gangIcons": [],
+      "gangIconColors": [],
+      "iconColor": "#ffffff",
+      "backgroundColor": "#000000",
+      "backgroundVisible": true,
+      "showLabel": true,
+      "displayMode": "iconic",
+      "lightingModel": "metal-trim",
+      "orientation": "landscape",
+      "displaySizes": {
+        "code": {
+          "w": 50,
+          "h": 25
+        },
+        "iconic": {
+          "w": 50,
+          "h": 50
+        },
+        "real": {
+          "w": 50,
+          "h": 50
+        }
+      },
+      "codeColor": "#ffffff",
+      "borderVisible": true,
+      "borderColor": "#000000",
+      "portPolicy": "fixed",
+      "physicalDimensionsStatus": "UNCONFIRMED",
+      "variants": [
+        {
+          "modelId": "metal-trim",
+          "realAssetId": "rd-glass-single-socket-metal",
+          "fixedArtworkAssetId": "rd-glass-single-socket-metal-fixed",
+          "iconLayout": {
+            "width": 100,
+            "height": 100,
+            "iconSize": 16,
+            "centers": []
+          },
+          "realAspectRatio": 1,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 50,
+              "h": 50
+            },
+            "real": {
+              "w": 50,
+              "h": 50
+            }
+          },
+          "paletteTitle": "پریز تک با زه فلزی",
+          "realAssetCropped": true
+        },
+        {
+          "modelId": "negin",
+          "realAssetId": "rd-glass-single-socket-negin",
+          "fixedArtworkAssetId": "rd-glass-single-socket-negin-fixed",
+          "iconLayout": {
+            "width": 100,
+            "height": 100,
+            "iconSize": 16,
+            "centers": []
+          },
+          "realAspectRatio": 1,
+          "orientationIds": [
+            "landscape"
+          ],
+          "fields": {},
+          "displaySizes": {
+            "code": {
+              "w": 50,
+              "h": 25
+            },
+            "iconic": {
+              "w": 50,
+              "h": 50
+            },
+            "real": {
+              "w": 50,
+              "h": 50
+            }
+          },
+          "paletteTitle": "پریز تک نگین",
+          "realAssetCropped": true
+        }
+      ],
+      "requiresCatalogIdentity": true
     }
   ],
   "schemaVersion": 2,
@@ -5496,6 +6323,17 @@
         "visibility": "without-background",
         "editable": true
       }
+    },
+    {
+      "id": "metal-trim",
+      "name": "زه فلزی",
+      "codeSuffix": "B",
+      "iconicBorder": {
+        "color": "#000000",
+        "width": 2,
+        "visibility": "without-background",
+        "editable": true
+      }
     }
   ],
   "equipmentTypes": [
@@ -5553,6 +6391,11 @@
           "id": "18l",
           "name": "کلید روشنایی 18 پل",
           "controlCount": 18
+        },
+        {
+          "id": "8r-b",
+          "name": "شیشه هشت فرمان عمودی با زه فلزی",
+          "controlCount": 8
         }
       ],
       "renderer": "panel"
@@ -5733,6 +6576,11 @@
           "id": "3r3l",
           "name": "سه درخواست و سه روشنایی",
           "controlCount": 6
+        },
+        {
+          "id": "cr3r-1l",
+          "name": "پاور سوئیچ سه فرمان و یک روشنایی",
+          "controlCount": 4
         }
       ]
     },
@@ -5790,6 +6638,16 @@
           "id": "al-nine-socket",
           "name": "9R مدل الماس با پریز — تصویر موقت",
           "controlCount": 9
+        },
+        {
+          "id": "atlas-12r-socket",
+          "name": "پنل اطلس ۱۲ فرمان با پریز",
+          "controlCount": 12
+        },
+        {
+          "id": "single-socket",
+          "name": "پریز تک",
+          "controlCount": 0
         }
       ]
     },
@@ -6511,6 +7369,30 @@
       "category": "equipment",
       "productIds": [
         "rd413-al-four-socket"
+      ]
+    },
+    {
+      "id": "rd-glass-minus",
+      "name": "کاهش",
+      "assetId": "rd-glass-minus",
+      "productIds": [
+        "rd-glass-atlas-12r"
+      ]
+    },
+    {
+      "id": "rd-glass-on-off",
+      "name": "روشن و خاموش",
+      "assetId": "rd-glass-on-off",
+      "productIds": [
+        "rd-glass-atlas-12r"
+      ]
+    },
+    {
+      "id": "rd-glass-plus",
+      "name": "افزایش",
+      "assetId": "rd-glass-plus",
+      "productIds": [
+        "rd-glass-atlas-12r"
       ]
     }
   ],

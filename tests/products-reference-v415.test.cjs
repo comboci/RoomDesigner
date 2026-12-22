@@ -14,14 +14,15 @@ test('CR3R Negin landscape uses reference command order only on explicit untouch
  assert.ok(eq.searchablePartNumbers(d).includes('CR3R-NE-L'));
  assert.equal(eq.defaults().filter(x=>x.catalogId==='power-switch-3r'&&x.lightingModel==='negin').length,1);
 });
-test('12L nine lighting symbols, 9R distinct lamps, Atlas cup and black-face socket',()=>{
+test('12L nine lighting symbols, 9R distinct lamps, Atlas updated commands and right universal socket',()=>{
  const get=id=>eq.defaults().find(e=>e.catalogId===id);
  const a=get('rd413-bsp12tl'),b=get('rd413-bsp9tl'),s=get('rd413-8r-at-socket');
  assert.deepEqual(plain(a.gangIcons.slice(0,9)),['rd415-spotlight','rd449-lit-bulb','rd413-bulb','rd413-shade','rd415-dome','rd415-reading','rd415-wall-left','rd415-double-pendant','rd415-chandelier']);
  assert.equal(b.gangIcons[0],'rd415-reading');assert.equal(b.gangIcons[5],'rd415-wall-right');
- assert.equal(s.gangIcons[2],'rd415-cup');assert.equal(s.gangIcons[6],'rd415-laundry-basket');
- assert.equal(eq.variantFor(s).fixedArtworkAssetId,'rd415-8r-at-socket-fixed');
- assert.match(lm.artwork({...s,displayMode:'real'}),/cx="232.88"[^>]*fill="#f0f0f0"/);
+ assert.equal(s.gangIcons[2],'rd413-power');assert.equal(s.gangIcons[6],'rd415-reading');
+ assert.equal(eq.variantFor(s).fixedArtworkAssetId,'rd-glass-atlas-8r-fixed');
+ assert.ok(lib.assets['rd415-8r-at-socket-fixed']);
+ assert.match(lm.artwork({...s,displayMode:'real'}),/translate\(250 50\)[\s\S]*fill="#d7d4c9"/);
 });
 test('all V415 SVGs have unique versioned IDs, unchanged old assets and synchronized bundles',()=>{
  assert.deepEqual(plain(cat),JSON.parse(fs.readFileSync('data/equipment-catalog.json','utf8')));
