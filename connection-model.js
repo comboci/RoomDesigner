@@ -19,7 +19,7 @@
   let changed=false;
   for(const v of d.devices||[]){
    const entry=global.EquipmentCatalogBuiltin.entries.find(t=>['AC12CH','AC4CH'].includes(t.code)&&((t.assetId===(v.assetId||v.svgType||v.svgAssetId))||t.code===v.code));
-   if(!entry||!Array.isArray(v.ports))continue;
+   if(!entry||v.portsCustomized===true||!Array.isArray(v.ports))continue;
    for(const p of entry.ports.filter(p=>p.enabled!==false&&(p.type==='do'||p.type==='di'))){
     const aliases=p.type==='di'?[p.name,p.id==='sensor-01'?'سنسور 1':'سنسور 2',p.id==='sensor-01'?'سنسور ۱':'سنسور ۲']: [p.name];
     const existing=v.ports.find(existing=>existing.type===p.type&&(existing.catalogPortId===p.id||existing.id===p.id||aliases.includes(existing.name)));
@@ -53,7 +53,13 @@
   }return changed;
  }
 
- function normalizeTypes(input={}){const result={...input,...types()};delete result.rs485_power;return result}
+ function validTypeId(id){return typeof id==='string'&&/^[a-z0-9_-]+$/.test(id)&&!['__proto__','constructor','prototype','rs485_power'].includes(id)}
+ function validTypeRecord(t){return !!t&&typeof t==='object'&&typeof t.name==='string'&&!!t.name.trim()&&typeof t.color==='string'&&/^#(?:[0-9a-f]{3}|[0-9a-f]{4}|[0-9a-f]{6}|[0-9a-f]{8})$/i.test(t.color)}
+ function normalizeTypes(input={}){
+  const result=types();
+  for(const [id,t] of Object.entries(input||{}))if(validTypeId(id)&&validTypeRecord(t))result[id]={...t,name:t.name.trim()};
+  return result;
+ }
  function normalizeDocumentTypes(d,includeHistory=true){let changed=false;for(const v of d.devices||[])for(const p of v.ports||[])if(p.type==='rs485_power'){p.type='rs485';if(p.name==='RS-485 + Power')p.name='RS-485';changed=true}for(const c of d.cables||[])if(c.type==='rs485_power'){c.type='rs485';if(c.name==='کابل RS-485 + Power')c.name='کابل RS-485';changed=true}if(includeHistory&&Array.isArray(d.revisions))for(const r of d.revisions)if(r.snapshot&&normalizeDocumentTypes(r.snapshot))changed=true;return changed}
 
  function resetDocument(input,inheritedCurrent=false){
@@ -73,7 +79,7 @@
  function electricStrike(){return {catalogId:'electric-strike',kind:'electric-strike',category:'actuators',equipmentRelease:global.RoomEquipment.release,connectionModel:version,name:'قفل مقابل برقی',nameEn:'Electric Strike Lock',w:25,h:45,svgMode:'fit',showLabel:true,ports:[{id:'strike',name:'DO',type:'do',side:'top'}],svg:'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 25 45"><g stroke="#304e65" stroke-width="1.5" stroke-linejoin="round"><rect x="3" y="2" width="19" height="41" rx="2" fill="#f5fbff"/><rect x="7" y="12" width="12" height="21" rx="1" fill="#dcecf4"/><path d="M7 17h8v11H7M12.5 5v4M12.5 36v4" fill="none"/><circle cx="12.5" cy="7" r="1" fill="#304e65"/><circle cx="12.5" cy="38" r="1" fill="#304e65"/></g></svg>'}}
  function resetCatalog(items){
  const kept=items.filter(t=>global.RoomEquipment.isArchitecture(t)||global.RoomEquipment.isCurrentCustom(t)||t.category==='loads'||t.kind==='electric-strike'&&t.category==='actuators').map(t=>t.category==='loads'?{...t,equipmentRelease:global.RoomEquipment.release}:t);
- const result=[...global.RoomEquipment.defaults(),...kept];
+ const result=[...global.RoomEquipment.defaults(items),...kept];
  for(const t of [...consumers(),electricStrike()])if(!result.some(x=>x.kind===t.kind))result.push(t);
  return JSON.stringify(result)===JSON.stringify(items)?items:result;
  }
@@ -82,7 +88,7 @@
   const keys=['rd_last','rd_profiles','rd_catalog','rd_types','rd_shortcuts','rd_connection_model'];
   const original=Object.fromEntries(keys.map(k=>[k,storage.getItem(k)])),writes=new Map();
   const parse=(k,fallback)=>original[k]===null?fallback:JSON.parse(original[k]);
-  writes.set('rd_types',JSON.stringify(types()));
+  writes.set('rd_types',JSON.stringify(normalizeTypes(parse('rd_types',{}))));
   writes.set('rd_catalog',JSON.stringify(resetCatalog(parse('rd_catalog',[]),true)));
   if(original.rd_last!==null)writes.set('rd_last',JSON.stringify(resetDocument(parse('rd_last'))));
   if(original.rd_profiles!==null){const profiles=parse('rd_profiles');for(const id of Object.keys(profiles))profiles[id]=resetDocument(profiles[id]);writes.set('rd_profiles',JSON.stringify(profiles))}
@@ -100,5 +106,5 @@
   }
   return true;
  }
- global.RoomConnections={normalizeTypes,normalizeDocumentTypes,version,resetKey,resetBrowserData,recoveryReset:Promise.resolve(true),colors,types,equipmentPorts,ensureRelayPorts,upgradeFieldDevices,consumers,resetDocument,resetCatalog,migrateStorage};
+ global.RoomConnections={validTypeId,validTypeRecord,normalizeTypes,normalizeDocumentTypes,version,resetKey,resetBrowserData,recoveryReset:Promise.resolve(true),colors,types,equipmentPorts,ensureRelayPorts,upgradeFieldDevices,consumers,resetDocument,resetCatalog,migrateStorage};
 })(globalThis);

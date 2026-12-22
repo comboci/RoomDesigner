@@ -1,0 +1,22 @@
+'use strict';
+const {test}=require('node:test'),assert=require('node:assert/strict');
+const fs=require('node:fs'),path=require('node:path');
+const html=fs.readFileSync(path.join(__dirname,'..','index.html'),'utf8');
+const start=html.indexOf('const detailArtworkCache='),end=html.indexOf('function placeDetailView(d)',start);
+test('strike detail toggles preserve original symbol and connections',()=>{
+ const code=html.slice(start,end);
+ const doc={showAllProductDetails:false};
+ const api=new Function('doc','LightingModel','RoomEquipment','placeDetailView',code+';return {supportsProductDetails,productDetailEnabled,productDetailPatch,initializeProductFace,detailViewSize,detailViewArtwork}')(doc,{}, {},()=>({x:100,y:50}));
+ const d={id:'strike-1',kind:'electric-strike',x:20,y:30,w:25,h:45,svg:'original',ports:[{id:'p1',type:'do'}]};
+ const before=JSON.stringify(d);
+ assert(api.supportsProductDetails(d));assert(!api.productDetailEnabled(d));
+ api.initializeProductFace(d);assert.equal(JSON.stringify(d),before);
+ Object.assign(d,api.productDetailPatch(d,true));assert(api.productDetailEnabled(d));
+ assert(api.detailViewArtwork(d).raw.includes('viewBox="0 0 64 200"'));
+ assert.deepEqual(api.detailViewSize(d),{w:56,h:175});
+ d.detailView.x=200;
+ Object.assign(d,api.productDetailPatch(d,false));assert(!api.productDetailEnabled(d));
+ Object.assign(d,api.productDetailPatch(d,true));assert.equal(d.detailView.x,200);
+ const saved=JSON.parse(JSON.stringify(d));assert(api.productDetailEnabled(saved));
+ delete saved.detailView;assert.equal(JSON.stringify(saved),before);
+});
