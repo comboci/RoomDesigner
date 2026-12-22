@@ -143,7 +143,14 @@
   const board=boardFor(d);
   return board?{boardId:board.id,faceStyleId:initialFaceStyle(d)}:{};
  }
- function toolboxSectionFor(d){return variantFor(d)?.toolboxSection||typeFor(d)?.toolboxSection||null}
+ function toolboxSectionFor(d){return definitionFor(d)?.toolboxSection||variantFor(d)?.toolboxSection||typeFor(d)?.toolboxSection||null}
+ function toolboxBoardFor(d){
+  return ['lighting-switch','request-switch','thermostat'].includes(d.kind)?boardFor(d):null;
+ }
+ function toolboxDefaultFace(d){
+  const board=toolboxBoardFor(d);
+  return global.EquipmentCatalogBuiltin.faceMounts.find(m=>m.id===board?.faceMount)?.defaultFaceStyleId||null;
+ }
  function modelsFor(d){const entry=definitionFor(d);return (entry?.variants||[]).map(v=>global.EquipmentCatalogBuiltin.models.find(m=>m.id===v.modelId)).filter(Boolean)}
  function rotateInstallationLayout(layout,rotation){if(!layout)return layout;const angle=((rotation%360)+360)%360;if(!angle)return layout;const point=([x,y])=>angle===90?[layout.height-y,x]:angle===180?[layout.width-x,layout.height-y]:[y,layout.width-x];return {...layout,width:angle===180?layout.width:layout.height,height:angle===180?layout.height:layout.width,centers:layout.centers.map(point),...(layout.labels?{labels:layout.labels.map(l=>{const [x,y]=point([l.x,l.y]);return {...l,x,y}})}:{})}}
  function variantFor(d,requested){
@@ -182,5 +189,5 @@
  }
  // Expose only explicitly requested mounting codes as additional palette cards; never duplicate stock records.
  function paletteChoices(d){if(!d)return [];const current=variantFor(d);if(!current)return [d];const extra=installationDirectionsFor(d).map(m=>variantFor({...d,installationDirection:m.id})).filter(v=>v?.directPalette&&v.code!==current.code).map(v=>catalogForPartNumber(d,v.code)).filter(v=>v!==d);return [d,...extra]}
- global.RoomEquipment={release,paletteChoices,validateCatalog,definitionFor,typeFor,familyFor,boardFor,faceStylesFor,faceStyleFor,newProductModels,toolboxSectionFor,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,catalogForPartNumber,isCurrentCustom,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
+ global.RoomEquipment={release,paletteChoices,validateCatalog,definitionFor,typeFor,familyFor,boardFor,faceStylesFor,faceStyleFor,newProductModels,toolboxSectionFor,toolboxBoardFor,toolboxDefaultFace,modelsFor,orientationsFor,installationDirectionsFor,normalizeInstallation,rotateInstallationLayout,variantFor,installationIconPatch,searchablePartNumbers,catalogForPartNumber,isCurrentCustom,defaults,appendMissingDefaults,cleanCatalog,cleanDocument,migrateStorage,isArchitecture};
 })(globalThis);

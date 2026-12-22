@@ -6536,7 +6536,8 @@
         "id": "rd-glass-single-socket",
         "name": "پریز تک",
         "faceMount": "factory"
-      }
+      },
+      "toolboxSection": "sockets"
     }
   ],
   "schemaVersion": 2,

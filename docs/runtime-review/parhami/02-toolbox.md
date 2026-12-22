@@ -1,6 +1,6 @@
 # حذف تکرار محصولات و دسته‌بندی پریزها
 
-Status: Open / Pending developer implementation
+Status: Implemented / Pending Runtime Reviewer acceptance
 Role: Runtime Reviewer
 Date: 2026-12-22
 
@@ -10,5 +10,7 @@ Date: 2026-12-22
 
 ## وضعیت
 
-- [ ] پیاده‌سازی توسط Developer
+- [x] پیاده‌سازی توسط Developer
 - [ ] آزمون پذیرش و تأیید Runtime Reviewer
+
+در جعبه ابزار دسکتاپ و منوی موبایل، روشنایی، درخواست و ترموستات با شناسهٔ برد نمایش داده می‌شوند. جست‌وجوی کد یکی از ظاهرهای قبلی در دسکتاپ به کارت همان برد می‌رسد. پریزهای تک دستهٔ جدا دارند و پنل‌های ترکیبی در دستهٔ خودشان هستند.
