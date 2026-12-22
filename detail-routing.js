@@ -81,7 +81,9 @@
    if(!(span>0))continue;
    const edge=side==='left'?box.x:side==='right'?box.x+box.w:side==='top'?box.y:box.y+box.h;
    const otherLo=horizontal?otherBox.minY:otherBox.minX,otherHi=horizontal?otherBox.maxY:otherBox.maxX,center=(otherLo+otherHi)/2;
-   const clamp=v=>Math.max(lo+span*.02,Math.min(hi-span*.02,v));
+   // Do not erase real openings near the corners of compact panels.
+   const inset=Math.min(span*.02,EPS*2);
+   const clamp=v=>Math.max(lo+inset,Math.min(hi-inset,v));
    const values=[.1,.25,.5,.75,.9].map(f=>lo+span*f).concat([clamp(center),clamp(otherLo),clamp(otherHi)]);
    // The intervals between nearby obstacle projections supply additional anchors in narrow openings.
    const edges=[lo,hi];
