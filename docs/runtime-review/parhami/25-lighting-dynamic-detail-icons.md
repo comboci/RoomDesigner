@@ -1,6 +1,6 @@
 # 25 — همگام‌سازی آیکون‌های روشنایی در حالت آیکون و پارت نامبر
 
-Status: Open / Pending developer implementation
+Status: Reopened / Failed runtime acceptance
 Date: 2026-12-26
 Role: Runtime Reviewer
 Related: [23](23-combined-thermostat-lighting-icons.md), [24](24-doorbell-room-number-sync.md)
@@ -19,3 +19,10 @@ index.html: specialVisible در liveDeviceProperties همچنان حالت iconi
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## بازآزمایی 2026-12-27
+- طبق تست کاربر، در حالت Part Number > Properties > اختصاصی، تغییر شماره آیکون فقط برای دوربل کار می‌کند. پاور سوئیچ، روشنایی، ترموستات، درخواست و محصولات ترکیبی فاقد این امکان هستند. دامنه تسک 25 صراحتاً شامل همه این گروه‌هاست.
+- بررسی مجدد main: index.html خط 3116، specialVisible در liveDeviceProperties همچنان به iconic یا editableThermostatLighting یا editableDoorbell محدود است و خط 3118 در صورت false پیام «موردی وجود ندارد» نشان می‌دهد. همچنین پیش‌شرط lighting و gangCount و iconEditor برای هر خانواده باید بررسی شود؛ علت دقیق تک‌تک خانواده‌ها هنوز مستقلاً تأیید نشده است.
+- الگوی موفق دوربل برای تمام جایگاه‌های قابل تنظیم هر خانواده پیاده شود: انتخاب شماره آیکون مستقل در تب اختصاصی Part Number، به‌روزرسانی فوری تصویر جزئیات و همگام‌سازی با حالت Icon. اجزای ثابت و کنترل‌های غیرقابل تنظیم دست‌نخورده بمانند.
+- تست پذیرش جداگانه برای دوربل (عدم رگرسیون)، پاور سوئیچ، روشنایی، ترموستات، درخواست و محصولات ترکیبی، شامل ذخیره/بازگشایی و دو نمونه مستقل. صرفاً فعال کردن دوربل یا تغییر اندازه آیکون کافی نیست. تسک 26 (تغییر اندازه تصویر جزئیات) مستقل است.
+- نتیجه Runtime Reviewer: مردود؛ تا تأیید تمام گروه‌ها باز بماند.
