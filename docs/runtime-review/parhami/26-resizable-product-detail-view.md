@@ -1,6 +1,6 @@
 # 26 — تغییر اندازه مستقل تصویر جزئیات محصول
 
-Status: Open / Pending developer implementation
+Status: Reopened / Failed runtime acceptance
 Date: 2026-12-26
 Role: Runtime Reviewer
 
@@ -19,3 +19,9 @@ index.html: detailViewSize برای قفل اندازه ثابت 56×175 و بر
 
 - [ ] پیاده‌سازی و تست Developer
 - [ ] تأیید Runtime Reviewer
+
+## بازآزمایی 2026-12-27
+- گزارش کاربر: تغییر اندازه Icon اکنون درست است، اما تصویر Details در حالت Part Number، مشخصاً دربل بزرگ عمودی نگین، هنوز قابل کوچک/بزرگ کردن نیست.
+- بررسی مجدد main: در index.html خط 1876 تابع detailViewSize همچنان اندازه ثابت قفل و ضریب ثابت 1.4 برای سایر محصولات دارد؛ detailViewBox خط 1883 و renderDetailViews خط 1950 از آن استفاده می‌کنند. تغییر اندازه آیکون به تنهایی معیار پذیرش این تسک نیست.
+- Developer باید خود تصویر جزئیات را قابل انتخاب و تغییر اندازه مستقل کند؛ ابتدا دربل بزرگ عمودی نگین را در حالت Part Number تست کند، سپس پاور سوئیچ و قفل و سایر محصولات. تغییرات سالم Icon حفظ شوند. معیارهای پذیرش قبلی همچنان الزامی هستند.
+- نتیجه Runtime Reviewer: مردود؛ تا تست موفق تغییر اندازه Details بسته نشود.
