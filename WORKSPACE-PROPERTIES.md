@@ -433,3 +433,9 @@ The compact swatch/dropper pattern now covers border, background, part number an
 Caption settings follow Name immediately. Position is one RTL-labeled row with LTR X/input/Y/input controls; dimensions use W/input/H/input. A shared helper preserves top-left origin conversion, two-decimal formatting, min-size and lock rules for devices and general shapes. Font-size numeric controls are left-aligned. Specific text fields such as room number combine text, font size and color in one row; text has a compact 56px basis and font size fills the remaining width. Line thickness/length controls retain their distinct semantics.
 
 Inspector appearance state comes from LightingModel.appearanceState rather than raw saved preference flags. Unsupported border/background/part-number/detail features are effectively unchecked and disabled; their dependent controls stay hidden. Existing readonly features such as the Azin iconic frame stay checked with visible disabled values. Real-image mode exposes none of the independent styling/callout features. Iconic mode exposes no part number or detail callout. Saved applicable-mode choices are retained for switching back; caption visibility remains independent.
+
+### Independent product detail scale
+
+Select the product detail image on the canvas to open its own Properties. Drag the lower-right corner to resize it proportionally from the upper-left corner, or enter 25–400% in Properties. Reset returns the image to 100%. The product's General tab also exposes the scale while its details are visible.
+
+The scale is stored with the instance's `detailView`. Legacy NRD documents without this field open at 100%. The image box also drives the leader attachment, caption, workspace bounds and PDF/DXF geometry. Move and scale operations participate in the existing Undo/Redo history, and copies inherit their own annotation geometry.
